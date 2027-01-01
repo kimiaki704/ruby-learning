@@ -213,7 +213,7 @@ SQL は、書いた順番には実行されません。
 
 ![SQL は FROM、WHERE、GROUP BY、HAVING、SELECT、ORDER BY、LIMIT の順に処理される](../images/ch18-1.png)
 
-**動かせる図**：[SQL の処理の順番](https://kimiaki704.github.io/ruby-learning/figures/#ch18-order)
+**動かせる図**：[SQL の処理の順番](https://kimiaki704.github.io/ruby-learning/part04/ch18-relational-sql.html#ch18-order)
 
 `SELECT` で付けた別名を `WHERE` で使えないのは、この順番のためです。`ORDER BY` は `SELECT` より後なので、別名を使えます。
 

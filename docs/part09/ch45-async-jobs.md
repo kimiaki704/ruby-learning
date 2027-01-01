@@ -94,7 +94,7 @@ end
 - `FOR UPDATE` だけだと、4 人が同じ 1 行の前に並びます。1 人のときと変わりません
 - `SKIP LOCKED` は、**ほかの人が持っている行を飛ばして、次を取ります**
 
-**動かせる図**：[仕事の列](https://kimiaki704.github.io/ruby-learning/figures/#ch45-queue)
+**動かせる図**：[仕事の列](https://kimiaki704.github.io/ruby-learning/part09/ch45-async-jobs.html#ch45-queue)
 
 Rails 8 の **Solid Queue** も、この仕組みで動いています。Redis のような、別の道具は要りません。
 

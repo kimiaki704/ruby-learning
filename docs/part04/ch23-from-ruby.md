@@ -278,7 +278,7 @@ measure("使い回す（100 回）") { 100.times { pool.with { |connection| conn
 
 ![サーバー 2 台、ワーカー 2 つずつ、プール 5 本なら、データベースへの接続は合計 20 本になる](../images/ch23-1.png)
 
-**動かせる図**：[接続の数](https://kimiaki704.github.io/ruby-learning/figures/#ch23-conns)
+**動かせる図**：[接続の数](https://kimiaki704.github.io/ruby-learning/part04/ch23-from-ruby.html#ch23-conns)
 
 - 1 つのワーカーに必要な接続は、スレッドの数と同じ。それより少ないと、接続待ちの列ができる
 - 全体の数は、台数 × ワーカー × スレッド。PostgreSQL の `max_connections` の既定は 100

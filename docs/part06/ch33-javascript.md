@@ -138,7 +138,7 @@ ERB が属性として正しくエスケープし、`dataset` が元の文字に
 
 ![ボタンで起きたクリックは、行、一覧へと昇っていく。一覧の 1 か所で受けられる](../images/ch33-1.png)
 
-**動かせる図**：[イベントの伝わり方](https://kimiaki704.github.io/ruby-learning/figures/#ch33-bubble)
+**動かせる図**：[イベントの伝わり方](https://kimiaki704.github.io/ruby-learning/part06/ch33-javascript.html#ch33-bubble)
 
 一覧の 100 行に、1 つずつ聞き手を付ける必要はありません。外側に 1 つ置き、どこで起きたかを調べます。
 
@@ -222,7 +222,7 @@ TypeError: Failed to fetch
 - **直すのは、API の側。** JavaScript をどう書いても、許しは増えない。`curl` やアプリでは動くのに、ブラウザだけで失敗するなら、これを疑う
 - **許すのは、自分の画面だけ。** 届いた `Origin` をそのまま返すと、全部のサイトに許したことになる
 
-**動かせる図**：[CORS](https://kimiaki704.github.io/ruby-learning/figures/#ch33-cors)
+**動かせる図**：[CORS](https://kimiaki704.github.io/ruby-learning/part06/ch33-javascript.html#ch33-cors)
 
 この教材のアプリは、画面も API も同じオリジンにあるので、何も要りません。画面を別のドメインに分けるときは、Rails に `gem "rack-cors", "3.0.0"` を足し、許す相手を並べます。
 

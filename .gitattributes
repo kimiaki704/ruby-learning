@@ -1,0 +1,3 @@
+# 原稿から作ったもの。GitHub の差分では、折りたたんで見せる
+docs/**/*.html linguist-generated
+docs/assets/** linguist-generated

@@ -122,7 +122,7 @@ ch09/keyword_error.rb:2:in 'Object#create': missing keyword: :title (ArgumentErr
 
 ![ブロックと yield · 下の blocks.rb の動き](../images/ch09-1.png)
 
-**動かせる図**：[yield の行き来](https://kimiaki704.github.io/ruby-learning/figures/#ch09-yield)
+**動かせる図**：[yield の行き来](https://kimiaki704.github.io/ruby-learning/part02/ch09-methods-blocks.html#ch09-yield)
 
 ### やってみよう：yield で行き来する
 

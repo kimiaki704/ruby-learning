@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 0 章　開発環境と観察ツール｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="学習用リポジトリの中で、決まったバージョンの Ruby が動く。通信を観察する 5 つの道具が使える状態になっている。早見表を見ながら、第 1 部の Ruby コードを読める。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details open=""><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html" aria-current="page"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="0" data-path="part00/ch00-setup.html" data-name="第 0 章 開発環境と観察ツール"><header class="sign" data-part="0"><p>第 0 章</p><h1>開発<wbr/>環境と<wbr/>観察<wbr/>ツール</h1><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../intro.html"><span class="ring" data-kind="intro">序</span><span class="station">はじめに</span></a><span class="ring" data-part="0" data-kind="chapter">0</span><a rel="next" href="../part01/index.html"><span class="ring" data-part="1" data-kind="part">1</span><span class="station">ネットワークと <wbr/>HTTP</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h3"><a href="#必要なもの">必要なもの</a></li><li class="h3"><a href="#使うバージョン">使うバージョン</a></li><li class="h2"><a href="#ruby-を入れる">Ruby を入れる</a></li><li class="h3"><a href="#1-mise-を入れる">1. mise を入れる</a></li><li class="h3"><a href="#2-学習用リポジトリを作りruby-を固定する">2. 学習用リポジトリを作り、Ruby を固定する</a></li><li class="h3"><a href="#3-最初のコミットをする">3. 最初のコミットをする</a></li><li class="h3"><a href="#ディレクトリの決まり">ディレクトリの決まり</a></li><li class="h2"><a href="#通信を観察する道具">通信を観察する道具</a></li><li class="h3"><a href="#パケットそのものを見る-tcpdump任意">パケットそのものを見る tcpdump（任意）</a></li><li class="h3"><a href="#うまくいかないとき">うまくいかないとき</a></li><li class="h2"><a href="#ruby-の文法早見表">Ruby の文法早見表</a></li><li class="h3"><a href="#swift-と違ってつまずきやすいところ">Swift と違って、つまずきやすいところ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#0-1--バージョンが切り替わることを確かめる">0-1 ★ バージョンが切り替わることを確かめる</a></li><li class="h3"><a href="#0-2--irb-で真と数値を調べる">0-2 ★ irb で「真」と「数値」を調べる</a></li><li class="h3"><a href="#0-3--アクセスログを集計する">0-3 ★ アクセスログを集計する</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>学習用リポジトリの中で、決まったバージョンの Ruby が動く</li>
+<li>通信を観察する 5 つの道具が使える状態になっている</li>
+<li>早見表を見ながら、第 1 部の Ruby コードを読める</li>
+</ul>
+<h3 id="必要なもの">必要なもの</h3>
+<ul>
+<li>Mac。Apple シリコンならビルド済みの Ruby が入ります。Intel Mac ではその場でコンパイルするので、少し時間がかかります。</li>
+<li><a href="https://brew.sh/">Homebrew</a> と Git</li>
+<li>好きなエディタ。VS Code なら拡張機能の「Ruby LSP」を入れると、補完と定義ジャンプが使えます。</li>
+</ul>
+<h3 id="使うバージョン">使うバージョン</h3>
+<div class="table"><table><thead>
+<tr>
+<th>名前</th>
+<th>バージョン</th>
+<th>公開日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.ruby-lang.org/en/news/2026/11/18/ruby-4-0-10-released/">Ruby</a></td>
+<td>4.0.10</td>
+<td>2026-11-18</td>
+</tr>
+<tr>
+<td><a href="https://rubyonrails.org/category/releases">Rails</a>（第 5 部から使う）</td>
+<td>8.1.4.1</td>
+<td>2026-11-04</td>
+</tr>
+</tbody>
+</table></div><p>出たばかりの版は、周りのライブラリが追いついていないことがあります。この教材では、公開から 2 週間以上たった版を選び、最後の桁まで固定して使います。</p>
+<h2 id="ruby-を入れる">Ruby を入れる</h2>
+<p>Ruby は、バージョン管理ツールの <a href="https://mise.jdx.dev/lang/ruby.html">mise</a> で入れます。プロジェクトごとに版を切り替える道具で、Flutter の FVM と同じ役割です。macOS に最初から入っている <code>/usr/bin/ruby</code> は古いので使いません。</p>
+<h3 id="1-mise-を入れる">1. mise を入れる</h3>
+<pre><code class="language-bash">brew install mise
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;eval &quot;$(mise activate zsh)&quot;&#x27;</span> &gt;&gt; <span class="hljs-string">&quot;<span class="hljs-variable">${ZDOTDIR:-<span class="hljs-variable">$HOME</span>}</span>/.zshrc&quot;</span>
+</code></pre>
+<p>新しいターミナルを開き、<code>mise doctor</code> で問題が報告されないことを確かめます。</p>
+<h3 id="2-学習用リポジトリを作りruby-を固定する">2. 学習用リポジトリを作り、Ruby を固定する</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ~/src/backend-lab
+<span class="hljs-built_in">cd</span> ~/src/backend-lab
+git init
+
+mise use ruby@4.0.10
+mise lock
+ruby <span class="hljs-attr">-v</span>
+</code></pre>
+<p><code>ruby 4.0.10</code> で始まる行が出れば成功です。<code>mise use</code> は <code>mise.toml</code> に版を書き、<code>mise lock</code> は実際に入れるファイルの URL とチェックサムを <code>mise.lock</code> に記録します。Xcode の <code>Package.resolved</code> と同じく、どちらもコミットします。</p>
+<h3 id="3-最初のコミットをする">3. 最初のコミットをする</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;%s\n&#x27;</span> <span class="hljs-string">&#x27;*.key.pem&#x27;</span> <span class="hljs-string">&#x27;.DS_Store&#x27;</span> <span class="hljs-string">&#x27;.env*&#x27;</span> <span class="hljs-string">&#x27;*.tar&#x27;</span> \
+  <span class="hljs-string">&#x27;/memo/notes.json*&#x27;</span> <span class="hljs-string">&#x27;/taskapp/&#x27;</span> &gt; .gitignore
+git add .
+git commit <span class="hljs-attr">-m</span> <span class="hljs-string">&quot;学習環境を用意する&quot;</span>
+</code></pre>
+<p><code>*.key.pem</code> は、第 6 章で作る秘密鍵のファイルです。後ろの 4 つも、あとの章でできます。順に、秘密の値、コンテナのイメージ、メモ帳に書いた中身、別のリポジトリに分ける Rails アプリです。どれもコミットしないので、先に除外しておきます。</p>
+<h3 id="ディレクトリの決まり">ディレクトリの決まり</h3>
+<pre><code class="language-text">backend-lab/
+├── mise.toml
+├── mise.lock
+├── .gitignore
+├── ch00/            ← 章ごとにディレクトリを作る
+│   ├── greet.rb
+│   └── notes.md     ← 「説明する」課題の答えやメモ
+├── ch01/
+│   ⋮
+└── final/           ← 総合演習
+</code></pre>
+<p>この教材のコマンドは、すべて <code>backend-lab</code> の直下で実行します。たとえば <code>ruby ch03/echo_server.rb</code> のように書きます。</p>
+<h2 id="通信を観察する道具">通信を観察する道具</h2>
+<p>仕組みの説明を読んだら、必ず実物を見て確かめます。次の 5 つは macOS に最初から入っています。</p>
+<div class="table"><table><thead>
+<tr>
+<th>道具</th>
+<th>見えるもの</th>
+<th>主に使う章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curl</code></td>
+<td>HTTP のリクエストとレスポンス、かかった時間</td>
+<td>1、5、7</td>
+</tr>
+<tr>
+<td><code>nc</code></td>
+<td>TCP の上を流れる生の文字列</td>
+<td>3、5</td>
+</tr>
+<tr>
+<td><code>lsof</code></td>
+<td>どのプロセスが、どのポートを使っているか</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>dig</code></td>
+<td>DNS への問い合わせと答え</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>openssl</code></td>
+<td>TLS の接続と、証明書の中身</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div><p>次のコマンドで、それぞれが動くことを確かめます。</p>
+<pre><code class="language-bash">curl <span class="hljs-attr">--version</span> | <span class="hljs-built_in">head</span> <span class="hljs-attr">-1</span>
+nc <span class="hljs-attr">-h</span> 2&gt;&amp;1 | <span class="hljs-built_in">head</span> <span class="hljs-attr">-1</span>
+lsof <span class="hljs-attr">-v</span> 2&gt;&amp;1 | <span class="hljs-built_in">head</span> <span class="hljs-attr">-2</span>
+dig <span class="hljs-attr">-v</span>
+openssl version
+</code></pre>
+<p>macOS の <code>openssl</code> は、LibreSSL という派生版です。オプションが本家と少し違うので、この教材では両方で動く書き方だけを使います。</p>
+<h3 id="パケットそのものを見る-tcpdump任意">パケットそのものを見る tcpdump（任意）</h3>
+<p><code>tcpdump</code> は、流れているパケットを 1 つずつ表示します。Proxyman や Charles より下の層が見えますが、管理者権限（<code>sudo</code>）が必要です。使うときは、次の 2 つを守ってください。</p>
+<ul>
+<li>対象は自分の Mac の中の通信（<code>lo0</code>）だけにする。他人の通信を記録すると、法律や規則に触れることがあります。</li>
+<li>会社の Mac では、先に社内ルールを確認する。使えない場合は、<code>curl -v</code> と <code>lsof</code> で代わりになります。本文には実際の出力例を載せてあります。</li>
+</ul>
+<h3 id="うまくいかないとき">うまくいかないとき</h3>
+<p>会社のネットワークなどでプロキシが設定されていると、<code>curl</code> が自分の Mac への通信までプロキシに送ることがあります。<code>env | grep -i proxy</code> で設定を確かめ、<code>curl --noproxy '*' http://127.0.0.1:8080/</code> のように付けて避けてください。</p>
+<h2 id="ruby-の文法早見表">Ruby の文法早見表</h2>
+<p>第 1 部のコードを読むための最小限です。くわしくは第 2 部で学ぶので、ここでは「Swift のあれだな」と分かれば十分です。</p>
+<div class="table"><table><thead>
+<tr>
+<th>やりたいこと</th>
+<th>Swift</th>
+<th>Ruby</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変数</td>
+<td><code>let x = 1</code>、<code>var x = 1</code></td>
+<td><code>x = 1</code>（区別はない）</td>
+</tr>
+<tr>
+<td>文字列に値を埋め込む</td>
+<td><code>&quot;\(name)さん&quot;</code></td>
+<td><code>&quot;#{name}さん&quot;</code></td>
+</tr>
+<tr>
+<td>辞書</td>
+<td><code>[&quot;port&quot;: 443]</code></td>
+<td><code>{ &quot;port&quot; =&gt; 443 }</code>、<code>{ port: 443 }</code></td>
+</tr>
+<tr>
+<td>関数</td>
+<td><code>func add(_ a: Int, _ b: Int) -&gt; Int</code></td>
+<td><code>def add(a, b)</code> … <code>end</code></td>
+</tr>
+<tr>
+<td>nil かもしれない値</td>
+<td><code>user?.name</code></td>
+<td><code>user&amp;.name</code></td>
+</tr>
+<tr>
+<td>早期リターン</td>
+<td><code>guard let x else { return }</code></td>
+<td><code>return if x.nil?</code></td>
+</tr>
+<tr>
+<td>クロージャ</td>
+<td><code>items.map { $0 * 2 }</code></td>
+<td><code>items.map { it * 2 }</code></td>
+</tr>
+<tr>
+<td>エラー処理</td>
+<td><code>do { … } catch { … }</code></td>
+<td><code>begin … rescue =&gt; error … end</code></td>
+</tr>
+<tr>
+<td>後始末</td>
+<td><code>defer { … }</code></td>
+<td><code>ensure …</code></td>
+</tr>
+<tr>
+<td>出力</td>
+<td><code>print(x)</code></td>
+<td><code>puts x</code>、中身を調べるときは <code>p x</code></td>
+</tr>
+<tr>
+<td>読み込み</td>
+<td><code>import Foundation</code></td>
+<td><code>require &quot;socket&quot;</code>、<code>require_relative &quot;cidr&quot;</code></td>
+</tr>
+</tbody>
+</table></div><p>小さなクラスで、全体の形も見ておきます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch00/greet.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Greeter</span>
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:name</span>                 <span class="hljs-comment"># 外から読めるプロパティを作る</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params"><span class="hljs-symbol">name:</span></span>)             <span class="hljs-comment"># Swift の init(name:)</span>
+    <span class="hljs-variable">@name</span> = name                    <span class="hljs-comment"># @ で始まるのがインスタンス変数</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params"><span class="hljs-symbol">times:</span> <span class="hljs-number">1</span></span>)
+    times.times.map { |<span class="hljs-params">i</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{i + <span class="hljs-number">1</span>}</span>: こんにちは、<span class="hljs-subst">#{name}</span>さん&quot;</span> }   <span class="hljs-comment"># 最後の式が戻り値になる</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+greeter = <span class="hljs-title class_">Greeter</span>.new(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;山田&quot;</span>)
+puts greeter.greet(<span class="hljs-symbol">times:</span> <span class="hljs-number">2</span>)
+</code></pre>
+<p><code>{ |i| … }</code> の部分をブロックと呼びます。<code>i</code> がクロージャの引数です。長いときは <code>do |i| … end</code> とも書きます。</p>
+<h3 id="swift-と違ってつまずきやすいところ">Swift と違って、つまずきやすいところ</h3>
+<ul>
+<li><strong>偽になるのは <code>nil</code> と <code>false</code> だけ。</strong> <code>0</code> も空文字列 <code>&quot;&quot;</code> も真です。</li>
+<li><strong><code>:port</code> はシンボル。</strong> 名前として使う軽い値で、文字列の <code>&quot;port&quot;</code> とは別物です。<code>{ port: 443 }</code> のキーはシンボルになります。</li>
+<li><strong><code>?</code> や <code>!</code> はメソッド名の一部。</strong> <code>nil?</code> は真偽を返し、<code>reject!</code> は元のオブジェクトを書き換えます。</li>
+<li><strong>型の宣言がない。</strong> 間違った型を渡しても、実行するまでエラーになりません。だからテストの比重が大きくなります。</li>
+<li><strong>辞書にないキーは <code>nil</code> になる。</strong> なければ困る値は <code>hash.fetch(:port)</code> で取り出し、ないときに例外を起こします。</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="0-1--バージョンが切り替わることを確かめる"><span class="hands">0-1 ★</span>バージョンが切り替わることを確かめる</h3>
+<p><code>backend-lab</code> の中と、ホームディレクトリの両方で <code>which ruby</code> と <code>ruby -v</code> を実行してください。結果が違う理由を、<code>ch00/notes.md</code> に 1〜2 文で書きます。</p>
+<p class="to-answer"><a href="../part01/answers.html#0-1-の解答">0-1 の解答を見る</a></p>
+<h3 id="0-2--irb-で真と数値を調べる"><span class="hands">0-2 ★</span>irb で「真」と「数値」を調べる</h3>
+<p><code>irb</code> を起動し、次の式の結果を予想してから実行してください。予想が外れたものに印を付けます。</p>
+<pre><code class="language-ruby"><span class="hljs-number">0</span> ? <span class="hljs-string">&quot;真&quot;</span> : <span class="hljs-string">&quot;偽&quot;</span>
+<span class="hljs-string">&quot;&quot;</span> ? <span class="hljs-string">&quot;真&quot;</span> : <span class="hljs-string">&quot;偽&quot;</span>
+<span class="hljs-string">&quot;12abc&quot;</span>.to_i
+<span class="hljs-string">&quot;abc&quot;</span>.to_i
+<span class="hljs-title class_">Integer</span>(<span class="hljs-string">&quot;12abc&quot;</span>)
+<span class="hljs-literal">nil</span>.to_a
+{ <span class="hljs-symbol">port:</span> <span class="hljs-number">443</span> }[<span class="hljs-string">&quot;port&quot;</span>]
+</code></pre>
+<p>最後に考えてみてください。利用者が送ってきた文字列を数値に変えるとき、<code>to_i</code> と <code>Integer()</code> のどちらを使うべきでしょうか。</p>
+<p class="to-answer"><a href="../part01/answers.html#0-2-の解答">0-2 の解答を見る</a></p>
+<h3 id="0-3--アクセスログを集計する"><span class="hands">0-3 ★</span>アクセスログを集計する</h3>
+<p>次の内容を <code>ch00/access.log</code> に保存します。左から、時刻・メソッド・パス・ステータス・処理時間（ミリ秒）です。</p>
+<pre><code class="language-text">09:00:01 GET /todos 200 12
+09:00:02 GET /todos/1 200 8
+09:00:05 POST /todos 201 31
+09:00:09 GET /todos/99 404 5
+09:00:12 GET /todos 500 1203
+09:00:15 GET /todos 200 10
+</code></pre>
+<p>このファイルを読み、次のように出力する <code>ch00/log_summary.rb</code> を書いてください。</p>
+<pre><code class="language-text">件数: 6
+200: 3
+201: 1
+404: 1
+500: 1
+最も遅い: GET /todos 1203ms
+</code></pre>
+<p>ヒント：<code>File.readlines(path, chomp: true)</code> で行の配列になります。<code>split(&quot; &quot;)</code>、<code>tally</code>、<code>max_by</code> を <a href="https://docs.ruby-lang.org/ja/">Ruby のリファレンス</a>で調べてみてください。</p>
+<p class="to-answer"><a href="../part01/answers.html#0-3-の解答">0-3 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part00/ch00-setup.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/index.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="part">1</span><b>第 1 部 ネットワークと HTTP</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h3"><a href="#必要なもの">必要なもの</a></li><li class="h3"><a href="#使うバージョン">使うバージョン</a></li><li class="h2"><a href="#ruby-を入れる">Ruby を入れる</a></li><li class="h3"><a href="#1-mise-を入れる">1. mise を入れる</a></li><li class="h3"><a href="#2-学習用リポジトリを作りruby-を固定する">2. 学習用リポジトリを作り、Ruby を固定する</a></li><li class="h3"><a href="#3-最初のコミットをする">3. 最初のコミットをする</a></li><li class="h3"><a href="#ディレクトリの決まり">ディレクトリの決まり</a></li><li class="h2"><a href="#通信を観察する道具">通信を観察する道具</a></li><li class="h3"><a href="#パケットそのものを見る-tcpdump任意">パケットそのものを見る tcpdump（任意）</a></li><li class="h3"><a href="#うまくいかないとき">うまくいかないとき</a></li><li class="h2"><a href="#ruby-の文法早見表">Ruby の文法早見表</a></li><li class="h3"><a href="#swift-と違ってつまずきやすいところ">Swift と違って、つまずきやすいところ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#0-1--バージョンが切り替わることを確かめる">0-1 ★ バージョンが切り替わることを確かめる</a></li><li class="h3"><a href="#0-2--irb-で真と数値を調べる">0-2 ★ irb で「真」と「数値」を調べる</a></li><li class="h3"><a href="#0-3--アクセスログを集計する">0-3 ★ アクセスログを集計する</a></li></ul></nav></div></body></html>

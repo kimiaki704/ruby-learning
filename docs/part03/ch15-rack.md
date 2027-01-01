@@ -293,7 +293,7 @@ end)
 
 ![行きの env は外側のミドルウェアから順に中へ進み、帰りの 3 つ組は内側から順に外へ戻る](../images/ch15-2.png)
 
-**動かせる図**：[ミドルウェア](https://kimiaki704.github.io/ruby-learning/figures/#ch15-onion)
+**動かせる図**：[ミドルウェア](https://kimiaki704.github.io/ruby-learning/part03/ch15-rack.html#ch15-onion)
 
 ### 順番には意味がある
 

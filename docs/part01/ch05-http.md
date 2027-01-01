@@ -52,7 +52,7 @@ Content-Length: 47
 
 ここで第 3 章を思い出してください。TCP には区切りがありません。だから受け取る側は、空行までを読み、`Content-Length` を確かめ、本文をちょうどそのバイト数だけ読みます。HTTP の文法は、バイトストリームを区切るための決まりでもあるのです。
 
-**動かせる図**：[HTTP の形](https://kimiaki704.github.io/ruby-learning/figures/#ch05-message)
+**動かせる図**：[HTTP の形](https://kimiaki704.github.io/ruby-learning/part01/ch05-http.html#ch05-message)
 
 ### やってみよう：HTTP を手で送る
 

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 21 章　インデックスと実行計画｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="索引があると速い理由を、B-tree の図で説明できる。EXPLAIN ANALYZE を読み、時間のかかっている場所を指させる。複合インデックスの列の順番を決められる。索引が使われない書き方を見つけ、直せる。索引を増やすことの代償を説明で"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html" aria-current="page"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="4" data-path="part04/ch21-indexes.html" data-name="第 21 章 インデックスと実行計画"><header class="sign" data-part="4"><p>第 21 章</p><h1>インデックスと<wbr/>実行<wbr/>計画</h1><p class="sub">遅い理由を見る</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a><span class="ring" data-part="4" data-kind="chapter">21</span><a rel="next" href="../part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#準備100-万件のデータ">準備：100 万件のデータ</a></li><li class="h2"><a href="#索引がないとき">索引がないとき</a></li><li class="h2"><a href="#索引を作る">索引を作る</a></li><li class="h3"><a href="#計画の読み方">計画の読み方</a></li><li class="h2"><a href="#複合インデックス列の順番">複合インデックス：列の順番</a></li><li class="h2"><a href="#索引が使われないとき">索引が使われないとき</a></li><li class="h3"><a href="#列を加工している">列を加工している</a></li><li class="h3"><a href="#当てはまる行が多すぎる">当てはまる行が多すぎる</a></li><li class="h3"><a href="#そのほか">そのほか</a></li><li class="h2"><a href="#ページ送りの罠">ページ送りの罠</a></li><li class="h2"><a href="#索引の代償">索引の代償</a></li><li class="h2"><a href="#遅い-sql-を探す手順">遅い SQL を探す手順</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#21-1--どの索引が役に立つか">21-1 ★ どの索引が役に立つか</a></li><li class="h3"><a href="#21-2--計画を読む">21-2 ★ 計画を読む</a></li><li class="h3"><a href="#21-3--4-つの遅い-sql">21-3 ★★ 4 つの遅い SQL</a></li><li class="h3"><a href="#21-4--同じ時刻の行">21-4 ★★ 同じ時刻の行</a></li><li class="h3"><a href="#21-5--代償を測る">21-5 ★★ 代償を測る</a></li><li class="h3"><a href="#21-6--並んだ索引を自作する">21-6 ★★★ 並んだ索引を自作する</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>索引があると速い理由を、B-tree の図で説明できる</li>
+<li><code>EXPLAIN ANALYZE</code> を読み、時間のかかっている場所を指させる</li>
+<li>複合インデックスの列の順番を決められる</li>
+<li>索引が使われない書き方を見つけ、直せる</li>
+<li>索引を増やすことの代償を説明できる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>一覧画面のスクロールがカクつくとき、勘で直すのではなく、まず Instruments を開くはずです。どのメソッドに時間がかかっているかを見てから、手を入れます。</p>
+<p>データベースの Instruments が <code>EXPLAIN ANALYZE</code> です。SQL は「何が欲しいか」しか書かないので、どう探したかは、聞かないと分かりません。</p>
+<h2 id="準備100-万件のデータ">準備：100 万件のデータ</h2>
+<p>数件のデータでは、何をしても速く終わります。遅さを体験できる量を作ります。1 分ほどかかり、ディスクを 300 MB ほど使います。</p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch21/seed.sql</span>
+<span class="hljs-comment">-- 利用者 5 万人、商品 1,000 種類、注文 100 万件、明細 約 200 万件を作る</span>
+\i ch20<span class="hljs-operator">/</span>schema.sql
+<span class="hljs-keyword">SELECT</span> setseed(<span class="hljs-number">0.42</span>);                                <span class="hljs-comment">-- 毎回同じ乱数にする</span>
+
+<span class="hljs-keyword">INSERT INTO</span> customers (name, email, created_at)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;user&#x27;</span> <span class="hljs-operator">||</span> n, <span class="hljs-string">&#x27;user&#x27;</span> <span class="hljs-operator">||</span> n <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;@example.com&#x27;</span>, <span class="hljs-string">&#x27;2025-01-01+09&#x27;</span>::timestamptz <span class="hljs-operator">+</span> n <span class="hljs-operator">*</span> <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;15 minutes&#x27;</span>
+<span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">50000</span>) <span class="hljs-keyword">AS</span> n;
+
+<span class="hljs-keyword">INSERT INTO</span> products (name, price, stock)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;product&#x27;</span> <span class="hljs-operator">||</span> n, <span class="hljs-number">100</span> <span class="hljs-operator">+</span> (random() <span class="hljs-operator">*</span> <span class="hljs-number">9900</span>)::<span class="hljs-type">integer</span>, <span class="hljs-number">1000</span>
+<span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">1000</span>) <span class="hljs-keyword">AS</span> n;
+
+<span class="hljs-keyword">INSERT INTO</span> orders (customer_id, status, ordered_at)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-number">1</span> <span class="hljs-operator">+</span> <span class="hljs-built_in">floor</span>(random() <span class="hljs-operator">*</span> <span class="hljs-number">50000</span>)::<span class="hljs-type">bigint</span>,
+       <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> n <span class="hljs-operator">%</span> <span class="hljs-number">100</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">WHEN</span> n <span class="hljs-operator">%</span> <span class="hljs-number">25</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span> <span class="hljs-string">&#x27;canceled&#x27;</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-string">&#x27;paid&#x27;</span> <span class="hljs-keyword">END</span>,
+       <span class="hljs-string">&#x27;2025-01-01+09&#x27;</span>::timestamptz <span class="hljs-operator">+</span> n <span class="hljs-operator">*</span> <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;1 minute&#x27;</span>
+<span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">1000000</span>) <span class="hljs-keyword">AS</span> n;
+
+<span class="hljs-keyword">INSERT INTO</span> order_items (order_id, product_id, quantity, unit_price)
+<span class="hljs-keyword">SELECT</span> o.id, p.id, <span class="hljs-number">1</span> <span class="hljs-operator">+</span> (o.id <span class="hljs-operator">+</span> k) <span class="hljs-operator">%</span> <span class="hljs-number">3</span>, p.price
+<span class="hljs-keyword">FROM</span> orders o
+<span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> generate_series(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">AS</span> k
+<span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-operator">+</span> (o.id <span class="hljs-operator">*</span> <span class="hljs-number">7</span> <span class="hljs-operator">+</span> k <span class="hljs-operator">*</span> <span class="hljs-number">499</span>) <span class="hljs-operator">%</span> <span class="hljs-number">1000</span>;
+
+<span class="hljs-keyword">DROP</span> INDEX orders_customer_id_idx;  <span class="hljs-comment">-- 練習のために、いったん外す</span>
+VACUUM ANALYZE;                                      <span class="hljs-comment">-- 統計を取り直す</span>
+</code></pre>
+<pre><code class="language-bash">createdb shop_big
+psql shop_big <span class="hljs-attr">-f</span> ch21/seed.sql
+</code></pre>
+<p>計画を読みやすくするため、並列実行と JIT を止めておきます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">ALTER</span> DATABASE shop_big <span class="hljs-keyword">SET</span> max_parallel_workers_per_gather <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+<span class="hljs-keyword">ALTER</span> DATABASE shop_big <span class="hljs-keyword">SET</span> jit <span class="hljs-operator">=</span> off;
+</code></pre>
+<h2 id="索引がないとき">索引がないとき</h2>
+<p>利用者 123 さんの注文を探します。<code>EXPLAIN ANALYZE</code> を付けると、実際に実行し、かかった時間と方法を表示します。</p>
+<pre><code class="language-sql">EXPLAIN ANALYZE <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> customer_id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;
+</code></pre>
+<pre><code class="language-text">Seq Scan on orders  (cost=0.00..19908.00 rows=21 width=29) (actual time=6.792..33.689 rows=17.00 loops=1)
+  Filter: (customer_id = 123)
+  Rows Removed by Filter: 999983
+  Buffers: shared hit=6666 read=742
+Planning:
+  Buffers: shared hit=71
+Planning Time: 0.265 ms
+Execution Time: 33.726 ms
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>読むところ</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Seq Scan on orders</code></td>
+<td>表を先頭から最後まで読んだ</td>
+</tr>
+<tr>
+<td><code>rows=21</code> と <code>rows=17.00</code></td>
+<td>予想は 21 行、実際は 17 行</td>
+</tr>
+<tr>
+<td><code>Rows Removed by Filter: 999983</code></td>
+<td>読んだのに捨てた行。これが多いほど、無駄が多い</td>
+</tr>
+<tr>
+<td><code>Buffers</code></td>
+<td>読んだ量。1 つが 8 KB</td>
+</tr>
+<tr>
+<td><code>Execution Time</code></td>
+<td>かかった時間</td>
+</tr>
+</tbody>
+</table></div><p>17 行のために、100 万行を読みました。</p>
+<h2 id="索引を作る">索引を作る</h2>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> INDEX orders_customer_id_idx <span class="hljs-keyword">ON</span> orders (customer_id);
+</code></pre>
+<pre><code class="language-sql">EXPLAIN ANALYZE <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> customer_id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;
+</code></pre>
+<pre><code class="language-text">Bitmap Heap Scan on orders  (cost=4.59..85.50 rows=21 width=29) (actual time=0.235..0.319 rows=17.00 loops=1)
+  Recheck Cond: (customer_id = 123)
+  Heap Blocks: exact=17
+  Buffers: shared hit=20 read=3
+  -&gt;  Bitmap Index Scan on orders_customer_id_idx  (cost=0.00..4.58 rows=21 width=0) (actual time=0.215..0.216 rows=17.00 loops=1)
+        Index Cond: (customer_id = 123)
+        Index Searches: 1
+        Buffers: shared hit=3 read=3
+Planning:
+  Buffers: shared hit=85 read=1
+Planning Time: 0.374 ms
+Execution Time: 0.357 ms
+</code></pre>
+<p>100 倍ほど、速くなりました。読んだ量も、7,000 ブロック以上から 20 あまりに減っています。</p>
+<p>索引は、本の巻末の索引と同じです。値の順に並んだ一覧が別に作られ、どのページにあるかが書いてあります。並んでいるので、全部を見なくても見つかります。</p>
+<figure class="play" id="ch21-btree"><figcaption><span class="hands">動かせる図</span>索引のたどり方</figcaption><div data-figure="ch21-btree"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">3 段たどるだけで、100 万件から見つかる</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">索引でたどる</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">先頭から全部読む</button></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">探す customer_id<input type="range" min="1" max="50000" style="width:210px;accent-color:var(--accent)" value="123"/></label><b style="min-width:50px">123</b></div><svg viewBox="0 0 680 250" role="img" aria-label="3 段たどるだけで、100 万件から見つかる" style="display:block;width:100%"><g opacity="1"><g><line x1="276" y1="40" x2="116.84941039137139" y2="73.55584720663856" stroke="var(--line)" stroke-width="1"></line><path d="M110 75L117.77484707936219 68.25079612898429L119.83792249844996 78.03566811665772z" fill="var(--line)"></path></g><g><line x1="340" y1="40" x2="340" y2="68" stroke="var(--line)" stroke-width="1"></line><path d="M340 75L335 66L345 66z" fill="var(--line)"></path></g><g><line x1="404" y1="40" x2="563.1505896086286" y2="73.55584720663856" stroke="var(--line)" stroke-width="1"></line><path d="M570 75L560.1620775015501 78.03566811665772L562.2251529206378 68.25079612898429z" fill="var(--line)"></path></g><g><line x1="48" y1="112" x2="64.52702743150216" y2="140.9222980051288" stroke="var(--line)" stroke-width="1"></line><path d="M68 147L59.193533844166204 141.66650641266403L67.8759652654108 136.70511702909567z" fill="var(--line)"></path></g><g><line x1="110" y1="112" x2="199.42344850283476" y2="144.60229893332516" stroke="var(--line)" stroke-width="1"></line><path d="M206 147L195.83179017030554 148.61477826939324L199.2570774084124 139.21970470201433z" fill="var(--line)"></path></g><g><line x1="172" y1="112" x2="337.1405754125859" y2="145.60418685721226" stroke="var(--line)" stroke-width="1"></line><path d="M344 147L334.18373042847634 150.1049720931401L336.1777492038874 140.30579411111998z" fill="var(--line)"></path></g><g><rect x="230" y="4" width="220" height="36" rx="8" fill="var(--card)"></rect><rect x="230" y="4" width="220" height="36" rx="8" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-width="2"></rect><rect x="246" y="9" width="60" height="26" rx="5" fill="var(--accent)" fill-opacity="0.24"></rect><text x="276" y="27" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">1</text><text x="340" y="27" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--ink)">20001</text><text x="404" y="27" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--ink)">40001</text></g><g><rect x="3" y="76" width="214" height="36" rx="8" fill="var(--card)"></rect><rect x="3" y="76" width="214" height="36" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="48" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">1</text><text x="110" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">101</text><text x="172" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">201</text><text x="208" y="98" text-anchor="middle" font-size="12" fill="var(--quiet)">…</text></g><g><rect x="233" y="76" width="214" height="36" rx="8" fill="var(--card)"></rect><rect x="233" y="76" width="214" height="36" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="278" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">20001</text><text x="340" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">20101</text><text x="402" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">20201</text><text x="438" y="98" text-anchor="middle" font-size="12" fill="var(--quiet)">…</text></g><g><rect x="463" y="76" width="214" height="36" rx="8" fill="var(--card)"></rect><rect x="463" y="76" width="214" height="36" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="508" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">40001</text><text x="570" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">40101</text><text x="632" y="99" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">40201</text><text x="668" y="98" text-anchor="middle" font-size="12" fill="var(--quiet)">…</text></g><g><rect x="4" y="148" width="128" height="36" rx="8" fill="var(--card)"></rect><rect x="4" y="148" width="128" height="36" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="68" y="171" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">1 … 100</text></g><g><rect x="142" y="148" width="128" height="36" rx="8" fill="var(--card)"></rect><rect x="142" y="148" width="128" height="36" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="206" y="171" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">101 … 200</text></g><g><rect x="280" y="148" width="128" height="36" rx="8" fill="var(--card)"></rect><rect x="280" y="148" width="128" height="36" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="344" y="171" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--quiet)">201 … 300</text></g><text x="464" y="27" font-size="12.5" fill="var(--quiet)">根</text></g><text x="2" y="231" font-size="12.5" fill="var(--quiet)">表 orders</text><rect x="76" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="88" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="100" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="112" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="124" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="136" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="148" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="160" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="172" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="184" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="196" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="208" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="220" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="232" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="244" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="256" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="268" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="280" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="292" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="304" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="316" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="328" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="340" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="352" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="364" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="376" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="388" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="400" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="412" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="424" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="436" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="448" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="460" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="472" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="484" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="496" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="508" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="520" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="532" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="544" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="556" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="568" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="580" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="592" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="604" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="616" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="628" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="640" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="652" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect><rect x="664" y="219" width="10" height="18" rx="2" fill="var(--card)" fill-opacity="1" stroke="var(--line)" stroke-width="1"></rect></svg><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">再生</button><button type="button" disabled="" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:0.4;border:1px solid var(--line);background:transparent">前へ</button><button type="button" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">次へ</button><span style="color:var(--quiet)">1 / 4</span></div><span style="margin-left:auto">読んだブロック　<b style="font-size:17px;color:var(--ink)">1</b></span></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">根の箱です。123 は 1 以上で、20001 より小さいので、1 つ目の枝へ進みます。</div></div></div></figure>
+<p>PostgreSQL の索引は、B-tree という木の形をしています。1 つの箱に数百の値が入るので、100 万件でも 3 段、1 億件でも 4 段ほどで目的の場所に着きます。</p>
+<h3 id="計画の読み方">計画の読み方</h3>
+<p>計画は、<strong>内側（字下げの深いほう）から</strong>実行されます。上の例では、まず <code>Bitmap Index Scan</code> が索引から場所を集め、次に <code>Bitmap Heap Scan</code> が表の行を読みました。</p>
+<div class="table"><table><thead>
+<tr>
+<th>名前</th>
+<th>していること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Seq Scan</code></td>
+<td>全部読む。小さな表や、大半の行が必要なときは、これが最速</td>
+</tr>
+<tr>
+<td><code>Index Scan</code></td>
+<td>索引をたどり、1 行ずつ表を読む。順番も保たれる</td>
+</tr>
+<tr>
+<td><code>Bitmap … Scan</code></td>
+<td>場所を先に集め、表をまとめて読む。中くらいの件数に向く</td>
+</tr>
+<tr>
+<td><code>Index Only Scan</code></td>
+<td>索引だけで答えが出た。表を読まない</td>
+</tr>
+<tr>
+<td><code>Nested Loop</code>、<code>Hash Join</code>、<code>Merge Join</code></td>
+<td>結合の方法（演習 19-6）</td>
+</tr>
+<tr>
+<td><code>Sort</code></td>
+<td>並べ替えた。索引の順番を使えれば、消える</td>
+</tr>
+</tbody>
+</table></div><p>時間のかかっている場所は、<code>actual time</code> の 2 つ目の数字で探します。これはその箱が終わった時刻で、内側の時間も含みます。外と内の差が、その箱だけの時間です。</p>
+<h2 id="複合インデックス列の順番">複合インデックス：列の順番</h2>
+<p>マイページで、最近の注文を 5 件表示します。</p>
+<pre><code class="language-sql">EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> customer_id <span class="hljs-operator">=</span> <span class="hljs-number">123</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">5</span>;
+</code></pre>
+<pre><code class="language-text">Limit (actual time=0.117..0.118 rows=5.00 loops=1)
+  -&gt;  Sort (actual time=0.116..0.116 rows=5.00 loops=1)
+        Sort Key: ordered_at DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        -&gt;  Bitmap Heap Scan on orders (actual time=0.022..0.092 rows=17.00 loops=1)
+              Recheck Cond: (customer_id = 123)
+              Heap Blocks: exact=17
+              -&gt;  Bitmap Index Scan on orders_customer_id_idx (actual time=0.013..0.013 rows=17.00 loops=1)
+                    Index Cond: (customer_id = 123)
+                    Index Searches: 1
+Planning Time: 0.331 ms
+Execution Time: 0.141 ms
+</code></pre>
+<p>17 件を集めてから、並べ替えています。1 人で 10 万件も注文する相手だと、この並べ替えが重くなります。2 つの列を並べた索引を作ります。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> INDEX orders_customer_id_ordered_at_idx <span class="hljs-keyword">ON</span> orders (customer_id, ordered_at);
+</code></pre>
+<pre><code class="language-sql">EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> customer_id <span class="hljs-operator">=</span> <span class="hljs-number">123</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">5</span>;
+</code></pre>
+<pre><code class="language-text">Limit (actual time=0.041..0.059 rows=5.00 loops=1)
+  -&gt;  Index Scan Backward using orders_customer_id_ordered_at_idx on orders (actual time=0.040..0.057 rows=5.00 loops=1)
+        Index Cond: (customer_id = 123)
+        Index Searches: 1
+Planning Time: 0.470 ms
+Execution Time: 0.078 ms
+</code></pre>
+<p><code>Sort</code> が消えました。索引の中では、123 さんの注文が時刻の順に並んでいます。後ろから 5 件読めば、それが答えです。</p>
+<p>電話帳を思い浮かべてください。「姓、名」の順に並んでいるので、姓だけでも、姓と名でも探せます。名だけでは探せません。</p>
+<div class="table"><table><thead>
+<tr>
+<th>条件</th>
+<th><code>(customer_id, ordered_at)</code> の索引</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customer_id = 123</code></td>
+<td>使える</td>
+</tr>
+<tr>
+<td><code>customer_id = 123 AND ordered_at &gt;= …</code></td>
+<td>使える。最も得意</td>
+</tr>
+<tr>
+<td><code>customer_id = 123 ORDER BY ordered_at</code></td>
+<td>使える。並べ替えも要らない</td>
+</tr>
+<tr>
+<td><code>ordered_at &gt;= …</code> だけ</td>
+<td>ほとんど役に立たない</td>
+</tr>
+</tbody>
+</table></div><p>列の順番は、<strong>等号で絞る列を先に、範囲や並べ替えに使う列を後に</strong>します。この索引があれば、<code>customer_id</code> だけの索引は要りません。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">DROP</span> INDEX orders_customer_id_idx;
+</code></pre>
+<p>PostgreSQL 18 からは、先頭の列の条件がなくても、値の種類が少なければ飛ばしながら探す「スキップスキャン」が使われます。便利ですが、当てにせず、順番を正しく決めるのが基本です。</p>
+<h2 id="索引が使われないとき">索引が使われないとき</h2>
+<h3 id="列を加工している">列を加工している</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> INDEX orders_ordered_at_idx <span class="hljs-keyword">ON</span> orders (ordered_at);
+</code></pre>
+<pre><code class="language-sql">EXPLAIN <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> (ordered_at <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">&#x27;Asia/Tokyo&#x27;</span>)::<span class="hljs-type">date</span> <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;2026-11-25&#x27;</span>;
+</code></pre>
+<pre><code class="language-text">Seq Scan on orders  (cost=0.00..24908.00 rows=5000 width=29)
+  Filter: (((ordered_at AT TIME ZONE 'Asia/Tokyo'::text))::date = '2026-11-25'::date)
+</code></pre>
+<p><code>ordered_at</code> の順に並んだ索引はあっても、「日本の日付」の順に並んだ索引はありません。加工するのは、列ではなく、比べる値のほうです。</p>
+<pre><code class="language-sql">EXPLAIN <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> ordered_at <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;2026-11-25+09&#x27;</span> <span class="hljs-keyword">AND</span> ordered_at <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2026-11-26+09&#x27;</span>;
+</code></pre>
+<pre><code class="language-text">Index Scan using orders_ordered_at_idx on orders  (cost=0.42..58.69 rows=1413 width=29)
+  Index Cond: ((ordered_at &gt;= '2026-11-25 00:00:00+09'::timestamp with time zone) AND (ordered_at &lt; '2026-11-26 00:00:00+09'::timestamp with time zone))
+</code></pre>
+<p>どうしても加工した値で探すなら、加工した結果に索引を作ります。第 20 章の <code>lower(email)</code> がその例です。探すときも、同じ式を書きます。</p>
+<h3 id="当てはまる行が多すぎる">当てはまる行が多すぎる</h3>
+<pre><code class="language-sql">EXPLAIN <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>;
+</code></pre>
+<pre><code class="language-text">Seq Scan on orders  (cost=0.00..19908.00 rows=958600 width=29)
+  Filter: (status = 'paid'::text)
+</code></pre>
+<p>96% の行が当てはまるので、全部読むほうが速いとデータベースが判断しました。正しい判断です。</p>
+<p>逆に、まれな値だけを探すなら、その行だけの索引を作れます。部分インデックスと呼びます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> INDEX orders_pending_idx <span class="hljs-keyword">ON</span> orders (ordered_at) <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span>;
+</code></pre>
+<pre><code class="language-sql">EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at LIMIT <span class="hljs-number">10</span>;
+</code></pre>
+<pre><code class="language-text">Limit (actual time=0.024..0.078 rows=10.00 loops=1)
+  -&gt;  Index Scan using orders_pending_idx on orders (actual time=0.023..0.076 rows=10.00 loops=1)
+        Index Searches: 1
+Planning Time: 0.434 ms
+Execution Time: 0.094 ms
+</code></pre>
+<h3 id="そのほか">そのほか</h3>
+<div class="table"><table><thead>
+<tr>
+<th>書き方</th>
+<th>理由と直し方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name LIKE '%コー%'</code></td>
+<td>途中の文字は、並びから探せない。全文検索や <code>pg_trgm</code> を使う</td>
+</tr>
+<tr>
+<td><code>customer_id::text = '123'</code></td>
+<td>列の型を変えている。値のほうを数値にする</td>
+</tr>
+<tr>
+<td>統計が古い</td>
+<td>大量に入れた直後は、予想の行数がずれる。<code>ANALYZE orders;</code> で取り直す</td>
+</tr>
+</tbody>
+</table></div><p>予想の行数と実際の行数が 10 倍以上違うときは、統計か条件の書き方を疑います。</p>
+<h2 id="ページ送りの罠">ページ送りの罠</h2>
+<pre><code class="language-sql">EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">20</span> <span class="hljs-keyword">OFFSET</span> <span class="hljs-number">500000</span>;
+</code></pre>
+<pre><code class="language-text">Limit (actual time=63.655..63.659 rows=20.00 loops=1)
+  -&gt;  Index Scan Backward using orders_ordered_at_idx on orders (actual time=0.014..50.157 rows=500020.00 loops=1)
+        Index Searches: 1
+Planning Time: 0.311 ms
+Execution Time: 63.675 ms
+</code></pre>
+<p>索引を使っていても、50 万行を読んで捨てています。<code>OFFSET</code> は、後ろのページほど遅くなります。前のページの最後の値から続きを読むと、いつも同じ速さです。</p>
+<pre><code class="language-sql">EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> ordered_at <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2025-12-14 10:41+09&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">20</span>;
+</code></pre>
+<pre><code class="language-text">Limit (actual time=0.045..0.051 rows=20.00 loops=1)
+  -&gt;  Index Scan Backward using orders_ordered_at_idx on orders (actual time=0.045..0.049 rows=20.00 loops=1)
+        Index Cond: (ordered_at &lt; '2025-12-14 10:41:00+09'::timestamp with time zone)
+        Index Searches: 1
+Planning Time: 0.563 ms
+Execution Time: 0.067 ms
+</code></pre>
+<p>アプリの無限スクロールには、この方法が向いています（第 35 章）。</p>
+<h2 id="索引の代償">索引の代償</h2>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> indexrelname <span class="hljs-keyword">AS</span> name, pg_size_pretty(pg_relation_size(indexrelid)) <span class="hljs-keyword">AS</span> size
+<span class="hljs-keyword">FROM</span> pg_stat_user_indexes <span class="hljs-keyword">WHERE</span> relname <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;orders&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> pg_relation_size(indexrelid) <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<pre><code class="language-text">               name                |  size
+-----------------------------------+--------
+ orders_customer_id_ordered_at_idx | 30 MB
+ orders_pkey                       | 21 MB
+ orders_ordered_at_idx             | 21 MB
+ orders_pending_idx                | 240 kB
+(4 rows)
+</code></pre>
+<ul>
+<li>場所を取る。表の本体は 57 MB で、索引を全部合わせるとそれを超える</li>
+<li>書くたびに、すべての索引も直す。索引が多いほど、<code>INSERT</code> は遅くなる</li>
+</ul>
+<p>だから「念のため」の索引は作りません。使われていない索引は、<code>pg_stat_user_indexes</code> の <code>idx_scan</code> が 0 のものを探せば分かります。</p>
+<p>動いているサービスで索引を作るときは、<code>CREATE INDEX CONCURRENTLY</code> を使います。ふつうの <code>CREATE INDEX</code> は、作り終わるまで書き込みを止めてしまいます。</p>
+<h2 id="遅い-sql-を探す手順">遅い SQL を探す手順</h2>
+<ol>
+<li>遅い SQL を見つける。設定の <code>log_min_duration_statement</code> で、決めた時間を超えた SQL をログに残せる</li>
+<li><code>EXPLAIN ANALYZE</code> を取り、いちばん時間のかかっている箱を見つける</li>
+<li>理由を言葉にする。「17 行のために 100 万行を読んでいる」</li>
+<li>1 つだけ手を入れる</li>
+<li>もう一度測る。変わらなければ、戻す</li>
+</ol>
+<p><code>EXPLAIN ANALYZE</code> は、実際に実行します。<code>UPDATE</code> や <code>DELETE</code> に付けるときは、<code>BEGIN</code> と <code>ROLLBACK</code> で挟んでください。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>索引は、値の順に並んだ別の一覧。3〜4 段で目的の行に着く</li>
+<li><code>EXPLAIN ANALYZE</code> は内側から読む。捨てた行と、予想とのずれに注目する</li>
+<li>複合インデックスは、等号の列を先に、範囲と並べ替えの列を後に</li>
+<li>列を加工すると、索引は使えない</li>
+<li>索引は、場所と書き込みの時間を払って買うもの</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="21-1--どの索引が役に立つか"><span class="hands">21-1 ★</span>どの索引が役に立つか</h3>
+<p><code>orders (status, ordered_at)</code> という索引があります。役に立つものはどれですか。理由も書いてください。</p>
+<pre><code class="language-sql">① <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">AND</span> ordered_at <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2026-01-01+09&#x27;</span>
+② <span class="hljs-keyword">WHERE</span> ordered_at <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2025-02-01+09&#x27;</span>
+③ <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;canceled&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">10</span>
+④ <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;paid&#x27;</span>
+⑤ <span class="hljs-keyword">WHERE</span> <span class="hljs-built_in">upper</span>(status) <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;PENDING&#x27;</span>
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#21-1-の解答">21-1 の解答を見る</a></p>
+<h3 id="21-2--計画を読む"><span class="hands">21-2 ★</span>計画を読む</h3>
+<p>次の計画について答えてください。</p>
+<pre><code class="language-text">Hash Join (actual time=9.748..9.997 rows=641.00 loops=1)
+  Hash Cond: (o.customer_id = c.id)
+  -&gt;  Index Scan using orders_ordered_at_idx on orders o (actual time=0.015..0.081 rows=641.00 loops=1)
+        Index Cond: (ordered_at &gt;= '2026-11-26 00:00:00+09'::timestamp with time zone)
+        Index Searches: 1
+  -&gt;  Hash (actual time=9.587..9.588 rows=50000.00 loops=1)
+        Buckets: 65536  Batches: 1  Memory Usage: 3239kB
+        -&gt;  Seq Scan on customers c (actual time=0.009..3.410 rows=50000.00 loops=1)
+Planning Time: 0.694 ms
+Execution Time: 10.091 ms
+</code></pre>
+<ol>
+<li>最初に実行されるのは、どの箱ですか</li>
+<li>いちばん時間がかかっているのは、どの箱ですか</li>
+<li>なぜ <code>Nested Loop</code> ではなく <code>Hash Join</code> を選んだのでしょうか</li>
+<li>欲しいのが直近の 5 件だけなら、どう変わると思いますか。<code>LIMIT</code> を付けて確かめてください</li>
+</ol>
+<p class="to-answer"><a href="../part04/answers.html#21-2-の解答">21-2 の解答を見る</a></p>
+<h3 id="21-3--4-つの遅い-sql"><span class="hands">21-3 ★★</span>4 つの遅い SQL</h3>
+<p>次の 4 つを速くしてください。索引を足しても、SQL を書き換えても構いません。前と後の時間を、表にまとめます。</p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch21/slow.sql</span>
+\timing <span class="hljs-keyword">on</span>
+<span class="hljs-comment">-- ① 支払い待ちの注文を、古い順に 20 件</span>
+<span class="hljs-keyword">SELECT</span> id, customer_id, ordered_at <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at LIMIT <span class="hljs-number">20</span>;
+
+<span class="hljs-comment">-- ② 11 月の、商品ごとの売り上げ上位 5 件（日本時間）</span>
+<span class="hljs-keyword">SELECT</span> p.name, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> sales
+<span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id <span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.id <span class="hljs-operator">=</span> i.product_id
+<span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span> <span class="hljs-keyword">AND</span> to_char(o.ordered_at <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">&#x27;Asia/Tokyo&#x27;</span>, <span class="hljs-string">&#x27;YYYY-MM&#x27;</span>) <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;2026-11&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> p.id <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> sales <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">-- ③ メールアドレスの先頭で利用者を探す</span>
+<span class="hljs-keyword">SELECT</span> id, email <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> <span class="hljs-built_in">lower</span>(email) <span class="hljs-keyword">LIKE</span> <span class="hljs-string">&#x27;user4999%&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> id;
+
+<span class="hljs-comment">-- ④ 最後の注文から 1 年以上たった利用者の数</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> customers c
+<span class="hljs-keyword">WHERE</span> (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">max</span>(o.ordered_at) <span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">WHERE</span> o.customer_id <span class="hljs-operator">=</span> c.id) <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2025-11-26+09&#x27;</span>;
+</code></pre>
+<p>④ は、何分待っても終わりません。<code>Ctrl+C</code> で止めて、<code>EXPLAIN</code>（<code>ANALYZE</code> なし）で理由を調べてください。</p>
+<p class="to-answer"><a href="../part04/answers.html#21-3-の解答">21-3 の解答を見る</a></p>
+<h3 id="21-4--同じ時刻の行"><span class="hands">21-4 ★★</span>同じ時刻の行</h3>
+<p>本文の続きを読む SQL は、同じ時刻の注文がちょうどページの境目にあると、取りこぼします。<code>id</code> も使って直し、必要な索引を作ってください。</p>
+<p class="to-answer"><a href="../part04/answers.html#21-4-の解答">21-4 の解答を見る</a></p>
+<h3 id="21-5--代償を測る"><span class="hands">21-5 ★★</span>代償を測る</h3>
+<p><code>orders</code> に 10 万件を足す時間を、索引が主キーだけのときと、この章で作った 3 つがあるときで比べてください。<code>\timing</code> を使い、<code>BEGIN</code> と <code>ROLLBACK</code> で挟みます。</p>
+<p class="to-answer"><a href="../part04/answers.html#21-5-の解答">21-5 の解答を見る</a></p>
+<h3 id="21-6--並んだ索引を自作する"><span class="hands">21-6 ★★★</span>並んだ索引を自作する</h3>
+<p>2 つの列の順に並べた索引を、Ruby で作ります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch21/sorted_index_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;sorted_index&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SortedIndexTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">ROWS</span> = [{ <span class="hljs-symbol">id:</span> <span class="hljs-number">1</span>, <span class="hljs-symbol">city:</span> <span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-symbol">age:</span> <span class="hljs-number">30</span> }, { <span class="hljs-symbol">id:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">city:</span> <span class="hljs-string">&quot;大阪&quot;</span>, <span class="hljs-symbol">age:</span> <span class="hljs-number">25</span> },
+          { <span class="hljs-symbol">id:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">city:</span> <span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-symbol">age:</span> <span class="hljs-number">25</span> }, { <span class="hljs-symbol">id:</span> <span class="hljs-number">4</span>, <span class="hljs-symbol">city:</span> <span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-symbol">age:</span> <span class="hljs-number">41</span> }].freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@index</span> = <span class="hljs-title class_">SortedIndex</span>.new(<span class="hljs-variable constant_">ROWS</span>, <span class="hljs-symbol">:city</span>, <span class="hljs-symbol">:age</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">ids</span>(<span class="hljs-params">rows</span>) = rows.map { |<span class="hljs-params">row</span>| row[<span class="hljs-symbol">:id</span>] }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>左の列だけでも探せる
+    assert_equal [<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>], ids(<span class="hljs-variable">@index</span>.find(<span class="hljs-string">&quot;東京&quot;</span>))
+    assert_empty <span class="hljs-variable">@index</span>.find(<span class="hljs-string">&quot;京都&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>左の列が同じなら次の列で範囲を絞れる
+    assert_equal [<span class="hljs-number">1</span>, <span class="hljs-number">4</span>], ids(<span class="hljs-variable">@index</span>.find(<span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-number">30</span>..))
+    assert_equal [<span class="hljs-number">3</span>, <span class="hljs-number">1</span>], ids(<span class="hljs-variable">@index</span>.find(<span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-number">20</span>..<span class="hljs-number">30</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>追加しても並びが保たれる
+    <span class="hljs-variable">@index</span>.insert({ <span class="hljs-symbol">id:</span> <span class="hljs-number">5</span>, <span class="hljs-symbol">city:</span> <span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-symbol">age:</span> <span class="hljs-number">28</span> })
+    assert_equal [<span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>], ids(<span class="hljs-variable">@index</span>.find(<span class="hljs-string">&quot;東京&quot;</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>比べる回数は件数の対数で済む
+    rows = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">10_000</span>) { |<span class="hljs-params">i</span>| { <span class="hljs-symbol">id:</span> i, <span class="hljs-symbol">city:</span> <span class="hljs-string">&quot;町<span class="hljs-subst">#{i}</span>&quot;</span>, <span class="hljs-symbol">age:</span> i % <span class="hljs-number">80</span> } }
+    index = <span class="hljs-title class_">SortedIndex</span>.new(rows, <span class="hljs-symbol">:city</span>, <span class="hljs-symbol">:age</span>)
+    index.find(<span class="hljs-string">&quot;町7777&quot;</span>)
+    assert_operator index.comparisons, <span class="hljs-symbol">:&lt;=</span>, <span class="hljs-number">30</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>配列の途中に差し込むと、後ろが全部ずれます。B-tree は、これをどう避けているのでしょうか。</p>
+<p class="to-answer"><a href="../part04/answers.html#21-6-の解答">21-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch21-indexes.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch22-transactions.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">22</span><b>第 22 章 トランザクション</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#準備100-万件のデータ">準備：100 万件のデータ</a></li><li class="h2"><a href="#索引がないとき">索引がないとき</a></li><li class="h2"><a href="#索引を作る">索引を作る</a></li><li class="h3"><a href="#計画の読み方">計画の読み方</a></li><li class="h2"><a href="#複合インデックス列の順番">複合インデックス：列の順番</a></li><li class="h2"><a href="#索引が使われないとき">索引が使われないとき</a></li><li class="h3"><a href="#列を加工している">列を加工している</a></li><li class="h3"><a href="#当てはまる行が多すぎる">当てはまる行が多すぎる</a></li><li class="h3"><a href="#そのほか">そのほか</a></li><li class="h2"><a href="#ページ送りの罠">ページ送りの罠</a></li><li class="h2"><a href="#索引の代償">索引の代償</a></li><li class="h2"><a href="#遅い-sql-を探す手順">遅い SQL を探す手順</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#21-1--どの索引が役に立つか">21-1 ★ どの索引が役に立つか</a></li><li class="h3"><a href="#21-2--計画を読む">21-2 ★ 計画を読む</a></li><li class="h3"><a href="#21-3--4-つの遅い-sql">21-3 ★★ 4 つの遅い SQL</a></li><li class="h3"><a href="#21-4--同じ時刻の行">21-4 ★★ 同じ時刻の行</a></li><li class="h3"><a href="#21-5--代償を測る">21-5 ★★ 代償を測る</a></li><li class="h3"><a href="#21-6--並んだ索引を自作する">21-6 ★★★ 並んだ索引を自作する</a></li></ul></nav></div></body></html>

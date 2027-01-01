@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 14 章　並行処理｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="プロセスとスレッドの違いを、メモリの共有から説明できる。スレッドを増やして速くなる処理と、ならない処理を見分けられる。同時に動くと壊れるコードを見つけ、ロックで直せる。上限のあるスレッドプールを書ける。Puma のプロセス数とスレッド数を、"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html" aria-current="page"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="3" data-path="part03/ch14-concurrency.html" data-name="第 14 章 並行処理"><header class="sign" data-part="3"><p>第 14 章</p><h1>並行<wbr/>処理</h1><p class="sub">大勢を同時にさばく</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part03/index.html"><span class="ring" data-part="3" data-kind="part">3</span><span class="station">Web <wbr/>サーバーと <wbr/>Rack</span></a><span class="ring" data-part="3" data-kind="chapter">14</span><a rel="next" href="../part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜ同時に動かすのか">なぜ同時に動かすのか</a></li><li class="h2"><a href="#プロセスとスレッド">プロセスとスレッド</a></li><li class="h3"><a href="#やってみよう共有の違いを見る">やってみよう：共有の違いを見る</a></li><li class="h2"><a href="#gvl計算できるのは-1-人ずつ">GVL：計算できるのは 1 人ずつ</a></li><li class="h3"><a href="#やってみよう待ちと計算を比べる">やってみよう：待ちと計算を比べる</a></li><li class="h2"><a href="#同時に動くと壊れるコード">同時に動くと壊れるコード</a></li><li class="h3"><a href="#守り方の順番">守り方の順番</a></li><li class="h2"><a href="#スレッドプール人数の上限を決める">スレッドプール：人数の上限を決める</a></li><li class="h2"><a href="#puma-の仕組み">Puma の仕組み</a></li><li class="h3"><a href="#やってみよう組み合わせを変えて測る">やってみよう：組み合わせを変えて測る</a></li><li class="h3"><a href="#数を決める">数を決める</a></li><li class="h2"><a href="#名前だけ知っておくもの">名前だけ知っておくもの</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#14-1--速くなるかを予想する">14-1 ★ 速くなるかを予想する</a></li><li class="h3"><a href="#14-2--人数を見積もる">14-2 ★ 人数を見積もる</a></li><li class="h3"><a href="#14-3--口座の間で送金する">14-3 ★★ 口座の間で送金する</a></li><li class="h3"><a href="#14-4--同時に動かす-map">14-4 ★★ 同時に動かす map</a></li><li class="h3"><a href="#14-5--接続プール">14-5 ★★ 接続プール</a></li><li class="h3"><a href="#14-6--ワーカーを作り直すサーバー">14-6 ★★★ ワーカーを作り直すサーバー</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>プロセスとスレッドの違いを、メモリの共有から説明できる</li>
+<li>スレッドを増やして速くなる処理と、ならない処理を見分けられる</li>
+<li>同時に動くと壊れるコードを見つけ、ロックで直せる</li>
+<li>上限のあるスレッドプールを書ける</li>
+<li>Puma のプロセス数とスレッド数を、計算して決められる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>アプリの利用者は 1 人です。並行処理の目的は、画面を固まらせないことでした。重い仕事をメインスレッドから外せば、それで足ります。</p>
+<p>サーバーの利用者は大勢です。A さんのリクエストがデータベースの返事を待つ間に、B さんのリクエストを進めないと、全員が待たされます。</p>
+<p>書き方も違います。Swift の <code>await</code> は、待つ間にスレッドを手放します。Ruby の Web サーバーは、多くの場合、1 つのリクエストに 1 本のスレッドを割り当て、待つ間もそのまま止めておきます。だから、サーバー側の Ruby に <code>async</code> や <code>await</code> は出てきません。その代わり、スレッドの本数がそのまま「同時に相手をできる人数」になります。</p>
+<p>もう 1 つ、大きな違いがあります。Swift 6 は、データ競合をコンパイル時に見つけてくれます。Ruby は、何も言ってくれません。</p>
+<h2 id="なぜ同時に動かすのか">なぜ同時に動かすのか</h2>
+<p>1 件のリクエストに 200 ミリ秒かかるとします。1 件ずつ順番に処理すると、1 秒に 5 件が限界です。</p>
+<p>ところが、その 200 ミリ秒の大半は、データベースやほかの API の返事を待つ時間です。待っている間、サーバーの CPU は暇をしています。</p>
+<figure class="still"><img src="../images/ch14-1.png" alt="" width="760" height="292" loading="lazy"><figcaption>1 スレッドでは待ち時間が順番に並び、3 スレッドでは待ち時間が重なって全体が短くなる</figcaption></figure>
+<h2 id="プロセスとスレッド">プロセスとスレッド</h2>
+<p>同時に動かす方法は 2 つあります。</p>
+<div class="table"><table><thead>
+<tr>
+<td></td>
+<th>プロセス</th>
+<th>スレッド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>たとえると</td>
+<td>別々の家</td>
+<td>同じ家に住む人</td>
+</tr>
+<tr>
+<td>メモリ</td>
+<td>分かれている</td>
+<td>共有している</td>
+</tr>
+<tr>
+<td>作る重さ</td>
+<td>重い</td>
+<td>軽い</td>
+</tr>
+<tr>
+<td>1 つが落ちたとき</td>
+<td>ほかは無事</td>
+<td>全員が道連れになることがある</td>
+</tr>
+<tr>
+<td>Ruby で作る</td>
+<td><code>fork { … }</code></td>
+<td><code>Thread.new { … }</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="やってみよう共有の違いを見る"><span class="hands">やってみよう</span>共有の違いを見る</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/share.rb</span>
+count = <span class="hljs-number">0</span>
+
+<span class="hljs-title class_">Process</span>.wait(fork { count += <span class="hljs-number">1</span> })       <span class="hljs-comment"># 子プロセスで足す</span>
+puts <span class="hljs-string">&quot;プロセスのあと: <span class="hljs-subst">#{count}</span>&quot;</span>
+
+<span class="hljs-title class_">Thread</span>.new { count += <span class="hljs-number">1</span> }.join          <span class="hljs-comment"># 別のスレッドで足す</span>
+puts <span class="hljs-string">&quot;スレッドのあと: <span class="hljs-subst">#{count}</span>&quot;</span>
+</code></pre>
+<pre><code class="language-text">プロセスのあと: 0
+スレッドのあと: 1
+</code></pre>
+<p><code>fork</code> は、いまのプロセスの複製を作ります。子が足したのは複製の <code>count</code> なので、親からは見えません。スレッドは同じ変数を見ています。</p>
+<p><code>join</code> と <code>Process.wait</code> は、相手が終わるまで待つ命令です。</p>
+<h2 id="gvl計算できるのは-1-人ずつ">GVL：計算できるのは 1 人ずつ</h2>
+<p>Ruby には、大事な制限があります。1 つのプロセスの中で Ruby のコードを実行できるスレッドは、同時に 1 本だけです。この順番待ちの札を GVL（Global VM Lock）と呼びます。</p>
+<p>ただし、待つときは札を手放します。</p>
+<h3 id="やってみよう待ちと計算を比べる"><span class="hands">やってみよう</span>待ちと計算を比べる</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/gvl.rb</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">measure</span>(<span class="hljs-params">label</span>)
+  started = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+  <span class="hljs-keyword">yield</span>
+  puts format(<span class="hljs-string">&quot;%-22s %.2f 秒&quot;</span>, label, <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) - started)
+<span class="hljs-keyword">end</span>
+
+wait = -&gt; { sleep <span class="hljs-number">0.5</span> }                                <span class="hljs-comment"># DB の返事を待つ代わり</span>
+calc = -&gt; { <span class="hljs-number">12_000_000</span>.times { |<span class="hljs-params">n</span>| n * n } }           <span class="hljs-comment"># Ruby の計算</span>
+
+{ <span class="hljs-string">&quot;待つだけ&quot;</span> =&gt; wait, <span class="hljs-string">&quot;計算だけ&quot;</span> =&gt; calc }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">name, work</span>|
+  measure(<span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span> 順番に 4 回&quot;</span>) { <span class="hljs-number">4</span>.times { work.call } }
+  measure(<span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span> 4 スレッド&quot;</span>) { <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">4</span>) { <span class="hljs-title class_">Thread</span>.new { work.call } }.each(&amp;<span class="hljs-symbol">:join</span>) }
+  measure(<span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span> 4 プロセス&quot;</span>) { <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">4</span>) { fork { work.call } }.each { |<span class="hljs-params">pid</span>| <span class="hljs-title class_">Process</span>.wait(pid) } }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>次は、CPU が 2 コアのマシンで実行した例です。</p>
+<pre><code class="language-text">待つだけ 順番に 4 回           2.00 秒
+待つだけ 4 スレッド            0.50 秒
+待つだけ 4 プロセス            0.51 秒
+計算だけ 順番に 4 回           1.24 秒
+計算だけ 4 スレッド            1.20 秒
+計算だけ 4 プロセス            0.53 秒
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>仕事</th>
+<th>スレッドを増やすと</th>
+<th>プロセスを増やすと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待つ（データベース、通信、ファイル）</td>
+<td>速くなる</td>
+<td>速くなる</td>
+</tr>
+<tr>
+<td>Ruby で計算する</td>
+<td>速くならない</td>
+<td>コアの数まで速くなる</td>
+</tr>
+</tbody>
+</table></div><p>Web アプリの仕事は待ち時間が中心なので、GVL があってもスレッドはよく効きます。</p>
+<figure class="play" id="ch14-threads"><figcaption><span class="hands">動かせる図</span>スレッドと GVL</figcaption><div data-figure="ch14-threads"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">待ち時間は重ねられる。計算は 1 人ずつ</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">待ちが多い（ふつうの Web）</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">半々</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">計算だけ</button></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><label style="display:flex;align-items:center;gap:8px">スレッド<input type="range" min="1" max="6" style="width:130px;accent-color:var(--accent)" value="1"/><b style="width:14px">1</b></label><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">プロセス 1 つ</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">プロセス 2 つ</button></div><svg viewBox="0 0 680 64" role="img" aria-label="待ち時間は重ねられる。計算は 1 人ずつ" style="display:block;width:100%"><g><text x="0" y="20" font-size="12.5" fill="var(--quiet)">スレッド 1</text><line x1="90" x2="610" y1="15" y2="15" stroke="var(--line)" stroke-opacity="0.35"></line><rect x="90" y="4" width="8.666666666666668" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect><rect x="98.66666666666667" y="4" width="69.33333333333334" height="22" rx="3" fill="var(--card)" fill-opacity="1" stroke="var(--accent)" stroke-dasharray="3 3"></rect><rect x="168" y="4" width="17.333333333333336" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect><rect x="185.33333333333334" y="4" width="69.33333333333334" height="22" rx="3" fill="var(--card)" fill-opacity="1" stroke="var(--accent)" stroke-dasharray="3 3"></rect><rect x="254.66666666666669" y="4" width="17.333333333333336" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect><rect x="272" y="4" width="69.33333333333334" height="22" rx="3" fill="var(--card)" fill-opacity="1" stroke="var(--accent)" stroke-dasharray="3 3"></rect><rect x="341.33333333333337" y="4" width="17.333333333333336" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect><rect x="358.6666666666667" y="4" width="69.33333333333334" height="22" rx="3" fill="var(--card)" fill-opacity="1" stroke="var(--accent)" stroke-dasharray="3 3"></rect><rect x="428" y="4" width="17.333333333333336" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect><rect x="445.33333333333337" y="4" width="69.33333333333334" height="22" rx="3" fill="var(--card)" fill-opacity="1" stroke="var(--accent)" stroke-dasharray="3 3"></rect><rect x="514.6666666666667" y="4" width="17.333333333333336" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect><rect x="532" y="4" width="69.33333333333334" height="22" rx="3" fill="var(--card)" fill-opacity="1" stroke="var(--accent)" stroke-dasharray="3 3"></rect><rect x="601.3333333333334" y="4" width="8.666666666666668" height="22" rx="3" fill="var(--accent)" fill-opacity="1" stroke="none" stroke-dasharray="3 3"></rect></g><line x1="610" x2="610" y1="0" y2="38" stroke="var(--ink)" stroke-width="2"></line><text x="610" y="56" text-anchor="end" font-size="13.5" font-weight="600" fill="var(--ink)">全部終わるまで 1200 ミリ秒</text></svg><div style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--quiet)"><span><span style="display:inline-block;width:18px;height:10px;background:var(--accent);border-radius:2px"></span> Ruby の計算</span><span><span style="display:inline-block;width:16px;height:8px;border:1px dashed var(--accent);border-radius:2px"></span> <!-- -->返事待ち（DB など）</span><span><span style="display:inline-block;width:18px;height:10px;background:color-mix(in srgb, var(--bad) 30%, transparent);border-radius:2px"></span> <!-- -->計算の番待ち（GVL）</span><span>6 件、1 件は 200 ミリ秒</span></div><div aria-live="polite" style="min-height:69px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">1 人で 6 件を順番に片づけています。データベースの返事を待つ間も、次の件に手を付けられません。スレッドを増やしてみてください。</div></div></div></figure>
+<h2 id="同時に動くと壊れるコード">同時に動くと壊れるコード</h2>
+<p>在庫が 1 つの商品を、10 人が同時に買います。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/race.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Shop</span>
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:stock</span>, <span class="hljs-symbol">:sold</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>
+    <span class="hljs-variable">@stock</span> = <span class="hljs-number">1</span>
+    <span class="hljs-variable">@sold</span> = <span class="hljs-number">0</span>
+    <span class="hljs-variable">@lock</span> = <span class="hljs-title class_">Mutex</span>.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">buy</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">unless</span> <span class="hljs-variable">@stock</span>.positive?      <span class="hljs-comment"># ① 在庫を確かめる</span>
+
+    sleep <span class="hljs-number">0.01</span>                          <span class="hljs-comment"># 支払いなど、時間のかかる処理</span>
+    <span class="hljs-variable">@stock</span> -= <span class="hljs-number">1</span>                         <span class="hljs-comment"># ② 在庫を減らす</span>
+    <span class="hljs-variable">@sold</span> += <span class="hljs-number">1</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">buy_safely</span> = <span class="hljs-variable">@lock</span>.synchronize { buy }
+<span class="hljs-keyword">end</span>
+
+%i[buy buy_safely].each <span class="hljs-keyword">do</span> |<span class="hljs-params">action</span>|
+  shop = <span class="hljs-title class_">Shop</span>.new
+  <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">10</span>) { <span class="hljs-title class_">Thread</span>.new { shop.public_send(action) } }.each(&amp;<span class="hljs-symbol">:join</span>)
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{action}</span>: 売れた数 <span class="hljs-subst">#{shop.sold}</span>、在庫 <span class="hljs-subst">#{shop.stock}</span>&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">buy: 売れた数 10、在庫 -9
+buy_safely: 売れた数 1、在庫 0
+</code></pre>
+<p>1 つしかない商品が 10 個売れました。全員が ① を通り抜けてから、② へ進んだからです。このように、動く順番によって結果が変わる不具合を競合状態と呼びます。</p>
+<p>GVL があっても、競合状態は防げません。札は、処理の途中でも別のスレッドに渡るからです。</p>
+<p><code>Mutex</code> の <code>synchronize</code> は、中に入れるスレッドを 1 本に絞ります。Swift の <code>actor</code> を、自分で書いていると考えてください。</p>
+<h3 id="守り方の順番">守り方の順番</h3>
+<p>ロックは最後の手段です。次の順に考えます。</p>
+<ol>
+<li><strong>共有しない。</strong> リクエストごとに新しいオブジェクトを作る。</li>
+<li><strong>変えない。</strong> 共有するものは <code>freeze</code> する。設定は起動時に作って、あとは読むだけにする。</li>
+<li><strong>安全な部品に任せる。</strong> スレッド間の受け渡しには、<code>Queue</code> を使う。</li>
+<li><strong>ロックする。</strong> 「確かめてから変える」の全体を、1 つの <code>synchronize</code> に入れる。</li>
+</ol>
+<p><code>Mutex</code> で守れるのは、1 つのプロセスの中だけです。サーバーが複数のプロセスで動くなら、在庫はデータベースで守ります（第 22 章）。</p>
+<h2 id="スレッドプール人数の上限を決める">スレッドプール：人数の上限を決める</h2>
+<p>第 3 章のサーバーは、接続のたびにスレッドを作っていました。1 万人が来れば、1 万本できます。メモリが尽きるか、データベースが悲鳴を上げます。</p>
+<p>そこで、先に決まった人数の作業員を用意し、仕事を列に並べます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/pool.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ThreadPool</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params"><span class="hljs-symbol">size:</span>, <span class="hljs-symbol">queue_size:</span></span>)
+    <span class="hljs-variable">@queue</span> = <span class="hljs-title class_">SizedQueue</span>.new(queue_size)          <span class="hljs-comment"># 待ち行列にも上限を付ける</span>
+    <span class="hljs-variable">@workers</span> = <span class="hljs-title class_">Array</span>.new(size) { <span class="hljs-title class_">Thread</span>.new { work } }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">submit</span>(<span class="hljs-params">&amp;job</span>) = <span class="hljs-variable">@queue</span>.push(job)            <span class="hljs-comment"># 満杯なら、空くまで待つ</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">shutdown</span>
+    <span class="hljs-variable">@queue</span>.close                                 <span class="hljs-comment"># もう受け付けない</span>
+    <span class="hljs-variable">@workers</span>.each(&amp;<span class="hljs-symbol">:join</span>)                        <span class="hljs-comment"># 残りを片づけてから終わる</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">work</span>
+    <span class="hljs-keyword">while</span> (job = <span class="hljs-variable">@queue</span>.pop)                     <span class="hljs-comment"># close されて空になると nil</span>
+      <span class="hljs-keyword">begin</span>
+        job.call
+      <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">StandardError</span> =&gt; error
+        warn <span class="hljs-string">&quot;仕事が失敗しました: <span class="hljs-subst">#{error.message}</span>&quot;</span>   <span class="hljs-comment"># ワーカーは生かしておく</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-variable constant_">__FILE__</span> == <span class="hljs-variable">$PROGRAM_NAME</span>
+  pool = <span class="hljs-title class_">ThreadPool</span>.new(<span class="hljs-symbol">size:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">queue_size:</span> <span class="hljs-number">10</span>)
+  started = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+  <span class="hljs-number">9</span>.times <span class="hljs-keyword">do</span> |<span class="hljs-params">i</span>|
+    pool.submit <span class="hljs-keyword">do</span>
+      <span class="hljs-keyword">raise</span> <span class="hljs-string">&quot;4 番目だけ失敗&quot;</span> <span class="hljs-keyword">if</span> i == <span class="hljs-number">3</span>
+
+      sleep <span class="hljs-number">0.2</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+  pool.shutdown
+  puts format(<span class="hljs-string">&quot;9 件を %.1f 秒で処理&quot;</span>, <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) - started)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">仕事が失敗しました: 4 番目だけ失敗
+9 件を 0.6 秒で処理
+</code></pre>
+<ul>
+<li><code>SizedQueue</code> は、満杯になると <code>push</code> した側を待たせる。列が無限に伸びるのを防ぐ</li>
+<li><code>pop</code> は、仕事が来るまで眠って待つ</li>
+<li>例外は作業員の中で受け止める。受け止めないと、その作業員はいなくなる</li>
+<li><code>shutdown</code> は、受け付けを閉じてから残りを片づける。第 1 部の総合演習で書いた安全な終了と、同じ形</li>
+</ul>
+<h2 id="puma-の仕組み">Puma の仕組み</h2>
+<p>Rails で標準の Web サーバーは Puma です。これまでに出てきた部品だけでできています。</p>
+<figure class="still"><img src="../images/ch14-2.png" alt="" width="760" height="300" loading="lazy"><figcaption>マスターが複数のワーカープロセスを作り、それぞれのワーカーがリアクターと複数のスレッドを持つ</figcaption></figure>
+<ul>
+<li><strong>ワーカー</strong>：<code>fork</code> したプロセス。CPU のコアを使い切るためにある。1 つ落ちても、マスターが作り直す</li>
+<li><strong>スレッド</strong>：ワーカーの中の作業員。待ち時間を重ねるためにある</li>
+<li><strong>リアクター</strong>：リクエストを受け取り終えるまで面倒を見る係。回線の遅い相手が、作業員を占領するのを防ぐ</li>
+</ul>
+<h3 id="やってみよう組み合わせを変えて測る"><span class="hands">やってみよう</span>組み合わせを変えて測る</h3>
+<p><code>Gemfile</code> に 2 行足して、<code>bundle install</code> を実行します。</p>
+<pre><code class="language-ruby">gem <span class="hljs-string">&quot;puma&quot;</span>, <span class="hljs-string">&quot;8.2.0&quot;</span>
+gem <span class="hljs-string">&quot;rack&quot;</span>, <span class="hljs-string">&quot;3.2.9&quot;</span>
+</code></pre>
+<p>2026 年 12 月 23 日に、セキュリティの修正を含む Puma 8.2.1 が出ました。公開から 14 日がたったら、8.2.1 に上げてください。</p>
+<p>1 件に 0.2 秒かかるアプリを用意します。書き方は次の章で説明するので、いまは写すだけで構いません。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/slow.ru</span>
+run(<span class="hljs-built_in">lambda</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">_env</span>|
+  sleep <span class="hljs-number">0.2</span>                                    <span class="hljs-comment"># データベースを待つ代わり</span>
+  [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;ok\n&quot;</span>]]
+<span class="hljs-keyword">end</span>)
+</code></pre>
+<p>負荷をかける道具も、スレッドで書けます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/load.rb</span>
+<span class="hljs-comment"># 使い方: ruby ch14/load.rb URL 件数 同時数</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;net/http&quot;</span>
+
+uri = <span class="hljs-variable constant_">URI</span>(<span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">0</span>))
+jobs = <span class="hljs-title class_">Queue</span>.new(<span class="hljs-title class_">Array</span>.new(<span class="hljs-title class_">Integer</span>(<span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">1</span>)), <span class="hljs-literal">true</span>)).close
+now = -&gt; { <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) }
+results = <span class="hljs-title class_">Queue</span>.new
+
+started = now.call
+<span class="hljs-title class_">Array</span>.new(<span class="hljs-title class_">Integer</span>(<span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">2</span>))) <span class="hljs-keyword">do</span>
+  <span class="hljs-title class_">Thread</span>.new <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">while</span> jobs.pop
+      sent = now.call
+      code = <span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>.get_response(uri).code
+      results &lt;&lt; [code, now.call - sent]
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>.each(&amp;<span class="hljs-symbol">:join</span>)
+elapsed = now.call - started
+
+rows = <span class="hljs-title class_">Array</span>.new(results.size) { results.pop }
+times = rows.map(&amp;<span class="hljs-symbol">:last</span>).sort
+puts <span class="hljs-string">&quot;結果: <span class="hljs-subst">#{rows.map(&amp;<span class="hljs-symbol">:first</span>).tally}</span>&quot;</span>
+puts format(<span class="hljs-string">&quot;全体 %.2f 秒、毎秒 %.1f 件、p95 %.2f 秒&quot;</span>,
+            elapsed, rows.size / elapsed, times[(times.size * <span class="hljs-number">0.95</span>).ceil - <span class="hljs-number">1</span>])
+</code></pre>
+<p>別のターミナルでサーバーを起動し、10 人が同時に、合計 50 件を送ります。</p>
+<pre><code class="language-bash">bundle <span class="hljs-built_in">exec</span> puma ch14/slow.ru <span class="hljs-attr">-b</span> tcp://127.0.0.1:9292 <span class="hljs-attr">-w</span> 0 <span class="hljs-attr">-t</span> 1:1
+ruby ch14/load.rb http://127.0.0.1:9292/ 50 10
+</code></pre>
+<p><code>-w</code> がワーカーの数、<code>-t</code> がスレッド数の下限と上限です。値を変えて測ると、次のようになりました。</p>
+<div class="table"><table><thead>
+<tr>
+<th>ワーカー × スレッド</th>
+<th>全体</th>
+<th>毎秒</th>
+<th>p95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 × 1</td>
+<td>10.04 秒</td>
+<td>5.0 件</td>
+<td>2.01 秒</td>
+</tr>
+<tr>
+<td>1 × 5</td>
+<td>2.01 秒</td>
+<td>24.8 件</td>
+<td>0.40 秒</td>
+</tr>
+<tr>
+<td>2 × 5</td>
+<td>1.22 秒</td>
+<td>41.1 件</td>
+<td>0.39 秒</td>
+</tr>
+</tbody>
+</table></div><p>1 × 1 では、処理は 0.2 秒なのに、利用者は 2 秒待っています。差の 1.8 秒は、列に並んでいた時間です。サーバーが遅いと言われたら、処理が遅いのか、列が長いのかを分けて考えてください。</p>
+<h3 id="数を決める">数を決める</h3>
+<p>必要な人数は、かけ算で見積もれます。</p>
+<blockquote>
+<p>同時に処理する件数 ＝ 1 秒あたりの件数 × 1 件にかかる秒数</p>
+</blockquote>
+<p>毎秒 100 件が来て、1 件に 0.2 秒かかるなら、平均で 20 件が同時に動きます。余裕を見て、その 1.5〜2 倍を用意します。</p>
+<div class="table"><table><thead>
+<tr>
+<th>設定</th>
+<th>最初の目安</th>
+<th>増やしすぎると</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ワーカー</td>
+<td>CPU のコア数</td>
+<td>メモリが足りなくなる</td>
+</tr>
+<tr>
+<td>スレッド</td>
+<td>3〜5（Rails の既定は 3）</td>
+<td>GVL の取り合いで、1 件ごとの時間が延びる</td>
+</tr>
+</tbody>
+</table></div><p>ワーカー × スレッドの数だけ、データベースへの接続も必要です（第 23 章）。片方だけ増やすと、次はデータベースが詰まります。</p>
+<h2 id="名前だけ知っておくもの">名前だけ知っておくもの</h2>
+<div class="table"><table><thead>
+<tr>
+<th>名前</th>
+<th>特徴</th>
+<th>出会う場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiber</td>
+<td>スレッドより軽い。待つときに自分から譲る</td>
+<td>大量の通信をさばく Falcon や async gem</td>
+</tr>
+<tr>
+<td>Ractor</td>
+<td>GVL を分け、本当に同時に計算する</td>
+<td>Ruby 4.0 でも実験的。使うと警告が出る</td>
+</tr>
+</tbody>
+</table></div><p>どちらも、ふつうの Rails アプリでは意識しなくて済みます。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>プロセスはメモリを分け、スレッドは共有する</li>
+<li>GVL があるので、スレッドが効くのは待ち時間。計算を速くするならプロセス</li>
+<li>「確かめてから変える」は、同時に動くと壊れる。共有しない、変えない、最後にロック</li>
+<li>人数には上限を付ける。列にも上限を付ける</li>
+<li>必要な同時処理数は、毎秒の件数 × 1 件の秒数</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="14-1--速くなるかを予想する"><span class="hands">14-1 ★</span>速くなるかを予想する</h3>
+<p>次の仕事を 4 本のスレッドに分けると、速くなるでしょうか。理由も書いてください。</p>
+<ol>
+<li>4 つの API を呼び、結果をまとめる</li>
+<li>100 万行のログを、正規表現で 1 行ずつ読み解く</li>
+<li>4 つの大きなファイルを、別々の場所へコピーする</li>
+<li>10 万件の商品の税込価格を計算する</li>
+</ol>
+<p class="to-answer"><a href="../part03/answers.html#14-1-の解答">14-1 の解答を見る</a></p>
+<h3 id="14-2--人数を見積もる"><span class="hands">14-2 ★</span>人数を見積もる</h3>
+<p>次のサービスに必要なワーカーとスレッドの数を、計算してください。1 台に積める CPU は 4 コアで、スレッドは 5 本とします。</p>
+<ol>
+<li>毎秒 50 件、1 件 0.1 秒</li>
+<li>毎秒 200 件、1 件 0.3 秒</li>
+<li>2 のサービスで、呼び出している外部 API が遅くなり、1 件 3 秒になった。何が起きますか</li>
+</ol>
+<p class="to-answer"><a href="../part03/answers.html#14-2-の解答">14-2 の解答を見る</a></p>
+<h3 id="14-3--口座の間で送金する"><span class="hands">14-3 ★★</span>口座の間で送金する</h3>
+<p>次のテストに合格する <code>ch14/bank.rb</code> を書いてください。口座ごとに <code>Mutex</code> を持たせ、送るほうと受け取るほうの両方をロックします。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/bank_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;timeout&quot;</span>
+require_relative <span class="hljs-string">&quot;bank&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BankTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@a</span> = <span class="hljs-title class_">Account</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">1</span>, <span class="hljs-symbol">balance:</span> <span class="hljs-number">1_000</span>)
+    <span class="hljs-variable">@b</span> = <span class="hljs-title class_">Account</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">balance:</span> <span class="hljs-number">1_000</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>送金する
+    assert <span class="hljs-title class_">Bank</span>.transfer(<span class="hljs-symbol">from:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">to:</span> <span class="hljs-variable">@b</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">300</span>)
+    assert_equal [<span class="hljs-number">700</span>, <span class="hljs-number">1_300</span>], [<span class="hljs-variable">@a</span>.balance, <span class="hljs-variable">@b</span>.balance]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>足りなければ何も変えない
+    refute <span class="hljs-title class_">Bank</span>.transfer(<span class="hljs-symbol">from:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">to:</span> <span class="hljs-variable">@b</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">1_001</span>)
+    assert_equal [<span class="hljs-number">1_000</span>, <span class="hljs-number">1_000</span>], [<span class="hljs-variable">@a</span>.balance, <span class="hljs-variable">@b</span>.balance]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>同時に送っても残高が合う
+    <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">20</span>) { <span class="hljs-title class_">Thread</span>.new { <span class="hljs-title class_">Bank</span>.transfer(<span class="hljs-symbol">from:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">to:</span> <span class="hljs-variable">@b</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">100</span>) } }.each(&amp;<span class="hljs-symbol">:join</span>)
+    assert_equal [<span class="hljs-number">0</span>, <span class="hljs-number">2_000</span>], [<span class="hljs-variable">@a</span>.balance, <span class="hljs-variable">@b</span>.balance]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>互いに送り合っても止まらない
+    <span class="hljs-title class_">Timeout</span>.timeout(<span class="hljs-number">5</span>) <span class="hljs-keyword">do</span>
+      left = <span class="hljs-title class_">Thread</span>.new { <span class="hljs-number">20</span>.times { <span class="hljs-title class_">Bank</span>.transfer(<span class="hljs-symbol">from:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">to:</span> <span class="hljs-variable">@b</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">1</span>) } }
+      right = <span class="hljs-title class_">Thread</span>.new { <span class="hljs-number">20</span>.times { <span class="hljs-title class_">Bank</span>.transfer(<span class="hljs-symbol">from:</span> <span class="hljs-variable">@b</span>, <span class="hljs-symbol">to:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">1</span>) } }
+      [left, right].each(&amp;<span class="hljs-symbol">:join</span>)
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-number">2_000</span>, <span class="hljs-variable">@a</span>.balance + <span class="hljs-variable">@b</span>.balance
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>自分への送金でも止まらない
+    <span class="hljs-title class_">Timeout</span>.timeout(<span class="hljs-number">1</span>) { assert <span class="hljs-title class_">Bank</span>.transfer(<span class="hljs-symbol">from:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">to:</span> <span class="hljs-variable">@a</span>, <span class="hljs-symbol">amount:</span> <span class="hljs-number">10</span>) }
+    assert_equal <span class="hljs-number">1_000</span>, <span class="hljs-variable">@a</span>.balance
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>「互いに送り合っても止まらない」に苦戦するはずです。A をロックして B を待つ人と、B をロックして A を待つ人が、にらみ合って動けなくなる状態をデッドロックと呼びます。</p>
+<p class="to-answer"><a href="../part03/answers.html#14-3-の解答">14-3 の解答を見る</a></p>
+<h3 id="14-4--同時に動かす-map"><span class="hands">14-4 ★★</span>同時に動かす map</h3>
+<p>順番を保ったまま、決まった人数で処理する <code>parallel_map</code> を書いてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/parallel_map_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;parallel_map&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ParallelMapTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>もとの順番で返す
+    result = parallel_map([<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>], <span class="hljs-symbol">threads:</span> <span class="hljs-number">3</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">n</span>|
+      sleep n * <span class="hljs-number">0.01</span>
+      n * <span class="hljs-number">10</span>
+    <span class="hljs-keyword">end</span>
+    assert_equal [<span class="hljs-number">30</span>, <span class="hljs-number">10</span>, <span class="hljs-number">20</span>], result
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>同時に動くのは上限まで
+    running = <span class="hljs-number">0</span>
+    peak = <span class="hljs-number">0</span>
+    lock = <span class="hljs-title class_">Mutex</span>.new
+    parallel_map(<span class="hljs-number">1</span>..<span class="hljs-number">12</span>, <span class="hljs-symbol">threads:</span> <span class="hljs-number">4</span>) <span class="hljs-keyword">do</span>
+      lock.synchronize { peak = [peak, running += <span class="hljs-number">1</span>].max }
+      sleep <span class="hljs-number">0.01</span>
+      lock.synchronize { running -= <span class="hljs-number">1</span> }
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-number">4</span>, peak
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>例外を呼び出し側へ伝える
+    error = assert_raises(<span class="hljs-title class_">ArgumentError</span>) <span class="hljs-keyword">do</span>
+      parallel_map([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>], <span class="hljs-symbol">threads:</span> <span class="hljs-number">2</span>) { |<span class="hljs-params">n</span>| n == <span class="hljs-number">2</span> ? <span class="hljs-keyword">raise</span>(<span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;2 はだめ&quot;</span>) : n }
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-string">&quot;2 はだめ&quot;</span>, error.message
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>空でも動く
+    assert_empty parallel_map([], <span class="hljs-symbol">threads:</span> <span class="hljs-number">3</span>) { <span class="hljs-keyword">raise</span> <span class="hljs-string">&quot;呼ばれないはず&quot;</span> }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part03/answers.html#14-4-の解答">14-4 の解答を見る</a></p>
+<h3 id="14-5--接続プール"><span class="hands">14-5 ★★</span>接続プール</h3>
+<p>データベースへの接続は、作るのに時間がかかり、数にも上限があります。作った接続を使い回す <code>ConnectionPool</code> を書いてください。第 23 章で、本物の接続に使います。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch14/connection_pool_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;connection_pool&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ConnectionPoolTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@created</span> = <span class="hljs-number">0</span>
+    <span class="hljs-variable">@pool</span> = <span class="hljs-title class_">ConnectionPool</span>.new(<span class="hljs-symbol">size:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">timeout:</span> <span class="hljs-number">0.05</span>) { <span class="hljs-string">&quot;接続<span class="hljs-subst">#{<span class="hljs-variable">@created</span> += <span class="hljs-number">1</span>}</span>&quot;</span> }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>使い終わった接続を使い回す
+    <span class="hljs-number">3</span>.times { <span class="hljs-variable">@pool</span>.with { |<span class="hljs-params">connection</span>| assert_equal <span class="hljs-string">&quot;接続1&quot;</span>, connection } }
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-variable">@created</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>必要になるまで作らない
+    assert_equal <span class="hljs-number">0</span>, <span class="hljs-variable">@created</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>全部使用中なら待ってからあきらめる
+    <span class="hljs-variable">@pool</span>.with <span class="hljs-keyword">do</span>
+      <span class="hljs-variable">@pool</span>.with <span class="hljs-keyword">do</span>
+        assert_raises(<span class="hljs-title class_">ConnectionPool</span>::<span class="hljs-title class_">TimeoutError</span>) { <span class="hljs-variable">@pool</span>.with { flunk } }
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>例外が起きても返ってくる
+    <span class="hljs-number">2</span>.times { assert_raises(<span class="hljs-title class_">RuntimeError</span>) { <span class="hljs-variable">@pool</span>.with { <span class="hljs-keyword">raise</span> <span class="hljs-string">&quot;失敗&quot;</span> } } }
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-variable">@created</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>待っている間に空けば使える
+    holders = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">2</span>) { <span class="hljs-title class_">Thread</span>.new { <span class="hljs-variable">@pool</span>.with { sleep <span class="hljs-number">0.02</span> } } }
+    sleep <span class="hljs-number">0.005</span>
+    assert(<span class="hljs-variable">@pool</span>.with { <span class="hljs-literal">true</span> })
+    holders.each(&amp;<span class="hljs-symbol">:join</span>)
+    assert_equal <span class="hljs-number">2</span>, <span class="hljs-variable">@created</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>ヒント：<code>Queue#pop(timeout: 秒)</code> は、時間切れになると <code>nil</code> を返します。</p>
+<p class="to-answer"><a href="../part03/answers.html#14-5-の解答">14-5 の解答を見る</a></p>
+<h3 id="14-6--ワーカーを作り直すサーバー"><span class="hands">14-6 ★★★</span>ワーカーを作り直すサーバー</h3>
+<p>Puma のマスターを、小さく作ります。次の動きをする <code>ch14/prefork.rb</code> を書いてください。</p>
+<ul>
+<li>親が <code>TCPServer</code> を開いてから、子を 2 つ <code>fork</code> する。子は、引き継いだソケットで接続を受け取る</li>
+<li>返事の本文に、自分のプロセス ID を入れる</li>
+<li><code>kill -KILL</code> で子を 1 つ止めると、親が気づいて新しい子を作る</li>
+<li>親に <code>TERM</code> を送ると、子が仕事を終えるのを待ってから、全員が終わる</li>
+</ul>
+<p><code>Process.wait(-1, Process::WNOHANG)</code> は、終わった子がいればその ID を、いなければ <code>nil</code> をすぐに返します。</p>
+<p class="to-answer"><a href="../part03/answers.html#14-6-の解答">14-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part03/ch14-concurrency.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part03/ch15-rack.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="chapter">15</span><b>第 15 章 Rack</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜ同時に動かすのか">なぜ同時に動かすのか</a></li><li class="h2"><a href="#プロセスとスレッド">プロセスとスレッド</a></li><li class="h3"><a href="#やってみよう共有の違いを見る">やってみよう：共有の違いを見る</a></li><li class="h2"><a href="#gvl計算できるのは-1-人ずつ">GVL：計算できるのは 1 人ずつ</a></li><li class="h3"><a href="#やってみよう待ちと計算を比べる">やってみよう：待ちと計算を比べる</a></li><li class="h2"><a href="#同時に動くと壊れるコード">同時に動くと壊れるコード</a></li><li class="h3"><a href="#守り方の順番">守り方の順番</a></li><li class="h2"><a href="#スレッドプール人数の上限を決める">スレッドプール：人数の上限を決める</a></li><li class="h2"><a href="#puma-の仕組み">Puma の仕組み</a></li><li class="h3"><a href="#やってみよう組み合わせを変えて測る">やってみよう：組み合わせを変えて測る</a></li><li class="h3"><a href="#数を決める">数を決める</a></li><li class="h2"><a href="#名前だけ知っておくもの">名前だけ知っておくもの</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#14-1--速くなるかを予想する">14-1 ★ 速くなるかを予想する</a></li><li class="h3"><a href="#14-2--人数を見積もる">14-2 ★ 人数を見積もる</a></li><li class="h3"><a href="#14-3--口座の間で送金する">14-3 ★★ 口座の間で送金する</a></li><li class="h3"><a href="#14-4--同時に動かす-map">14-4 ★★ 同時に動かす map</a></li><li class="h3"><a href="#14-5--接続プール">14-5 ★★ 接続プール</a></li><li class="h3"><a href="#14-6--ワーカーを作り直すサーバー">14-6 ★★★ ワーカーを作り直すサーバー</a></li></ul></nav></div></body></html>

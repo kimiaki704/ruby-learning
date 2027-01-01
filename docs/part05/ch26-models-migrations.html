@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 26 章　モデルとマイグレーション｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="マイグレーションで表を変え、戻せる。検証・整形・列挙型で、データの決まりをモデルに書ける。検証と、データベースの制約の役割を分けられる。コールバックを使ってよい場面と、いけない場面を区別できる。動いているサービスを止めずに、表を変えられる。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html" aria-current="page"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="5" data-path="part05/ch26-models-migrations.html" data-name="第 26 章 モデルとマイグレーション"><header class="sign" data-part="5"><p>第 26 章</p><h1>モデルと<wbr/>マイグレーション</h1><p class="sub">データの決まりを 1 か所に</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a><span class="ring" data-part="5" data-kind="chapter">26</span><a rel="next" href="../part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#マイグレーション">マイグレーション</a></li><li class="h2"><a href="#モデルに決まりを書く">モデルに決まりを書く</a></li><li class="h3"><a href="#検証">検証</a></li><li class="h3"><a href="#整形">整形</a></li><li class="h3"><a href="#列挙型">列挙型</a></li><li class="h3"><a href="#検証と制約">検証と制約</a></li><li class="h2"><a href="#保存の前後コールバック">保存の前後：コールバック</a></li><li class="h2"><a href="#動いているサービスの表を変える">動いているサービスの表を変える</a></li><li class="h3"><a href="#広げてから縮める">広げてから、縮める</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#26-1--どこに書くか">26-1 ★ どこに書くか</a></li><li class="h3"><a href="#26-2--コールバックにするか">26-2 ★ コールバックにするか</a></li><li class="h3"><a href="#26-3--締め切りの検証">26-3 ★★ 締め切りの検証</a></li><li class="h3"><a href="#26-4--検証をすり抜ける">26-4 ★★ 検証をすり抜ける</a></li><li class="h3"><a href="#26-5--止めずに-not-null">26-5 ★★ 止めずに NOT NULL</a></li><li class="h3"><a href="#26-6--状態の移り変わり">26-6 ★★★ 状態の移り変わり</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>マイグレーションで表を変え、戻せる</li>
+<li>検証・整形・列挙型で、データの決まりをモデルに書ける</li>
+<li>検証と、データベースの制約の役割を分けられる</li>
+<li>コールバックを使ってよい場面と、いけない場面を区別できる</li>
+<li>動いているサービスを止めずに、表を変えられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>SwiftData の <code>@Model</code> を付けたクラスは、プロパティがそのまま保存の形になります。Active Record は逆です。<strong>先に表があり、クラスは表を見て列を知ります。</strong> だから、モデルのファイルを開いても、列の一覧は書いてありません。<code>db/schema.rb</code> を見ます。</p>
+<p>形を変える手順も違います。アプリの保存形式は、更新したときに端末ごとに変わりました。サーバーのデータベースは 1 つです。しかも、変えている間も、古いコードと新しいコードが同時に動いています。この章の後半は、その話です。</p>
+<h2 id="マイグレーション">マイグレーション</h2>
+<p>表の変更は、1 つずつファイルにします。演習 23-4 で作った仕組みの、本物です。</p>
+<pre><code class="language-bash">bin/rails generate model User name:string email:string:<span class="hljs-built_in">uniq</span>
+bin/rails generate migration AddDetailsToTasks notes:text due_on:<span class="hljs-built_in">date</span> status:string completed_at:datetime
+</code></pre>
+<p>ひな形ができたら、必ず手を入れます。何もしないと、<code>NULL</code> を許す列ばかりになるからです。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261202100000_create_users.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreateUsers</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:users</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.string <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>
+      t.string <span class="hljs-symbol">:email</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">index:</span> { <span class="hljs-symbol">unique:</span> <span class="hljs-literal">true</span> }
+
+      t.timestamps
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261202110000_add_details_to_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AddDetailsToTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    add_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">:text</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">default:</span> <span class="hljs-string">&quot;&quot;</span>
+    add_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">:date</span>
+    add_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:status</span>, <span class="hljs-symbol">:string</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">default:</span> <span class="hljs-string">&quot;todo&quot;</span>
+    add_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:completed_at</span>, <span class="hljs-symbol">:datetime</span>
+    add_check_constraint <span class="hljs-symbol">:tasks</span>, <span class="hljs-string">&quot;status IN (&#x27;todo&#x27;, &#x27;doing&#x27;, &#x27;done&#x27;)&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;tasks_status_check&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>コマンド</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bin/rails db:migrate</code></td>
+<td>まだ実行していないものを、番号の順に実行</td>
+</tr>
+<tr>
+<td><code>bin/rails db:rollback</code></td>
+<td>最後の 1 つを取り消す</td>
+</tr>
+<tr>
+<td><code>bin/rails db:migrate:status</code></td>
+<td>どこまで実行したかを見る</td>
+</tr>
+<tr>
+<td><code>bin/rails db:prepare</code></td>
+<td>なければ作り、あれば進める</td>
+</tr>
+</tbody>
+</table></div><p><code>change</code> に書くと、逆向きの操作を Rails が考えてくれます。考えられないときは、<code>up</code> と <code>down</code> に分けます。<strong>書いたら、必ず一度 <code>db:rollback</code> を試してください。</strong> 戻せないことに、本番で気づきたくはありません。</p>
+<p>実行すると、<code>db/schema.rb</code> が書き換わります。いまの表の形をまとめたファイルです。マイグレーションと一緒に、Git に入れます。</p>
+<p>一度みんなに配ったマイグレーションは、書き換えません。すでに実行した人の手元では、二度と実行されないからです。間違えたら、直すためのものを新しく足します。</p>
+<h2 id="モデルに決まりを書く">モデルに決まりを書く</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Task</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  enum <span class="hljs-symbol">:status</span>, { <span class="hljs-symbol">todo:</span> <span class="hljs-string">&quot;todo&quot;</span>, <span class="hljs-symbol">doing:</span> <span class="hljs-string">&quot;doing&quot;</span>, <span class="hljs-symbol">done:</span> <span class="hljs-string">&quot;done&quot;</span> }, <span class="hljs-symbol">validate:</span> <span class="hljs-literal">true</span>
+
+  normalizes <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">with:</span> -&gt;(title) { title.squish }
+
+  validates <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">100</span> }
+  validates <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">5_000</span> }
+
+  before_save <span class="hljs-symbol">:set_completed_at</span>, <span class="hljs-symbol">if:</span> <span class="hljs-symbol">:status_changed?</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">overdue?</span>
+    due_on.present? &amp;&amp; due_on &lt; <span class="hljs-title class_">Date</span>.current &amp;&amp; !done?
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_completed_at</span>
+    <span class="hljs-variable language_">self</span>.completed_at = done? ? <span class="hljs-title class_">Time</span>.current : <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>これだけで、<code>tasks</code> の列が全部メソッドになります。中でしていることは、<code>MiniRecord</code> と同じです。</p>
+<h3 id="検証">検証</h3>
+<pre><code class="language-text">&gt;&gt; task = Task.new(title: &quot;&quot;)
+&gt;&gt; task.save
+=&gt; false
+&gt;&gt; task.errors.full_messages
+=&gt; [&quot;タイトルを入力してください&quot;]
+&gt;&gt; task.save!
+ActiveRecord::RecordInvalid: バリデーションに失敗しました: タイトルを入力してください
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>メソッド</th>
+<th>検証に失敗すると</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>save</code>、<code>update</code></td>
+<td><code>false</code> を返す</td>
+<td>利用者の入力。画面を出し直す</td>
+</tr>
+<tr>
+<td><code>save!</code>、<code>create!</code>、<code>update!</code></td>
+<td>例外を投げる</td>
+<td>失敗するはずのない処理</td>
+</tr>
+<tr>
+<td><code>update_columns</code>、<code>update_all</code>、<code>insert_all</code></td>
+<td><strong>検証しない</strong></td>
+<td>大量の処理。コールバックも動かない</td>
+</tr>
+</tbody>
+</table></div><p><code>save</code> の戻り値を見ずに使うのが、よくある間違いです。失敗しても、誰も気づきません。<code>if</code> で受けないなら、<code>!</code> の付いたほうを使ってください。</p>
+<p>よく使う検証は、次のとおりです。</p>
+<pre><code class="language-ruby">validates <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">100</span> }
+validates <span class="hljs-symbol">:email</span>, <span class="hljs-symbol">uniqueness:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">format:</span> { <span class="hljs-symbol">with:</span> <span class="hljs-variable constant_">URI</span>::<span class="hljs-title class_">MailTo</span>::<span class="hljs-variable constant_">EMAIL_REGEXP</span> }
+validates <span class="hljs-symbol">:price</span>, <span class="hljs-symbol">numericality:</span> { <span class="hljs-symbol">only_integer:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">greater_than_or_equal_to:</span> <span class="hljs-number">0</span> }
+validates <span class="hljs-symbol">:ends_on</span>, <span class="hljs-symbol">comparison:</span> { <span class="hljs-symbol">greater_than:</span> <span class="hljs-symbol">:starts_on</span> }
+validates <span class="hljs-symbol">:reason</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">if:</span> <span class="hljs-symbol">:rejected?</span>
+validate <span class="hljs-symbol">:own_rule</span>                              <span class="hljs-comment"># 自分で書いたメソッドを呼ぶ</span>
+</code></pre>
+<p>エラー文の「タイトル」という名前は、<code>config/locales/ja.yml</code> に書きます。</p>
+<pre><code class="language-yaml"><span class="hljs-comment"># config/locales/ja.yml</span>
+<span class="hljs-attr">ja:</span>
+  <span class="hljs-attr">activerecord:</span>
+    <span class="hljs-attr">models:</span>
+      <span class="hljs-attr">task:</span> <span class="hljs-string">タスク</span>
+      <span class="hljs-attr">user:</span> <span class="hljs-string">利用者</span>
+    <span class="hljs-attr">attributes:</span>
+      <span class="hljs-attr">task:</span>
+        <span class="hljs-attr">title:</span> <span class="hljs-string">タイトル</span>
+        <span class="hljs-attr">notes:</span> <span class="hljs-string">メモ</span>
+        <span class="hljs-attr">due_on:</span> <span class="hljs-string">締め切り</span>
+        <span class="hljs-attr">status:</span> <span class="hljs-string">状態</span>
+      <span class="hljs-attr">user:</span>
+        <span class="hljs-attr">name:</span> <span class="hljs-string">名前</span>
+        <span class="hljs-attr">email:</span> <span class="hljs-string">メールアドレス</span>
+</code></pre>
+<h3 id="整形">整形</h3>
+<p><code>normalizes</code> は、値を入れたときに形をそろえます。前後の空白を取る、小文字にする、といった処理を、使う側が忘れても必ず通ります。<code>User.find_by(email: &quot;Yamada@example.com&quot;)</code> のように、探すときにも効きます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/user.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  normalizes <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">with:</span> -&gt;(name) { name.squish }
+  normalizes <span class="hljs-symbol">:email</span>, <span class="hljs-symbol">with:</span> -&gt;(email) { email.strip.downcase }
+
+  validates <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">50</span> }
+  validates <span class="hljs-symbol">:email</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">uniqueness:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">format:</span> { <span class="hljs-symbol">with:</span> <span class="hljs-variable constant_">URI</span>::<span class="hljs-title class_">MailTo</span>::<span class="hljs-variable constant_">EMAIL_REGEXP</span>, <span class="hljs-symbol">allow_blank:</span> <span class="hljs-literal">true</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="列挙型">列挙型</h3>
+<p><code>enum</code> は、決まった値しか取らない列に使います。</p>
+<pre><code class="language-text">&gt;&gt; task.todo?       =&gt; true
+&gt;&gt; task.done!       # 変えて保存する
+&gt;&gt; Task.done        # 終わったものだけを探す
+&gt;&gt; Task.not_done
+</code></pre>
+<p>値は、数字ではなく文字列で保存しました。<code>enum :status, [:todo, :doing]</code> のように配列で書くと、0、1 という数字で入ります。データベースを直接見たときに意味が分からず、途中に値を差し込むと全部がずれます。</p>
+<p><code>validate: true</code> を付けないと、知らない値を入れた瞬間に <code>ArgumentError</code> になります。画面から来る値を入れるなら、付けておきます。</p>
+<h3 id="検証と制約">検証と制約</h3>
+<p>第 20 章で、データベースの制約を「最後の砦」と呼びました。モデルの検証と、役割が違います。</p>
+<div class="table"><table><thead>
+<tr>
+<td></td>
+<th>モデルの検証</th>
+<th>データベースの制約</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>利用者に、直し方を伝える</td>
+<td>おかしなデータを、絶対に入れない</td>
+</tr>
+<tr>
+<td>通らない道</td>
+<td><code>update_all</code>、手作業の SQL、ほかのアプリ</td>
+<td>ない</td>
+</tr>
+<tr>
+<td>同時に来たとき</td>
+<td>すり抜けることがある</td>
+<td>必ず断る</td>
+</tr>
+</tbody>
+</table></div><p><code>uniqueness: true</code> は、先に <code>SELECT</code> で調べてから <code>INSERT</code> します。同時に 2 つ来ると、どちらも「まだない」と判断します（第 22 章）。だから、一意インデックスも必ず付けます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/user_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UserTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;メールは小文字にそろえ、大文字で書いても同じ人とみなす&quot;</span> <span class="hljs-keyword">do</span>
+    user = <span class="hljs-title class_">User</span>.new(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;山田&quot;</span>, <span class="hljs-symbol">email:</span> <span class="hljs-string">&quot; YAMADA@Example.com &quot;</span>)
+    assert_equal <span class="hljs-string">&quot;yamada@example.com&quot;</span>, user.email
+    assert_not user.valid?
+    assert user.errors.added?(<span class="hljs-symbol">:email</span>, <span class="hljs-symbol">:taken</span>, <span class="hljs-symbol">value:</span> <span class="hljs-string">&quot;yamada@example.com&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;検証をすり抜けても、データベースが最後に断る&quot;</span> <span class="hljs-keyword">do</span>
+    user = <span class="hljs-title class_">User</span>.new(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;山田&quot;</span>, <span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;yamada@example.com&quot;</span>)
+    assert_raises(<span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">RecordNotUnique</span>) { user.save(<span class="hljs-symbol">validate:</span> <span class="hljs-literal">false</span>) }
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;探すときも、同じ形にそろえる&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal users(<span class="hljs-symbol">:yamada</span>), <span class="hljs-title class_">User</span>.find_by(<span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;Yamada@example.com&quot;</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>すり抜けた側には <code>ActiveRecord::RecordNotUnique</code> が投げられます。めったに起きないので、多くの場合は 500 のままで構いません。起きやすい場所では、受け止めて「すでに登録されています」と返します。</p>
+<h2 id="保存の前後コールバック">保存の前後：コールバック</h2>
+<p><code>save</code> の途中には、処理を差し込める場所があります。</p>
+<div class="table"><table><thead>
+<tr>
+<th>順番</th>
+<th>名前</th>
+<th>向いていること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>before_validation</code></td>
+<td>検証の前に、足りない値を補う</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>before_save</code></td>
+<td>同じ行の、ほかの列を決める</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>after_save</code></td>
+<td>あまり使わない</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>after_commit</code></td>
+<td>確定したあとに、外へ知らせる</td>
+</tr>
+</tbody>
+</table></div><p><code>Task</code> では、<code>status</code> が変わったら <code>completed_at</code> を決めています。<strong>同じ行の中で完結する</strong>ので、よい使い方です。どこから保存しても、2 つの列がずれません。</p>
+<p>一方、次のような使い方は避けてください。</p>
+<ul>
+<li><strong>メールを送る。</strong> テストデータを作るたびに、データを直すたびに、メールが飛ぶ</li>
+<li><strong>ほかの表を書き換える。</strong> <code>task.save</code> の 1 行で何が起きるのか、読んでも分からなくなる</li>
+<li><strong><code>after_save</code> で外部に知らせる。</strong> まだ確定していない。このあと <code>ROLLBACK</code> されるかもしれない</li>
+</ul>
+<p>こういう処理は、呼ぶ側にはっきり書きます。置き場所は、第 29 章で学びます。</p>
+<h2 id="動いているサービスの表を変える">動いているサービスの表を変える</h2>
+<p>本番の表には、何百万もの行があります。新しい版を配る間は、古いコードと新しいコードが同時に動きます。手元では一瞬で終わる変更が、本番では次のような事故になります。</p>
+<div class="table"><table><thead>
+<tr>
+<th>変更</th>
+<th>何が起きるか</th>
+<th>安全なやり方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ふつうの索引を足す</td>
+<td>作り終わるまで、書き込みが止まる</td>
+<td><code>algorithm: :concurrently</code></td>
+</tr>
+<tr>
+<td>列を消す</td>
+<td>古いコードが、消えた列に書こうとして失敗</td>
+<td>先にコードから消し、次の版で列を消す</td>
+</tr>
+<tr>
+<td>列の名前を変える</td>
+<td>古いコードも新しいコードも、片方が必ず失敗</td>
+<td>新しい列を足し、写し、切り替え、古い列を消す</td>
+</tr>
+<tr>
+<td>列の型を変える</td>
+<td>表を全部書き直す。その間、読み書きが止まる</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>あとから <code>NOT NULL</code> にする</td>
+<td>全部の行を調べ終わるまで、表が止まる</td>
+<td>演習 26-5</td>
+</tr>
+<tr>
+<td>列を足す（既定値あり）</td>
+<td>PostgreSQL 11 からは、一瞬で終わる</td>
+<td>そのままでよい</td>
+</tr>
+</tbody>
+</table></div><h3 id="広げてから縮める">広げてから、縮める</h3>
+<p><code>done</code>（真偽値）を <code>status</code>（3 つの状態）に変えたい。1 回で入れ替えると、どこかで必ず失敗します。そこで、何回かに分けます。</p>
+<figure class="play" id="ch26-expand"><figcaption><span class="hands">動かせる図</span>列の安全な変え方</figcaption><div data-figure="ch26-expand"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">広げてから、縮める</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">分けて変える</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">1 回で入れ替える</button></div><div style="display:flex;flex-wrap:wrap;gap:5px"><span style="cursor:pointer;font-size:12.5px;padding:2px 10px;border-radius:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb, var(--accent) 20%, transparent)">最初</span><span style="cursor:pointer;font-size:12.5px;padding:2px 10px;border-radius:12px;font-weight:400;color:var(--quiet);background:var(--tint)">1. 足す</span><span style="cursor:pointer;font-size:12.5px;padding:2px 10px;border-radius:12px;font-weight:400;color:var(--quiet);background:var(--tint)">2. 両方に書く</span><span style="cursor:pointer;font-size:12.5px;padding:2px 10px;border-radius:12px;font-weight:400;color:var(--quiet);background:var(--tint)">3. 写す</span><span style="cursor:pointer;font-size:12.5px;padding:2px 10px;border-radius:12px;font-weight:400;color:var(--quiet);background:var(--tint)">4. 切り替える</span><span style="cursor:pointer;font-size:12.5px;padding:2px 10px;border-radius:12px;font-weight:400;color:var(--quiet);background:var(--tint)">5. 消す</span></div><div style="display:flex;flex-wrap:wrap;gap:14px"><div style="flex:1 1 250px;display:grid;gap:8px;align-content:start;min-height:176px"><span style="font-size:12.5px;color:var(--quiet)">動いているコード</span><div style="padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card)"><div style="display:flex;justify-content:space-between"><b>古い版</b><b style="font-size:13px;color:var(--good)">動いている</b></div><div style="display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px"><span>読む <span style="display:inline-flex;gap:6px"><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;padding:1px 9px;border-radius:6px;background:color-mix(in srgb, var(--warn) 20%, transparent);border:1px solid var(--warn);text-decoration:none">done</span></span></span><span>書く <span style="display:inline-flex;gap:6px"><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;padding:1px 9px;border-radius:6px;background:color-mix(in srgb, var(--warn) 20%, transparent);border:1px solid var(--warn);text-decoration:none">done</span></span></span></div></div></div><div style="flex:1 1 310px"><span style="font-size:12.5px;color:var(--quiet)">tasks の表</span><table style="width:100%;margin-top:8px;border-collapse:collapse;border:1px solid var(--line)"><thead><tr><th style="padding:4px 10px;text-align:left;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:600;background:color-mix(in srgb, var(--line) 20%, transparent);color:var(--ink)">title</th><th style="padding:4px 10px;text-align:left;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:600;background:color-mix(in srgb, var(--warn) 20%, transparent);color:var(--ink)">done</th><th style="padding:4px 10px;text-align:left;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:600;background:transparent;color:var(--quiet)">（ない）</th></tr></thead><tbody><tr><td style="padding:4px 10px;border-top:1px solid var(--line);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400;background:transparent">牛乳を買う</td><td style="padding:4px 10px;border-top:1px solid var(--line);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400;background:transparent">true</td><td style="padding:4px 10px;border-top:1px solid var(--line);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400;background:transparent"></td></tr><tr><td style="padding:4px 10px;border-top:1px solid var(--line);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400;background:transparent">家賃を払う</td><td style="padding:4px 10px;border-top:1px solid var(--line);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400;background:transparent">false</td><td style="padding:4px 10px;border-top:1px solid var(--line);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400;background:transparent"></td></tr></tbody></table></div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">再生</button><button type="button" disabled="" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:0.4;border:1px solid var(--line);background:transparent">前へ</button><button type="button" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">次へ</button><span style="color:var(--quiet)">1 / 6</span></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">いまのアプリは、done を読み書きしています。これを、3 つの状態を持てる status に変えます。</div></div></div></figure>
+<ol>
+<li><strong>足す。</strong> <code>status</code> を足す。古いコードは、知らないまま動き続ける</li>
+<li><strong>両方に書く。</strong> 新しいコードは、<code>done</code> と <code>status</code> の両方に書く</li>
+<li><strong>写す。</strong> 古い行の <code>status</code> を埋める</li>
+<li><strong>切り替える。</strong> 読むのを <code>status</code> だけにし、<code>done</code> に書くのをやめる</li>
+<li><strong>消す。</strong> 次の版で、<code>done</code> を消す</li>
+</ol>
+<p>まだ誰も使っていないアプリなら、一度に行って構いません。ここでは練習として、分けて書きます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261202120000_backfill_status_of_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BackfillStatusOfTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-comment"># アプリの Task があとで変わっても動くように、この場で定義する</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Task</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Base</span>
+  <span class="hljs-keyword">end</span>
+
+  disable_ddl_transaction!
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">up</span>
+    <span class="hljs-title class_">Task</span>.where(<span class="hljs-symbol">done:</span> <span class="hljs-literal">true</span>).in_batches(<span class="hljs-symbol">of:</span> <span class="hljs-number">1_000</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">tasks</span>|
+      tasks.update_all(<span class="hljs-string">&quot;status = &#x27;done&#x27;, completed_at = updated_at&quot;</span>)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">down</span>
+    <span class="hljs-comment"># done の列は変えていないので、戻すものはない</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><code>in_batches</code> で 1,000 件ずつ進める。1 回で全部を変えると、長い間、大量の行を押さえ続ける</li>
+<li><code>Task</code> を、マイグレーションの中で定義し直す。半年後に <code>Task</code> クラスがなくなっても、このファイルは動く</li>
+<li><code>disable_ddl_transaction!</code> で、全体を 1 つのトランザクションにするのをやめる</li>
+</ul>
+<p>消すときは、その前の版でモデルに次の 1 行を足し、Rails に列を忘れさせます。</p>
+<pre><code class="language-ruby"><span class="hljs-variable language_">self</span>.ignored_columns += [<span class="hljs-string">&quot;done&quot;</span>]
+</code></pre>
+<p>Rails は、起動したときに列の一覧を覚えます。列を先に消すと、覚えている古い一覧のまま書き込もうとして失敗します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261202130000_remove_done_from_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RemoveDoneFromTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    remove_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:done</span>, <span class="hljs-symbol">:boolean</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">default:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>remove_column</code> に型まで書いてあるのは、<code>rollback</code> で元の列を作り直せるようにするためです。</p>
+<p>索引も、止めずに足します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261202140000_add_index_to_tasks_due_on.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AddIndexToTasksDueOn</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  disable_ddl_transaction!
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    add_index <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">where:</span> <span class="hljs-string">&quot;status &lt;&gt; &#x27;done&#x27;&quot;</span>, <span class="hljs-symbol">algorithm:</span> <span class="hljs-symbol">:concurrently</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>危ない変更を見つけて止めてくれる <code>strong_migrations</code> という gem もあります。チームで開発するなら、入れておくと安心です。</p>
+<h2 id="テスト">テスト</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/task_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TaskTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;タイトルは必要で、余計な空白は取り除く&quot;</span> <span class="hljs-keyword">do</span>
+    task = <span class="hljs-title class_">Task</span>.new(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;　&quot;</span>)
+    assert_not task.valid?
+    assert_includes task.errors.full_messages, <span class="hljs-string">&quot;タイトルを入力してください&quot;</span>
+    assert_equal <span class="hljs-string">&quot;牛乳を 買う&quot;</span>, <span class="hljs-title class_">Task</span>.new(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;  牛乳を　　買う\n&quot;</span>).title
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;知らない状態は、検証で断る&quot;</span> <span class="hljs-keyword">do</span>
+    task = tasks(<span class="hljs-symbol">:milk</span>)
+    assert_not task.update(<span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;deleted&quot;</span>)
+    assert_includes task.errors.full_messages, <span class="hljs-string">&quot;状態は一覧にありません&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;終わると時刻が入り、戻すと消える&quot;</span> <span class="hljs-keyword">do</span>
+    task = tasks(<span class="hljs-symbol">:milk</span>)
+    freeze_time <span class="hljs-keyword">do</span>
+      task.done!
+      assert_equal <span class="hljs-title class_">Time</span>.current, task.completed_at
+    <span class="hljs-keyword">end</span>
+    task.todo!
+    assert_nil task.completed_at
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;締め切りを過ぎたかどうか&quot;</span> <span class="hljs-keyword">do</span>
+    task = <span class="hljs-title class_">Task</span>.new(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>, <span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.new(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">25</span>))
+    travel_to(<span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">25</span>, <span class="hljs-number">23</span>, <span class="hljs-number">59</span>)) { assert_not task.overdue? }
+    travel_to(<span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)) { assert_predicate task, <span class="hljs-symbol">:overdue?</span> }
+    task.status = <span class="hljs-symbol">:done</span>
+    travel_to(<span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)) { assert_not task.overdue? }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>freeze_time</code> は時計を止め、<code>travel_to</code> は時刻を動かします。日付が変わる瞬間のように、待っていられない場面も確かめられます。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>表が先、クラスはあと。<code>db/schema.rb</code> が、いまの形</li>
+<li>検証は利用者のため、制約はデータのため。両方を書く</li>
+<li><code>save</code> は戻り値を見る。見ないなら <code>save!</code></li>
+<li>コールバックは、同じ行の中で完結することだけに使う</li>
+<li>大きな変更は、足す・写す・切り替える・消す、に分ける</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="26-1--どこに書くか"><span class="hands">26-1 ★</span>どこに書くか</h3>
+<p>次の決まりを、モデルの検証、データベースの制約、その両方、のどれに書きますか。</p>
+<ol>
+<li>名前は 50 文字まで</li>
+<li>同じメールアドレスは 1 人だけ</li>
+<li>在庫は 0 以上</li>
+<li>開始日は、終了日より前</li>
+<li>作るときだけ、利用規約への同意が必要</li>
+<li>無料の会員は、プロジェクトを 3 つまで</li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#26-1-の解答">26-1 の解答を見る</a></p>
+<h3 id="26-2--コールバックにするか"><span class="hands">26-2 ★</span>コールバックにするか</h3>
+<p>次の処理は、コールバックに向いていますか。向いていなければ、どうしますか。</p>
+<ol>
+<li>タイトルから、URL 用の文字列を作って <code>slug</code> に入れる</li>
+<li>会員登録のあとに、歓迎のメールを送る</li>
+<li>注文が入ったら、在庫を減らす</li>
+<li>電話番号から、ハイフンを取り除く</li>
+<li>記事が更新されたら、検索サービスに知らせる</li>
+<li>利用者を消したら、その人の投稿を「退会した利用者」に付け替える</li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#26-2-の解答">26-2 の解答を見る</a></p>
+<h3 id="26-3--締め切りの検証"><span class="hands">26-3 ★★</span>締め切りの検証</h3>
+<p>過ぎた日を締め切りにできないようにしてください。ただし、すでに過ぎてしまったタスクの名前は、直せなければなりません。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/due_on_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">DueOnTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;過ぎた日は、締め切りにできない&quot;</span> <span class="hljs-keyword">do</span>
+    task = <span class="hljs-title class_">Task</span>.new(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>, <span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current.yesterday)
+    assert_not task.valid?
+    assert task.errors.<span class="hljs-keyword">include</span>?(<span class="hljs-symbol">:due_on</span>)
+    task.due_on = <span class="hljs-title class_">Date</span>.current
+    assert_predicate task, <span class="hljs-symbol">:valid?</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;締め切りを過ぎたタスクも、名前は直せる&quot;</span> <span class="hljs-keyword">do</span>
+    task = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>, <span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current)
+    travel <span class="hljs-number">3</span>.days <span class="hljs-keyword">do</span>
+      assert task.reload.update(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;図書館に本を返す&quot;</span>)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part05/answers.html#26-3-の解答">26-3 の解答を見る</a></p>
+<h3 id="26-4--検証をすり抜ける"><span class="hands">26-4 ★★</span>検証をすり抜ける</h3>
+<p>次のうち、<code>Task</code> の検証が動くものはどれですか。コンソールで確かめてください。</p>
+<pre><code class="language-ruby">task.update(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;&quot;</span>)
+task.update_attribute(<span class="hljs-symbol">:title</span>, <span class="hljs-string">&quot;&quot;</span>)
+task.update_columns(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;&quot;</span>)
+<span class="hljs-title class_">Task</span>.where(<span class="hljs-symbol">id:</span> task.id).update_all(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;&quot;</span>)
+<span class="hljs-title class_">Task</span>.insert_all([{ <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;&quot;</span> }])
+task.title = <span class="hljs-string">&quot;&quot;</span>; task.save(<span class="hljs-symbol">validate:</span> <span class="hljs-literal">false</span>)
+</code></pre>
+<p><code>updated_at</code> が変わるものは、どれですか。</p>
+<p class="to-answer"><a href="../part05/answers.html#26-4-の解答">26-4 の解答を見る</a></p>
+<h3 id="26-5--止めずに-not-null"><span class="hands">26-5 ★★</span>止めずに NOT NULL</h3>
+<p><code>tasks</code> に、並び順の <code>position</code> を足します。いまの行は <code>id</code> の順に埋め、最後は <code>NULL</code> を許さない列にします。1,000 万行あっても、書き込みを止めない手順を考え、マイグレーションを 3 つに分けて書いてください。</p>
+<p>どの版で、どのコードを配るかも書いてください。いきなり <code>NOT NULL</code> にすると、何が失敗しますか。</p>
+<p class="to-answer"><a href="../part05/answers.html#26-5-の解答">26-5 の解答を見る</a></p>
+<h3 id="26-6--状態の移り変わり"><span class="hands">26-6 ★★★</span>状態の移り変わり</h3>
+<p>状態を自由に変えられると、「終わったタスクが、急に作業中になる」といったことが起きます。変えてよい順番を決め、いつ変わったかを <code>task_events</code> に残してください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/transition_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TransitionTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;決めた順番でだけ変わり、記録が残る&quot;</span> <span class="hljs-keyword">do</span>
+    task = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>)
+    task.transition_to!(<span class="hljs-symbol">:doing</span>)
+    task.transition_to!(<span class="hljs-symbol">:done</span>)
+    assert_raises(<span class="hljs-title class_">Task</span>::<span class="hljs-title class_">InvalidTransition</span>) { task.transition_to!(<span class="hljs-symbol">:doing</span>) }
+    assert_equal [<span class="hljs-string">%w[todo doing]</span>, <span class="hljs-string">%w[doing done]</span>], task.events.order(<span class="hljs-symbol">:id</span>).pluck(<span class="hljs-symbol">:from_status</span>, <span class="hljs-symbol">:to_status</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;途中で失敗したら、記録も残らない&quot;</span> <span class="hljs-keyword">do</span>
+    task = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>)
+    task.title = <span class="hljs-string">&quot;&quot;</span>
+    assert_raises(<span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">RecordInvalid</span>, <span class="hljs-title class_">RuntimeError</span>) { task.transition_to!(<span class="hljs-symbol">:done</span>) }
+    assert_equal [<span class="hljs-string">&quot;todo&quot;</span>, <span class="hljs-number">0</span>], [task.reload.status, task.events.count]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment"># 2 人が同時に押す場面は、本当に別の接続で試す</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TransitionRaceTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  <span class="hljs-variable language_">self</span>.use_transactional_tests = <span class="hljs-literal">false</span>
+
+  setup { <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>) }
+  teardown { <span class="hljs-variable">@task</span>.destroy! }
+
+  test <span class="hljs-string">&quot;同時に終わらせても、記録は 1 件だけ&quot;</span> <span class="hljs-keyword">do</span>
+    results = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">5</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-title class_">Thread</span>.new <span class="hljs-keyword">do</span>
+        <span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">Base</span>.connection_pool.with_connection { <span class="hljs-title class_">Task</span>.find(<span class="hljs-variable">@task</span>.id).transition_to!(<span class="hljs-symbol">:done</span>) &amp;&amp; <span class="hljs-symbol">:ok</span> }
+      <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">Task</span>::<span class="hljs-title class_">InvalidTransition</span>
+        <span class="hljs-symbol">:refused</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>.map(&amp;<span class="hljs-symbol">:value</span>)
+    assert_equal({ <span class="hljs-symbol">ok:</span> <span class="hljs-number">1</span>, <span class="hljs-symbol">refused:</span> <span class="hljs-number">4</span> }, results.tally)
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-variable">@task</span>.events.count
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>最後のテストは、<code>self.use_transactional_tests = false</code> で、本当に別々の接続から同時に動かします。これを付けないと、何が起きますか。</p>
+<p class="to-answer"><a href="../part05/answers.html#26-6-の解答">26-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch26-models-migrations.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch27-associations-queries.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">27</span><b>第 27 章 関連とクエリ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#マイグレーション">マイグレーション</a></li><li class="h2"><a href="#モデルに決まりを書く">モデルに決まりを書く</a></li><li class="h3"><a href="#検証">検証</a></li><li class="h3"><a href="#整形">整形</a></li><li class="h3"><a href="#列挙型">列挙型</a></li><li class="h3"><a href="#検証と制約">検証と制約</a></li><li class="h2"><a href="#保存の前後コールバック">保存の前後：コールバック</a></li><li class="h2"><a href="#動いているサービスの表を変える">動いているサービスの表を変える</a></li><li class="h3"><a href="#広げてから縮める">広げてから、縮める</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#26-1--どこに書くか">26-1 ★ どこに書くか</a></li><li class="h3"><a href="#26-2--コールバックにするか">26-2 ★ コールバックにするか</a></li><li class="h3"><a href="#26-3--締め切りの検証">26-3 ★★ 締め切りの検証</a></li><li class="h3"><a href="#26-4--検証をすり抜ける">26-4 ★★ 検証をすり抜ける</a></li><li class="h3"><a href="#26-5--止めずに-not-null">26-5 ★★ 止めずに NOT NULL</a></li><li class="h3"><a href="#26-6--状態の移り変わり">26-6 ★★★ 状態の移り変わり</a></li></ul></nav></div></body></html>

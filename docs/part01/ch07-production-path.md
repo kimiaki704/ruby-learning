@@ -79,7 +79,7 @@ curl -sI https://www.google.com/ | grep -i alt-svc
 
 500 は Rails が返すので、Rails のログに例外が残ります。502 や 504 は、Rails のログに何も残らないことがあります。先に中継のログを見てください。
 
-**動かせる図**：[502・503・504](https://kimiaki704.github.io/ruby-learning/figures/#ch07-balancer)
+**動かせる図**：[502・503・504](https://kimiaki704.github.io/ruby-learning/part01/ch07-production-path.html#ch07-balancer)
 
 ## タイムアウトは外側ほど長く
 

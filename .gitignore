@@ -94,3 +94,7 @@ CLAUDE.local.md
 *.tar
 # 図を作る道具。pnpm install で入れ直せる
 /figures/node_modules/
+
+# --- サイトの道具 ---
+# サイトを作る道具。pnpm install で入れ直せる
+/site/node_modules/

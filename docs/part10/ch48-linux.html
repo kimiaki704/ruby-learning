@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 48 章　Linux とプロセス｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="プロセスがどう終わったかを、終了コードから読み取れる。TERM と KILL の違いを説明し、きれいに止まるプログラムを書ける。権限の表示を読み、必要なだけの権限に絞れる。SSH の鍵でサーバーに入り、アプリを動かし続けられる。困ったときに"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html" aria-current="page"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="10" data-path="part10/ch48-linux.html" data-name="第 48 章 Linux とプロセス"><header class="sign" data-part="10"><p>第 48 章</p><h1>Linux と<wbr/>プロセス</h1><p class="sub">サーバーの中を歩く</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part10/index.html"><span class="ring" data-part="10" data-kind="part">10</span><span class="station">本番<wbr/>運用と<wbr/>卒業<wbr/>制作</span></a><span class="ring" data-part="10" data-kind="chapter">48</span><a rel="next" href="../part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#練習用のサーバーを用意する">練習用のサーバーを用意する</a></li><li class="h2"><a href="#プロセスの一生">プロセスの一生</a></li><li class="h3"><a href="#シグナル外からの合図">シグナル：外からの合図</a></li><li class="h3"><a href="#実験答えている途中で止める">実験：答えている途中で、止める</a></li><li class="h3"><a href="#ruby-で受け取る">Ruby で受け取る</a></li><li class="h2"><a href="#権限誰が何をしてよいか">権限：誰が、何をしてよいか</a></li><li class="h2"><a href="#設定は環境変数で渡す">設定は、環境変数で渡す</a></li><li class="h2"><a href="#動かし続けるsystemd">動かし続ける：systemd</a></li><li class="h2"><a href="#ログ書くのはアプリ集めるのは外">ログ：書くのはアプリ、集めるのは外</a></li><li class="h2"><a href="#ssh鍵で入る">SSH：鍵で入る</a></li><li class="h3"><a href="#閉じた窓口をのぞく">閉じた窓口をのぞく</a></li><li class="h2"><a href="#困ったときの最初の-5-つ">困ったときの、最初の 5 つ</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#48-1--権限を読む">48-1 ★ 権限を読む</a></li><li class="h3"><a href="#48-2--終わり方を読む">48-2 ★ 終わり方を読む</a></li><li class="h3"><a href="#48-3--設定を起動のときに確かめる">48-3 ★★ 設定を、起動のときに確かめる</a></li><li class="h3"><a href="#48-4--きれいに止まるサーバー">48-4 ★★ きれいに止まるサーバー</a></li><li class="h3"><a href="#48-5--練習用のサーバーで動かし続ける">48-5 ★★ 練習用のサーバーで、動かし続ける</a></li><li class="h3"><a href="#48-6--小さな見張り番">48-6 ★★★ 小さな見張り番</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>プロセスがどう終わったかを、終了コードから読み取れる</li>
+<li><code>TERM</code> と <code>KILL</code> の違いを説明し、きれいに止まるプログラムを書ける</li>
+<li>権限の表示を読み、必要なだけの権限に絞れる</li>
+<li>SSH の鍵でサーバーに入り、アプリを動かし続けられる</li>
+<li>困ったときに、最初に打つ 5 つのコマンドを言える</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>iOS アプリも、1 つのプロセスです。メモリーが足りなくなると、前触れなく落とされます。裏に回ると、数秒のうちに片付けを済ませます。サンドボックスの外には触れません。</p>
+<p>サーバーでも、同じことが起きます。違うのは、<strong>片付けの決まりも、触れてよい範囲も、自分で決める</strong>ことです。そして、落ちたアプリを開き直してくれる利用者は、いません。</p>
+<h2 id="練習用のサーバーを用意する">練習用のサーバーを用意する</h2>
+<p>本番のサーバーは、たいてい Linux です。macOS と似ていますが、アプリを動かし続ける仕組みや、ファイルの場所が違います。Mac の中に、もう 1 台の Linux を作ります。</p>
+<pre><code class="language-bash">mise use lima@2.3.1
+limactl start <span class="hljs-attr">--name</span>=lab <span class="hljs-attr">--plain</span> <span class="hljs-attr">--vm-type</span>=vz <span class="hljs-attr">--network</span>=vzNAT template:ubuntu-26.04
+limactl shell lab
+</code></pre>
+<p><code>--plain</code> を付けると、Mac のファイルが中から見えるような便利な機能が切れて、本物のサーバーに近くなります。中に入ったら、Ruby を入れます。</p>
+<pre><code class="language-bash"><span class="hljs-built_in">sudo</span> apt update &amp;&amp; <span class="hljs-built_in">sudo</span> apt install <span class="hljs-attr">-y</span> ruby
+</code></pre>
+<p>止めるときは <code>limactl stop lab</code>、捨てるときは <code>limactl delete lab</code> です。<strong>壊しても、すぐ作り直せるサーバー</strong>です。遠慮なく触ってください。</p>
+<p>この章では、Mac で打つものに <code>mac$</code>、サーバーの中で打つものに <code>lab$</code> と付けます。</p>
+<h2 id="プロセスの一生">プロセスの一生</h2>
+<p>動いているプログラム 1 つが、1 つのプロセスです。番号（PID）と、親があります。<code>ps -eo pid,ppid,user,args --forest</code> で、親子の形が見えます。いちばん上の親は、1 番です。</p>
+<p>終わるときは、数字を 1 つ残します。<strong>終了コード</strong>です。シェルでは、直後に <code>echo $?</code> と打つと見えます。</p>
+<div class="table"><table><thead>
+<tr>
+<th>終了コード</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>無事に終わった</td>
+</tr>
+<tr>
+<td>1〜125</td>
+<td>プログラムが、失敗だと言って終わった</td>
+</tr>
+<tr>
+<td>126</td>
+<td>ファイルはあるが、実行してよい権限がない</td>
+</tr>
+<tr>
+<td>127</td>
+<td>そんなコマンドはない</td>
+</tr>
+<tr>
+<td>128 + n</td>
+<td>n 番の合図で終わらされた。<strong>137 は KILL、143 は TERM</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="シグナル外からの合図">シグナル：外からの合図</h3>
+<div class="table"><table><thead>
+<tr>
+<th>合図</th>
+<th>番号</th>
+<th>意味</th>
+<th>プログラムが受け取れるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HUP</code></td>
+<td>1</td>
+<td>端末が閉じた。「設定を読み直して」の意味にも使う</td>
+<td>はい</td>
+</tr>
+<tr>
+<td><code>INT</code></td>
+<td>2</td>
+<td>Ctrl-C</td>
+<td>はい</td>
+</tr>
+<tr>
+<td><code>KILL</code></td>
+<td>9</td>
+<td>その場で消す</td>
+<td><strong>いいえ</strong></td>
+</tr>
+<tr>
+<td><code>TERM</code></td>
+<td>15</td>
+<td>「止まってください」。<code>kill</code> の初期値。新しい版を出すたびに届く</td>
+<td>はい</td>
+</tr>
+</tbody>
+</table></div><p><code>KILL</code> は、プログラムに知らされません。片付ける暇がないので、最後の手段です。</p>
+<h3 id="実験答えている途中で止める"><span class="hands">実験</span>答えている途中で、止める</h3>
+<p>標準ライブラリだけのサーバーです。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch48/hello_server.rb</span>
+<span class="hljs-comment"># 標準ライブラリだけの、小さなサーバー</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;socket&quot;</span>
+
+<span class="hljs-variable">$stdout</span>.sync = <span class="hljs-literal">true</span>                          <span class="hljs-comment"># ためずに、すぐ書き出す</span>
+name = <span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;APP_NAME&quot;</span>)                 <span class="hljs-comment"># ないときは、ここで止まる</span>
+port = <span class="hljs-title class_">Integer</span>(<span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;PORT&quot;</span>, <span class="hljs-string">&quot;8080&quot;</span>))
+server = <span class="hljs-title class_">TCPServer</span>.new(<span class="hljs-string">&quot;127.0.0.1&quot;</span>, port)
+puts <span class="hljs-string">&quot;started pid=<span class="hljs-subst">#{<span class="hljs-title class_">Process</span>.pid}</span> port=<span class="hljs-subst">#{port}</span>&quot;</span>
+
+loop <span class="hljs-keyword">do</span>
+  <span class="hljs-title class_">Thread</span>.new(server.accept) <span class="hljs-keyword">do</span> |<span class="hljs-params">client</span>|
+    path = client.gets.to_s.split[<span class="hljs-number">1</span>]
+    <span class="hljs-literal">nil</span> <span class="hljs-keyword">until</span> client.gets.to_s.strip.empty?  <span class="hljs-comment"># ヘッダーを読み飛ばす</span>
+    sleep <span class="hljs-number">2</span> <span class="hljs-keyword">if</span> path == <span class="hljs-string">&quot;/slow&quot;</span>
+    body = <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span>: <span class="hljs-subst">#{path}</span>\n&quot;</span>
+    client.write <span class="hljs-string">&quot;HTTP/1.1 200 OK\r\nContent-Length: <span class="hljs-subst">#{body.bytesize}</span>\r\n&quot;</span> \
+                 <span class="hljs-string">&quot;Connection: close\r\n\r\n<span class="hljs-subst">#{body}</span>&quot;</span>
+    puts <span class="hljs-string">&quot;200 <span class="hljs-subst">#{path}</span>&quot;</span>
+  <span class="hljs-keyword">ensure</span>
+    client.close
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>/slow</code> は、2 秒かけて答えます。開いてから 0.5 秒後に、止める合図を送りました。</p>
+<div class="table"><table><thead>
+<tr>
+<th>合図</th>
+<th>このサーバー</th>
+<th>Puma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TERM</code></td>
+<td>返事のないまま切れた</td>
+<td><strong>答え終わってから止まった</strong>（1.5 秒後）</td>
+</tr>
+<tr>
+<td><code>KILL</code></td>
+<td>返事のないまま切れた</td>
+<td>返事のないまま切れた</td>
+</tr>
+</tbody>
+</table></div><p>切られた側には、<code>curl: (52) Empty reply from server</code> と出ます。iOS アプリなら、<code>URLError.networkConnectionLost</code> です。新しい版を出すたびに、誰かがこれを見ることになります。</p>
+<figure class="play" id="ch48-term"><figcaption><span class="hands">動かせる図</span>TERM と KILL</figcaption><div data-figure="ch48-term"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">答えている途中で、止まれの合図が来たら</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">TERM を Puma に</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">TERM を、受け取らないサーバーに</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">KILL</button></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><label style="display:flex;align-items:center;gap:8px">答えるのにかかる時間<input type="range" min="1" max="40" style="width:140px;accent-color:var(--accent)" value="2"/><b style="width:44px">2<!-- --> 秒</b></label></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><span style="color:var(--quiet)">待ってもらえる時間</span><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">Docker 10 秒</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">Kubernetes 30 秒</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">systemd 90 秒</button></div><svg viewBox="0 0 680 176" role="img" aria-label="合図が届いたあとの時間の流れ" style="display:block;width:100%"><text x="0" y="52" font-size="13" fill="var(--quiet)">いまの客</text><text x="0" y="96" font-size="13" fill="var(--quiet)">新しい客</text><text x="0" y="140" font-size="13" fill="var(--quiet)">サーバー</text><g><rect x="92" y="32" width="517.8571428571428" height="30" rx="5" fill="var(--good)" fill-opacity="0.24" stroke="var(--good)" stroke-width="1.5" stroke-dasharray="none"></rect><text x="350.9285714285714" y="52" text-anchor="middle" font-size="13" fill="var(--ink)">答える</text></g><g><rect x="92" y="76" width="129.4642857142857" height="30" rx="5" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="none"></rect><text x="156.73214285714283" y="96" text-anchor="middle" font-size="13" fill="var(--ink)">受ける</text></g><g><rect x="221.4642857142857" y="76" width="388.3928571428571" height="30" rx="5" fill="none" fill-opacity="0.24" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"></rect><text x="415.6607142857142" y="96" text-anchor="middle" font-size="13" fill="var(--ink)"></text></g><text x="415.6607142857142" y="96" text-anchor="middle" font-size="13" fill="var(--ink)">窓口を閉めたので、断る</text><g><rect x="92" y="120" width="129.4642857142857" height="30" rx="5" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="none"></rect><text x="156.73214285714283" y="140" text-anchor="middle" font-size="13" fill="var(--ink)"></text></g><g><rect x="221.4642857142857" y="120" width="388.3928571428571" height="30" rx="5" fill="var(--warn)" fill-opacity="0.24" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="none"></rect><text x="415.6607142857142" y="140" text-anchor="middle" font-size="13" fill="var(--ink)">片付け中</text></g><text x="614.8571428571428" y="140" font-size="13" font-weight="600" fill="var(--ink)">終了</text><line x1="221.4642857142857" x2="221.4642857142857" y1="20" y2="156" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"></line><text x="221.4642857142857" y="14" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">TERM</text><text x="92" y="172" font-size="12" fill="var(--quiet)">0 秒</text><text x="609.8571428571428" y="172" text-anchor="middle" font-size="12" fill="var(--quiet)">2<!-- --> 秒</text></svg><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--good) 9%, transparent);line-height:23px">窓口を先に閉め、いまの客に答え終わってから、自分で終わります。</div></div></div></figure>
+<p>Puma は、<code>TERM</code> を受けると、まず窓口を閉めます。新しい接続は断り、いまの客に答えてから終わります。自分で書く常駐のプログラムも、同じにします。</p>
+<p>待ってもらえる時間には、上限があります。Docker は 10 秒、Kubernetes は 30 秒、systemd は 90 秒が初期値です。過ぎると、<code>KILL</code> が届きます。</p>
+<h3 id="ruby-で受け取る">Ruby で受け取る</h3>
+<p>受け取るには <code>trap</code> を使います。<strong>中でするのは、印を付けることだけ</strong>にします。</p>
+<pre><code class="language-ruby">stopping = <span class="hljs-literal">false</span>
+trap(<span class="hljs-string">&quot;TERM&quot;</span>) { stopping = <span class="hljs-literal">true</span> }
+</code></pre>
+<p>合図は、どの行の途中にも割り込みます。ロックを持っている最中に、同じロックを取りに行くと、永久に待つことになります。だから Ruby は、<code>trap</code> の中でロックを取らせません。ログを書こうとすると、<code>log writing failed. can't be called from trap context</code> と断られます。</p>
+<h2 id="権限誰が何をしてよいか">権限：誰が、何をしてよいか</h2>
+<pre><code class="language-text">lab$ ls -l /etc/passwd /etc/shadow
+-rw-r--r-- 1 root root   1128 Dec 29 03:36 /etc/passwd
+-rw-r----- 1 root shadow  600 Dec 29 03:36 /etc/shadow
+</code></pre>
+<p>左の 10 文字は、種類が 1 文字と、3 文字ずつの「持ち主」「グループ」「ほかの人」です。<code>r</code> は読む、<code>w</code> は書く、<code>x</code> は実行する。フォルダの <code>x</code> は、「中に入れる」です。</p>
+<p>数字でも書きます。<code>r</code> が 4、<code>w</code> が 2、<code>x</code> が 1 で、足し算します。<code>644</code> は「持ち主は読み書き、ほかは読むだけ」、<code>600</code> は「持ち主だけ」です。</p>
+<ul>
+<li><strong>root は、この決まりを全部飛び越える。</strong> ふだんは普通の利用者で入り、要るときだけ <code>sudo</code> を付ける</li>
+<li><strong>アプリは、root で動かさない。</strong> アプリに穴があっても、できることがアプリの権限で止まる</li>
+<li><strong>アプリに、自分のコードを書き換えさせない。</strong> 読めれば動く</li>
+</ul>
+<h2 id="設定は環境変数で渡す">設定は、環境変数で渡す</h2>
+<p>手元と本番で違うもの、秘密の値は、コードに書かず、外から渡します。環境変数は、親から子へ<strong>写し</strong>で渡ります。あとから書き換えても、動いているプロセスには届きません。変えたら、起動し直します。</p>
+<p>コマンドの引数では、秘密を渡しません。別の利用者でも、<code>ps</code> で丸見えだからです。環境変数なら、本人と root しか読めません。</p>
+<pre><code class="language-text">lab$ cat /proc/365/environ
+cat: /proc/365/environ: Permission denied
+</code></pre>
+<p>要る値は、<code>ENV.fetch(&quot;APP_NAME&quot;)</code> で読みます。なければ、起動したときに落ちます。<code>ENV[&quot;APP_NAME&quot;]</code> だと <code>nil</code> のまま動き出し、夜中に、その行を初めて通ったときに落ちます。</p>
+<h2 id="動かし続けるsystemd">動かし続ける：systemd</h2>
+<p>ターミナルを閉じても動き、落ちたら起き上がり、機械を入れ直したら自動で始まる。それを受け持つのが <strong>systemd</strong> です。Ubuntu の 1 番のプロセスは、これです。</p>
+<pre><code class="language-ini"><span class="hljs-comment"># /etc/systemd/system/hello.service</span>
+<span class="hljs-section">[Unit]</span>
+<span class="hljs-attr">Description</span>=Hello server
+
+<span class="hljs-section">[Service]</span>
+<span class="hljs-attr">User</span>=hello
+<span class="hljs-attr">EnvironmentFile</span>=/etc/hello.env
+<span class="hljs-attr">ExecStart</span>=/usr/bin/ruby /srv/hello/hello_server.rb
+<span class="hljs-attr">Restart</span>=<span class="hljs-literal">on</span>-failure
+<span class="hljs-attr">RestartSec</span>=<span class="hljs-number">2</span>
+<span class="hljs-attr">TimeoutStopSec</span>=<span class="hljs-number">30</span>
+<span class="hljs-attr">NoNewPrivileges</span>=<span class="hljs-literal">true</span>
+<span class="hljs-attr">ProtectSystem</span>=strict
+
+<span class="hljs-section">[Install]</span>
+<span class="hljs-attr">WantedBy</span>=multi-user.target
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>書いたこと</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>専用の利用者で動かす</td>
+</tr>
+<tr>
+<td><code>EnvironmentFile</code></td>
+<td>設定。root だけが読めるファイルに置き、systemd が読んで渡す</td>
+</tr>
+<tr>
+<td><code>Restart</code>、<code>RestartSec</code></td>
+<td>失敗で終わったら、2 秒後に起こす。<code>TERM</code> で静かに止まったときは、起こさない</td>
+</tr>
+<tr>
+<td><code>TimeoutStopSec</code></td>
+<td><code>TERM</code> のあと 30 秒待ち、まだいれば <code>KILL</code></td>
+</tr>
+<tr>
+<td><code>NoNewPrivileges</code></td>
+<td>あとから権限を増やせない</td>
+</tr>
+<tr>
+<td><code>ProtectSystem=strict</code></td>
+<td>ファイルを書き換えられない</td>
+</tr>
+</tbody>
+</table></div><pre><code class="language-bash"><span class="hljs-built_in">sudo</span> systemctl daemon-reload        <span class="hljs-comment"># 書き換えたら、読み直させる</span>
+<span class="hljs-built_in">sudo</span> systemctl <span class="hljs-built_in">enable</span> <span class="hljs-attr">--now</span> hello   <span class="hljs-comment"># いま始め、次の起動でも始める</span>
+</code></pre>
+<p><code>KILL</code> で落としてみました。</p>
+<pre><code class="language-text">03:34:46 systemd: hello.service: Main process exited, code=killed, status=9/KILL
+03:34:48 systemd: hello.service: Scheduled restart job, restart counter is at 1.
+03:34:48 systemd: Started hello.service - Hello server.
+</code></pre>
+<p>ただし、<strong>起こすだけで、直してはくれません。</strong> <code>APP_NAME</code> を消すと、2 秒ごとに落ちては起き、いつまでも続きました。気づく仕組みが、別に要ります（第 51 章）。</p>
+<p>Rails でも同じです。<code>bin/rails server</code> に 1 つ、<code>bin/jobs</code> に 1 つ書きます。<code>SOLID_QUEUE_IN_PUMA</code> を使えば 1 つで済みますが、片方の不調が、もう片方にも響きます。</p>
+<h2 id="ログ書くのはアプリ集めるのは外">ログ：書くのはアプリ、集めるのは外</h2>
+<p>アプリは、標準出力に 1 行ずつ書くだけにします。systemd なら journald が、コンテナなら Docker が受け取ります。</p>
+<pre><code class="language-bash">journalctl <span class="hljs-attr">-u</span> hello <span class="hljs-attr">-f</span>                      <span class="hljs-comment"># 流れてくるのを見る</span>
+journalctl <span class="hljs-attr">-u</span> hello <span class="hljs-attr">--since</span> <span class="hljs-string">&quot;10 min ago&quot;</span>    <span class="hljs-comment"># 10 分前から</span>
+journalctl <span class="hljs-attr">-u</span> hello <span class="hljs-attr">-g</span> KeyError             <span class="hljs-comment"># その文字のある行だけ</span>
+</code></pre>
+<p><code>$stdout.sync = true</code> を忘れないでください。出す先が画面でないとき、Ruby は、まとめてから書きます。外してみると、1 秒たっても 0 バイトのままでした。そこで <code>KILL</code> すると、<strong>いちばん見たい、落ちる直前の行が消えました。</strong></p>
+<h2 id="ssh鍵で入る">SSH：鍵で入る</h2>
+<p>サーバーには、公開鍵で入ります（第 6 章）。秘密鍵は、Mac から出しません。サーバーに置くのは、<code>.pub</code> のほうだけです。</p>
+<pre><code class="language-bash">mac$ ssh-keygen <span class="hljs-attr">-t</span> ed25519 <span class="hljs-attr">-f</span> ~/.ssh/lab    <span class="hljs-comment"># 合言葉も付ける</span>
+mac$ <span class="hljs-built_in">cat</span> ~/.ssh/lab.pub                     <span class="hljs-comment"># サーバーに置くのは、こちら</span>
+</code></pre>
+<p>サーバーには <code>deploy</code> という利用者を作り、公開鍵を置きます。</p>
+<pre><code class="language-bash">lab$ <span class="hljs-built_in">sudo</span> useradd <span class="hljs-attr">--create-home</span> <span class="hljs-attr">--shell</span> /bin/bash deploy
+lab$ <span class="hljs-built_in">sudo</span> install <span class="hljs-attr">-d</span> <span class="hljs-attr">-m</span> 700 <span class="hljs-attr">-o</span> deploy <span class="hljs-attr">-g</span> deploy /home/deploy/.ssh
+lab$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;ここに lab.pub の 1 行&quot;</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> /home/deploy/.ssh/authorized_keys
+</code></pre>
+<p>Mac の <code>~/.ssh/config</code> に書いておくと、<code>ssh lab</code> だけで入れます。</p>
+<pre><code class="language-text">Host lab
+  HostName 192.168.64.5
+  User deploy
+  IdentityFile ~/.ssh/lab
+  IdentitiesOnly yes
+</code></pre>
+<p>番号は、サーバーの中で <code>ip -4 -br addr</code> と打つと分かります。</p>
+<ul>
+<li><strong>はじめてつなぐと、指紋を見せて「続けますか」と聞かれる。</strong> サーバーの中で <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> と打ち、同じことを確かめてから <code>yes</code></li>
+<li><strong><code>REMOTE HOST IDENTIFICATION HAS CHANGED!</code></strong> と出たら、サーバーを作り直したか、誰かが間に入っている。覚えがなければ、つながない</li>
+<li><strong><code>UNPROTECTED PRIVATE KEY FILE!</code></strong> は、秘密鍵を、ほかの人も読める状態。使ってもらえない。<code>chmod 600</code> で直す</li>
+</ul>
+<p>鍵で入れたら、パスワードでは入れないようにします。</p>
+<pre><code class="language-nginx"><span class="hljs-comment"># /etc/ssh/sshd_config.d/10-lab.conf</span>
+<span class="hljs-attribute">PasswordAuthentication</span> <span class="hljs-literal">no</span>
+PermitRootLogin <span class="hljs-literal">no</span>
+</code></pre>
+<p><code>sudo sshd -t</code> で書き間違いを確かめてから、<code>sudo systemctl restart ssh</code> です。<strong>いまの接続は閉じずに、別のターミナルで入れることを確かめます。</strong> 締め出されると、入る道がなくなります。</p>
+<h3 id="閉じた窓口をのぞく">閉じた窓口をのぞく</h3>
+<p>さきほどのサーバーは、<code>127.0.0.1</code> で待っているので、外からはつながりません。データベースも、同じようにします。手元から見たいときは、SSH の中に道を通します。</p>
+<pre><code class="language-text">mac$ ssh -N -L 8081:127.0.0.1:8080 lab    # 開いたままにする
+mac$ curl http://localhost:8081/          # 別のターミナルで
+hello: /
+</code></pre>
+<h2 id="困ったときの最初の-5-つ">困ったときの、最初の 5 つ</h2>
+<div class="table"><table><thead>
+<tr>
+<th>コマンド</th>
+<th>見ること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status 名前</code></td>
+<td>動いているか。最後の数行のログ</td>
+</tr>
+<tr>
+<td><code>journalctl -u 名前 -n 50</code></td>
+<td>何と言って落ちたか</td>
+</tr>
+<tr>
+<td><code>df -h</code></td>
+<td>ディスク。100 % だと、書き込みが全部失敗する</td>
+</tr>
+<tr>
+<td><code>free -h</code></td>
+<td>メモリー。足りなくなると、Linux が大きいプロセスを選んで <code>KILL</code> する</td>
+</tr>
+<tr>
+<td><code>ss -tlnp</code></td>
+<td>待っている番号。<code>127.0.0.1</code> は中だけ、<code>0.0.0.0</code> は外にも開いている</td>
+</tr>
+</tbody>
+</table></div><p>終了コードが 137 なのに、誰も <code>KILL</code> していない。そんなときは、メモリー不足を疑います。わざと使い切ってみると、記録が残っていました。</p>
+<pre><code class="language-text">lab$ journalctl -k -g &quot;out of memory&quot;
+kernel: Out of memory: Killed process 296 (ruby) total-vm:2322724kB, anon-rss:1843756kB, …
+</code></pre>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>終わり方は、終了コードに残る。137 は <code>KILL</code>、143 は <code>TERM</code></li>
+<li><code>TERM</code> を受けたら、窓口を閉め、いまの仕事を終えてから止まる</li>
+<li>アプリは専用の利用者で動かし、要る権限だけを渡す</li>
+<li>ログは標準出力へ。動かし続けるのも、集めるのも、外の仕組みに任せる</li>
+<li>入口は SSH の鍵だけ。ほかは、外に開けない</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="48-1--権限を読む"><span class="hands">48-1 ★</span>権限を読む</h3>
+<p>利用者 <code>hello</code>（グループも <code>hello</code>）は、それぞれ何ができますか。</p>
+<pre><code class="language-text">1. -rw-r--r-- 1 root  root  hello_server.rb
+2. -rw------- 1 root  root  hello.env
+3. -rwxr-x--- 1 root  hello deploy.sh
+4. drwxr-x--- 2 hello hello log
+</code></pre>
+<p>もう 1 つ。「動かないときは、<code>chmod -R 777</code> で直る」という記事を見つけました。何がいけませんか。</p>
+<p class="to-answer"><a href="../part10/answers.html#48-1-の解答">48-1 の解答を見る</a></p>
+<h3 id="48-2--終わり方を読む"><span class="hands">48-2 ★</span>終わり方を読む</h3>
+<p>何が起きて、次に何を見ますか。</p>
+<ol>
+<li>新しい版を出した直後に、終了コード 143</li>
+<li>何もしていないのに、終了コード 137。その前の 1 時間、メモリーが増え続けていた</li>
+<li>終了コード 1。2 秒ごとに起き直している。ログに <code>key not found: &quot;APP_NAME&quot; (KeyError)</code></li>
+<li>終了コード 127</li>
+<li>ログに <code>Address already in use - bind(2) for &quot;127.0.0.1&quot; port 8080 (Errno::EADDRINUSE)</code></li>
+</ol>
+<p class="to-answer"><a href="../part10/answers.html#48-2-の解答">48-2 の解答を見る</a></p>
+<h3 id="48-3--設定を起動のときに確かめる"><span class="hands">48-3 ★★</span>設定を、起動のときに確かめる</h3>
+<p>設定の間違いは、1 つ直すと次が見つかる、を繰り返しがちです。まとめて教える <code>Settings</code> を書いてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch48/settings_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;settings&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SettingsTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">APP</span> = <span class="hljs-title class_">Settings</span>.define <span class="hljs-keyword">do</span>
+    string  <span class="hljs-symbol">:database_url</span>, <span class="hljs-symbol">secret:</span> <span class="hljs-literal">true</span>
+    string  <span class="hljs-symbol">:mail_from</span>
+    integer <span class="hljs-symbol">:port</span>, <span class="hljs-symbol">default:</span> <span class="hljs-number">3000</span>
+    boolean <span class="hljs-symbol">:force_ssl</span>, <span class="hljs-symbol">default:</span> <span class="hljs-literal">true</span>
+    list    <span class="hljs-symbol">:allowed_hosts</span>, <span class="hljs-symbol">default:</span> []
+    string  <span class="hljs-symbol">:log_level</span>, <span class="hljs-symbol">default:</span> <span class="hljs-string">&quot;info&quot;</span>, <span class="hljs-symbol">only:</span> <span class="hljs-string">%w[debug info warn error]</span>
+  <span class="hljs-keyword">end</span>
+  <span class="hljs-variable constant_">GOOD</span> = { <span class="hljs-string">&quot;DATABASE_URL&quot;</span> =&gt; <span class="hljs-string">&quot;postgres://db/app&quot;</span>, <span class="hljs-string">&quot;MAIL_FROM&quot;</span> =&gt; <span class="hljs-string">&quot;app@example.com&quot;</span> }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span>(<span class="hljs-params">more = {}</span>) = <span class="hljs-variable constant_">APP</span>.load(<span class="hljs-variable constant_">GOOD</span>.merge(more))
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>ないものは_決めておいた値になる
+    settings = load
+    assert_equal <span class="hljs-string">&quot;postgres://db/app&quot;</span>, settings.database_url
+    assert_equal [<span class="hljs-number">3000</span>, <span class="hljs-literal">true</span>, [], <span class="hljs-string">&quot;info&quot;</span>],
+                 [settings.port, settings.force_ssl, settings.allowed_hosts, settings.log_level]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>文字を_使う形に直す
+    settings = load(<span class="hljs-string">&quot;PORT&quot;</span> =&gt; <span class="hljs-string">&quot;8080&quot;</span>, <span class="hljs-string">&quot;FORCE_SSL&quot;</span> =&gt; <span class="hljs-string">&quot;false&quot;</span>, <span class="hljs-string">&quot;ALLOWED_HOSTS&quot;</span> =&gt; <span class="hljs-string">&quot;a.example.com, b.example.com,&quot;</span>)
+    assert_equal <span class="hljs-number">8080</span>, settings.port
+    assert_equal <span class="hljs-literal">false</span>, settings.force_ssl
+    assert_equal <span class="hljs-string">%w[a.example.com b.example.com]</span>, settings.allowed_hosts
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>直す所を_1_度に全部教える
+    error = assert_raises(<span class="hljs-title class_">Settings</span>::<span class="hljs-title class_">Invalid</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-variable constant_">APP</span>.load({ <span class="hljs-string">&quot;PORT&quot;</span> =&gt; <span class="hljs-string">&quot;80a&quot;</span>, <span class="hljs-string">&quot;MAIL_FROM&quot;</span> =&gt; <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;LOG_LEVEL&quot;</span> =&gt; <span class="hljs-string">&quot;loud&quot;</span> })
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-string">&lt;&lt;~TEXT.strip, error.message
+      設定に、直す所が 4 つあります
+      DATABASE_URL: ありません
+      MAIL_FROM: ありません
+      PORT: integer として読めません（いまの値: 80a）
+      LOG_LEVEL: debug、info、warn、error のどれかにしてください（いまの値: loud）
+    TEXT</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>つづりを間違えた_true_を_黙って通さない
+    error = assert_raises(<span class="hljs-title class_">Settings</span>::<span class="hljs-title class_">Invalid</span>) { load(<span class="hljs-string">&quot;FORCE_SSL&quot;</span> =&gt; <span class="hljs-string">&quot;ture&quot;</span>) }
+    assert_includes error.message, <span class="hljs-string">&quot;FORCE_SSL&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>秘密の値は_表示にもエラーにも出ない
+    refute_includes load.inspect, <span class="hljs-string">&quot;postgres://&quot;</span>
+    refute_includes load.to_s, <span class="hljs-string">&quot;postgres://&quot;</span>
+    assert_includes load.inspect, <span class="hljs-string">&quot;port=3000&quot;</span>
+
+    keys = <span class="hljs-title class_">Settings</span>.define { integer <span class="hljs-symbol">:pin</span>, <span class="hljs-symbol">secret:</span> <span class="hljs-literal">true</span> }
+    error = assert_raises(<span class="hljs-title class_">Settings</span>::<span class="hljs-title class_">Invalid</span>) { keys.load({ <span class="hljs-string">&quot;PIN&quot;</span> =&gt; <span class="hljs-string">&quot;hunter2&quot;</span> }) }
+    refute_includes error.message, <span class="hljs-string">&quot;hunter2&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part10/answers.html#48-3-の解答">48-3 の解答を見る</a></p>
+<h3 id="48-4--きれいに止まるサーバー"><span class="hands">48-4 ★★</span>きれいに止まるサーバー</h3>
+<p>本文の <code>hello_server.rb</code> を、きれいに止まるように書き直します。<code>/slow</code> は、1 秒にします。待つ時間は、環境変数 <code>GRACE</code> で受け取ります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch48/graceful_server_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rbconfig&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;socket&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">GracefulServerTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span> = start(<span class="hljs-symbol">grace:</span> <span class="hljs-number">5</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">teardown</span>
+    <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:KILL</span>, <span class="hljs-variable">@pid</span>)
+    <span class="hljs-title class_">Process</span>.wait(<span class="hljs-variable">@pid</span>)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">Errno</span>::<span class="hljs-variable constant_">ESRCH</span>, <span class="hljs-title class_">Errno</span>::<span class="hljs-variable constant_">ECHILD</span>
+    <span class="hljs-comment"># もう終わっている</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>ふだんは_ふつうに答える
+    assert_equal <span class="hljs-string">&quot;ok\n&quot;</span>, answer(ask(<span class="hljs-string">&quot;/&quot;</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>客がいなければ_すぐ終わる
+    <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:TERM</span>, <span class="hljs-variable">@pid</span>)
+    status, seconds = wait
+    assert_equal <span class="hljs-number">0</span>, status.exitstatus
+    assert_operator seconds, <span class="hljs-symbol">:&lt;</span>, <span class="hljs-number">0.5</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>答えている途中なら_答えてから終わる
+    slow = ask(<span class="hljs-string">&quot;/slow&quot;</span>)
+    <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:TERM</span>, <span class="hljs-variable">@pid</span>)
+    status, seconds = wait
+    assert_equal <span class="hljs-string">&quot;ok\n&quot;</span>, answer(slow)
+    assert_equal <span class="hljs-number">0</span>, status.exitstatus
+    assert_in_delta <span class="hljs-number">0.7</span>, seconds, <span class="hljs-number">0.4</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>止まりはじめたら_新しい接続は断る
+    slow = ask(<span class="hljs-string">&quot;/slow&quot;</span>)
+    <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:TERM</span>, <span class="hljs-variable">@pid</span>)
+    sleep <span class="hljs-number">0.2</span>
+    assert_raises(<span class="hljs-title class_">Errno</span>::<span class="hljs-variable constant_">ECONNREFUSED</span>) { ask(<span class="hljs-string">&quot;/&quot;</span>) }
+    assert_equal <span class="hljs-string">&quot;ok\n&quot;</span>, answer(slow)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>待つ時間を過ぎたら_あきらめて_1_で終わる
+    teardown
+    start(<span class="hljs-symbol">grace:</span> <span class="hljs-number">0.2</span>)
+    client = <span class="hljs-title class_">TCPSocket</span>.new(<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-variable">@port</span>)  <span class="hljs-comment"># つないだまま、何も送らない客</span>
+    sleep <span class="hljs-number">0.3</span>
+    <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:INT</span>, <span class="hljs-variable">@pid</span>)
+    status, seconds = wait
+    assert_equal <span class="hljs-number">1</span>, status.exitstatus
+    assert_in_delta <span class="hljs-number">0.2</span>, seconds, <span class="hljs-number">0.3</span>
+  <span class="hljs-keyword">ensure</span>
+    client&amp;.close
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">start</span>(<span class="hljs-params"><span class="hljs-symbol">grace:</span></span>)
+    reader, writer = <span class="hljs-variable constant_">IO</span>.pipe
+    env = { <span class="hljs-string">&quot;PORT&quot;</span> =&gt; <span class="hljs-string">&quot;0&quot;</span>, <span class="hljs-string">&quot;GRACE&quot;</span> =&gt; grace.to_s }
+    <span class="hljs-variable">@pid</span> = <span class="hljs-title class_">Process</span>.spawn(env, <span class="hljs-title class_">RbConfig</span>.ruby, <span class="hljs-title class_">File</span>.join(__dir__, <span class="hljs-string">&quot;graceful_server.rb&quot;</span>), <span class="hljs-symbol">out:</span> writer)
+    writer.close
+    <span class="hljs-variable">@port</span> = reader.gets[<span class="hljs-regexp">/port=(\d+)/</span>, <span class="hljs-number">1</span>].to_i
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># つないで頼み、サーバーが受け取るまで待つ。返事は、まだ読まない</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">ask</span>(<span class="hljs-params">path</span>)
+    socket = <span class="hljs-title class_">TCPSocket</span>.new(<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-variable">@port</span>)
+    socket.write <span class="hljs-string">&quot;GET <span class="hljs-subst">#{path}</span> HTTP/1.1\r\nHost: localhost\r\n\r\n&quot;</span>
+    sleep <span class="hljs-number">0.3</span>
+    socket
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">answer</span>(<span class="hljs-params">socket</span>) = socket.read.split(<span class="hljs-string">&quot;\r\n\r\n&quot;</span>, <span class="hljs-number">2</span>).last
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">wait</span>
+    began = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+    _, status = <span class="hljs-title class_">Process</span>.wait2(<span class="hljs-variable">@pid</span>)
+    [status, <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) - began]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>accept</code> で客を待ったままだと、合図が来ても進めません。<code>IO.select</code> と、<code>trap</code> の中から書き込める <code>IO.pipe</code> を調べてください。</p>
+<p class="to-answer"><a href="../part10/answers.html#48-4-の解答">48-4 の解答を見る</a></p>
+<h3 id="48-5--練習用のサーバーで動かし続ける"><span class="hands">48-5 ★★</span>練習用のサーバーで、動かし続ける</h3>
+<p><code>hello_server.rb</code> を、練習用のサーバーで動かし続けてください。次の点検が、全部 ○ になれば合格です。中で <code>sudo ruby server_check.rb</code> と打ちます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch48/server_check.rb　練習用のサーバーの中で、sudo を付けて動かす</span>
+<span class="hljs-variable constant_">CODE</span> = <span class="hljs-string">&quot;/srv/hello/hello_server.rb&quot;</span>.freeze
+<span class="hljs-variable constant_">SETTING</span> = <span class="hljs-string">&quot;/etc/hello.env&quot;</span>.freeze
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">*command</span>) = <span class="hljs-variable constant_">IO</span>.popen(command, <span class="hljs-symbol">err:</span> <span class="hljs-title class_">File</span>::<span class="hljs-variable constant_">NULL</span>, &amp;<span class="hljs-symbol">:read</span>).strip
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main_pid</span> = run(<span class="hljs-string">&quot;systemctl&quot;</span>, <span class="hljs-string">&quot;show&quot;</span>, <span class="hljs-string">&quot;-p&quot;</span>, <span class="hljs-string">&quot;MainPID&quot;</span>, <span class="hljs-string">&quot;--value&quot;</span>, <span class="hljs-string">&quot;hello&quot;</span>).to_i
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">hello_can?</span>(<span class="hljs-params">flag</span>) = system(<span class="hljs-string">&quot;sudo&quot;</span>, <span class="hljs-string">&quot;-u&quot;</span>, <span class="hljs-string">&quot;hello&quot;</span>, <span class="hljs-string">&quot;test&quot;</span>, flag, <span class="hljs-variable constant_">CODE</span>, <span class="hljs-symbol">err:</span> <span class="hljs-title class_">File</span>::<span class="hljs-variable constant_">NULL</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">only_root_reads?</span>(<span class="hljs-params">path</span>)
+  <span class="hljs-title class_">File</span>.exist?(path) &amp;&amp; <span class="hljs-title class_">File</span>.owned?(path) &amp;&amp; (<span class="hljs-title class_">File</span>.stat(path).mode &amp; <span class="hljs-number">0o777</span>) == <span class="hljs-number">0o600</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">back_after_kill?</span>
+  old = main_pid
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span> <span class="hljs-keyword">if</span> old.zero?
+
+  <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:KILL</span>, old)
+  sleep <span class="hljs-number">5</span>
+  main_pid.positive? &amp;&amp; main_pid != old
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">opened_ports</span>
+  addresses = run(<span class="hljs-string">&quot;ss&quot;</span>, <span class="hljs-string">&quot;-Hltn&quot;</span>).lines.map { |<span class="hljs-params">line</span>| line.split[<span class="hljs-number">3</span>] }
+  addresses.grep_v(<span class="hljs-regexp">/\A(127\.|\[::1\])/</span>).map { |<span class="hljs-params">address</span>| address[<span class="hljs-regexp">/\d+\z/</span>].to_i }.uniq
+<span class="hljs-keyword">end</span>
+
+ssh = run(<span class="hljs-string">&quot;sshd&quot;</span>, <span class="hljs-string">&quot;-T&quot;</span>).lines.to_h { |<span class="hljs-params">line</span>| line.chomp.split(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-number">2</span>) }
+checks = {
+  <span class="hljs-string">&quot;動いている&quot;</span> =&gt; run(<span class="hljs-string">&quot;systemctl&quot;</span>, <span class="hljs-string">&quot;is-active&quot;</span>, <span class="hljs-string">&quot;hello&quot;</span>) == <span class="hljs-string">&quot;active&quot;</span>,
+  <span class="hljs-string">&quot;再起動しても、自動で始まる&quot;</span> =&gt; run(<span class="hljs-string">&quot;systemctl&quot;</span>, <span class="hljs-string">&quot;is-enabled&quot;</span>, <span class="hljs-string">&quot;hello&quot;</span>) == <span class="hljs-string">&quot;enabled&quot;</span>,
+  <span class="hljs-string">&quot;root ではない利用者で動いている&quot;</span> =&gt; ![<span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;root&quot;</span>].<span class="hljs-keyword">include</span>?(run(<span class="hljs-string">&quot;ps&quot;</span>, <span class="hljs-string">&quot;-o&quot;</span>, <span class="hljs-string">&quot;user=&quot;</span>, <span class="hljs-string">&quot;-p&quot;</span>, main_pid.to_s)),
+  <span class="hljs-string">&quot;設定のファイルは、root だけが読める&quot;</span> =&gt; only_root_reads?(<span class="hljs-variable constant_">SETTING</span>),
+  <span class="hljs-string">&quot;アプリは、コードを読めるが、書き換えられない&quot;</span> =&gt; hello_can?(<span class="hljs-string">&quot;-r&quot;</span>) &amp;&amp; !hello_can?(<span class="hljs-string">&quot;-w&quot;</span>),
+  <span class="hljs-string">&quot;外に開いているのは、SSH だけ&quot;</span> =&gt; opened_ports == [<span class="hljs-number">22</span>],
+  <span class="hljs-string">&quot;パスワードでは入れない&quot;</span> =&gt; ssh[<span class="hljs-string">&quot;passwordauthentication&quot;</span>] == <span class="hljs-string">&quot;no&quot;</span>,
+  <span class="hljs-string">&quot;root では入れない&quot;</span> =&gt; ssh[<span class="hljs-string">&quot;permitrootlogin&quot;</span>] == <span class="hljs-string">&quot;no&quot;</span>,
+  <span class="hljs-string">&quot;無理やり落としても、5 秒以内に戻る&quot;</span> =&gt; back_after_kill?
+}
+checks.each { |<span class="hljs-params">name, ok</span>| puts <span class="hljs-string">&quot;<span class="hljs-subst">#{ok ? <span class="hljs-string">&quot;○&quot;</span> : <span class="hljs-string">&quot;×&quot;</span>}</span> <span class="hljs-subst">#{name}</span>&quot;</span> }
+exit checks.values.all?
+</code></pre>
+<p>ファイルを送るには、<code>limactl copy ch48/hello_server.rb lab:/tmp/</code> を使います。設定のファイルは、先に空のまま <code>600</code> で作ってから、中身を書きます。</p>
+<p class="to-answer"><a href="../part10/answers.html#48-5-の解答">48-5 の解答を見る</a></p>
+<h3 id="48-6--小さな見張り番"><span class="hands">48-6 ★★★</span>小さな見張り番</h3>
+<p>systemd の大切な所だけを、Ruby で作ってください。開発のとき、サーバーとワーカーをまとめて動かす道具になります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch48/supervisor_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;timeout&quot;</span>
+require_relative <span class="hljs-string">&quot;supervisor&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SupervisorTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-comment"># 起こし直すまでの時間を短くして試す。0.05 秒、0.1 秒、0.2 秒…と、2 倍ずつ延ばす</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">supervise</span>(<span class="hljs-params">commands, **</span>)
+    <span class="hljs-variable">@log</span> = <span class="hljs-title class_">String</span>IO.new
+    <span class="hljs-variable">@supervisor</span> = <span class="hljs-title class_">Supervisor</span>.new(commands, <span class="hljs-symbol">out:</span> <span class="hljs-variable">@log</span>, <span class="hljs-symbol">wait:</span> <span class="hljs-number">0.05</span>, **)
+    <span class="hljs-variable">@thread</span> = <span class="hljs-title class_">Thread</span>.new { <span class="hljs-variable">@supervisor</span>.run }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">teardown</span> = <span class="hljs-variable">@supervisor</span>&amp;.stop
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>出力の頭に_名前が付く
+    supervise({ <span class="hljs-symbol">web:</span> <span class="hljs-string">&quot;echo hello; sleep 5&quot;</span>, <span class="hljs-symbol">job:</span> <span class="hljs-string">&quot;echo working &gt;&amp;2; sleep 5&quot;</span> })
+    wait_for(<span class="hljs-regexp">/^web \| hello$/</span>, <span class="hljs-regexp">/^job \| working$/</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>落ちたら_間をあけて_起こし直す
+    supervise({ <span class="hljs-symbol">web:</span> <span class="hljs-string">&quot;echo run; exit 3&quot;</span> }, <span class="hljs-symbol">give_up_after:</span> <span class="hljs-number">4</span>)
+    began = now
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-variable">@thread</span>.value
+    <span class="hljs-comment"># 1 回目のあと 0.05、0.1、0.2 秒待って、4 回動かした</span>
+    assert_in_delta <span class="hljs-number">0.35</span>, now - began, <span class="hljs-number">0.25</span>
+    assert_equal <span class="hljs-number">4</span>, <span class="hljs-variable">@log</span>.string.scan(<span class="hljs-string">&quot;web | run&quot;</span>).size
+    assert_includes <span class="hljs-variable">@log</span>.string, <span class="hljs-string">&quot;終了コード 3&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_1_</span>つがあきらめたら_ほかも止める
+    supervise({ <span class="hljs-symbol">web:</span> <span class="hljs-string">&quot;exit 1&quot;</span>, <span class="hljs-symbol">job:</span> <span class="hljs-string">&quot;trap &#x27;echo bye; exit 0&#x27; TERM; echo ready; while :; do sleep 0.02; done&quot;</span> },
+              <span class="hljs-symbol">give_up_after:</span> <span class="hljs-number">3</span>)
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-variable">@thread</span>.value
+    assert_match(<span class="hljs-regexp">/^job \| bye$/</span>, <span class="hljs-variable">@log</span>.string)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>止めると_全員に_TERM_を渡して待つ
+    supervise({ <span class="hljs-symbol">web:</span> <span class="hljs-string">&quot;trap &#x27;sleep 0.2; echo done; exit 0&#x27; TERM; echo ready; while :; do sleep 0.02; done&quot;</span> })
+    wait_for(<span class="hljs-regexp">/ready/</span>)
+    <span class="hljs-variable">@supervisor</span>.stop
+    assert_equal <span class="hljs-number">0</span>, <span class="hljs-variable">@thread</span>.value
+    assert_match(<span class="hljs-regexp">/^web \| done$/</span>, <span class="hljs-variable">@log</span>.string)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_TERM_</span>を無視する相手は_待ってから_KILL
+    supervise({ <span class="hljs-symbol">web:</span> <span class="hljs-string">&quot;trap &#x27;&#x27; TERM; echo ready; while :; do sleep 0.02; done&quot;</span> }, <span class="hljs-symbol">grace:</span> <span class="hljs-number">0.3</span>)
+    wait_for(<span class="hljs-regexp">/ready/</span>)
+    began = now
+    <span class="hljs-variable">@supervisor</span>.stop
+    assert_equal <span class="hljs-number">0</span>, <span class="hljs-variable">@thread</span>.value
+    assert_in_delta <span class="hljs-number">0.3</span>, now - began, <span class="hljs-number">0.25</span>
+    assert_includes <span class="hljs-variable">@log</span>.string, <span class="hljs-string">&quot;KILL&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">wait_for</span>(<span class="hljs-params">*patterns</span>) = <span class="hljs-title class_">Timeout</span>.timeout(<span class="hljs-number">3</span>) { sleep <span class="hljs-number">0.01</span> <span class="hljs-keyword">until</span> patterns.all? { <span class="hljs-variable">@log</span>.string.match?(it) } }
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">now</span> = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>合格したら、次の <code>Procfile</code> を読んで動くようにします。Ctrl-C で、両方がきれいに止まれば完成です。</p>
+<pre><code class="language-text">web: bin/rails server
+job: bin/jobs
+</code></pre>
+<p class="to-answer"><a href="../part10/answers.html#48-6-の解答">48-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part10/ch48-linux.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part10/ch49-containers.html" data-part="10"><span>次は</span><span class="ring" data-part="10" data-kind="chapter">49</span><b>第 49 章 コンテナ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#練習用のサーバーを用意する">練習用のサーバーを用意する</a></li><li class="h2"><a href="#プロセスの一生">プロセスの一生</a></li><li class="h3"><a href="#シグナル外からの合図">シグナル：外からの合図</a></li><li class="h3"><a href="#実験答えている途中で止める">実験：答えている途中で、止める</a></li><li class="h3"><a href="#ruby-で受け取る">Ruby で受け取る</a></li><li class="h2"><a href="#権限誰が何をしてよいか">権限：誰が、何をしてよいか</a></li><li class="h2"><a href="#設定は環境変数で渡す">設定は、環境変数で渡す</a></li><li class="h2"><a href="#動かし続けるsystemd">動かし続ける：systemd</a></li><li class="h2"><a href="#ログ書くのはアプリ集めるのは外">ログ：書くのはアプリ、集めるのは外</a></li><li class="h2"><a href="#ssh鍵で入る">SSH：鍵で入る</a></li><li class="h3"><a href="#閉じた窓口をのぞく">閉じた窓口をのぞく</a></li><li class="h2"><a href="#困ったときの最初の-5-つ">困ったときの、最初の 5 つ</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#48-1--権限を読む">48-1 ★ 権限を読む</a></li><li class="h3"><a href="#48-2--終わり方を読む">48-2 ★ 終わり方を読む</a></li><li class="h3"><a href="#48-3--設定を起動のときに確かめる">48-3 ★★ 設定を、起動のときに確かめる</a></li><li class="h3"><a href="#48-4--きれいに止まるサーバー">48-4 ★★ きれいに止まるサーバー</a></li><li class="h3"><a href="#48-5--練習用のサーバーで動かし続ける">48-5 ★★ 練習用のサーバーで、動かし続ける</a></li><li class="h3"><a href="#48-6--小さな見張り番">48-6 ★★★ 小さな見張り番</a></li></ul></nav></div></body></html>

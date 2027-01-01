@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 34 章　Hotwire｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="ページを丸ごと読み直さずに、画面を切り替えられる。ほかの人の変更を、開いている画面にすぐ映せる。画面の一部だけを読み込み、差し替えられる。小さな動きを、Stimulus で HTML に結びつけられる。SPA を選ぶべき場面を見分けられる。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html" aria-current="page"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="6" data-path="part06/ch34-hotwire.html" data-name="第 34 章 Hotwire"><header class="sign" data-part="6"><p>第 34 章</p><h1>Hotwire</h1><p class="sub">HTML を送って、なめらかに動かす</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a><span class="ring" data-part="6" data-kind="chapter">34</span><a rel="next" href="../part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#読み込む">読み込む</a></li><li class="h2"><a href="#turbo-drive何もしなくても速くなる">Turbo Drive：何もしなくても速くなる</a></li><li class="h2"><a href="#モーフィング変わった所だけ直す">モーフィング：変わった所だけ直す</a></li><li class="h2"><a href="#リアルタイムほかの人の変更を映す">リアルタイム：ほかの人の変更を映す</a></li><li class="h2"><a href="#turbo-frame一部だけを入れ替える">Turbo Frame：一部だけを入れ替える</a></li><li class="h2"><a href="#stimulushtml-に結びつける">Stimulus：HTML に結びつける</a></li><li class="h2"><a href="#turbo-stream何か所かをまとめて変える">Turbo Stream：何か所かを、まとめて変える</a></li><li class="h3"><a href="#書きかけを守る">書きかけを守る</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#アプリの中で使う">アプリの中で使う</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#34-1--道具を選ぶ">34-1 ★ 道具を選ぶ</a></li><li class="h3"><a href="#34-2--原因を当てる">34-2 ★ 原因を当てる</a></li><li class="h3"><a href="#34-3--その場で変える">34-3 ★★ その場で変える</a></li><li class="h3"><a href="#34-4--書きかけを残す">34-4 ★★ 書きかけを残す</a></li><li class="h3"><a href="#34-5--その場でお知らせを出す">34-5 ★★ その場でお知らせを出す</a></li><li class="h3"><a href="#34-6--並べ替え">34-6 ★★★ 並べ替え</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>ページを丸ごと読み直さずに、画面を切り替えられる</li>
+<li>ほかの人の変更を、開いている画面にすぐ映せる</li>
+<li>画面の一部だけを読み込み、差し替えられる</li>
+<li>小さな動きを、Stimulus で HTML に結びつけられる</li>
+<li>SPA を選ぶべき場面を見分けられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p><code>UITableViewDiffableDataSource</code> は、新しいデータを渡すと、前との違いを調べて、変わった行だけを動かしました。Hotwire のモーフィングも、同じ発想です。ただし渡すのは、データではなく HTML です。</p>
+<p>Web のアプリには、2 つの作り方があります。</p>
+<div class="table"><table><thead>
+<tr>
+<td></td>
+<th>サーバーが HTML を作る</th>
+<th>ブラウザが画面を作る（SPA）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>サーバーが返すもの</td>
+<td>HTML</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td>画面の決まりを書く場所</td>
+<td>Rails</td>
+<td>React などと、Rails の両方</td>
+</tr>
+<tr>
+<td>書く言語</td>
+<td>ほとんど Ruby</td>
+<td>Ruby と TypeScript</td>
+</tr>
+<tr>
+<td>得意なこと</td>
+<td>一覧、フォーム、管理画面</td>
+<td>地図、図の編集、通信なしで動くもの</td>
+</tr>
+<tr>
+<td>iOS アプリとの共用</td>
+<td>API は別に作る</td>
+<td>同じ API を使える</td>
+</tr>
+</tbody>
+</table></div><p>Hotwire は、左の作り方のまま、右のようななめらかさを手に入れる道具です。1 人や小さなチームで作るなら、書く量の少ない左から始めるのを勧めます。</p>
+<h2 id="読み込む">読み込む</h2>
+<p><code>turbo-rails</code> と <code>stimulus-rails</code> は、<code>rails new</code> のときから <code>Gemfile</code> に入っています。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/importmap.rb</span>
+pin <span class="hljs-string">&quot;application&quot;</span>
+pin <span class="hljs-string">&quot;@hotwired/turbo-rails&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;turbo.min.js&quot;</span>
+pin <span class="hljs-string">&quot;@hotwired/stimulus&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;stimulus.min.js&quot;</span>
+pin <span class="hljs-string">&quot;@hotwired/stimulus-loading&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;stimulus-loading.js&quot;</span>
+pin_all_from <span class="hljs-string">&quot;app/javascript/controllers&quot;</span>, <span class="hljs-symbol">under:</span> <span class="hljs-string">&quot;controllers&quot;</span>
+pin_all_from <span class="hljs-string">&quot;app/javascript/lib&quot;</span>, <span class="hljs-symbol">under:</span> <span class="hljs-string">&quot;lib&quot;</span>
+</code></pre>
+<pre><code class="language-javascript"><span class="hljs-comment">// app/javascript/application.js</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;@hotwired/turbo-rails&quot;</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">&quot;controllers&quot;</span>
+<span class="hljs-keyword">import</span> { startCounters } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;lib/counter&quot;</span>
+
+<span class="hljs-title function_">startCounters</span>()
+</code></pre>
+<figure class="still"><img src="../images/ch34-1.png" alt="" width="760" height="300" loading="lazy"><figcaption>Turbo Drive、モーフィング、Turbo Frame、Turbo Stream の違い。サーバーが返すのは、どれも HTML</figcaption></figure>
+<figure class="play" id="ch34-turbo"><figcaption><span class="hands">動かせる図</span>Turbo が書き換える所</figcaption><div data-figure="ch34-turbo"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">色の付いた所だけが、書き換わる</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">Turbo なし</button><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">Turbo Drive</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">モーフィング</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">Turbo Frame</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">Turbo Stream</button></div><div style="display:flex;flex-wrap:wrap;gap:16px"><div style="flex:1 1 300px;padding:8px;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s"><div style="padding:3px 10px;font-family:ui-monospace, Menlo, monospace;font-size:12px;color:var(--quiet)">head　CSS・JavaScript</div><div style="display:grid;gap:6px;padding:8px;border-radius:7px;border:2px solid var(--accent);margin:0;background:color-mix(in srgb, var(--accent) 13%, transparent);transition:background .9s"><div style="font-family:ui-monospace, Menlo, monospace;font-size:12px;color:var(--quiet)">body</div><b style="padding:0 4px">引っこしの準備</b><div style="display:grid;gap:6px"><div style="padding:4px 10px;font-size:13px;text-decoration:none;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s">進み具合　3 件中 1 件</div><div style="padding:4px 10px;font-size:13px;text-decoration:none;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s">絞り込み</div><div style="display:grid;gap:5px;padding:7px;min-height:92px;align-content:start;box-sizing:border-box;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s"><span style="font-size:12px;color:var(--quiet)">枠「tasks」</span><div style="padding:4px 10px;font-size:13px;text-decoration:line-through;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s">箱を買う</div><div style="padding:4px 10px;font-size:13px;text-decoration:none;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s">本を全部入れる</div><div style="padding:4px 10px;font-size:13px;text-decoration:none;border-radius:7px;border:1px solid var(--line);margin:1px;background:var(--card);transition:background .9s">住所を変える</div></div></div></div></div><div style="flex:1 1 240px;display:grid;gap:10px;align-content:start"><div style="padding:7px 12px;border-radius:8px;background:var(--tint)"><div style="font-size:12.5px;color:var(--quiet)">きっかけ</div><b>リンクを押す</b></div><div style="padding:7px 12px;border-radius:8px;background:var(--tint)"><div style="font-size:12.5px;color:var(--quiet)">サーバーが返すもの</div><b>ページ全体の HTML</b></div><div style="padding:7px 12px;border-radius:8px;background:var(--tint)"><div style="font-size:12.5px;color:var(--quiet)">見ていた位置</div><b>いちばん上へ</b></div></div></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">届く HTML は同じですが、body だけを入れ替えます。読み込んだ CSS と JavaScript は、そのまま使い続けます。</div></div></div></figure>
+<h2 id="turbo-drive何もしなくても速くなる">Turbo Drive：何もしなくても速くなる</h2>
+<p><code>import &quot;@hotwired/turbo-rails&quot;</code> と書いただけで、リンクとフォームの動きが変わります。Turbo が横取りして <code>fetch</code> で送り、返ってきた HTML の <code>&lt;body&gt;</code> だけを入れ替えます。CSS や JavaScript を読み直さないので、アプリのように切り替わります。</p>
+<p>コードを変えずに済んだのは、第 25 章で状態コードの決まりを守っていたからです。</p>
+<ul>
+<li>成功したら 303 で移動する</li>
+<li>失敗したら 422 で同じフォームを返す</li>
+</ul>
+<p>失敗を 200 で返すと、Turbo は「どうすればよいか分からない」と判断し、画面が変わりません。古い Rails のコードを新しくするときに、最初につまずく場所です。</p>
+<p><code>DOMContentLoaded</code> は、最初の 1 回しか起きません。ページが切り替わるたびに何かをしたいなら、<code>turbo:load</code> を使います。第 33 章のように <code>document</code> で受けておけば、どちらも気にせずに済みます。</p>
+<p>消す前の確認も、属性だけで付けられます。</p>
+<pre><code class="language-erb"><span class="language-xml">&lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;消す&quot;</span>, <span class="hljs-variable">@task</span>, <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span>,
+              <span class="hljs-symbol">data:</span> { <span class="hljs-symbol">turbo_confirm:</span> <span class="hljs-string">&quot;「<span class="hljs-subst">#{<span class="hljs-variable">@task</span>.title}</span>」を消しますか？&quot;</span> } </span><span class="language-xml">%&gt;
+</span></code></pre>
+<h2 id="モーフィング変わった所だけ直す">モーフィング：変わった所だけ直す</h2>
+<p>「終わった」を押すと、同じページへ戻ります。いまのままだと、一覧がいちばん上まで巻き戻ってしまいます。<code>show.html.erb</code> の上に、2 行足します。</p>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/projects/show.html.erb %&gt;</span><span class="language-xml">
+&lt;%</span><span class="language-ruby"> content_for <span class="hljs-symbol">:title</span>, <span class="hljs-variable">@project</span>.name </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> turbo_refreshes_with <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:morph</span>, <span class="hljs-symbol">scroll:</span> <span class="hljs-symbol">:preserve</span> </span><span class="language-xml">%&gt;
+&lt;%=</span><span class="language-ruby"> turbo_stream_from <span class="hljs-variable">@project</span> </span><span class="language-xml">%&gt;
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;page-header&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-variable">@project</span>.name </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;新しいタスク&quot;</span>, new_project_task_path(<span class="hljs-variable">@project</span>), <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;button primary&quot;</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+&lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;progress&quot;</span>, <span class="hljs-symbol">project:</span> <span class="hljs-variable">@project</span> </span><span class="language-xml">%&gt;
+&lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;filter&quot;</span>, <span class="hljs-symbol">project:</span> <span class="hljs-variable">@project</span>, <span class="hljs-symbol">filter:</span> <span class="hljs-variable">@filter</span> </span><span class="language-xml">%&gt;
+
+&lt;%=</span><span class="language-ruby"> turbo_frame_tag <span class="hljs-string">&quot;tasks&quot;</span>, <span class="hljs-symbol">target:</span> <span class="hljs-string">&quot;_top&quot;</span> <span class="hljs-keyword">do</span> </span><span class="language-xml">%&gt;
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> <span class="hljs-variable">@tasks</span>.empty? </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;empty&quot;</span>&gt;</span>タスクはありません。<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">else</span> </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tasks&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;list&quot;</span>&gt;</span>
+      &lt;%=</span><span class="language-ruby"> render <span class="hljs-variable">@tasks</span> </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+
+<span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;page-footer&quot;</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;名前を変える&quot;</span>, edit_project_path(<span class="hljs-variable">@project</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;取り込む&quot;</span>, new_project_import_path(<span class="hljs-variable">@project</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;書き出す&quot;</span>, project_path(<span class="hljs-variable">@project</span>, <span class="hljs-symbol">format:</span> <span class="hljs-symbol">:csv</span>, **<span class="hljs-variable">@filter</span>) </span><span class="language-xml">%&gt;
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> <span class="hljs-variable">@project</span>.archived? </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;使うものに戻す&quot;</span>, project_archive_path(<span class="hljs-variable">@project</span>), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span>, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;button small&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">else</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;しまう&quot;</span>, project_archive_path(<span class="hljs-variable">@project</span>), <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;button small&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+</span></code></pre>
+<p><code>turbo_refreshes_with method: :morph</code> は、同じページへ戻ってきたとき、新旧の HTML を見比べて、違うところだけを書き換えます。<code>scroll: :preserve</code> で、見ていた場所も保ちます。コントローラは、1 文字も変えていません。</p>
+<h2 id="リアルタイムほかの人の変更を映す">リアルタイム：ほかの人の変更を映す</h2>
+<p>同じプロジェクトを、2 人が開いているとします。1 人がタスクを終わらせたら、もう 1 人の画面にも映したい。足すのは 2 か所だけです。</p>
+<p>モデルに書きます。</p>
+<pre><code class="language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Task</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  broadcasts_refreshes_to <span class="hljs-symbol">:project</span>
+</code></pre>
+<p>ビューに書きます（上の <code>show.html.erb</code> に入っています）。</p>
+<pre><code class="language-erb"><span class="language-xml">&lt;%=</span><span class="language-ruby"> turbo_stream_from <span class="hljs-variable">@project</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p>タスクが変わって <code>COMMIT</code> されると、「読み直して」という短い合図が、そのプロジェクトを開いている全員に届きます。受け取ったブラウザは、自分のページをもう一度取りに行き、モーフィングで差分だけを直します。</p>
+<p>HTML そのものを送らないのが、この方法のよいところです。絞り込みをしている人は、絞り込んだままの画面が新しくなります。見てよいものが人によって違っても、それぞれが自分の権限で取り直します。</p>
+<p>合図は、Action Cable（WebSocket）で届きます。演習 7-6 で作った WebSocket を、Rails が引き受けてくれるものです。</p>
+<ul>
+<li><code>turbo_stream_from</code> が HTML に出す名前には、署名が付いている。名前を推測して、ほかのプロジェクトを盗み聞きすることはできない</li>
+<li>ただし、<strong>ページを見せてよい人にだけ、この行を出す</strong>のは自分の責任</li>
+<li>自分が起こした変更の合図は、自分のブラウザでは無視される。二重に読み直さない</li>
+<li>本番では、Solid Cable がデータベースを通して、何台ものサーバーに合図を配る</li>
+</ul>
+<p>1 人が 1 本の接続を持ち続けます。1 万人が開いているなら、1 万本です。変更のたびに全員が取りに来るので、大勢が同じ画面を見るサービスでは、合図を間引く、差分だけを送る、といった工夫が要ります。</p>
+<h2 id="turbo-frame一部だけを入れ替える">Turbo Frame：一部だけを入れ替える</h2>
+<p>絞り込みの結果だけを入れ替えます。<code>show.html.erb</code> では、一覧を <code>turbo_frame_tag &quot;tasks&quot;</code> で囲みました。フォームには、行き先の枠の名前を書きます。</p>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/projects/_filter.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (project:, filter:) %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">url:</span> project_path(project), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:get</span>, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;filter&quot;</span>, <span class="hljs-symbol">role:</span> <span class="hljs-string">&quot;search&quot;</span>,
+              <span class="hljs-symbol">data:</span> { <span class="hljs-symbol">controller:</span> <span class="hljs-string">&quot;autosubmit&quot;</span>, <span class="hljs-symbol">action:</span> <span class="hljs-string">&quot;input-&gt;autosubmit#later change-&gt;autosubmit#now&quot;</span>, <span class="hljs-symbol">turbo_frame:</span> <span class="hljs-string">&quot;tasks&quot;</span>, <span class="hljs-symbol">turbo_action:</span> <span class="hljs-string">&quot;replace&quot;</span> } <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;field&quot;</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:q</span>, <span class="hljs-string">&quot;ことば&quot;</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.search_field <span class="hljs-symbol">:q</span>, <span class="hljs-symbol">value:</span> filter[<span class="hljs-symbol">:q</span>] </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;field&quot;</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:status</span>, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:status</span>) </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:status</span>, options_for_select(status_options, filter[<span class="hljs-symbol">:status</span>]), <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;すべて&quot;</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;field&quot;</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:assignee_id</span>, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:assignee</span>) </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:assignee_id</span>, options_from_collection_for_select(<span class="hljs-title class_">User</span>.order(<span class="hljs-symbol">:name</span>), <span class="hljs-symbol">:id</span>, <span class="hljs-symbol">:name</span>, filter[<span class="hljs-symbol">:assignee_id</span>].to_i), <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;すべて&quot;</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;field&quot;</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:label</span>, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:labels</span>) </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:label</span>, options_for_select(<span class="hljs-title class_">Label</span>.order(<span class="hljs-symbol">:name</span>).pluck(<span class="hljs-symbol">:name</span>), filter[<span class="hljs-symbol">:label</span>]), <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;すべて&quot;</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> form.submit <span class="hljs-string">&quot;絞り込む&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;button&quot;</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<ul>
+<li><code>turbo_frame: &quot;tasks&quot;</code> … 返ってきたページの中から、<code>tasks</code> という枠だけを取り出して入れ替える</li>
+<li><code>turbo_action: &quot;replace&quot;</code> … アドレスも変える。再読み込みしても、人に送っても、同じ絞り込みになる</li>
+<li>枠の側の <code>target: &quot;_top&quot;</code> … 枠の中のリンクは、枠ではなくページ全体で開く</li>
+</ul>
+<p>コントローラは、いつもどおりページ全体を返すだけです。JavaScript が動かなければ、ふつうの <code>GET</code> のフォームとして働きます。</p>
+<p>返ってきたページに同じ名前の枠がないと、画面に <code>Content missing</code> と出ます。いちばん多い失敗なので、覚えておいてください。</p>
+<h2 id="stimulushtml-に結びつける">Stimulus：HTML に結びつける</h2>
+<p>文字を打つたびに、自動で絞り込みたい。ここで初めて、JavaScript を書きます。</p>
+<pre><code class="language-javascript"><span class="hljs-comment">// app/javascript/controllers/autosubmit_controller.js</span>
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Controller</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@hotwired/stimulus&quot;</span>
+<span class="hljs-keyword">import</span> { debounce } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;lib/timing&quot;</span>
+
+<span class="hljs-comment">// 絞り込みの条件が変わったら、フォームを送る</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">extends</span> <span class="hljs-title class_">Controller</span> {
+  <span class="hljs-title function_">initialize</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">later</span> = <span class="hljs-title function_">debounce</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">now</span>(), <span class="hljs-number">300</span>)
+  }
+
+  <span class="hljs-title function_">connect</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">sent</span> = <span class="hljs-variable language_">this</span>.<span class="hljs-property">query</span>
+  }
+
+  <span class="hljs-title function_">disconnect</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">later</span>.<span class="hljs-title function_">cancel</span>()
+  }
+
+  <span class="hljs-title function_">now</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">later</span>.<span class="hljs-title function_">cancel</span>()
+    <span class="hljs-comment">// 入力欄から離れたときにも change が起きる。中身が同じなら送らない</span>
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">query</span> === <span class="hljs-variable language_">this</span>.<span class="hljs-property">sent</span>) <span class="hljs-keyword">return</span>
+
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">sent</span> = <span class="hljs-variable language_">this</span>.<span class="hljs-property">query</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">element</span>.<span class="hljs-title function_">requestSubmit</span>()
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">query</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">URLSearchParams</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">element</span>)).<span class="hljs-title function_">toString</span>()
+  }
+}
+</code></pre>
+<p><code>_filter.html.erb</code> の次の 2 つが、このクラスとつながっています。</p>
+<pre><code class="language-html">data-controller=&quot;autosubmit&quot;
+data-action=&quot;input-&gt;autosubmit#later change-&gt;autosubmit#now&quot;
+</code></pre>
+<p>演習 33-6 で作ったものと、まったく同じ仕組みです。<code>debounce</code> は、演習 33-3 の関数を <code>app/javascript/lib/timing.js</code> に置いて使いました。</p>
+<p>HTML を見れば、何が付いているかが分かります。あとから差し替えられた HTML にも、自動で結びつきます。値は HTML が持ち、JavaScript は動きだけを受け持つ。React とは、逆の考え方です。</p>
+<p><code>sent</code> と比べている行は、最初はありませんでした。言葉を打ってすぐ一覧のリンクを押すと、入力欄から離れたことで <code>change</code> が起き、もう一度送られ、リンクの移動が取り消されることがあったのです。画面の動きは、思わぬところでぶつかります。必ず、自分の手で乱暴に触ってみてください。</p>
+<h2 id="turbo-stream何か所かをまとめて変える">Turbo Stream：何か所かを、まとめて変える</h2>
+<p>コメントを書いたら、一覧の最後に足し、フォームを空にする。2 か所を同時に変えます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/comments_controller.rb（一部）</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+  <span class="hljs-variable">@comment</span> = <span class="hljs-variable">@task</span>.comments.new(comment_params)
+  <span class="hljs-keyword">if</span> <span class="hljs-variable">@comment</span>.save
+    respond_to <span class="hljs-keyword">do</span> |<span class="hljs-params">format</span>|
+      format.turbo_stream  <span class="hljs-comment"># create.turbo_stream.erb</span>
+      format.html { redirect_to <span class="hljs-variable">@task</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.commented&quot;</span>) }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">else</span>
+    <span class="hljs-variable">@comments</span> = <span class="hljs-variable">@task</span>.comments.includes(<span class="hljs-symbol">:author</span>).where.<span class="hljs-keyword">not</span>(<span class="hljs-symbol">id:</span> <span class="hljs-literal">nil</span>).order(<span class="hljs-symbol">:id</span>)
+    render <span class="hljs-string">&quot;tasks/show&quot;</span>, <span class="hljs-symbol">formats:</span> <span class="hljs-symbol">:html</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/comments/create.turbo_stream.erb %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> turbo_stream.append <span class="hljs-string">&quot;comments&quot;</span>, <span class="hljs-variable">@comment</span> </span><span class="language-xml">%&gt;
+&lt;%=</span><span class="language-ruby"> turbo_stream.replace <span class="hljs-string">&quot;comment_form&quot;</span>, <span class="hljs-symbol">partial:</span> <span class="hljs-string">&quot;comments/form&quot;</span>,
+                         <span class="hljs-symbol">locals:</span> { <span class="hljs-symbol">task:</span> <span class="hljs-variable">@task</span>, <span class="hljs-symbol">comment:</span> <span class="hljs-title class_">Comment</span>.new(<span class="hljs-symbol">author:</span> <span class="hljs-variable">@comment</span>.author) } </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p>返るのは、次のような HTML です。</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">turbo-stream</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;append&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;comments&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">template</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;comment_9&quot;</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">turbo-stream</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">turbo-stream</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;replace&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;comment_form&quot;</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">turbo-stream</span>&gt;</span>
+</code></pre>
+<p><code>append</code>（後ろに足す）、<code>prepend</code>、<code>replace</code>（要素ごと替える）、<code>update</code>（中身だけ替える）、<code>remove</code>、<code>before</code>、<code>after</code> があります。</p>
+<p><code>format.html</code> も残しておきます。Turbo がなければ、第 28 章のとおりに動きます。</p>
+<p>便利ですが、画面の部品の名前と、サーバーの処理が強く結びつきます。画面が変わるたびに、両方を直すことになります。<strong>まずモーフィングで足りないかを考え、足りないときだけ使ってください。</strong></p>
+<h3 id="書きかけを守る">書きかけを守る</h3>
+<p>コメントを書いている途中に、ほかの人のコメントが届くと、モーフィングで入力欄が空に戻ってしまいます。<code>data-turbo-permanent</code> を付けた要素は、差し替えの対象から外れます。</p>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/comments/_form.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (task:, comment:) %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">model:</span> comment, <span class="hljs-symbol">url:</span> task_comments_path(task), <span class="hljs-symbol">id:</span> <span class="hljs-string">&quot;comment_form&quot;</span>, <span class="hljs-symbol">builder:</span> <span class="hljs-title class_">FieldBuilder</span>, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;form&quot;</span>,
+              <span class="hljs-symbol">data:</span> { <span class="hljs-symbol">controller:</span> <span class="hljs-string">&quot;draft&quot;</span>, <span class="hljs-symbol">draft_key_value:</span> <span class="hljs-string">&quot;comment-<span class="hljs-subst">#{task.id}</span>&quot;</span>, <span class="hljs-symbol">action:</span> <span class="hljs-string">&quot;turbo:submit-end-&gt;draft#clear&quot;</span> } <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;shared/errors&quot;</span>, <span class="hljs-symbol">record:</span> comment </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.field(<span class="hljs-symbol">:author_id</span>) { |<span class="hljs-params">options</span>| form.collection_select(<span class="hljs-symbol">:author_id</span>, <span class="hljs-title class_">User</span>.order(<span class="hljs-symbol">:name</span>), <span class="hljs-symbol">:id</span>, <span class="hljs-symbol">:name</span>, { <span class="hljs-symbol">prompt:</span> <span class="hljs-string">&quot;選んでください&quot;</span> }, options) } </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.field <span class="hljs-symbol">:body</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:textarea</span>, <span class="hljs-symbol">rows:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">data:</span> { <span class="hljs-symbol">draft_target:</span> <span class="hljs-string">&quot;field&quot;</span>, <span class="hljs-symbol">action:</span> <span class="hljs-string">&quot;input-&gt;draft#save&quot;</span>, <span class="hljs-symbol">turbo_permanent:</span> <span class="hljs-literal">true</span> } </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.submit <span class="hljs-string">&quot;コメントする&quot;</span>, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;button primary&quot;</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p><code>draft</code> は、書きかけをブラウザに残す Stimulus のコントローラです。演習 34-4 で作ります。</p>
+<h2 id="テスト">テスト</h2>
+<p>返ってくる HTML と、合図が出ることを確かめます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/hotwire_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">HotwireTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">ActiveJob::TestHelper</span>
+
+  test <span class="hljs-string">&quot;コメントは、足すところと空のフォームだけを返す&quot;</span> <span class="hljs-keyword">do</span>
+    post task_comments_url(tasks(<span class="hljs-symbol">:milk</span>)), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">comment:</span> { <span class="hljs-symbol">author_id:</span> users(<span class="hljs-symbol">:sato</span>).id, <span class="hljs-symbol">body:</span> <span class="hljs-string">&quot;低脂肪で&quot;</span> } }, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:turbo_stream</span>
+    assert_turbo_stream <span class="hljs-symbol">action:</span> <span class="hljs-symbol">:append</span>, <span class="hljs-symbol">target:</span> <span class="hljs-string">&quot;comments&quot;</span>
+    assert_turbo_stream <span class="hljs-symbol">action:</span> <span class="hljs-symbol">:replace</span>, <span class="hljs-symbol">target:</span> <span class="hljs-string">&quot;comment_form&quot;</span>
+    assert_match <span class="hljs-string">&quot;低脂肪で&quot;</span>, response.body
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;Turbo のない環境では、同じ URL がページを返す&quot;</span> <span class="hljs-keyword">do</span>
+    post task_comments_url(tasks(<span class="hljs-symbol">:milk</span>)), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">comment:</span> { <span class="hljs-symbol">author_id:</span> users(<span class="hljs-symbol">:sato</span>).id, <span class="hljs-symbol">body:</span> <span class="hljs-string">&quot;低脂肪で&quot;</span> } }
+    assert_redirected_to task_url(tasks(<span class="hljs-symbol">:milk</span>))
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;タスクが変わると、そのプロジェクトを見ている人に伝わる&quot;</span> <span class="hljs-keyword">do</span>
+    assert_turbo_stream_broadcasts(projects(<span class="hljs-symbol">:home</span>), <span class="hljs-symbol">count:</span> <span class="hljs-number">1</span>) <span class="hljs-keyword">do</span>
+      perform_enqueued_jobs { post task_completion_url(tasks(<span class="hljs-symbol">:milk</span>)) }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;絞り込みの結果は、tasks という枠に入っている&quot;</span> <span class="hljs-keyword">do</span>
+    get project_url(projects(<span class="hljs-symbol">:home</span>)), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;牛乳&quot;</span> }, <span class="hljs-symbol">headers:</span> { <span class="hljs-string">&quot;Turbo-Frame&quot;</span> =&gt; <span class="hljs-string">&quot;tasks&quot;</span> }
+    assert_dom <span class="hljs-string">&quot;turbo-frame#tasks li&quot;</span>, <span class="hljs-number">1</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>合図はジョブで送られるので、<code>perform_enqueued_jobs</code> で、その場で実行させています。</p>
+<p>実際にブラウザを動かすテストは、第 44 章で学びます。ここでは、ブラウザを 2 つ並べ、片方で操作して、もう片方に映ることを目で確かめてください。</p>
+<h2 id="アプリの中で使う">アプリの中で使う</h2>
+<p>Hotwire Native を使うと、iOS や Android のアプリの中で、この画面をそのまま使えます。<code>WKWebView</code> の外側に、本物のナビゲーションバーとタブを付ける道具です。画面の移動は iOS の動きになり、中身は Rails が作ります。</p>
+<p>全部をネイティブで書く必要のない画面、たとえば設定、ヘルプ、管理用の一覧に向いています。申請を待たずに直せるのも、利点です。通信のない場所で使うもの、細かな指の動きが大切なものは、Swift で書いてください。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>状態コードを守っていれば、Turbo は入れるだけで効く</li>
+<li>同じページに戻るなら、モーフィング。リアルタイムも、読み直しの合図で足りる</li>
+<li>一部だけなら Frame、何か所かなら Stream</li>
+<li>JavaScript は Stimulus で、小さく結びつける</li>
+<li>迷ったら、書く量の少ないほうから試す</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="34-1--道具を選ぶ"><span class="hands">34-1 ★</span>道具を選ぶ</h3>
+<p>次の動きに、何を使いますか。「何もしなくてよい」も答えの 1 つです。</p>
+<ol>
+<li>タスクを消したあと、一覧へ戻る</li>
+<li>長いヘルプの文を、開いたときに初めて読み込む</li>
+<li>パスワードの欄で、文字を見せる・隠すを切り替える</li>
+<li>チャットの新しい発言を、全員の画面に足す</li>
+<li>地図の上でピンを動かし、距離を計算する</li>
+<li>「いいね」を押すと、数とボタンの色が変わる</li>
+</ol>
+<p class="to-answer"><a href="../part06/answers.html#34-1-の解答">34-1 の解答を見る</a></p>
+<h3 id="34-2--原因を当てる"><span class="hands">34-2 ★</span>原因を当てる</h3>
+<ol>
+<li>フォームでエラーになっても、画面が何も変わらない</li>
+<li>リンクを押すと、一覧のあった場所に <code>Content missing</code> と出る</li>
+<li>グラフを描く処理が、最初のページでしか動かない</li>
+<li>ほかの人の変更が届くと、開いていたメニューが閉じる</li>
+<li>手元では映るのに、本番ではときどきしか映らない</li>
+</ol>
+<p class="to-answer"><a href="../part06/answers.html#34-2-の解答">34-2 の解答を見る</a></p>
+<h3 id="34-3--その場で変える"><span class="hands">34-3 ★★</span>その場で変える</h3>
+<p>タスクのページで、題名だけをその場で変えられるようにしてください。「題名を変える」を押すと、見出しがフォームに変わります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/title_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TitleTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;題名だけを、枠の中で変える&quot;</span> <span class="hljs-keyword">do</span>
+    task = tasks(<span class="hljs-symbol">:milk</span>)
+    frame = <span class="hljs-string">&quot;turbo-frame#title_task_<span class="hljs-subst">#{task.id}</span>&quot;</span>
+    get task_url(task)
+    assert_dom <span class="hljs-string">&quot;<span class="hljs-subst">#{frame}</span> h1&quot;</span>, <span class="hljs-string">&quot;牛乳を買う&quot;</span>
+    assert_dom <span class="hljs-string">&quot;<span class="hljs-subst">#{frame}</span> a[href=?]&quot;</span>, edit_task_title_path(task)
+
+    get edit_task_title_url(task)
+    assert_dom <span class="hljs-string">&quot;<span class="hljs-subst">#{frame}</span> form&quot;</span>
+
+    patch task_title_url(task), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task:</span> { <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;豆乳を買う&quot;</span> } }
+    assert_redirected_to task_url(task)
+    patch task_title_url(task), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task:</span> { <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;&quot;</span> } }
+    assert_response <span class="hljs-number">422</span>
+    assert_dom <span class="hljs-string">&quot;<span class="hljs-subst">#{frame}</span> .error&quot;</span>, <span class="hljs-string">&quot;タイトルを入力してください&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>TasksController</code> にアクションを足さずに、どんなリソースにしますか。JavaScript は 1 行も書きません。</p>
+<p class="to-answer"><a href="../part06/answers.html#34-3-の解答">34-3 の解答を見る</a></p>
+<h3 id="34-4--書きかけを残す"><span class="hands">34-4 ★★</span>書きかけを残す</h3>
+<p>コメントの書きかけを <code>localStorage</code> に残す <code>draft</code> コントローラを書いてください。</p>
+<ul>
+<li>文字を打つたびに残す。ページを開き直したら、戻っている</li>
+<li>送れたら消す。検証に失敗したら、消さない</li>
+<li><code>localStorage</code> が使えない設定でも、エラーにならない</li>
+</ul>
+<p><code>turbo:submit-end</code> というイベントの <code>event.detail.success</code> が役に立ちます。</p>
+<p class="to-answer"><a href="../part06/answers.html#34-4-の解答">34-4 の解答を見る</a></p>
+<h3 id="34-5--その場でお知らせを出す"><span class="hands">34-5 ★★</span>その場でお知らせを出す</h3>
+<p>コメントを送ると、ページを移らないので「コメントしました」が出ません。Turbo Stream で、お知らせの場所を書き換えてください。</p>
+<p>お知らせの場所（<code>role=&quot;status&quot;</code> の要素）は、中身が空でも、最初から置いておく必要があります。なぜでしょうか。</p>
+<p class="to-answer"><a href="../part06/answers.html#34-5-の解答">34-5 の解答を見る</a></p>
+<h3 id="34-6--並べ替え"><span class="hands">34-6 ★★★</span>並べ替え</h3>
+<p>タスクを、つかんで動かせるようにします。サーバー側は、次のテストに合格させてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/position_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PositionTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.create!(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;引っ越し&quot;</span>)
+    <span class="hljs-variable">@a</span>, <span class="hljs-variable">@b</span>, <span class="hljs-variable">@c</span> = <span class="hljs-string">%w[見積もり 荷造り 掃除]</span>.map { |<span class="hljs-params">title</span>| <span class="hljs-variable">@project</span>.tasks.create!(<span class="hljs-symbol">title:</span> title) }
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;動かすと、間の番号も詰まる&quot;</span> <span class="hljs-keyword">do</span>
+    move(<span class="hljs-variable">@c</span>, <span class="hljs-number">1</span>)
+    assert_equal [<span class="hljs-variable">@c</span>, <span class="hljs-variable">@a</span>, <span class="hljs-variable">@b</span>], order
+    move(<span class="hljs-variable">@c</span>, <span class="hljs-number">2</span>)
+    assert_equal [<span class="hljs-variable">@a</span>, <span class="hljs-variable">@c</span>, <span class="hljs-variable">@b</span>], order
+    assert_equal [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>], <span class="hljs-variable">@project</span>.tasks.by_position.pluck(<span class="hljs-symbol">:position</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;はみ出す番号は端に、おかしな番号は 400&quot;</span> <span class="hljs-keyword">do</span>
+    move(<span class="hljs-variable">@a</span>, <span class="hljs-number">99</span>)
+    assert_equal [<span class="hljs-variable">@b</span>, <span class="hljs-variable">@c</span>, <span class="hljs-variable">@a</span>], order
+    patch task_position_url(<span class="hljs-variable">@a</span>), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">position:</span> <span class="hljs-string">&quot;上&quot;</span> }
+    assert_response <span class="hljs-symbol">:bad_request</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;ほかのプロジェクトの順番は変わらない&quot;</span> <span class="hljs-keyword">do</span>
+    other = tasks(<span class="hljs-symbol">:milk</span>)
+    assert_no_changes(-&gt; { other.reload.position }) { move(<span class="hljs-variable">@a</span>, <span class="hljs-number">3</span>) }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">move</span>(<span class="hljs-params">task, position</span>) = patch(task_position_url(task), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">position:</span> position })
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">order</span> = <span class="hljs-variable">@project</span>.tasks.by_position.to_a
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>画面の側では、次のことも考えます。</p>
+<ol>
+<li>キーボードでも並べ替えられるようにする</li>
+<li>保存に失敗したら、元の並びに戻す</li>
+<li>2 人が同時に動かしても、番号が重ならない</li>
+</ol>
+<p class="to-answer"><a href="../part06/answers.html#34-6-の解答">34-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part06/ch34-hotwire.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part06/capstone.html" data-part="6"><span>次は</span><span class="ring" data-part="6" data-kind="capstone">演</span><b>第 6 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#読み込む">読み込む</a></li><li class="h2"><a href="#turbo-drive何もしなくても速くなる">Turbo Drive：何もしなくても速くなる</a></li><li class="h2"><a href="#モーフィング変わった所だけ直す">モーフィング：変わった所だけ直す</a></li><li class="h2"><a href="#リアルタイムほかの人の変更を映す">リアルタイム：ほかの人の変更を映す</a></li><li class="h2"><a href="#turbo-frame一部だけを入れ替える">Turbo Frame：一部だけを入れ替える</a></li><li class="h2"><a href="#stimulushtml-に結びつける">Stimulus：HTML に結びつける</a></li><li class="h2"><a href="#turbo-stream何か所かをまとめて変える">Turbo Stream：何か所かを、まとめて変える</a></li><li class="h3"><a href="#書きかけを守る">書きかけを守る</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#アプリの中で使う">アプリの中で使う</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#34-1--道具を選ぶ">34-1 ★ 道具を選ぶ</a></li><li class="h3"><a href="#34-2--原因を当てる">34-2 ★ 原因を当てる</a></li><li class="h3"><a href="#34-3--その場で変える">34-3 ★★ その場で変える</a></li><li class="h3"><a href="#34-4--書きかけを残す">34-4 ★★ 書きかけを残す</a></li><li class="h3"><a href="#34-5--その場でお知らせを出す">34-5 ★★ その場でお知らせを出す</a></li><li class="h3"><a href="#34-6--並べ替え">34-6 ★★★ 並べ替え</a></li></ul></nav></div></body></html>

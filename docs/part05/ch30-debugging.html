@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 30 章　デバッグ｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="エラーの表示から、最初に見る 1 行を選べる。直す前に、失敗するテストで再現できる。bin/rails console と debug で、動いている中身を調べられる。ログから、遅い場所と余計な SQL を見つけられる。よくあるエラーの名前"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html" aria-current="page"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="5" data-path="part05/ch30-debugging.html" data-name="第 30 章 デバッグ"><header class="sign" data-part="5"><p>第 30 章</p><h1>デバッグ</h1><p class="sub">原因にたどり着く手順</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a><span class="ring" data-part="5" data-kind="chapter">30</span><a rel="next" href="../part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#手順">手順</a></li><li class="h2"><a href="#エラーを読む">エラーを読む</a></li><li class="h3"><a href="#よくあるエラー">よくあるエラー</a></li><li class="h2"><a href="#値を見る">値を見る</a></li><li class="h3"><a href="#コンソール">コンソール</a></li><li class="h3"><a href="#止める">止める</a></li><li class="h2"><a href="#ログを読む">ログを読む</a></li><li class="h2"><a href="#隠さない">隠さない</a></li><li class="h2"><a href="#分からないとき">分からないとき</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#30-1--見当を付ける">30-1 ★ 見当を付ける</a></li><li class="h3"><a href="#30-2--直す">30-2 ★ 直す</a></li><li class="h3"><a href="#30-3--デバッガーで追う">30-3 ★★ デバッガーで追う</a></li><li class="h3"><a href="#30-4--5-つの不具合">30-4 ★★ 5 つの不具合</a></li><li class="h3"><a href="#30-5--ログをまとめる">30-5 ★★ ログをまとめる</a></li><li class="h3"><a href="#30-6--朝だけ合わない">30-6 ★★★ 朝だけ合わない</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>エラーの表示から、最初に見る 1 行を選べる</li>
+<li>直す前に、失敗するテストで再現できる</li>
+<li><code>bin/rails console</code> と <code>debug</code> で、動いている中身を調べられる</li>
+<li>ログから、遅い場所と余計な SQL を見つけられる</li>
+<li>よくあるエラーの名前から、原因の見当を付けられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>Xcode では、ブレークポイントで止め、<code>po</code> で変数を見て、コールスタックをたどりました。Rails にも、同じ道具がそろっています。</p>
+<p>違うのは、<strong>本番では止められない</strong>ことです。大勢が使っている最中に、1 人のために処理を止めるわけにはいきません。だから、サーバーではログが何より大切になります。手元ではデバッガー、本番ではログ。両方を使えるようになってください。</p>
+<h2 id="手順">手順</h2>
+<p>困ったときほど、思いつきでコードを変えたくなります。急がば回れで、いつもこの順番に進めます。</p>
+<ol>
+<li><strong>読む。</strong> エラーの文を、最後まで読む。答えが書いてあることが、いちばん多い</li>
+<li><strong>再現する。</strong> 失敗するテストを書く。書けないうちは、まだ分かっていない</li>
+<li><strong>狭める。</strong> どこまでは正しく、どこからおかしいかを、半分ずつ絞る</li>
+<li><strong>見当を付けて、確かめる。</strong> 「担当者が <code>nil</code> のはず」と予想し、値を見る</li>
+<li><strong>直す。</strong> テストが通ることを確かめる。同じ間違いが、ほかにないかも探す</li>
+</ol>
+<h2 id="エラーを読む">エラーを読む</h2>
+<p>次のコードは、ときどき 500 になります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/weekly_report.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">WeeklyReport</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">project</span>)
+    <span class="hljs-variable">@project</span> = project
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span>
+    <span class="hljs-variable">@project</span>.tasks.done.map { |<span class="hljs-params">task</span>| line(task) }.join(<span class="hljs-string">&quot;\n&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">line</span>(<span class="hljs-params">task</span>)
+    <span class="hljs-string">&quot;<span class="hljs-subst">#{task.title}</span>（<span class="hljs-subst">#{task.assignee.name}</span>）&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>報告を受けたら、まずテストで再現します。「ときどき」の条件が、ここではっきりします。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/report_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ReportTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;担当のいないタスクがあっても動く&quot;</span> <span class="hljs-keyword">do</span>
+    projects(<span class="hljs-symbol">:work</span>).tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;机を片づける&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:done</span>)
+    get <span class="hljs-string">&quot;/projects/<span class="hljs-subst">#{projects(<span class="hljs-symbol">:work</span>).id}</span>/report&quot;</span>
+    assert_equal <span class="hljs-string">&quot;週報を書く（佐藤）\n机を片づける（担当なし）&quot;</span>, response.body
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">Error:
+ReportTest#test_担当のいないタスクがあっても動く:
+NoMethodError: undefined method 'name' for nil
+    app/models/weekly_report.rb:13:in 'WeeklyReport#line'
+    app/models/weekly_report.rb:7:in 'block in WeeklyReport#to_s'
+    app/models/weekly_report.rb:7:in 'Array#map'
+    app/models/weekly_report.rb:7:in 'WeeklyReport#to_s'
+    app/controllers/reports_controller.rb:4:in 'ReportsController#show'
+    test/integration/report_test.rb:6:in 'block in &lt;class:ReportTest&gt;'
+</code></pre>
+<p>読む順番は、次のとおりです。</p>
+<ol>
+<li><strong>例外の名前と文。</strong> <code>nil</code> に対して <code>name</code> を呼んだ</li>
+<li><strong>いちばん上の行。</strong> <code>weekly_report.rb</code> の 13 行目で起きた</li>
+<li><strong>下へたどる。</strong> どこから呼ばれたか</li>
+</ol>
+<p>13 行目には <code>task.assignee.name</code> があります。担当者のいないタスクで <code>nil</code> になった、と見当が付きます。</p>
+<p>バックトレースには、Rails の中のファイルも何十行と並びます。先に、<code>app/</code> で始まる行を探してください。ほとんどの場合、原因は自分のコードにあります。<code>Caused by:</code> があれば、そちらがもともとの原因です。</p>
+<h3 id="よくあるエラー">よくあるエラー</h3>
+<div class="table"><table><thead>
+<tr>
+<th>エラー</th>
+<th>まず疑うこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NoMethodError … for nil</code></td>
+<td>見つからなかった、関連が空、変数名の間違い</td>
+</tr>
+<tr>
+<td><code>NameError: uninitialized constant</code></td>
+<td>ファイルの名前とクラスの名前がずれている</td>
+</tr>
+<tr>
+<td><code>ActiveRecord::RecordNotFound</code></td>
+<td>その番号がない。ほかの人のデータを見ようとしていないか</td>
+</tr>
+<tr>
+<td><code>ActiveRecord::RecordInvalid</code></td>
+<td>検証に失敗。文に理由が書いてある</td>
+</tr>
+<tr>
+<td><code>ActiveRecord::NotNullViolation</code> など</td>
+<td>検証をすり抜けて、制約が断った</td>
+</tr>
+<tr>
+<td><code>ActiveRecord::PendingMigrationError</code></td>
+<td><code>bin/rails db:migrate</code> を実行していない</td>
+</tr>
+<tr>
+<td><code>ActionController::ParameterMissing</code></td>
+<td>送られてきた形が違う</td>
+</tr>
+<tr>
+<td><code>ActionController::InvalidAuthenticityToken</code></td>
+<td>CSRF の合い言葉がない、古い</td>
+</tr>
+<tr>
+<td><code>ActionView::MissingTemplate</code></td>
+<td>ビューの場所か名前が違う</td>
+</tr>
+<tr>
+<td><code>ArgumentError: wrong number of arguments</code></td>
+<td>呼び出しと定義の引数がずれている</td>
+</tr>
+</tbody>
+</table></div><h2 id="値を見る">値を見る</h2>
+<h3 id="コンソール">コンソール</h3>
+<pre><code class="language-text">$ bin/rails console
+&gt;&gt; project = Project.find(1)
+&gt;&gt; puts WeeklyReport.new(project)          # 疑わしい部分だけを動かす
+&gt;&gt; project.tasks.done.where(assignee: nil).count
+=&gt; 1
+&gt;&gt; reload!                                 # コードを直したら読み直す
+&gt;&gt; project.method(:progress).source_location
+=&gt; [&quot;…/app/models/project.rb&quot;, 21]
+&gt;&gt; helper.dom_id(project)                  # ヘルパーを試す
+&gt;&gt; app.get &quot;/projects/1&quot;                   # リクエストを送る
+</code></pre>
+<p><code>source_location</code> は、そのメソッドがどこで定義されたかを教えてくれます。gem の中でも調べられます。読めばたいてい分かるので、怖がらずに開いてください。</p>
+<h3 id="止める">止める</h3>
+<p>コードに <code>debugger</code> と書くと、そこで止まります。<code>bin/dev</code> のターミナルが、デバッガーの入力待ちになります。</p>
+<pre><code class="language-ruby"><span class="hljs-keyword">def</span> <span class="hljs-title function_">line</span>(<span class="hljs-params">task</span>)
+  debugger
+  <span class="hljs-string">&quot;<span class="hljs-subst">#{task.title}</span>（<span class="hljs-subst">#{task.assignee.name}</span>）&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">[8, 16] in app/models/weekly_report.rb
+    12|   def line(task)
+=&gt;  13|     debugger
+    14|     &quot;#{task.title}（#{task.assignee.name}）&quot;
+(rdbg) info
+%self = #&lt;WeeklyReport @project=#&lt;Project id: 1, ...&gt;
+task = #&lt;Task id: 7, title: &quot;机を片づける&quot;, ...&gt;
+@project = #&lt;Project id: 1, name: &quot;仕事&quot;, ...&gt;
+(rdbg) p task.assignee
+=&gt; nil
+(rdbg) up
+=&gt;#1  block in WeeklyReport#to_s at app/models/weekly_report.rb:7
+(rdbg) p @project.tasks.done.where(assignee: nil).count
+=&gt; 1
+(rdbg) continue
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>コマンド</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>info</code></td>
+<td>いまの変数を全部見る</td>
+</tr>
+<tr>
+<td><code>p 式</code></td>
+<td>式を計算して見る</td>
+</tr>
+<tr>
+<td><code>next</code>、<code>step</code>、<code>finish</code></td>
+<td>次の行へ、メソッドの中へ、戻るまで</td>
+</tr>
+<tr>
+<td><code>bt</code>、<code>up</code>、<code>down</code></td>
+<td>呼び出しの列を見る、移動する</td>
+</tr>
+<tr>
+<td><code>break ファイル:行</code></td>
+<td>別の場所にも止める印を付ける</td>
+</tr>
+<tr>
+<td><code>catch 例外の名前</code></td>
+<td>その例外が起きた瞬間に止まる</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>続ける</td>
+</tr>
+</tbody>
+</table></div><p><code>debugger</code> を消し忘れると、テストも本番も、そこで止まります。コミットの前に <code>git diff</code> を読む習慣を付けてください。</p>
+<h2 id="ログを読む">ログを読む</h2>
+<p>開発用のログには、1 リクエストの全部が残っています。</p>
+<pre><code class="language-text">Started GET &quot;/projects/1/report&quot; for 127.0.0.1 at 2026-12-26 11:56:32 +0900
+Processing by ReportsController#show as HTML
+  Parameters: {&quot;project_id&quot; =&gt; &quot;1&quot;}
+  Project Load (0.5ms)  SELECT &quot;projects&quot;.* FROM &quot;projects&quot; WHERE &quot;projects&quot;.&quot;id&quot; = 1 LIMIT 1
+  ↳ app/controllers/reports_controller.rb:3:in 'ReportsController#show'
+  Task Load (0.4ms)  SELECT &quot;tasks&quot;.* FROM &quot;tasks&quot; WHERE &quot;tasks&quot;.&quot;project_id&quot; = 1 AND …
+  ↳ app/models/weekly_report.rb:7:in 'Array#map'
+Completed 500 Internal Server Error in 43ms (ActiveRecord: 16.2ms (2 queries, 0 cached) | GC: 0.0ms)
+</code></pre>
+<ul>
+<li><code>↳</code> の行は、その SQL を出したコードの場所。余計な問い合わせを消すときの手がかりになる</li>
+<li><code>2 queries</code> の数が、表示する件数と一緒に増えるなら、N+1 を疑う</li>
+<li><code>Parameters</code> で、本当に届いた値を確かめる。思い込みの多くは、ここで崩れる</li>
+</ul>
+<p>自分で書き足すこともできます。</p>
+<pre><code class="language-ruby"><span class="hljs-title class_">Rails</span>.logger.info(<span class="hljs-string">&quot;report.created project=<span class="hljs-subst">#{project.id}</span> tasks=<span class="hljs-subst">#{count}</span>&quot;</span>)
+<span class="hljs-comment"># ブロックで渡すと、出さない設定のときは計算もしない</span>
+<span class="hljs-title class_">Rails</span>.logger.debug { <span class="hljs-string">&quot;重い計算: <span class="hljs-subst">#{heavy_inspect}</span>&quot;</span> }
+</code></pre>
+<p>個人情報や合い言葉は書きません。<code>config/initializers/filter_parameter_logging.rb</code> は、<code>Parameters</code> の中だけを隠します。自分で書いた文までは守ってくれません。</p>
+<h2 id="隠さない">隠さない</h2>
+<p>エラーが出ると、つい次のように書きたくなります。</p>
+<pre><code class="language-ruby"><span class="hljs-keyword">def</span> <span class="hljs-title function_">line</span>(<span class="hljs-params">task</span>)
+  <span class="hljs-string">&quot;<span class="hljs-subst">#{task.title}</span>（<span class="hljs-subst">#{task.assignee.name}</span>）&quot;</span>
+<span class="hljs-keyword">rescue</span>
+  <span class="hljs-string">&quot;&quot;</span>                          <span class="hljs-comment"># やってはいけない</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>500 は消えます。しかし、タスクが 1 件、理由も告げずに報告書から消えます。気づくのは、数か月後です。</p>
+<ul>
+<li><code>rescue</code> には、予想している例外の名前を必ず書く</li>
+<li>続けてよいなら、<code>Rails.error.handle</code> で記録してから続ける</li>
+<li>続けてはいけないなら、そのまま失敗させる。早く大きな音で壊れるほうが、直しやすい</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-title class_">Rails</span>.error.handle(<span class="hljs-title class_">Net</span>::<span class="hljs-title class_">OpenTimeout</span>, <span class="hljs-symbol">fallback:</span> -&gt; { [] }) { <span class="hljs-title class_">Weather</span>.fetch }
+</code></pre>
+<p><code>Rails.error</code> に渡ったエラーは、第 51 章でつなぐ見張りの仕組みに届きます。</p>
+<h2 id="分からないとき">分からないとき</h2>
+<ul>
+<li><strong>半分ずつ戻す。</strong> 前は動いていたなら、<code>git bisect</code> が、壊したコミットを自動で探す</li>
+<li><strong>小さくする。</strong> 関係のないものを取り除き、10 行で再現できる形にする。その途中で、たいてい気づく</li>
+<li><strong>説明する。</strong> 誰かに、あるいは机の上の人形に、順を追って話す。「ここで当然こうなる」と言った場所が怪しい</li>
+<li><strong>休む。</strong> 30 分進まなければ、席を立つ</li>
+</ul>
+<p>人に聞くときは、したこと、期待したこと、実際に起きたこと、試したことを並べます。エラーの文は、要約せずに全部を貼ります。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>文を読む、テストで再現する、狭める、確かめる、直す</li>
+<li>バックトレースは、上から。<code>app/</code> で始まる行を探す</li>
+<li>手元では <code>debugger</code> とコンソール、本番ではログ</li>
+<li><code>rescue</code> で隠さない。記録するか、失敗させる</li>
+<li>直したあとのテストは、同じ不具合を二度と通さないために残す</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="30-1--見当を付ける"><span class="hands">30-1 ★</span>見当を付ける</h3>
+<p>次の報告を受けました。最初に見る場所と、疑う原因を答えてください。</p>
+<ol>
+<li><code>ActionView::Template::Error: undefined method 'strftime' for nil</code> が、一部のページだけで起きる</li>
+<li>保存ボタンを押しても、何も変わらない。エラーも出ない</li>
+<li>手元では動くのに、本番では <code>uninitialized constant PDFExporter</code></li>
+<li>テストが 10 回に 1 回だけ失敗する</li>
+<li>一覧の表示に 4 秒かかる。ログには <code>Views: 3900ms | ActiveRecord: 210.0ms (302 queries, …)</code></li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#30-1-の解答">30-1 の解答を見る</a></p>
+<h3 id="30-2--直す"><span class="hands">30-2 ★</span>直す</h3>
+<p>本文の <code>WeeklyReport</code> を直し、テストに合格させてください。N+1 も、一緒に直します。</p>
+<p class="to-answer"><a href="../part05/answers.html#30-2-の解答">30-2 の解答を見る</a></p>
+<h3 id="30-3--デバッガーで追う"><span class="hands">30-3 ★★</span>デバッガーで追う</h3>
+<p><code>TasksController#update</code> に <code>debugger</code> を置き、画面からタイトルを空にして保存してください。次の値を調べます。</p>
+<ol>
+<li><code>params[:task]</code> のクラス。Hash と、どう違いますか</li>
+<li><code>@task.update(task_params)</code> の前と後の、<code>@task.title</code> と <code>@task.title_was</code></li>
+<li><code>bt</code> に出る列で、<code>app/</code> より下に、第 15 章のミドルウェアの仲間がいくつ見つかりますか</li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#30-3-の解答">30-3 の解答を見る</a></p>
+<h3 id="30-4--5-つの不具合"><span class="hands">30-4 ★★</span>5 つの不具合</h3>
+<p>次のコードには、どのメソッドにも 1 つ以上の誤りがあります。テストを動かし、1 つずつ直してください。直す前に、予想を書いておくと力が付きます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/bug_hunt.rb</span>
+<span class="hljs-comment"># 直すためのコード。どのメソッドにも、1 つ以上の誤りがある</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">BugHunt</span>
+  <span class="hljs-comment"># ① 次に取りかかるタスク（終わっていないもののうち、締め切りがいちばん近い）</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.next_task(project)
+    project.tasks.not_done.order(<span class="hljs-symbol">:due_on</span>).last
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ② 担当者ごとの件数。{&quot;山田&quot; =&gt; 2, &quot;担当なし&quot; =&gt; 1}</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.count_by_assignee(tasks)
+    tasks.group_by(&amp;<span class="hljs-symbol">:assignee</span>).to_h { |<span class="hljs-params">user, list</span>| [user.name, list.size] }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ③ 終わっていないタスクの締め切りを、まとめて延ばす。延ばした件数を返す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.postpone(project, days)
+    project.tasks.each { |<span class="hljs-params">task</span>| task.due_on += days; task.save }.size
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ④ 名前の一部で探す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.search(project, word)
+    project.tasks.where(<span class="hljs-string">&quot;title LIKE &#x27;%<span class="hljs-subst">#{word}</span>%&#x27; OR notes LIKE &#x27;%<span class="hljs-subst">#{word}</span>%&#x27;&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ⑤ 完了率。小数第 1 位まで</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.done_rate(project)
+    (project.tasks.done.count / project.tasks.count * <span class="hljs-number">100</span>).round(<span class="hljs-number">1</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/bug_hunt_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BugHuntTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@project</span> = projects(<span class="hljs-symbol">:home</span>)
+    <span class="hljs-variable">@later</span> = <span class="hljs-variable">@project</span>.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;掃除&quot;</span>, <span class="hljs-symbol">notes:</span> <span class="hljs-string">&quot;50% オフの洗剤&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;① 締め切りがいちばん近いもの&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal tasks(<span class="hljs-symbol">:bill</span>), <span class="hljs-title class_">BugHunt</span>.next_task(<span class="hljs-variable">@project</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;② 担当のいないものも数え、問い合わせは 2 回まで&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:bill</span>).update!(<span class="hljs-symbol">assignee:</span> users(<span class="hljs-symbol">:sato</span>))
+    assert_queries_count(<span class="hljs-number">2</span>) <span class="hljs-keyword">do</span>
+      assert_equal({ <span class="hljs-string">&quot;山田&quot;</span> =&gt; <span class="hljs-number">1</span>, <span class="hljs-string">&quot;佐藤&quot;</span> =&gt; <span class="hljs-number">1</span>, <span class="hljs-string">&quot;担当なし&quot;</span> =&gt; <span class="hljs-number">1</span> }, <span class="hljs-title class_">BugHunt</span>.count_by_assignee(<span class="hljs-variable">@project</span>.tasks))
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;③ 締め切りのないもの、終わったものは変えない&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:bill</span>).done!
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-title class_">BugHunt</span>.postpone(<span class="hljs-variable">@project</span>, <span class="hljs-number">7</span>)
+    assert_equal <span class="hljs-title class_">Date</span>.current + <span class="hljs-number">8</span>, tasks(<span class="hljs-symbol">:milk</span>).reload.due_on
+    assert_equal [<span class="hljs-title class_">Date</span>.current - <span class="hljs-number">1</span>, <span class="hljs-literal">nil</span>], [tasks(<span class="hljs-symbol">:bill</span>).reload.due_on, <span class="hljs-variable">@later</span>.reload.due_on]
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;④ 記号も文字として探し、ほかのプロジェクトは出さない&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal [<span class="hljs-variable">@later</span>], <span class="hljs-title class_">BugHunt</span>.search(<span class="hljs-variable">@project</span>, <span class="hljs-string">&quot;50%&quot;</span>)
+    assert_empty <span class="hljs-title class_">BugHunt</span>.search(<span class="hljs-variable">@project</span>, <span class="hljs-string">&quot;5%オフ&quot;</span>)
+    assert_empty <span class="hljs-title class_">BugHunt</span>.search(<span class="hljs-variable">@project</span>, <span class="hljs-string">&quot;&#x27; OR 1=1 --&quot;</span>)
+    assert_empty <span class="hljs-title class_">BugHunt</span>.search(<span class="hljs-variable">@project</span>, <span class="hljs-string">&quot;週報&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;⑤ 割り切れなくても、0 件でも&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:milk</span>).done!
+    assert_equal <span class="hljs-number">33.3</span>, <span class="hljs-title class_">BugHunt</span>.done_rate(<span class="hljs-variable">@project</span>)
+    assert_equal <span class="hljs-number">0.0</span>, <span class="hljs-title class_">BugHunt</span>.done_rate(<span class="hljs-title class_">Project</span>.create!(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;空&quot;</span>))
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part05/answers.html#30-4-の解答">30-4 の解答を見る</a></p>
+<h3 id="30-5--ログをまとめる"><span class="hands">30-5 ★★</span>ログをまとめる</h3>
+<p>開発用のログから、アクションごとの回数・平均時間・SQL の最大数・エラーの数をまとめる道具を書いてください。第 2 部の総合演習と、同じ種類の仕事です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/lib/log_report_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LogReportTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  <span class="hljs-variable constant_">LOG</span> = <span class="hljs-string">&lt;&lt;~TEXT
+    Started GET &quot;/&quot; for 127.0.0.1 at 2026-12-26 09:00:00 +0900
+    Processing by ProjectsController#index as HTML
+      Project Load (0.5ms)  SELECT &quot;projects&quot;.* FROM &quot;projects&quot;
+    Completed 200 OK in 20ms (Views: 9.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+    Started GET &quot;/projects/1&quot; for 127.0.0.1 at 2026-12-26 09:00:05 +0900
+    Processing by ProjectsController#show as HTML
+    Completed 200 OK in 90ms (Views: 60.0ms | ActiveRecord: 12.0ms (52 queries, 3 cached) | GC: 0.2ms)
+    Started GET &quot;/projects/2&quot; for 127.0.0.1 at 2026-12-26 09:00:09 +0900
+    Processing by ProjectsController#show as HTML
+    Completed 500 Internal Server Error in 30ms (ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+    Started POST &quot;/tasks&quot; for 127.0.0.1 at 2026-12-26 09:01:00 +0900
+    Processing by TasksController#create as HTML
+    Completed 400 Bad Request in 4ms (GC: 0.0ms)
+  TEXT</span>
+
+  test <span class="hljs-string">&quot;アクションごとに、遅い順にまとめる&quot;</span> <span class="hljs-keyword">do</span>
+    rows = <span class="hljs-title class_">LogReport</span>.new(<span class="hljs-variable constant_">LOG</span>.lines).rows
+    assert_equal [<span class="hljs-string">&quot;ProjectsController#show&quot;</span>, <span class="hljs-string">&quot;ProjectsController#index&quot;</span>, <span class="hljs-string">&quot;TasksController#create&quot;</span>], rows.map(&amp;<span class="hljs-symbol">:action</span>)
+    assert_equal [<span class="hljs-number">2</span>, <span class="hljs-number">60</span>, <span class="hljs-number">52</span>, <span class="hljs-number">1</span>], rows.first.to_h.values_at(<span class="hljs-symbol">:count</span>, <span class="hljs-symbol">:average_ms</span>, <span class="hljs-symbol">:max_queries</span>, <span class="hljs-symbol">:errors</span>)
+    assert_equal [<span class="hljs-number">1</span>, <span class="hljs-number">4</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>], rows.last.to_h.values_at(<span class="hljs-symbol">:count</span>, <span class="hljs-symbol">:average_ms</span>, <span class="hljs-symbol">:max_queries</span>, <span class="hljs-symbol">:errors</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part05/answers.html#30-5-の解答">30-5 の解答を見る</a></p>
+<h3 id="30-6--朝だけ合わない"><span class="hands">30-6 ★★★</span>朝だけ合わない</h3>
+<p>次の画面について、「朝に見ると 0 件なのに、昼に見ると直っている」という報告が来ました。手元では、何度試しても再現しません。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/today_summary.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TodaySummary</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">message</span> = <span class="hljs-string">&quot;今日は <span class="hljs-subst">#{created_count}</span> 件のタスクが増えました&quot;</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">created_count</span>
+    <span class="hljs-title class_">Task</span>.where(<span class="hljs-string">&quot;created_at::date = ?&quot;</span>, <span class="hljs-title class_">Date</span>.current).count
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ol>
+<li>再現するテストを書いてください。答えのテストは、解答のページにあります</li>
+<li>原因を、第 20 章で学んだことを使って説明してください</li>
+<li>直してください。索引が使える形にすること</li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#30-6-の解答">30-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch30-debugging.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/capstone.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="capstone">演</span><b>第 5 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#手順">手順</a></li><li class="h2"><a href="#エラーを読む">エラーを読む</a></li><li class="h3"><a href="#よくあるエラー">よくあるエラー</a></li><li class="h2"><a href="#値を見る">値を見る</a></li><li class="h3"><a href="#コンソール">コンソール</a></li><li class="h3"><a href="#止める">止める</a></li><li class="h2"><a href="#ログを読む">ログを読む</a></li><li class="h2"><a href="#隠さない">隠さない</a></li><li class="h2"><a href="#分からないとき">分からないとき</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#30-1--見当を付ける">30-1 ★ 見当を付ける</a></li><li class="h3"><a href="#30-2--直す">30-2 ★ 直す</a></li><li class="h3"><a href="#30-3--デバッガーで追う">30-3 ★★ デバッガーで追う</a></li><li class="h3"><a href="#30-4--5-つの不具合">30-4 ★★ 5 つの不具合</a></li><li class="h3"><a href="#30-5--ログをまとめる">30-5 ★★ ログをまとめる</a></li><li class="h3"><a href="#30-6--朝だけ合わない">30-6 ★★★ 朝だけ合わない</a></li></ul></nav></div></body></html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 9 部　総合演習｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="タスク管理アプリに、10 万件のタスクが入ったプロジェクトを作ります。いまのままだと、画面は開きません。測り、直し、数字で示してください。最後に、月曜の朝に届く「1 週間の報告」を足します。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html" aria-current="page"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="9" data-path="part09/capstone.html" data-name="第 9 部 総合演習"><header class="sign" data-part="9"><p>第 9 部</p><h1>総合<wbr/>演習</h1><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a><span class="ring" data-part="9" data-kind="capstone">演</span><a rel="next" href="../part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#課題10-万件でも速くて壊れない">課題：10 万件でも、速くて壊れない</a></li><li class="h2"><a href="#仕様">仕様</a></li><li class="h2"><a href="#準備">準備</a></li><li class="h2"><a href="#進め方">進め方</a></li><li class="h2"><a href="#受け入れテスト">受け入れテスト</a></li><li class="h3"><a href="#手で確かめる">手で確かめる</a></li><li class="h2"><a href="#報告書の型">報告書の型</a></li><li class="h2"><a href="#仕上げに試すこと">仕上げに試すこと</a></li><li class="h2"><a href="#修了チェック">修了チェック</a></li></ul></details><div class="article"><h2 id="課題10-万件でも速くて壊れない">課題：10 万件でも、速くて壊れない</h2>
+<p>タスク管理アプリに、10 万件のタスクが入ったプロジェクトを作ります。いまのままだと、画面は開きません。測り、直し、<strong>数字で示して</strong>ください。最後に、月曜の朝に届く「1 週間の報告」を足します。</p>
+<h2 id="仕様">仕様</h2>
+<div class="table"><table><thead>
+<tr>
+<th>項目</th>
+<th>決まり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一覧の画面</td>
+<td>1 ページに 50 件。「前」「次」で移り、絞り込みと並び順は残る。おかしなページ番号でも落ちない</td>
+</tr>
+<tr>
+<td>一覧の速さ</td>
+<td>10 万件のプロジェクトで、画面も API も、同時に 10 人が使って p95 が 200 ミリ秒以下</td>
+</tr>
+<tr>
+<td>1 週間の報告</td>
+<td><code>/projects/1/report</code>。演習 47-4 の <code>WeeklyReport</code> を使い、変わるまで数え直さない</td>
+</tr>
+<tr>
+<td>報告のメール</td>
+<td>毎週月曜の朝 8 時に、先週の分を、プロジェクトを管理している人へ。同じ週に 2 通は送らない</td>
+</tr>
+<tr>
+<td>テスト</td>
+<td>全部通る。ブラウザのテストが 3 本以上ある</td>
+</tr>
+<tr>
+<td>報告書</td>
+<td><code>docs/performance-report.md</code> に、直す前と後の数字</td>
+</tr>
+</tbody>
+</table></div><p>速さの目標は、手元の機械での目安です。届かないときは、自分の機械で「直す前の 10 分の 1」を目標にしてください。</p>
+<h2 id="準備">準備</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># script/big_data.rb</span>
+<span class="hljs-comment"># script/big_data.rb　測るためのデータを作る。例: TASKS=1000 bin/rails runner script/big_data.rb</span>
+count = <span class="hljs-title class_">Integer</span>(<span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;TASKS&quot;</span>, <span class="hljs-string">&quot;1000&quot;</span>))
+password = <span class="hljs-title class_">BCrypt</span>::<span class="hljs-title class_">Password</span>.create(<span class="hljs-string">&quot;hakaru-tame-no-aikotoba&quot;</span>, <span class="hljs-symbol">cost:</span> <span class="hljs-number">4</span>)
+names = <span class="hljs-string">%w[山田 佐藤 鈴木 田中 高橋]</span>
+now = <span class="hljs-title class_">Time</span>.current
+users = names.each_with_index.map <span class="hljs-keyword">do</span> |<span class="hljs-params">name, index</span>|
+  <span class="hljs-title class_">User</span>.find_or_create_by!(<span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;big<span class="hljs-subst">#{index}</span>@example.com&quot;</span>) { |<span class="hljs-params">user</span>| user.assign_attributes(<span class="hljs-symbol">name:</span> name, <span class="hljs-symbol">password_digest:</span> password) }
+<span class="hljs-keyword">end</span>
+project = <span class="hljs-title class_">Project</span>.create!(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{count}</span> 件の仕事&quot;</span>)
+<span class="hljs-title class_">Membership</span>.insert_all!(users.each_with_index.map { |<span class="hljs-params">user, index</span>| { <span class="hljs-symbol">project_id:</span> project.id, <span class="hljs-symbol">user_id:</span> user.id, <span class="hljs-symbol">role:</span> index.zero? ? <span class="hljs-string">&quot;owner&quot;</span> : <span class="hljs-string">&quot;member&quot;</span> } })
+random = <span class="hljs-title class_">Random</span>.new(<span class="hljs-number">1</span>)
+labels = <span class="hljs-string">%w[買い物 急ぎ 相談 資料]</span>.map { |<span class="hljs-params">name</span>| <span class="hljs-title class_">Label</span>.find_or_create_by!(<span class="hljs-symbol">name:</span> name) }
+(<span class="hljs-number">1</span>..count).each_slice(<span class="hljs-number">5_000</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">numbers</span>|
+  ids = <span class="hljs-title class_">Task</span>.insert_all!(numbers.map <span class="hljs-keyword">do</span> |<span class="hljs-params">number</span>|
+    done = random.rand &lt; <span class="hljs-number">0.6</span>
+    updated = now - random.rand(<span class="hljs-number">180</span>.days.to_i)
+    { <span class="hljs-symbol">project_id:</span> project.id, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;仕事 <span class="hljs-subst">#{number}</span>&quot;</span>, <span class="hljs-symbol">status:</span> done ? <span class="hljs-string">&quot;done&quot;</span> : <span class="hljs-string">&quot;todo&quot;</span>, <span class="hljs-symbol">notes:</span> <span class="hljs-string">&quot;メモ&quot;</span> * random.rand(<span class="hljs-number">20</span>),
+      <span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current + random.rand(-<span class="hljs-number">60</span>..<span class="hljs-number">60</span>), <span class="hljs-symbol">assignee_id:</span> users.sample(<span class="hljs-symbol">random:</span> random).id,
+      <span class="hljs-symbol">completed_at:</span> done ? updated : <span class="hljs-literal">nil</span>, <span class="hljs-symbol">created_at:</span> updated - <span class="hljs-number">3</span>.days, <span class="hljs-symbol">updated_at:</span> updated }
+  <span class="hljs-keyword">end</span>, <span class="hljs-symbol">returning:</span> <span class="hljs-symbol">:id</span>).rows.flatten
+  <span class="hljs-title class_">TaskLabel</span>.insert_all!(ids.flat_map { |<span class="hljs-params">id</span>| labels.sample(random.rand(<span class="hljs-number">3</span>), <span class="hljs-symbol">random:</span> random).map { |<span class="hljs-params">label</span>| { <span class="hljs-symbol">task_id:</span> id, <span class="hljs-symbol">label_id:</span> label.id } } })
+<span class="hljs-keyword">end</span>
+puts <span class="hljs-string">&quot;project <span class="hljs-subst">#{project.id}</span>: <span class="hljs-subst">#{project.tasks.count}</span> 件&quot;</span>
+</code></pre>
+<pre><code class="language-bash">TASKS=100000 bin/rails runner script/big_data.rb
+</code></pre>
+<p>パスワードは、全員同じ、測るためだけのものです。手元の開発用のデータベースにだけ入れてください。</p>
+<h2 id="進め方">進め方</h2>
+<ol>
+<li>受け入れテストを写し、落ちることを確かめる</li>
+<li><strong>直す前の数字を、先に測って書き留める。</strong> 直してからでは、もう測れない</li>
+<li>いちばん遅いものを 1 つ選び、絞り込んで、直し、測り直す。1 回に 1 つだけ</li>
+<li>目標に届いたら、やめる。残りは「これからすること」に書く</li>
+<li>報告のメールを作る</li>
+<li><code>script/mutate.rb</code> を、新しく書いたファイルに向ける。気づかれない変え方が残っていたら、テストを足すか、理由を考える</li>
+</ol>
+<h2 id="受け入れテスト">受け入れテスト</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/performance_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PerformanceTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">ActionMailer::TestHelper</span>
+
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@cache_before</span> = <span class="hljs-title class_">Rails</span>.cache
+    <span class="hljs-title class_">Rails</span>.cache = <span class="hljs-title class_">ActiveSupport</span>::<span class="hljs-title class_">Cache</span>::<span class="hljs-title class_">MemoryStore</span>.new
+    <span class="hljs-variable">@home</span> = projects(<span class="hljs-symbol">:home</span>)
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+  <span class="hljs-keyword">end</span>
+
+  teardown { <span class="hljs-title class_">Rails</span>.cache = <span class="hljs-variable">@cache_before</span> }
+
+  test <span class="hljs-string">&quot;一覧は 50 件ずつ。行き来でき、絞り込みも残る&quot;</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@home</span>.tasks.destroy_all
+    add_tasks <span class="hljs-number">101</span>
+
+    assert_equal [<span class="hljs-number">50</span>, <span class="hljs-number">50</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].map { |<span class="hljs-params">page</span>| titles(<span class="hljs-symbol">page:</span> page).size }
+    assert_equal <span class="hljs-number">101</span>, [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].flat_map { |<span class="hljs-params">page</span>| titles(<span class="hljs-symbol">page:</span> page) }.uniq.size
+    get project_url(<span class="hljs-variable">@home</span>, <span class="hljs-symbol">page:</span> <span class="hljs-number">3</span>)
+    assert_dom <span class="hljs-string">&quot;a[rel=next]&quot;</span>, <span class="hljs-number">0</span>
+    assert_dom <span class="hljs-string">&quot;a[rel=prev]&quot;</span>, <span class="hljs-number">1</span>
+
+    get project_url(<span class="hljs-variable">@home</span>, <span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;仕事&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;todo&quot;</span>)
+    get css_select(<span class="hljs-string">&quot;a[rel=next]&quot;</span>).first[<span class="hljs-string">&quot;href&quot;</span>]
+    assert_equal <span class="hljs-number">50</span>, css_select(<span class="hljs-string">&quot;li[id^=task_]&quot;</span>).size
+    assert_dom <span class="hljs-string">&quot;input[name=q][value=仕事]&quot;</span>
+
+    [<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>, <span class="hljs-string">&quot;abc&quot;</span>, <span class="hljs-number">10</span>**<span class="hljs-number">20</span>].each <span class="hljs-keyword">do</span> |<span class="hljs-params">page</span>|
+      get project_url(<span class="hljs-variable">@home</span>, <span class="hljs-symbol">page:</span> page)
+      assert_response <span class="hljs-symbol">:success</span>, page.to_s
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;50 件から 500 件に増えても、問い合わせの回数も、読み込む数も変わらない&quot;</span> <span class="hljs-keyword">do</span>
+    add_tasks <span class="hljs-number">60</span>
+    small = measure { get project_url(<span class="hljs-variable">@home</span>) }
+    travel <span class="hljs-number">1</span>.minute
+    add_tasks <span class="hljs-number">440</span>
+    large = measure { get project_url(<span class="hljs-variable">@home</span>) }
+    assert_equal small, large
+    assert_operator large.last, <span class="hljs-symbol">:&lt;=</span>, <span class="hljs-number">51</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;1 週間の報告は、変わるまで数え直さない&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:milk</span>).update!(<span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current.yesterday)
+    get project_report_url(<span class="hljs-variable">@home</span>)
+    assert_dom <span class="hljs-string">&quot;td&quot;</span>, <span class="hljs-string">&quot;牛乳を買う&quot;</span>
+    assert_no_queries_match(<span class="hljs-regexp">/count.*GROUP BY/i</span>) { get project_report_url(<span class="hljs-variable">@home</span>) }
+
+    travel <span class="hljs-number">1</span>.minute
+    tasks(<span class="hljs-symbol">:milk</span>).update!(<span class="hljs-symbol">status:</span> <span class="hljs-symbol">:done</span>)
+    get project_report_url(<span class="hljs-variable">@home</span>)
+    assert_dom <span class="hljs-string">&quot;td&quot;</span>, <span class="hljs-symbol">text:</span> <span class="hljs-string">&quot;牛乳を買う&quot;</span>, <span class="hljs-symbol">count:</span> <span class="hljs-number">0</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;月曜の朝、管理している人にだけ、先週の報告が 1 通届く&quot;</span> <span class="hljs-keyword">do</span>
+    travel_to <span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">28</span>, <span class="hljs-number">8</span>)  <span class="hljs-comment"># 月曜日</span>
+    done <span class="hljs-string">&quot;先週の月曜&quot;</span>, <span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">21</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+    done <span class="hljs-string">&quot;先週の日曜&quot;</span>, <span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">27</span>, <span class="hljs-number">23</span>, <span class="hljs-number">59</span>)
+    done <span class="hljs-string">&quot;その前の週&quot;</span>, <span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">20</span>, <span class="hljs-number">23</span>, <span class="hljs-number">59</span>)
+    done <span class="hljs-string">&quot;今朝&quot;</span>, <span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">28</span>, <span class="hljs-number">7</span>, <span class="hljs-number">0</span>)
+    projects(<span class="hljs-symbol">:work</span>).archive!
+
+    mail = capture_emails { <span class="hljs-number">2</span>.times { perform_enqueued_jobs { <span class="hljs-title class_">WeeklyReportsJob</span>.perform_later } } }.sole
+    assert_equal [[<span class="hljs-string">&quot;yamada@example.com&quot;</span>], <span class="hljs-string">&quot;「家のこと」の 1 週間&quot;</span>], [mail.to, mail.subject]
+    assert_match <span class="hljs-string">&quot;・佐藤：終わった 2 件&quot;</span>, mail.body.decoded
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">titles</span>(<span class="hljs-params">**params</span>)
+    get project_url(<span class="hljs-variable">@home</span>, **params)
+    css_select(<span class="hljs-string">&quot;li[id^=task_] .task-title&quot;</span>).map(&amp;<span class="hljs-symbol">:text</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_tasks</span>(<span class="hljs-params">count</span>)
+    now = <span class="hljs-title class_">Time</span>.current
+    <span class="hljs-title class_">Task</span>.insert_all!(<span class="hljs-title class_">Array</span>.new(count) { |<span class="hljs-params">number</span>| { <span class="hljs-symbol">project_id:</span> <span class="hljs-variable">@home</span>.id, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;仕事 <span class="hljs-subst">#{number}</span>&quot;</span>, <span class="hljs-symbol">created_at:</span> now, <span class="hljs-symbol">updated_at:</span> now } })
+    <span class="hljs-variable">@home</span>.touch  <span class="hljs-comment"># insert_all は、親の更新時刻を変えない</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">done</span>(<span class="hljs-params">title, time</span>)
+    <span class="hljs-variable">@home</span>.tasks.create!(<span class="hljs-symbol">title:</span> title, <span class="hljs-symbol">assignee:</span> users(<span class="hljs-symbol">:sato</span>), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:done</span>).update_columns(<span class="hljs-symbol">completed_at:</span> time)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ブロックのあいだに、流れた SQL の数と、読み込んだタスクの数</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">measure</span>(<span class="hljs-params">&amp;</span>)
+    queries = tasks = <span class="hljs-number">0</span>
+    sql = -&gt;(*, payload) { queries += <span class="hljs-number">1</span> <span class="hljs-keyword">unless</span> payload[<span class="hljs-symbol">:name</span>].<span class="hljs-keyword">in</span>?(<span class="hljs-string">%w[SCHEMA TRANSACTION]</span>) }
+    load = -&gt;(*, payload) { tasks += payload[<span class="hljs-symbol">:record_count</span>] <span class="hljs-keyword">if</span> payload[<span class="hljs-symbol">:class_name</span>] == <span class="hljs-string">&quot;Task&quot;</span> }
+    <span class="hljs-title class_">ActiveSupport</span>::<span class="hljs-title class_">Notifications</span>.subscribed(sql, <span class="hljs-string">&quot;sql.active_record&quot;</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-title class_">ActiveSupport</span>::<span class="hljs-title class_">Notifications</span>.subscribed(load, <span class="hljs-string">&quot;instantiation.active_record&quot;</span>, &amp;)
+    <span class="hljs-keyword">end</span>
+    [queries, tasks]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="手で確かめる">手で確かめる</h3>
+<ul>
+<li class="task"><label><input type="checkbox">10 万件のプロジェクトを開いても、待たされる感じがしない</label></li>
+<li class="task"><label><input type="checkbox">「次の 50 件」を押すと、絞り込みの欄がそのまま残っている</label></li>
+<li class="task"><label><input type="checkbox"><code>bin/jobs</code> を止めたまま CSV を取り込むと、「順番を待っています」のまま。動かすと、画面が変わる</label></li>
+<li class="task"><label><input type="checkbox"><code>bin/rails dev:cache</code> でキャッシュを入れても、変えたものがすぐ画面に出る</label></li>
+<li class="task"><label><input type="checkbox"><code>/rails/mailers</code> で、報告のメールの見た目を確かめられる</label></li>
+<li class="task"><label><input type="checkbox">テストを 3 回続けて流しても、1 本も落ちない</label></li>
+</ul>
+<h2 id="報告書の型">報告書の型</h2>
+<pre><code class="language-markdown"><span class="hljs-section"># 性能の報告：アプリの名前</span>
+
+<span class="hljs-section">## 結論</span>
+
+（どこが、どれだけ速くなったか。3 行まで）
+
+<span class="hljs-section">## 測り方</span>
+
+<span class="hljs-bullet">-</span> 機械：
+<span class="hljs-bullet">-</span> データ：
+<span class="hljs-bullet">-</span> 設定：（本番の設定、プロセスとスレッドの数）
+<span class="hljs-bullet">-</span> 道具：
+
+<span class="hljs-section">## 結果</span>
+
+| 画面 | 直す前（p50 / p95） | 直した後（p50 / p95） | したこと |
+| --- | --- | --- | --- |
+
+<span class="hljs-section">## 効かなかったこと</span>
+
+（試したが、数字が動かなかったもの）
+
+<span class="hljs-section">## これからすること</span>
+</code></pre>
+<p>「効かなかったこと」を書くのは、次の人が同じことを試さないためです。</p>
+<h2 id="仕上げに試すこと">仕上げに試すこと</h2>
+<ol>
+<li>10 万件の CSV の書き出しを、ジョブに任せる。できたら、画面で受け取れるようにする</li>
+<li>一覧の検索を速くする。<code>LIKE '%牛乳%'</code> には、ふつうのインデックスが効かない。PostgreSQL の <code>pg_trgm</code> を調べ、日本語の 2 文字のことばではどうなるかまで試す</li>
+<li><code>pg_stat_statements</code> を入れ、1 日使ってから、合計の時間が長い SQL を 5 つ見つける</li>
+</ol>
+<h2 id="修了チェック">修了チェック</h2>
+<ul>
+<li class="task"><label><input type="checkbox">よいテストの条件を、1 文で言える（第 43 章）</label></li>
+<li class="task"><label><input type="checkbox">境目の両側と、組み合わせの表で、確かめる値を選べる（第 43 章）</label></li>
+<li class="task"><label><input type="checkbox">代役を使う所と、使わない所を分けられる（第 43 章）</label></li>
+<li class="task"><label><input type="checkbox">落ちた表示を見て、次にどこを見るかを言える（第 44 章）</label></li>
+<li class="task"><label><input type="checkbox">RSpec の <code>let</code> と <code>context</code> を読める（第 44 章）</label></li>
+<li class="task"><label><input type="checkbox">2 回動いても困らない仕事を書ける（第 45 章）</label></li>
+<li class="task"><label><input type="checkbox">失敗を、「やり直す」と「人が見る」に分けられる（第 45 章）</label></li>
+<li class="task"><label><input type="checkbox">キャッシュのキーに入れるものを、もれなく挙げられる（第 46 章）</label></li>
+<li class="task"><label><input type="checkbox">平均ではなく、p95 を見る理由を言える（第 47 章）</label></li>
+<li class="task"><label><input type="checkbox">遅い所を、外から内へ順に絞り込める（第 47 章）</label></li>
+</ul>
+<p>これで、手元では、速くて壊れにくいアプリになりました。次の第 10 部では、いよいよ、ほかの人が使える場所へ出します。</p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part09/capstone.html"/>総合演習を終えた</label><a class="next" href="../part09/answers.html" data-part="9"><span>次は</span><span class="ring" data-part="9" data-kind="answers">答</span><b>第 9 部 解答</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#課題10-万件でも速くて壊れない">課題：10 万件でも、速くて壊れない</a></li><li class="h2"><a href="#仕様">仕様</a></li><li class="h2"><a href="#準備">準備</a></li><li class="h2"><a href="#進め方">進め方</a></li><li class="h2"><a href="#受け入れテスト">受け入れテスト</a></li><li class="h3"><a href="#手で確かめる">手で確かめる</a></li><li class="h2"><a href="#報告書の型">報告書の型</a></li><li class="h2"><a href="#仕上げに試すこと">仕上げに試すこと</a></li><li class="h2"><a href="#修了チェック">修了チェック</a></li></ul></nav></div></body></html>

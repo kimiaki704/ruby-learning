@@ -119,7 +119,7 @@ jobs:
 
 ![新しい版を隣で起こし、/up が 200 になってから、入口の行き先を変える](../images/ch50-1.png)
 
-**動かせる図**：[止めない入れ替え](https://kimiaki704.github.io/ruby-learning/figures/#ch50-swap)
+**動かせる図**：[止めない入れ替え](https://kimiaki704.github.io/ruby-learning/part10/ch50-cicd-deploy.html#ch50-swap)
 
 1. 新しい版を、古い版の隣で起こす
 2. `/up` が 200 を返すまで待つ。返さなければ、ここでやめる。利用者は、何も気づかない

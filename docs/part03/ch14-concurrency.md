@@ -104,7 +104,7 @@ end
 
 Web アプリの仕事は待ち時間が中心なので、GVL があってもスレッドはよく効きます。
 
-**動かせる図**：[スレッドと GVL](https://kimiaki704.github.io/ruby-learning/figures/#ch14-threads)
+**動かせる図**：[スレッドと GVL](https://kimiaki704.github.io/ruby-learning/part03/ch14-concurrency.html#ch14-threads)
 
 ## 同時に動くと壊れるコード
 

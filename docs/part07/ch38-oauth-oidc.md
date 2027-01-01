@@ -33,7 +33,7 @@
 
 ![ブラウザが Google へ行き、引換券を持って戻る。サーバー同士で ID トークンに替える](../images/ch38-1.png)
 
-**動かせる図**：[OAuth の流れ](https://kimiaki704.github.io/ruby-learning/figures/#ch38-oauth)
+**動かせる図**：[OAuth の流れ](https://kimiaki704.github.io/ruby-learning/part07/ch38-oauth-oidc.html#ch38-oauth)
 
 ID トークンを、直接ブラウザに持たせないのがポイントです。URL は、履歴にもログにも残ります。そこで、すぐに使えなくなる**引換券**（code）だけを持って帰り、本物はサーバー同士で受け取ります。
 

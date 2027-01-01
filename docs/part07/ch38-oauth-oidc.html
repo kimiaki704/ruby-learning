@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 38 章　OAuth と OpenID Connect｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="OAuth と OpenID Connect の違いを、1 文ずつで説明できる。認可コードフローの各段階が、何を防いでいるかを言える。自分のアプリに「Google でログイン」を足せる。アカウントを、安全につなげられる。iOS アプリから受"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html" aria-current="page"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="7" data-path="part07/ch38-oauth-oidc.html" data-name="第 38 章 OAuth と OpenID Connect"><header class="sign" data-part="7"><p>第 38 章</p><h1>OAuth と <wbr/>OpenID <wbr/>Connect</h1><p class="sub">ほかのサービスに確かめてもらう</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a><span class="ring" data-part="7" data-kind="chapter">38</span><a rel="next" href="../part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#2-つの約束">2 つの約束</a></li><li class="h2"><a href="#行って戻ってくる">行って、戻ってくる</a></li><li class="h2"><a href="#練習用の相手">練習用の相手</a></li><li class="h2"><a href="#アプリの側">アプリの側</a></li><li class="h2"><a href="#同じ人だとどう決めるか">同じ人だと、どう決めるか</a></li><li class="h2"><a href="#動かす">動かす</a></li><li class="h3"><a href="#自分で書くかgem-に任せるか">自分で書くか、gem に任せるか</a></li><li class="h2"><a href="#アプリからのログイン">アプリからのログイン</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#38-1--どれを使うか">38-1 ★ どれを使うか</a></li><li class="h3"><a href="#38-2--抜けた守り">38-2 ★ 抜けた守り</a></li><li class="h3"><a href="#38-3--手で-1-周する">38-3 ★★ 手で 1 周する</a></li><li class="h3"><a href="#38-4--id-トークンを自分で確かめる">38-4 ★★ ID トークンを自分で確かめる</a></li><li class="h3"><a href="#38-5--つなぐ外す">38-5 ★★ つなぐ、外す</a></li><li class="h3"><a href="#38-6--sign-in-with-apple">38-6 ★★★ Sign in with Apple</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>OAuth と OpenID Connect の違いを、1 文ずつで説明できる</li>
+<li>認可コードフローの各段階が、何を防いでいるかを言える</li>
+<li>自分のアプリに「Google でログイン」を足せる</li>
+<li>アカウントを、安全につなげられる</li>
+<li>iOS アプリから受け取った ID トークンを、サーバーで確かめられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p><code>ASWebAuthenticationSession</code> を開くと、Google の画面が出て、ログインすると自分のアプリに戻ってきました。Sign in with Apple のボタンは、数行で動きました。その裏で、どんなやり取りがあったのでしょうか。</p>
+<p>この章では、裏側を自分の手で作ります。相手役の小さなサーバーも手元で動かすので、Google への登録は要りません。</p>
+<h2 id="2-つの約束">2 つの約束</h2>
+<p>昔のアプリには、「ほかのサービスのパスワードを入れてください」という画面がありました。渡した相手は、何でもできてしまいます。それを、<strong>パスワードを渡さずに、一部だけ任せる</strong>形に変えたのが OAuth です。</p>
+<ul>
+<li><strong>OAuth 2.0</strong>：「このアプリに、カレンダーを見せてよい」という<strong>許可</strong>の約束</li>
+<li><strong>OpenID Connect</strong>（OIDC）：OAuth に「この人は誰か」を足した、<strong>ログイン</strong>のための約束</li>
+</ul>
+<div class="table"><table><thead>
+<tr>
+<th>受け取るもの</th>
+<th>何のためか</th>
+<th>誰が読むか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID トークン</td>
+<td>誰がログインしたかを知る</td>
+<td>自分のサーバー</td>
+</tr>
+<tr>
+<td>アクセストークン</td>
+<td>相手の API を呼ぶ</td>
+<td>相手の API。自分は中身を見ない</td>
+</tr>
+<tr>
+<td>更新トークン</td>
+<td>新しいアクセストークンをもらう</td>
+<td>相手のサーバーだけ</td>
+</tr>
+</tbody>
+</table></div><p>ログインに使うのは、ID トークンだけです。アクセストークンを「誰か」の証拠にしないでください。ほかのアプリがもらったものを、持ち込まれるおそれがあります。</p>
+<h2 id="行って戻ってくる">行って、戻ってくる</h2>
+<figure class="play" id="ch38-oauth"><figcaption><span class="hands">動かせる図</span>OAuth の流れ</figcaption><div data-figure="ch38-oauth"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">本物はサーバー同士で受け取り、ブラウザには引換券だけを持たせる</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">うまくいく流れ</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">引換券を盗まれたら</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">偽の帰り道を踏まされたら</button></div><svg viewBox="0 0 680 342" role="img" aria-label="OAuth のやり取り" style="display:block;width:100%"><g><line x1="100" x2="100" y1="34" y2="340" stroke="var(--line)" stroke-dasharray="2 5"></line><rect x="34" y="3" width="132" height="31" rx="8" fill="var(--card)"></rect><rect x="34" y="3" width="132" height="31" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"></rect><text x="100" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">ブラウザ</text></g><g><line x1="340" x2="340" y1="34" y2="340" stroke="var(--line)" stroke-dasharray="2 5"></line><rect x="274" y="3" width="132" height="31" rx="8" fill="var(--card)"></rect><rect x="274" y="3" width="132" height="31" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"></rect><text x="340" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">タスク管理</text></g><g><line x1="580" x2="580" y1="34" y2="340" stroke="var(--line)" stroke-dasharray="2 5"></line><rect x="514" y="3" width="132" height="31" rx="8" fill="var(--card)"></rect><rect x="514" y="3" width="132" height="31" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="580" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Google</text></g><g opacity="1"><text x="220" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">「Google でログイン」を押す</text><line x1="100" x2="332" y1="72" y2="72" stroke="var(--accent)" stroke-width="2.5"></line><path d="M340 72l-9 -5v10z" fill="var(--accent)"></path></g><g opacity="0.3"><text x="220" y="102" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">Google へ行ってください</text><line x1="340" x2="108" y1="109" y2="109" stroke="var(--line)" stroke-width="1.25"></line><path d="M100 109l9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="220" y="139" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">ログインして、許可する</text><line x1="100" x2="572" y1="146" y2="146" stroke="var(--line)" stroke-width="1.25"></line><path d="M580 146l-9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="220" y="176" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">引換券と state を持って、戻る</text><line x1="580" x2="108" y1="183" y2="183" stroke="var(--line)" stroke-width="1.25"></line><path d="M100 183l9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="220" y="213" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">引換券と state</text><line x1="100" x2="332" y1="220" y2="220" stroke="var(--line)" stroke-width="1.25"></line><path d="M340 220l-9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="460" y="250" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">引換券と verifier</text><line x1="340" x2="572" y1="257" y2="257" stroke="var(--line)" stroke-width="1.25"></line><path d="M580 257l-9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="460" y="287" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">ID トークン</text><line x1="580" x2="348" y1="294" y2="294" stroke="var(--line)" stroke-width="1.25"></line><path d="M340 294l9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="220" y="324" text-anchor="middle" font-size="13" font-weight="400" fill="var(--ink)">ログインの Cookie</text><line x1="340" x2="108" y1="331" y2="331" stroke="var(--line)" stroke-width="1.25"></line><path d="M100 331l9 -5v10z" fill="var(--line)"></path></g></svg><div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px"><div style="padding:6px 10px 9px;border-radius:8px;background:var(--tint);min-height:78px"><div style="font-size:12px;color:var(--quiet)">ブラウザ<!-- -->が持つもの</div><div style="display:flex;flex-wrap:wrap;gap:4px"></div></div><div style="padding:6px 10px 9px;border-radius:8px;background:var(--tint);min-height:78px"><div style="font-size:12px;color:var(--quiet)">タスク管理<!-- -->が持つもの</div><div style="display:flex;flex-wrap:wrap;gap:4px"><span style="font-size:12.5px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--card)">state</span><span style="font-size:12.5px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--card)">nonce</span><span style="font-size:12.5px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--card)">verifier</span></div></div><div style="padding:6px 10px 9px;border-radius:8px;background:var(--tint);min-height:78px"><div style="font-size:12px;color:var(--quiet)">Google<!-- -->が持つもの</div><div style="display:flex;flex-wrap:wrap;gap:4px"></div></div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">再生</button><button type="button" disabled="" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:0.4;border:1px solid var(--line);background:transparent">前へ</button><button type="button" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">次へ</button><span style="color:var(--quiet)">1 / 8</span></div><div aria-live="polite" style="min-height:69px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">タスク管理は、長い文字を 3 つ作り、このブラウザの分として覚えます。</div></div></div></figure>
+<p>ID トークンを、直接ブラウザに持たせないのがポイントです。URL は、履歴にもログにも残ります。そこで、すぐに使えなくなる<strong>引換券</strong>（code）だけを持って帰り、本物はサーバー同士で受け取ります。</p>
+<p>それでも、途中をねらわれます。守りは 5 つあります。</p>
+<div class="table"><table><thead>
+<tr>
+<th>守り</th>
+<th>防ぐこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td>攻撃する人が、自分の帰りの URL を、ほかの人に踏ませること</td>
+</tr>
+<tr>
+<td>PKCE（<code>verifier</code>）</td>
+<td>盗んだ引換券を、ほかの人が使うこと</td>
+</tr>
+<tr>
+<td><code>nonce</code></td>
+<td>前に使われた ID トークンを、もう一度使うこと</td>
+</tr>
+<tr>
+<td>戻り先の完全一致</td>
+<td>引換券を、よそのサイトへ送らせること</td>
+</tr>
+<tr>
+<td>引換券は 1 回、短い時間だけ</td>
+<td>あとから見つけた引換券を使うこと</td>
+</tr>
+</tbody>
+</table></div><p><strong>PKCE</strong> は「ピクシー」と読みます。出かける前に、長い文字（verifier）を作り、そのハッシュだけを相手に預けます。引換券を替えるときに、元の文字を見せます。ハッシュから元の文字は計算できないので、引換券だけを盗んでも使えません。</p>
+<p>もともとは、合い言葉を隠しておけないアプリのための仕組みでした。いまの標準（RFC 9700）では、サーバーで動く Web アプリにも勧めています。</p>
+<h2 id="練習用の相手">練習用の相手</h2>
+<p>Google の代わりをするサーバーです。人を選ぶだけで、パスワードは聞きません。手元だけで使ってください。</p>
+<p><code>Gemfile</code> に <code>gem &quot;jwt&quot;, &quot;3.4.0&quot;</code> を足して、<code>bundle install</code> します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/support/practice_idp.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;jwt&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;openssl&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;securerandom&quot;</span>
+
+<span class="hljs-comment"># 練習用の「Google の代わり」。手元とテストだけで使う。パスワードも聞かない</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PracticeIdp</span>
+  <span class="hljs-variable constant_">PEOPLE</span> = {
+    <span class="hljs-string">&quot;1001&quot;</span> =&gt; { <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;高橋&quot;</span>, <span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;takahashi@example.com&quot;</span>, <span class="hljs-symbol">email_verified:</span> <span class="hljs-literal">true</span> },
+    <span class="hljs-string">&quot;1002&quot;</span> =&gt; { <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;山田&quot;</span>, <span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;yamada@example.com&quot;</span>, <span class="hljs-symbol">email_verified:</span> <span class="hljs-literal">true</span> }
+  }.freeze
+
+  <span class="hljs-built_in">attr_accessor</span> <span class="hljs-symbol">:issuer</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params"><span class="hljs-symbol">client_id:</span>, <span class="hljs-symbol">client_secret:</span>, <span class="hljs-symbol">redirect_uri:</span>, <span class="hljs-symbol">issuer:</span> <span class="hljs-literal">nil</span></span>)
+    <span class="hljs-variable">@issuer</span> = issuer
+    <span class="hljs-variable">@client</span> = { <span class="hljs-symbol">client_id:</span> client_id, <span class="hljs-symbol">client_secret:</span> client_secret, <span class="hljs-symbol">redirect_uri:</span> redirect_uri }
+    <span class="hljs-variable">@key</span> = <span class="hljs-title class_">OpenSSL::PKey::RSA</span>.new(<span class="hljs-number">2048</span>)
+    <span class="hljs-variable">@codes</span> = {}
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>(<span class="hljs-params">env</span>)
+    request = <span class="hljs-title class_">Rack::Request</span>.new(env)
+    params = request.params.transform_keys(&amp;<span class="hljs-symbol">:to_sym</span>)
+    <span class="hljs-keyword">case</span> [request.request_method, request.path_info]
+    <span class="hljs-keyword">when</span> <span class="hljs-string">%w[GET /.well-known/openid-configuration]</span> <span class="hljs-keyword">then</span> json(settings)
+    <span class="hljs-keyword">when</span> <span class="hljs-string">%w[GET /jwks]</span> <span class="hljs-keyword">then</span> json({ <span class="hljs-symbol">keys:</span> [<span class="hljs-variable constant_">JWT</span>::<span class="hljs-variable constant_">JWK</span>.new(<span class="hljs-variable">@key</span>, { <span class="hljs-symbol">kid:</span> <span class="hljs-string">&quot;k1&quot;</span>, <span class="hljs-symbol">use:</span> <span class="hljs-string">&quot;sig&quot;</span>, <span class="hljs-symbol">alg:</span> <span class="hljs-string">&quot;RS256&quot;</span> }).export] })
+    <span class="hljs-keyword">when</span> <span class="hljs-string">%w[GET /authorize]</span> <span class="hljs-keyword">then</span> choose(params)
+    <span class="hljs-keyword">when</span> <span class="hljs-string">%w[POST /authorize]</span> <span class="hljs-keyword">then</span> approve(params)
+    <span class="hljs-keyword">when</span> <span class="hljs-string">%w[POST /token]</span> <span class="hljs-keyword">then</span> exchange(params)
+    <span class="hljs-keyword">else</span> [<span class="hljs-number">404</span>, {}, []]
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">id_token</span>(<span class="hljs-params">sub, **claims</span>)
+    now = <span class="hljs-title class_">Time</span>.now.to_i
+    payload = { <span class="hljs-symbol">iss:</span> <span class="hljs-variable">@issuer</span>, <span class="hljs-symbol">aud:</span> <span class="hljs-variable">@client</span>[<span class="hljs-symbol">:client_id</span>], <span class="hljs-symbol">sub:</span> sub, <span class="hljs-symbol">iat:</span> now, <span class="hljs-symbol">exp:</span> now + <span class="hljs-number">600</span>, **<span class="hljs-variable constant_">PEOPLE</span>.fetch(sub, {}), **claims }
+    <span class="hljs-variable constant_">JWT</span>.encode(payload, <span class="hljs-variable">@key</span>, <span class="hljs-string">&quot;RS256&quot;</span>, { <span class="hljs-symbol">kid:</span> <span class="hljs-string">&quot;k1&quot;</span> })
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">settings</span>
+    { <span class="hljs-symbol">issuer:</span> <span class="hljs-variable">@issuer</span>, <span class="hljs-symbol">jwks_uri:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@issuer</span>}</span>/jwks&quot;</span>,
+      <span class="hljs-symbol">authorization_endpoint:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@issuer</span>}</span>/authorize&quot;</span>, <span class="hljs-symbol">token_endpoint:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@issuer</span>}</span>/token&quot;</span> }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 誰としてログインするかを選ぶ画面。知らないアプリや、登録していない戻り先は断る</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">choose</span>(<span class="hljs-params">params</span>)
+    known = params.values_at(<span class="hljs-symbol">:client_id</span>, <span class="hljs-symbol">:redirect_uri</span>) == <span class="hljs-variable">@client</span>.values_at(<span class="hljs-symbol">:client_id</span>, <span class="hljs-symbol">:redirect_uri</span>)
+    <span class="hljs-keyword">return</span> [<span class="hljs-number">400</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain; charset=utf-8&quot;</span> }, [<span class="hljs-string">&quot;登録していないアプリか、戻り先です&quot;</span>]] <span class="hljs-keyword">unless</span> known
+
+    hidden = params.map { |<span class="hljs-params">name, value</span>| <span class="hljs-string">%(&lt;input type=&quot;hidden&quot; name=&quot;<span class="hljs-subst">#{name}</span>&quot; value=&quot;<span class="hljs-subst">#{<span class="hljs-title class_">Rack</span>::<span class="hljs-title class_">Utils</span>.escape_html(value)}</span>&quot;&gt;)</span> }
+    buttons = <span class="hljs-variable constant_">PEOPLE</span>.map { |<span class="hljs-params">sub, person</span>| <span class="hljs-string">%(&lt;p&gt;&lt;button name=&quot;sub&quot; value=&quot;<span class="hljs-subst">#{sub}</span>&quot;&gt;<span class="hljs-subst">#{person[<span class="hljs-symbol">:name</span>]}</span>（<span class="hljs-subst">#{person[<span class="hljs-symbol">:email</span>]}</span>）&lt;/button&gt;&lt;/p&gt;)</span> }
+    html = <span class="hljs-string">%(&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;title&gt;練習用のログイン&lt;/title&gt;&lt;h1&gt;どの人としてログインしますか&lt;/h1&gt;
+             &lt;form method=&quot;post&quot; action=&quot;/authorize&quot;&gt;<span class="hljs-subst">#{hidden.join}</span><span class="hljs-subst">#{buttons.join}</span>&lt;/form&gt;&lt;/html&gt;)</span>
+    [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/html; charset=utf-8&quot;</span> }, [html]]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 引換券を持たせて、アプリへ戻す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">approve</span>(<span class="hljs-params">params</span>)
+    code = <span class="hljs-title class_">SecureRandom</span>.urlsafe_base64(<span class="hljs-number">32</span>)
+    <span class="hljs-variable">@codes</span>[code] = params.merge(<span class="hljs-symbol">expires_at:</span> <span class="hljs-title class_">Time</span>.now + <span class="hljs-number">60</span>)
+    [<span class="hljs-number">302</span>, { <span class="hljs-string">&quot;location&quot;</span> =&gt; <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@client</span>[<span class="hljs-symbol">:redirect_uri</span>]}</span>?<span class="hljs-subst">#{<span class="hljs-variable constant_">URI</span>.encode_www_form(<span class="hljs-symbol">code:</span> code, <span class="hljs-symbol">state:</span> params[<span class="hljs-symbol">:state</span>])}</span>&quot;</span> }, []]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># サーバー同士の通信。引換券を ID トークンに替える</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">exchange</span>(<span class="hljs-params">params</span>)
+    grant = <span class="hljs-variable">@codes</span>.delete(params[<span class="hljs-symbol">:code</span>])  <span class="hljs-comment"># 1 回しか使えない</span>
+    challenge = [<span class="hljs-title class_">Digest</span>::<span class="hljs-variable constant_">SHA256</span>.digest(params[<span class="hljs-symbol">:code_verifier</span>].to_s)].pack(<span class="hljs-string">&quot;m0&quot;</span>).tr(<span class="hljs-string">&quot;+/&quot;</span>, <span class="hljs-string">&quot;-_&quot;</span>).delete(<span class="hljs-string">&quot;=&quot;</span>)
+    valid = grant &amp;&amp; grant[<span class="hljs-symbol">:expires_at</span>] &gt; <span class="hljs-title class_">Time</span>.now &amp;&amp; params.slice(<span class="hljs-symbol">:client_id</span>, <span class="hljs-symbol">:client_secret</span>, <span class="hljs-symbol">:redirect_uri</span>) == <span class="hljs-variable">@client</span> &amp;&amp;
+            grant[<span class="hljs-symbol">:code_challenge</span>] == challenge
+    <span class="hljs-keyword">return</span> json({ <span class="hljs-symbol">error:</span> <span class="hljs-string">&quot;invalid_grant&quot;</span> }, <span class="hljs-number">400</span>) <span class="hljs-keyword">unless</span> valid
+
+    json({ <span class="hljs-symbol">access_token:</span> <span class="hljs-title class_">SecureRandom</span>.hex(<span class="hljs-number">16</span>), <span class="hljs-symbol">token_type:</span> <span class="hljs-string">&quot;Bearer&quot;</span>, <span class="hljs-symbol">expires_in:</span> <span class="hljs-number">600</span>, <span class="hljs-symbol">id_token:</span> id_token(grant[<span class="hljs-symbol">:sub</span>], <span class="hljs-symbol">nonce:</span> grant[<span class="hljs-symbol">:nonce</span>]) })
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">json</span>(<span class="hljs-params">data, status = <span class="hljs-number">200</span></span>) = [status, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;application/json&quot;</span> }, [<span class="hljs-variable constant_">JSON</span>.generate(data)]]
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># script/practice_idp.ru</span>
+<span class="hljs-comment"># bundle exec rackup script/practice_idp.ru -p 9393</span>
+require_relative <span class="hljs-string">&quot;../test/support/practice_idp&quot;</span>
+
+run <span class="hljs-title class_">PracticeIdp</span>.new(
+  <span class="hljs-symbol">issuer:</span> <span class="hljs-string">&quot;http://localhost:9393&quot;</span>, <span class="hljs-symbol">client_id:</span> <span class="hljs-string">&quot;taskapp&quot;</span>, <span class="hljs-symbol">client_secret:</span> <span class="hljs-string">&quot;renshuu-dake&quot;</span>,
+  <span class="hljs-symbol">redirect_uri:</span> <span class="hljs-string">&quot;http://localhost:3000/auth/google/callback&quot;</span>
+)
+</code></pre>
+<pre><code class="language-bash">bundle <span class="hljs-built_in">exec</span> rackup script/practice_idp.ru <span class="hljs-attr">-p</span> 9393
+</code></pre>
+<p>相手の仕事は、これで全部です。本物の Google も、同じ順番で答えます。違うのは、ログインの確かめ方と、規模です。</p>
+<h2 id="アプリの側">アプリの側</h2>
+<p>相手の側の番号と、自分の <code>users</code> を結ぶ表を作ります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261210100000_create_identities.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreateIdentities</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:identities</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.references <span class="hljs-symbol">:user</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>
+      t.string <span class="hljs-symbol">:provider</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>  <span class="hljs-comment"># &quot;google&quot; や &quot;apple&quot;</span>
+      t.string <span class="hljs-symbol">:uid</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>       <span class="hljs-comment"># 相手の側の、変わらない番号（sub）</span>
+      t.timestamps
+      t.index %i[provider uid], <span class="hljs-symbol">unique:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>users</code> に <code>google_id</code> を足す方法もありますが、別の表なら、Apple も GitHub も同じ形で足せます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/openid_provider.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;net/http&quot;</span>
+
+<span class="hljs-comment"># OpenID Connect の相手（Google など）と、決まりどおりに話す</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">OpenidProvider</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Error</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.google
+    new(
+      <span class="hljs-symbol">issuer:</span> <span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;GOOGLE_ISSUER&quot;</span>, <span class="hljs-string">&quot;https://accounts.google.com&quot;</span>),
+      <span class="hljs-symbol">client_id:</span> <span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;GOOGLE_CLIENT_ID&quot;</span>),
+      <span class="hljs-symbol">client_secret:</span> <span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;GOOGLE_CLIENT_SECRET&quot;</span>)
+    )
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params"><span class="hljs-symbol">issuer:</span>, <span class="hljs-symbol">client_id:</span>, <span class="hljs-symbol">client_secret:</span> <span class="hljs-literal">nil</span></span>)
+    <span class="hljs-variable">@issuer</span> = issuer
+    <span class="hljs-variable">@client_id</span> = client_id
+    <span class="hljs-variable">@client_secret</span> = client_secret
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 行き：利用者を送り出す先</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">authorization_url</span>(<span class="hljs-params"><span class="hljs-symbol">redirect_uri:</span>, <span class="hljs-symbol">state:</span>, <span class="hljs-symbol">nonce:</span>, <span class="hljs-symbol">verifier:</span></span>)
+    query = {
+      <span class="hljs-symbol">response_type:</span> <span class="hljs-string">&quot;code&quot;</span>, <span class="hljs-symbol">client_id:</span> <span class="hljs-variable">@client_id</span>, <span class="hljs-symbol">redirect_uri:</span> redirect_uri, <span class="hljs-symbol">scope:</span> <span class="hljs-string">&quot;openid email profile&quot;</span>,
+      <span class="hljs-symbol">state:</span> state, <span class="hljs-symbol">nonce:</span> nonce, <span class="hljs-symbol">code_challenge:</span> challenge(verifier), <span class="hljs-symbol">code_challenge_method:</span> <span class="hljs-string">&quot;S256&quot;</span>
+    }
+    <span class="hljs-string">&quot;<span class="hljs-subst">#{settings.fetch(<span class="hljs-string">&quot;authorization_endpoint&quot;</span>)}</span>?<span class="hljs-subst">#{query.to_query}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 帰り：引換券（code）を ID トークンに替え、中身を確かめる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">claims</span>(<span class="hljs-params"><span class="hljs-symbol">code:</span>, <span class="hljs-symbol">redirect_uri:</span>, <span class="hljs-symbol">nonce:</span>, <span class="hljs-symbol">verifier:</span></span>)
+    answer = request(<span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>::<span class="hljs-title class_">Post</span>, settings.fetch(<span class="hljs-string">&quot;token_endpoint&quot;</span>), {
+      <span class="hljs-symbol">grant_type:</span> <span class="hljs-string">&quot;authorization_code&quot;</span>, <span class="hljs-symbol">code:</span> code, <span class="hljs-symbol">redirect_uri:</span> redirect_uri,
+      <span class="hljs-symbol">client_id:</span> <span class="hljs-variable">@client_id</span>, <span class="hljs-symbol">client_secret:</span> <span class="hljs-variable">@client_secret</span>, <span class="hljs-symbol">code_verifier:</span> verifier
+    })
+    verify(answer.fetch(<span class="hljs-string">&quot;id_token&quot;</span>), <span class="hljs-symbol">nonce:</span> nonce)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 誰が出したか、うち宛てか、期限は切れていないか、うちが頼んだ分か</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">verify</span>(<span class="hljs-params">id_token, <span class="hljs-symbol">nonce:</span></span>)
+    claims, = <span class="hljs-variable constant_">JWT</span>.decode(id_token, <span class="hljs-literal">nil</span>, <span class="hljs-literal">true</span>, {
+      <span class="hljs-symbol">algorithms:</span> [<span class="hljs-string">&quot;RS256&quot;</span>], <span class="hljs-symbol">jwks:</span> method(<span class="hljs-symbol">:keys</span>), <span class="hljs-symbol">required_claims:</span> <span class="hljs-string">%w[exp sub]</span>,
+      <span class="hljs-symbol">iss:</span> <span class="hljs-variable">@issuer</span>, <span class="hljs-symbol">verify_iss:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">aud:</span> <span class="hljs-variable">@client_id</span>, <span class="hljs-symbol">verify_aud:</span> <span class="hljs-literal">true</span>
+    })
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;nonce が違います&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-title class_">ActiveSupport</span>::<span class="hljs-title class_">SecurityUtils</span>.secure_compare(claims[<span class="hljs-string">&quot;nonce&quot;</span>].to_s, nonce)
+
+    claims
+  <span class="hljs-keyword">rescue</span> <span class="hljs-variable constant_">JWT</span>::<span class="hljs-title class_">DecodeError</span> =&gt; error
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, error.message
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">challenge</span>(<span class="hljs-params">verifier</span>) = <span class="hljs-title class_">Base64</span>.urlsafe_encode64(<span class="hljs-title class_">Digest</span>::<span class="hljs-variable constant_">SHA256</span>.digest(verifier), <span class="hljs-symbol">padding:</span> <span class="hljs-literal">false</span>)
+
+  <span class="hljs-comment"># 相手の URL の一覧。決まった場所に置いてある</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">settings</span>
+    <span class="hljs-title class_">Rails</span>.cache.fetch(<span class="hljs-string">&quot;openid/<span class="hljs-subst">#{<span class="hljs-variable">@issuer</span>}</span>/settings&quot;</span>, <span class="hljs-symbol">expires_in:</span> <span class="hljs-number">1</span>.hour) <span class="hljs-keyword">do</span>
+      request(<span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>::<span class="hljs-title class_">Get</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@issuer</span>}</span>/.well-known/openid-configuration&quot;</span>)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 相手の公開鍵。知らない番号の鍵で署名されていたら、取り直す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">keys</span>(<span class="hljs-params">options</span>)
+    <span class="hljs-title class_">Rails</span>.cache.fetch(<span class="hljs-string">&quot;openid/<span class="hljs-subst">#{<span class="hljs-variable">@issuer</span>}</span>/keys&quot;</span>, <span class="hljs-symbol">expires_in:</span> <span class="hljs-number">1</span>.hour, <span class="hljs-symbol">force:</span> options[<span class="hljs-symbol">:kid_not_found</span>]) <span class="hljs-keyword">do</span>
+      request(<span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>::<span class="hljs-title class_">Get</span>, settings.fetch(<span class="hljs-string">&quot;jwks_uri&quot;</span>))
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">request</span>(<span class="hljs-params">method, url, form = <span class="hljs-literal">nil</span></span>)
+    uri = <span class="hljs-variable constant_">URI</span>(url)
+    request = method.new(uri, <span class="hljs-string">&quot;Accept&quot;</span> =&gt; <span class="hljs-string">&quot;application/json&quot;</span>)
+    request.set_form_data(form) <span class="hljs-keyword">if</span> form
+    response = <span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>.start(uri.host, uri.port, <span class="hljs-symbol">use_ssl:</span> uri.scheme == <span class="hljs-string">&quot;https&quot;</span>, <span class="hljs-symbol">open_timeout:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">read_timeout:</span> <span class="hljs-number">5</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">http</span>|
+      http.request(request)
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{uri.path}</span> が <span class="hljs-subst">#{response.code}</span> を返しました&quot;</span> <span class="hljs-keyword">unless</span> response.is_a?(<span class="hljs-title class_">Net</span>::<span class="hljs-title class_">HTTPSuccess</span>)
+
+    <span class="hljs-variable constant_">JSON</span>.parse(response.body)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">SocketError</span>, <span class="hljs-title class_">SystemCallError</span>, <span class="hljs-title class_">Timeout</span>::<span class="hljs-title class_">Error</span>, <span class="hljs-title class_">Open</span>SSL::<span class="hljs-variable constant_">SSL</span>::<span class="hljs-title class_">SSLError</span>, <span class="hljs-variable constant_">JSON</span>::<span class="hljs-title class_">ParserError</span> =&gt; error
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, error.<span class="hljs-keyword">class</span>.name
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>相手の URL は、<code>/.well-known/openid-configuration</code> に並んでいます。書いておくのは、<code>issuer</code> の 1 つだけです</li>
+<li>公開鍵は、ときどき変わります。知らない番号の鍵が出てきたら、取り直します</li>
+<li><code>algorithms: [&quot;RS256&quot;]</code> は、必ず書いてください。書かないと、相手の言う「署名の方法」を信じることになります（演習 38-4）</li>
+<li>通信には、待つ時間の上限を付けました。Google が遅いときに、こちらのサーバーまで詰まるのを防ぎます</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/google_sessions_controller.rb</span>
+<span class="hljs-comment"># 「Google でログイン」。送り出してから、戻ってくるまで</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">GoogleSessionsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  allow_unauthenticated_access
+
+  <span class="hljs-comment"># POST /auth/google</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    trip = <span class="hljs-string">%w[state nonce verifier]</span>.index_with { <span class="hljs-title class_">SecureRandom</span>.urlsafe_base64(<span class="hljs-number">32</span>) }
+    session[<span class="hljs-symbol">:google</span>] = trip  <span class="hljs-comment"># 戻ってきたときに、見比べるための控え</span>
+    redirect_to provider.authorization_url(<span class="hljs-symbol">redirect_uri:</span> google_callback_url, **trip.symbolize_keys), <span class="hljs-symbol">allow_other_host:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># GET /auth/google/callback?state=…&amp;code=…</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">callback</span>
+    trip = session.delete(<span class="hljs-symbol">:google</span>) |<span class="hljs-params"></span>| {}
+    <span class="hljs-keyword">return</span> give_up(<span class="hljs-string">&quot;wrong_state&quot;</span>) <span class="hljs-keyword">unless</span> trip[<span class="hljs-string">&quot;state&quot;</span>].present? &amp;&amp; params[<span class="hljs-symbol">:state</span>] == trip[<span class="hljs-string">&quot;state&quot;</span>]
+    <span class="hljs-keyword">return</span> give_up(<span class="hljs-string">&quot;canceled&quot;</span>) <span class="hljs-keyword">if</span> params[<span class="hljs-symbol">:code</span>].blank?
+
+    claims = provider.claims(<span class="hljs-symbol">code:</span> params[<span class="hljs-symbol">:code</span>].to_s, <span class="hljs-symbol">redirect_uri:</span> google_callback_url, <span class="hljs-symbol">nonce:</span> trip[<span class="hljs-string">&quot;nonce&quot;</span>], <span class="hljs-symbol">verifier:</span> trip[<span class="hljs-string">&quot;verifier&quot;</span>])
+    start_new_session_for <span class="hljs-title class_">Identity</span>.sign_in(<span class="hljs-string">&quot;google&quot;</span>, claims)
+    redirect_to after_authentication_url
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">OpenidProvider</span>::<span class="hljs-title class_">Error</span> =&gt; error
+    logger.warn(<span class="hljs-string">&quot;Google でのログインに失敗: <span class="hljs-subst">#{error.message}</span>&quot;</span>)
+    give_up(<span class="hljs-string">&quot;failed&quot;</span>)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">Identity</span>::<span class="hljs-title class_">EmailTaken</span>, <span class="hljs-title class_">Identity</span>::<span class="hljs-title class_">EmailUnverified</span> =&gt; error
+    give_up(error.<span class="hljs-keyword">class</span>.name.demodulize.underscore)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">provider</span> = <span class="hljs-title class_">OpenidProvider</span>.google
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">give_up</span>(<span class="hljs-params">reason</span>) = redirect_to(new_session_path, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.google.<span class="hljs-subst">#{reason}</span>&quot;</span>))
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>state</code>、<code>nonce</code>、<code>verifier</code> は、送り出すときにセッションへ控え、戻ってきたら 1 回で捨てます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/routes.rb</span>
+post <span class="hljs-string">&quot;auth/google&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;google_sessions#create&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:google_sign_in</span>
+get <span class="hljs-string">&quot;auth/google/callback&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;google_sessions#callback&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:google_callback</span>
+</code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/sessions/new.html.erb に足す %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;Google でログイン&quot;</span>, google_sign_in_path, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;button&quot;</span>, <span class="hljs-symbol">data:</span> { <span class="hljs-symbol">turbo:</span> <span class="hljs-literal">false</span> } </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p>始めるときも、リンクではなくボタンにします。リンクだと、ほかのサイトから勝手に始めさせられるからです。よそのサイトへ移るので、Turbo は切っておきます。</p>
+<h2 id="同じ人だとどう決めるか">同じ人だと、どう決めるか</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/identity.rb</span>
+<span class="hljs-comment"># 「Google の 1001 番の人」が、このアプリの誰なのか</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Identity</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">EmailUnverified</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">EmailTaken</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  belongs_to <span class="hljs-symbol">:user</span>
+
+  <span class="hljs-comment"># 初めての人なら、登録も済ませる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.sign_in(provider, claims)
+    identity = find_by(<span class="hljs-symbol">provider:</span> provider, <span class="hljs-symbol">uid:</span> claims.fetch(<span class="hljs-string">&quot;sub&quot;</span>))
+    <span class="hljs-keyword">return</span> identity.user <span class="hljs-keyword">if</span> identity
+
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">EmailUnverified</span> <span class="hljs-keyword">unless</span> claims[<span class="hljs-string">&quot;email_verified&quot;</span>].to_s == <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">EmailTaken</span> <span class="hljs-keyword">if</span> <span class="hljs-title class_">User</span>.exists?(<span class="hljs-symbol">email:</span> claims[<span class="hljs-string">&quot;email&quot;</span>])
+
+    transaction <span class="hljs-keyword">do</span>
+      <span class="hljs-comment"># パスワードは、誰も知らない文字にしておく。要るときは、メールで決め直せる</span>
+      user = <span class="hljs-title class_">User</span>.create!(<span class="hljs-symbol">name:</span> claims[<span class="hljs-string">&quot;name&quot;</span>].presence |<span class="hljs-params"></span>| <span class="hljs-string">&quot;名前なし&quot;</span>, <span class="hljs-symbol">email:</span> claims[<span class="hljs-string">&quot;email&quot;</span>], <span class="hljs-symbol">password:</span> <span class="hljs-title class_">SecureRandom</span>.base58(<span class="hljs-number">40</span>))
+      user.identities.create!(<span class="hljs-symbol">provider:</span> provider, <span class="hljs-symbol">uid:</span> claims[<span class="hljs-string">&quot;sub&quot;</span>])
+      user
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><strong>手がかりは <code>sub</code> だけです。</strong> メールアドレスではいけません。アドレスは変わることがあり、別の人に割り当て直されることもあります。</p>
+<p>「同じアドレスの人がもういるなら、つないであげる」のも危険です。次のことが起きます。</p>
+<ol>
+<li>攻撃する人が、あなたのアドレスで、先に登録しておく（第 37 章のままだと、できてしまいます）</li>
+<li>あなたが「Google でログイン」を押す</li>
+<li>同じアドレスなので、攻撃する人が作ったアカウントにつながる</li>
+<li>攻撃する人は、自分で決めたパスワードで、いつでも中を見られる</li>
+</ol>
+<p>だから、勝手にはつなぎません。いちどパスワードでログインしてもらい、そのあとで、本人につないでもらいます（演習 38-5）。</p>
+<h2 id="動かす">動かす</h2>
+<p>合い言葉は、コードに書かずに環境変数で渡します。</p>
+<pre><code class="language-bash">GOOGLE_ISSUER=http://localhost:9393 GOOGLE_CLIENT_ID=taskapp \
+  GOOGLE_CLIENT_SECRET=renshuu-dake bin/rails server
+</code></pre>
+<p>ログインの画面で「Google でログイン」を押し、高橋さんを選んでください。初めてなら登録も済み、そのままログインします。山田さんを選ぶと、「登録済みです」と断られます。</p>
+<p>本物の Google につなぐときは、<code>GOOGLE_ISSUER</code> を消し、Google Cloud の管理画面で発行した <code>GOOGLE_CLIENT_ID</code> と <code>GOOGLE_CLIENT_SECRET</code> を渡します。そのとき、戻り先として <code>http://localhost:3000/auth/google/callback</code> を登録します。画面の手順は変わるので、<a href="https://developers.google.com/identity/openid-connect/openid-connect">公式の説明</a>で確かめてください。</p>
+<p>テストでも、練習用の相手を本物のサーバーとして動かします。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/support/idp_helper.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;puma&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;puma/server&quot;</span>
+require_relative <span class="hljs-string">&quot;practice_idp&quot;</span>
+
+<span class="hljs-comment"># 練習用の相手を、テストのあいだだけ、本物のサーバーとして動かす</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">IdpHelper</span>
+  <span class="hljs-variable constant_">CLIENT</span> = { <span class="hljs-symbol">client_id:</span> <span class="hljs-string">&quot;taskapp&quot;</span>, <span class="hljs-symbol">client_secret:</span> <span class="hljs-string">&quot;tesuto-dake&quot;</span> }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">start_idp</span>(<span class="hljs-params">name</span>)
+    idp = <span class="hljs-title class_">PracticeIdp</span>.new(**<span class="hljs-variable constant_">CLIENT</span>, <span class="hljs-symbol">redirect_uri:</span> google_callback_url)
+    <span class="hljs-variable">@idp_server</span> = <span class="hljs-title class_">Puma::Server</span>.new(idp)
+    <span class="hljs-variable">@idp_server</span>.add_tcp_listener(<span class="hljs-string">&quot;127.0.0.1&quot;</span>, <span class="hljs-number">0</span>)
+    <span class="hljs-variable">@idp_server</span>.run
+    idp.issuer = <span class="hljs-string">&quot;http://127.0.0.1:<span class="hljs-subst">#{<span class="hljs-variable">@idp_server</span>.connected_ports.first}</span>&quot;</span>
+    <span class="hljs-variable constant_">ENV</span>.update(<span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span>_ISSUER&quot;</span> =&gt; idp.issuer, <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span>_CLIENT_ID&quot;</span> =&gt; <span class="hljs-variable constant_">CLIENT</span>[<span class="hljs-symbol">:client_id</span>], <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span>_CLIENT_SECRET&quot;</span> =&gt; <span class="hljs-variable constant_">CLIENT</span>[<span class="hljs-symbol">:client_secret</span>])
+    idp
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">after_teardown</span>
+    <span class="hljs-variable">@idp_server</span>&amp;.stop(<span class="hljs-literal">true</span>)
+    <span class="hljs-variable language_">super</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/google_sign_in_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;support/idp_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">GoogleSignInTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">IdpHelper</span>
+
+  setup { <span class="hljs-variable">@idp</span> = start_idp(<span class="hljs-string">&quot;GOOGLE&quot;</span>) }
+
+  test <span class="hljs-string">&quot;初めての人は、登録とログインが一度に済む。2 回目は、同じ人になる&quot;</span> <span class="hljs-keyword">do</span>
+    assert_difference -&gt; { <span class="hljs-title class_">User</span>.count }, <span class="hljs-number">1</span> <span class="hljs-keyword">do</span>
+      <span class="hljs-number">2</span>.times <span class="hljs-keyword">do</span>
+        reset!  <span class="hljs-comment"># 新しいブラウザのつもり</span>
+        visit_google_as <span class="hljs-string">&quot;1001&quot;</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    assert_redirected_to root_url
+    follow_redirect!
+    assert_dom <span class="hljs-string">&quot;.account&quot;</span>, <span class="hljs-regexp">/高橋/</span>
+    assert_equal <span class="hljs-number">2</span>, <span class="hljs-title class_">User</span>.find_by!(<span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;takahashi@example.com&quot;</span>).sessions.count
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;同じメールアドレスの人がもういたら、勝手につながない&quot;</span> <span class="hljs-keyword">do</span>
+    assert_no_difference -&gt; { <span class="hljs-title class_">Identity</span>.count } <span class="hljs-keyword">do</span>
+      visit_google_as <span class="hljs-string">&quot;1002&quot;</span>
+    <span class="hljs-keyword">end</span>
+    follow_redirect!
+    assert_dom <span class="hljs-string">&quot;.notice&quot;</span>, <span class="hljs-regexp">/登録済みです/</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;送り出した覚えのない帰りは、受け付けない&quot;</span> <span class="hljs-keyword">do</span>
+    get google_callback_url(<span class="hljs-symbol">state:</span> <span class="hljs-string">&quot;nise&quot;</span>, <span class="hljs-symbol">code:</span> <span class="hljs-string">&quot;nise&quot;</span>)
+    assert_redirected_to new_session_url
+
+    <span class="hljs-comment"># 攻撃する人が、自分の引換券を、ほかの人に踏ませる</span>
+    attacker = go_to_google_as(<span class="hljs-string">&quot;1001&quot;</span>)
+    reset!
+    get attacker
+    assert_redirected_to new_session_url
+    assert_empty <span class="hljs-title class_">Session</span>.all
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;同じ帰りの URL は、2 回使えない&quot;</span> <span class="hljs-keyword">do</span>
+    back = go_to_google_as(<span class="hljs-string">&quot;1001&quot;</span>)
+    get back
+    assert_redirected_to root_url
+    delete session_url
+    get back
+    assert_redirected_to new_session_url
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;やめて戻ってきても、壊れない&quot;</span> <span class="hljs-keyword">do</span>
+    post google_sign_in_url
+    get google_callback_url(<span class="hljs-symbol">state:</span> query(response.location)[<span class="hljs-string">&quot;state&quot;</span>], <span class="hljs-symbol">error:</span> <span class="hljs-string">&quot;access_denied&quot;</span>)
+    follow_redirect!
+    assert_dom <span class="hljs-string">&quot;.notice&quot;</span>, <span class="hljs-string">&quot;ログインをやめました&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit_google_as</span>(<span class="hljs-params">sub</span>) = get(go_to_google_as(sub))
+
+  <span class="hljs-comment"># ブラウザの代わりに、相手の画面で人を選ぶ。戻り先の URL を返す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">go_to_google_as</span>(<span class="hljs-params">sub</span>)
+    post google_sign_in_url
+    form = query(response.location).merge(<span class="hljs-string">&quot;sub&quot;</span> =&gt; sub)
+    <span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>.post_form(<span class="hljs-variable constant_">URI</span>(<span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@idp</span>.issuer}</span>/authorize&quot;</span>), form)[<span class="hljs-string">&quot;location&quot;</span>]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">query</span>(<span class="hljs-params">url</span>) = <span class="hljs-variable constant_">URI</span>.decode_www_form(<span class="hljs-variable constant_">URI</span>(url).query).to_h
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="自分で書くかgem-に任せるか">自分で書くか、gem に任せるか</h3>
+<p>仕組みを知るために、手で書きました。公開するサービスでは、<code>omniauth</code> と、相手ごとの gem（Google なら <code>omniauth-google-oauth2</code>）を使うのが無難です。相手が増えたときや、標準が変わったときに、多くの人の目で直されるからです。この章を終えていれば、設定の 1 行ずつの意味が分かるはずです。</p>
+<h2 id="アプリからのログイン">アプリからのログイン</h2>
+<p>iOS や Flutter では、2 つの作り方があります。</p>
+<div class="table"><table><thead>
+<tr>
+<td></td>
+<th>端末の中で ID トークンをもらう</th>
+<th>Web のログインを開く</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使うもの</td>
+<td>Sign in with Apple、Google の公式 SDK</td>
+<td><code>ASWebAuthenticationSession</code></td>
+</tr>
+<tr>
+<td>サーバーの仕事</td>
+<td>届いた ID トークンを確かめ、自分のトークンを返す</td>
+<td>この章の Web 版と同じ。最後にアプリへ引換券で戻す</td>
+</tr>
+<tr>
+<td>向いている場面</td>
+<td>決まった 1〜2 社</td>
+<td>会社ごとの認証基盤など、相手が多いとき</td>
+</tr>
+</tbody>
+</table></div><p>どちらでも、守ることは同じです。</p>
+<ul>
+<li><strong>アプリの中に、<code>client_secret</code> を入れない。</strong> 取り出されます。だから PKCE があります</li>
+<li><strong>届いた ID トークンは、必ずサーバーで確かめる。</strong> アプリが「この人は 1001 番です」と送ってきても、信じてはいけません</li>
+<li><strong>自分のトークンに替えて返す。</strong> 相手の ID トークンを、毎回の通信に使い回しません</li>
+</ul>
+<p>アプリの中の <code>WKWebView</code> で、相手のログイン画面を開いてはいけません。打ち込んだパスワードを、アプリが読めてしまうからです。Google は、これを断っています。</p>
+<p>App Store で配るなら、決まりも 2 つ関係します。Google などのログインを使うときは、名前とメールアドレスしか集めず、アドレスを隠せるログインも並べること（審査の指針 4.8。Sign in with Apple が当てはまります）。そして、登録ができるなら、アプリの中から退会もできること（5.1.1）です。例外もあるので、<a href="https://developer.apple.com/app-store/review/guidelines/">原文</a>で確かめてください。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>OAuth は許可、OpenID Connect はログインの約束</li>
+<li>ブラウザには引換券だけを持たせ、本物はサーバー同士で受け取る</li>
+<li><code>state</code>、PKCE、<code>nonce</code> は、送り出すときに控え、1 回で捨てる</li>
+<li>同じ人かどうかは <code>sub</code> で決める。メールアドレスで勝手につながない</li>
+<li>アプリから届いた ID トークンも、サーバーで確かめてから、自分のトークンに替える</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="38-1--どれを使うか"><span class="hands">38-1 ★</span>どれを使うか</h3>
+<p>ID トークン、アクセストークン、更新トークン、自分のアプリのトークン。次の場面では、どれを使いますか。</p>
+<ol>
+<li>サーバーが、ログインした人の番号を知る</li>
+<li>サーバーが、利用者の Google カレンダーの予定を読む</li>
+<li>iOS アプリが、タスクの一覧をもらう</li>
+<li>夜中の処理で、カレンダーを読もうとしたら、期限が切れていた</li>
+</ol>
+<p class="to-answer"><a href="../part07/answers.html#38-1-の解答">38-1 の解答を見る</a></p>
+<h3 id="38-2--抜けた守り"><span class="hands">38-2 ★</span>抜けた守り</h3>
+<p>次の作りには、守りが 1 つずつ欠けています。何が起きるかと、直し方を答えてください。</p>
+<ol>
+<li><code>state</code> を、毎回同じ <code>&quot;login&quot;</code> にしている</li>
+<li>戻り先を「<code>https://app.example</code> で始まればよい」としている</li>
+<li>ID トークンの中身を読むだけで、署名を確かめていない</li>
+<li><code>aud</code> を確かめていない</li>
+<li><code>/api/v1/login?google_id=1001</code> で、自分のトークンを返す</li>
+</ol>
+<p class="to-answer"><a href="../part07/answers.html#38-2-の解答">38-2 の解答を見る</a></p>
+<h3 id="38-3--手で-1-周する"><span class="hands">38-3 ★★</span>手で 1 周する</h3>
+<p>Rails を使わずに、<code>curl</code> とブラウザだけで ID トークンを手に入れてください。</p>
+<pre><code class="language-bash">V=$(openssl rand <span class="hljs-attr">-hex</span> 32)
+C=$(<span class="hljs-built_in">printf</span> %s <span class="hljs-string">&quot;<span class="hljs-variable">$V</span>&quot;</span> | openssl dgst <span class="hljs-attr">-sha256</span> <span class="hljs-attr">-binary</span> | openssl <span class="hljs-built_in">base64</span> | <span class="hljs-built_in">tr</span> <span class="hljs-string">&#x27;+/&#x27;</span> <span class="hljs-string">&#x27;-_&#x27;</span> | <span class="hljs-built_in">tr</span> <span class="hljs-attr">-d</span> <span class="hljs-string">&#x27;=&#x27;</span>)
+</code></pre>
+<p><code>C</code> が、verifier のハッシュです。<code>/authorize</code> に必要なものを付けた URL を組み立て、ブラウザで開きます。戻り先のページは開けませんが、アドレス欄に引換券が見えます。60 秒以内に <code>/token</code> へ送ってください。</p>
+<ol>
+<li>受け取った ID トークンの、真ん中の部分を読む</li>
+<li>同じ引換券を、もう一度送る</li>
+<li><code>V</code> を 1 文字変えて送る</li>
+<li>引換券を、61 秒待ってから送る</li>
+</ol>
+<p class="to-answer"><a href="../part07/answers.html#38-3-の解答">38-3 の解答を見る</a></p>
+<h3 id="38-4--id-トークンを自分で確かめる"><span class="hands">38-4 ★★</span>ID トークンを自分で確かめる</h3>
+<p><code>jwt</code> を使わず、<code>openssl</code> だけで確かめてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch38/id_token_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;id_token&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">IdTokenTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">KEY</span> = <span class="hljs-title class_">OpenSSL::PKey::RSA</span>.new(<span class="hljs-number">2048</span>)
+  <span class="hljs-variable constant_">CLAIMS</span> = { <span class="hljs-symbol">iss:</span> <span class="hljs-string">&quot;https://idp.example&quot;</span>, <span class="hljs-symbol">aud:</span> <span class="hljs-string">&quot;taskapp&quot;</span>, <span class="hljs-symbol">sub:</span> <span class="hljs-string">&quot;1001&quot;</span>, <span class="hljs-symbol">nonce:</span> <span class="hljs-string">&quot;n1&quot;</span>, <span class="hljs-symbol">exp:</span> <span class="hljs-title class_">Time</span>.now.to_i + <span class="hljs-number">600</span> }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@checker</span> = <span class="hljs-title class_">IdToken</span>.new(<span class="hljs-symbol">issuer:</span> <span class="hljs-string">&quot;https://idp.example&quot;</span>, <span class="hljs-symbol">audience:</span> <span class="hljs-string">&quot;taskapp&quot;</span>, <span class="hljs-symbol">keys:</span> { <span class="hljs-string">&quot;k1&quot;</span> =&gt; <span class="hljs-variable constant_">KEY</span>.public_key })
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>正しいものは_中身を返す
+    assert_equal <span class="hljs-string">&quot;1001&quot;</span>, verify(sign(<span class="hljs-variable constant_">CLAIMS</span>))[<span class="hljs-string">&quot;sub&quot;</span>]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>中身を書き換えると断る
+    header, _, signature = sign(<span class="hljs-variable constant_">CLAIMS</span>).split(<span class="hljs-string">&quot;.&quot;</span>)
+    assert_invalid [header, part(<span class="hljs-variable constant_">CLAIMS</span>.merge(<span class="hljs-symbol">sub:</span> <span class="hljs-string">&quot;1002&quot;</span>)), signature].join(<span class="hljs-string">&quot;.&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>期限切れ_よそのアプリ宛て_違う相手が出したもの_頼んだ覚えのないものは断る
+    changes = [{ <span class="hljs-symbol">exp:</span> <span class="hljs-title class_">Time</span>.now.to_i - <span class="hljs-number">1</span> }, { <span class="hljs-symbol">aud:</span> <span class="hljs-string">&quot;hoka-no-app&quot;</span> }, { <span class="hljs-symbol">iss:</span> <span class="hljs-string">&quot;https://nise.example&quot;</span> }, { <span class="hljs-symbol">nonce:</span> <span class="hljs-string">&quot;n2&quot;</span> }, { <span class="hljs-symbol">exp:</span> <span class="hljs-literal">nil</span> }]
+    changes.each { |<span class="hljs-params">change</span>| assert_invalid sign(<span class="hljs-variable constant_">CLAIMS</span>.merge(change)) }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>署名なしは断る
+    assert_invalid <span class="hljs-string">&quot;<span class="hljs-subst">#{part(<span class="hljs-symbol">alg:</span> <span class="hljs-string">&quot;none&quot;</span>, <span class="hljs-symbol">kid:</span> <span class="hljs-string">&quot;k1&quot;</span>)}</span>.<span class="hljs-subst">#{part(<span class="hljs-variable constant_">CLAIMS</span>)}</span>.&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 公開鍵は誰でも手に入る。それを合い言葉にした署名を、信じてはいけない</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>相手の言う署名の方法を信じない
+    signed = <span class="hljs-string">&quot;<span class="hljs-subst">#{part(<span class="hljs-symbol">alg:</span> <span class="hljs-string">&quot;HS256&quot;</span>, <span class="hljs-symbol">kid:</span> <span class="hljs-string">&quot;k1&quot;</span>)}</span>.<span class="hljs-subst">#{part(<span class="hljs-variable constant_">CLAIMS</span>)}</span>&quot;</span>
+    signature = <span class="hljs-title class_">Open</span>SSL::<span class="hljs-variable constant_">HMAC</span>.digest(<span class="hljs-string">&quot;SHA256&quot;</span>, <span class="hljs-variable constant_">KEY</span>.public_key.to_pem, signed)
+    assert_invalid <span class="hljs-string">&quot;<span class="hljs-subst">#{signed}</span>.<span class="hljs-subst">#{encode(signature)}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>知らない鍵と_形のおかしなものは断る
+    assert_invalid sign(<span class="hljs-variable constant_">CLAIMS</span>, <span class="hljs-symbol">kid:</span> <span class="hljs-string">&quot;k9&quot;</span>)
+    [<span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;a.b&quot;</span>, <span class="hljs-string">&quot;a.b.c&quot;</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{part({}</span>)}.<span class="hljs-subst">#{part([])}</span>.x&quot;</span>].each { |<span class="hljs-params">token</span>| assert_invalid token }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">verify</span>(<span class="hljs-params">token</span>) = <span class="hljs-variable">@checker</span>.verify(token, <span class="hljs-symbol">nonce:</span> <span class="hljs-string">&quot;n1&quot;</span>)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">assert_invalid</span>(<span class="hljs-params">token</span>) = assert_raises(<span class="hljs-title class_">IdToken</span>::<span class="hljs-title class_">Invalid</span>, token) { verify(token) }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">sign</span>(<span class="hljs-params">claims, <span class="hljs-symbol">kid:</span> <span class="hljs-string">&quot;k1&quot;</span></span>)
+    signed = <span class="hljs-string">&quot;<span class="hljs-subst">#{part(<span class="hljs-symbol">alg:</span> <span class="hljs-string">&quot;RS256&quot;</span>, <span class="hljs-symbol">kid:</span>)}</span>.<span class="hljs-subst">#{part(claims)}</span>&quot;</span>
+    <span class="hljs-string">&quot;<span class="hljs-subst">#{signed}</span>.<span class="hljs-subst">#{encode(<span class="hljs-variable constant_">KEY</span>.sign(<span class="hljs-string">&quot;SHA256&quot;</span>, signed))}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">part</span>(<span class="hljs-params">data</span>) = encode(<span class="hljs-variable constant_">JSON</span>.generate(data))
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">encode</span>(<span class="hljs-params">bytes</span>) = [bytes].pack(<span class="hljs-string">&quot;m0&quot;</span>).tr(<span class="hljs-string">&quot;+/&quot;</span>, <span class="hljs-string">&quot;-_&quot;</span>).delete(<span class="hljs-string">&quot;=&quot;</span>)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>test_相手の言う署名の方法を信じない</code> が、昔いくつものライブラリにあった有名な穴です。なぜ通ってしまうのかも、説明してください。</p>
+<p class="to-answer"><a href="../part07/answers.html#38-4-の解答">38-4 の解答を見る</a></p>
+<h3 id="38-5--つなぐ外す"><span class="hands">38-5 ★★</span>つなぐ、外す</h3>
+<p>パスワードで登録した人が、あとから Google をつなげるようにしてください。<code>callback</code> に来たとき、もうログインしていれば、つなぐという意味になります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/identities_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;support/idp_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">IdentitiesTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">IdpHelper</span>
+
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@idp</span> = start_idp(<span class="hljs-string">&quot;GOOGLE&quot;</span>)
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;ログインしてからつなぐと、次からは Google でも同じ人になる&quot;</span> <span class="hljs-keyword">do</span>
+    come_back_from_google_as <span class="hljs-string">&quot;1002&quot;</span>
+    assert_redirected_to identities_url
+    delete session_url
+    come_back_from_google_as <span class="hljs-string">&quot;1002&quot;</span>
+    assert_equal users(<span class="hljs-symbol">:yamada</span>), <span class="hljs-title class_">Session</span>.last.user
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;ほかの人がつないだ Google は、つなげない&quot;</span> <span class="hljs-keyword">do</span>
+    users(<span class="hljs-symbol">:sato</span>).identities.create!(<span class="hljs-symbol">provider:</span> <span class="hljs-string">&quot;google&quot;</span>, <span class="hljs-symbol">uid:</span> <span class="hljs-string">&quot;1002&quot;</span>)
+    come_back_from_google_as <span class="hljs-string">&quot;1002&quot;</span>
+    follow_redirect!
+    assert_dom <span class="hljs-string">&quot;.notice&quot;</span>, <span class="hljs-regexp">/ほかの人とつながっています/</span>
+    assert_empty users(<span class="hljs-symbol">:yamada</span>).identities
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;外せる。ほかの人のものは外せない&quot;</span> <span class="hljs-keyword">do</span>
+    mine, his = [users(<span class="hljs-symbol">:yamada</span>), users(<span class="hljs-symbol">:sato</span>)].map { |<span class="hljs-params">user</span>| user.identities.create!(<span class="hljs-symbol">provider:</span> <span class="hljs-string">&quot;google&quot;</span>, <span class="hljs-symbol">uid:</span> user.id.to_s) }
+    delete identity_url(mine)
+    assert_redirected_to identities_url
+    delete identity_url(his)
+    assert_response <span class="hljs-symbol">:not_found</span>
+    assert_equal [his], <span class="hljs-title class_">Identity</span>.all
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">come_back_from_google_as</span>(<span class="hljs-params">sub</span>)
+    post google_sign_in_url
+    form = <span class="hljs-variable constant_">URI</span>.decode_www_form(<span class="hljs-variable constant_">URI</span>(response.location).query).to_h.merge(<span class="hljs-string">&quot;sub&quot;</span> =&gt; sub)
+    get <span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>.post_form(<span class="hljs-variable constant_">URI</span>(<span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@idp</span>.issuer}</span>/authorize&quot;</span>), form)[<span class="hljs-string">&quot;location&quot;</span>]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part07/answers.html#38-5-の解答">38-5 の解答を見る</a></p>
+<h3 id="38-6--sign-in-with-apple"><span class="hands">38-6 ★★★</span>Sign in with Apple</h3>
+<p>iOS アプリから ID トークンを受け取り、ログインさせる API を作ってください。アプリの側は、次の順番で動きます。</p>
+<ol>
+<li>ランダムな <code>nonce</code> を作り、その SHA-256 を <code>request.nonce</code> に入れて、Sign in with Apple を呼ぶ</li>
+<li>受け取った <code>identityToken</code> と、<strong>元の</strong> <code>nonce</code>、名前をサーバーに送る</li>
+</ol>
+<p>名前は、初めてのときしか受け取れません。ID トークンの宛先（<code>aud</code>）は、アプリの Bundle ID です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/api/v1/apple_session_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;support/idp_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Api::V1::AppleSessionTest</span> &lt; <span class="hljs-title class_ inherited__">ApiTestCase</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">IdpHelper</span>
+
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@apple</span> = start_idp(<span class="hljs-string">&quot;APPLE&quot;</span>)
+    <span class="hljs-variable">@token</span> = <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;初めての人は登録され、受け取ったトークンで API を呼べる&quot;</span> <span class="hljs-keyword">do</span>
+    sign_in <span class="hljs-string">&quot;1001&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;高橋 一郎&quot;</span>
+    assert_response <span class="hljs-symbol">:created</span>
+    assert_equal <span class="hljs-string">&quot;高橋 一郎&quot;</span>, json.dig(<span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>)
+
+    <span class="hljs-variable">@token</span> = json[<span class="hljs-string">&quot;token&quot;</span>]
+    get api_v1_session_url
+    assert_response <span class="hljs-symbol">:success</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;2 回目は、名前が届かなくても同じ人になる&quot;</span> <span class="hljs-keyword">do</span>
+    sign_in <span class="hljs-string">&quot;1001&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;高橋 一郎&quot;</span>
+    assert_no_difference(-&gt; { <span class="hljs-title class_">User</span>.count }) { sign_in <span class="hljs-string">&quot;1001&quot;</span> }
+    assert_equal <span class="hljs-string">&quot;高橋 一郎&quot;</span>, json.dig(<span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;nonce が合わないもの、よそのアプリ宛てのものは 401&quot;</span> <span class="hljs-keyword">do</span>
+    post api_v1_apple_session_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">identity_token:</span> token_for(<span class="hljs-string">&quot;1001&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>), <span class="hljs-symbol">nonce:</span> <span class="hljs-string">&quot;b&quot;</span> }, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:json</span>
+    assert_response <span class="hljs-symbol">:unauthorized</span>
+    post api_v1_apple_session_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">identity_token:</span> token_for(<span class="hljs-string">&quot;1001&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-symbol">aud:</span> <span class="hljs-string">&quot;com.example.other&quot;</span>), <span class="hljs-symbol">nonce:</span> <span class="hljs-string">&quot;a&quot;</span> }, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:json</span>
+    assert_response <span class="hljs-symbol">:unauthorized</span>
+    assert_equal <span class="hljs-string">&quot;/problems/apple-sign-in-failed&quot;</span>, json[<span class="hljs-string">&quot;type&quot;</span>]
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;同じメールアドレスの人がもういたら 409&quot;</span> <span class="hljs-keyword">do</span>
+    sign_in <span class="hljs-string">&quot;1002&quot;</span>
+    assert_response <span class="hljs-symbol">:conflict</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">sign_in</span>(<span class="hljs-params">sub, <span class="hljs-symbol">name:</span> <span class="hljs-literal">nil</span></span>)
+    nonce = <span class="hljs-title class_">SecureRandom</span>.hex
+    post api_v1_apple_session_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">identity_token:</span> token_for(sub, nonce), <span class="hljs-symbol">nonce:</span> nonce, <span class="hljs-symbol">name:</span> name }, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:json</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">token_for</span>(<span class="hljs-params">sub, nonce, **claims</span>)
+    <span class="hljs-variable">@apple</span>.id_token(sub, <span class="hljs-symbol">nonce:</span> <span class="hljs-title class_">Digest</span>::<span class="hljs-variable constant_">SHA256</span>.hexdigest(nonce), **claims)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part07/answers.html#38-6-の解答">38-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part07/ch38-oauth-oidc.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part07/ch39-authorization.html" data-part="7"><span>次は</span><span class="ring" data-part="7" data-kind="chapter">39</span><b>第 39 章 認可とアプリ連携</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#2-つの約束">2 つの約束</a></li><li class="h2"><a href="#行って戻ってくる">行って、戻ってくる</a></li><li class="h2"><a href="#練習用の相手">練習用の相手</a></li><li class="h2"><a href="#アプリの側">アプリの側</a></li><li class="h2"><a href="#同じ人だとどう決めるか">同じ人だと、どう決めるか</a></li><li class="h2"><a href="#動かす">動かす</a></li><li class="h3"><a href="#自分で書くかgem-に任せるか">自分で書くか、gem に任せるか</a></li><li class="h2"><a href="#アプリからのログイン">アプリからのログイン</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#38-1--どれを使うか">38-1 ★ どれを使うか</a></li><li class="h3"><a href="#38-2--抜けた守り">38-2 ★ 抜けた守り</a></li><li class="h3"><a href="#38-3--手で-1-周する">38-3 ★★ 手で 1 周する</a></li><li class="h3"><a href="#38-4--id-トークンを自分で確かめる">38-4 ★★ ID トークンを自分で確かめる</a></li><li class="h3"><a href="#38-5--つなぐ外す">38-5 ★★ つなぐ、外す</a></li><li class="h3"><a href="#38-6--sign-in-with-apple">38-6 ★★★ Sign in with Apple</a></li></ul></nav></div></body></html>

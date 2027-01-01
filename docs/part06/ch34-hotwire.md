@@ -49,7 +49,7 @@ startCounters()
 
 ![Turbo Drive、モーフィング、Turbo Frame、Turbo Stream の違い。サーバーが返すのは、どれも HTML](../images/ch34-1.png)
 
-**動かせる図**：[Turbo が書き換える所](https://kimiaki704.github.io/ruby-learning/figures/#ch34-turbo)
+**動かせる図**：[Turbo が書き換える所](https://kimiaki704.github.io/ruby-learning/part06/ch34-hotwire.html#ch34-turbo)
 
 ## Turbo Drive：何もしなくても速くなる
 

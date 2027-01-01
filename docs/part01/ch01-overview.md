@@ -62,7 +62,7 @@ Swift の `protocol` が「この型はこのメソッドを持つ」という�
 
 ![カプセル化 · 色の付いた部分が、その層で付くヘッダー](../images/ch01-1.png)
 
-**動かせる図**：[データの包み方](https://kimiaki704.github.io/ruby-learning/figures/#ch01-layers)
+**動かせる図**：[データの包み方](https://kimiaki704.github.io/ruby-learning/part01/ch01-overview.html#ch01-layers)
 
 それぞれの層は、自分の封筒の表書きだけを読みます。途中のルーターが見るのは IP の表書きまでで、中の HTTP は読みません。そもそも HTTPS なら、中身は暗号文です。
 
@@ -74,7 +74,7 @@ Swift の `protocol` が「この型はこのメソッドを持つ」という�
 
 ![初回の HTTPS リクエスト · 左の英語は、段階の終わりを表す curl の変数](../images/ch01-2.png)
 
-**動かせる図**：[1 回のリクエスト](https://kimiaki704.github.io/ruby-learning/figures/#ch01-request)
+**動かせる図**：[1 回のリクエスト](https://kimiaki704.github.io/ruby-learning/part01/ch01-overview.html#ch01-request)
 
 往復の回数に注目してください。サーバーまでの往復に 100 ミリ秒かかるなら、TCP と TLS で 200 ミリ秒を使います。サーバーの処理が一瞬でも、最初の 1 バイトが返るのは早くて 300 ミリ秒後です。
 

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 18 章　リレーショナルモデルと SQL｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="データベースを起動し、psql で中身を調べられる。表・行・列・主キーを、自分のアプリの例で説明できる。SELECT で、絞り込み・並べ替え・件数の制限ができる。NULL の罠を 3 つ挙げ、避けられる。UPDATE と DELETE を、"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html" aria-current="page"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="4" data-path="part04/ch18-relational-sql.html" data-name="第 18 章 リレーショナルモデルと SQL"><header class="sign" data-part="4"><p>第 18 章</p><h1>リレーショナル<wbr/>モデルと <wbr/>SQL</h1><p class="sub">欲しいデータを言葉で頼む</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part04/index.html"><span class="ring" data-part="4" data-kind="part">4</span><span class="station">データベース</span></a><span class="ring" data-part="4" data-kind="chapter">18</span><a rel="next" href="../part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜデータベースを使うのか">なぜデータベースを使うのか</a></li><li class="h2"><a href="#準備">準備</a></li><li class="h3"><a href="#psql-の使い方">psql の使い方</a></li><li class="h3"><a href="#練習用のデータ">練習用のデータ</a></li><li class="h2"><a href="#表行列主キー">表・行・列・主キー</a></li><li class="h2"><a href="#select-の基本">SELECT の基本</a></li><li class="h3"><a href="#条件の書き方">条件の書き方</a></li><li class="h3"><a href="#実行される順番">実行される順番</a></li><li class="h2"><a href="#null値が分からない">NULL：値が分からない</a></li><li class="h3"><a href="#3-つの罠">3 つの罠</a></li><li class="h3"><a href="#表示するときに置き換える">表示するときに置き換える</a></li><li class="h2"><a href="#データを変える">データを変える</a></li><li class="h3"><a href="#事故を防ぐ手順">事故を防ぐ手順</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#18-1--結果を予想する">18-1 ★ 結果を予想する</a></li><li class="h3"><a href="#18-2--日本語から-sql-へ">18-2 ★ 日本語から SQL へ</a></li><li class="h3"><a href="#18-3--swift-から-sql-へ">18-3 ★★ Swift から SQL へ</a></li><li class="h3"><a href="#18-4--安全に直す">18-4 ★★ 安全に直す</a></li><li class="h3"><a href="#18-5--続きを読み込む">18-5 ★★ 続きを読み込む</a></li><li class="h3"><a href="#18-6--小さな問い合わせ係を作る">18-6 ★★★ 小さな問い合わせ係を作る</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>データベースを起動し、<code>psql</code> で中身を調べられる</li>
+<li>表・行・列・主キーを、自分のアプリの例で説明できる</li>
+<li><code>SELECT</code> で、絞り込み・並べ替え・件数の制限ができる</li>
+<li><code>NULL</code> の罠を 3 つ挙げ、避けられる</li>
+<li><code>UPDATE</code> と <code>DELETE</code> を、間違えても戻せる手順で実行できる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>SwiftData や Core Data の下では、SQLite というデータベースが動いています。アプリの中の 1 つのファイルを、1 人が使う形です。</p>
+<p>サーバーのデータベースは、別のプログラムです。TCP の 5432 番ポートで待ち受け、大勢から同時に来る問い合わせに答えます。Rails から見たデータベースは、アプリから見た API サーバーと同じ立場です。第 1 部で学んだことは、ここでも全部当てはまります。</p>
+<p>頼み方も違います。Swift では、配列を手に入れてから <code>filter</code> や <code>sorted</code> を呼びました。SQL では、欲しい結果を 1 つの文で伝えます。どう探すかは、データベースが考えます。</p>
+<h2 id="なぜデータベースを使うのか">なぜデータベースを使うのか</h2>
+<p>第 3 部のメモ帳は、JSON ファイルに保存しました。件数が増えると、次のことに困ります。</p>
+<div class="table"><table><thead>
+<tr>
+<th>困ること</th>
+<th>ファイル</th>
+<th>データベース</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 件だけ欲しい</td>
+<td>全部読む</td>
+<td>索引を使い、その行だけ読む（第 21 章）</td>
+</tr>
+<tr>
+<td>大勢が同時に書く</td>
+<td>1 人ずつ</td>
+<td>違う行なら同時に書ける（第 22 章）</td>
+</tr>
+<tr>
+<td>おかしな値が入る</td>
+<td>書いたコード次第</td>
+<td>制約で断る（第 20 章）</td>
+</tr>
+<tr>
+<td>途中で電源が落ちる</td>
+<td>自分で工夫する</td>
+<td>途中の状態は残らない（第 22 章）</td>
+</tr>
+</tbody>
+</table></div><p>表と表の関係で組み立てるものを、<strong>リレーショナルデータベース</strong>と呼びます。PostgreSQL も MySQL も、端末の中の SQLite も、この仲間です。</p>
+<p>そうでないものは、まとめて <strong>NoSQL</strong> と呼ばれます。決まったキーで引くだけの、とても多い読み書きに向きます。そのかわり、あとから別の切り口で探したり、つないだりするのは苦手です。迷ったら、リレーショナルデータベースから始めてください。</p>
+<h2 id="準備">準備</h2>
+<p>この教材では PostgreSQL 18 を使います。2026 年 11 月に 19 が出ましたが、周りの道具がそろうまで、1 つ前の版が無難です。</p>
+<pre><code class="language-bash">brew install postgresql@18
+brew services start postgresql@18
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export PATH=&quot;$(brew --prefix)/opt/postgresql@18/bin:$PATH&quot;&#x27;</span> &gt;&gt; <span class="hljs-string">&quot;<span class="hljs-variable">${ZDOTDIR:-<span class="hljs-variable">$HOME</span>}</span>/.zshrc&quot;</span>
+</code></pre>
+<p>新しいターミナルを開き、練習用のデータベースを作ります。</p>
+<pre><code class="language-bash">createdb shop
+psql shop
+</code></pre>
+<p><code>shop=#</code> と表示されたら、接続できています。</p>
+<h3 id="psql-の使い方">psql の使い方</h3>
+<div class="table"><table><thead>
+<tr>
+<th>入力</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT … ;</code></td>
+<td>SQL を実行する。最後の <code>;</code> までが 1 つの文</td>
+</tr>
+<tr>
+<td><code>\dt</code></td>
+<td>表の一覧</td>
+</tr>
+<tr>
+<td><code>\d products</code></td>
+<td>表の列と索引</td>
+</tr>
+<tr>
+<td><code>\x</code></td>
+<td>横に長い行を、縦に並べる（もう一度で戻る）</td>
+</tr>
+<tr>
+<td><code>\timing</code></td>
+<td>かかった時間を表示する</td>
+</tr>
+<tr>
+<td><code>\i ch18/shop.sql</code></td>
+<td>ファイルの SQL を実行する</td>
+</tr>
+<tr>
+<td><code>\q</code></td>
+<td>終わる</td>
+</tr>
+</tbody>
+</table></div><p><code>;</code> を忘れると、<code>shop-#</code> に変わって続きを待ちます。慌てずに <code>;</code> を打ってください。</p>
+<h3 id="練習用のデータ">練習用のデータ</h3>
+<p>小さな通販のデータを用意しました。何度実行しても、最初の状態に戻ります。</p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch18/shop.sql</span>
+<span class="hljs-comment">-- 小さな通販のデータ。実行するたびに、最初の状態に戻る</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> order_items, orders, products, customers;
+
+<span class="hljs-keyword">CREATE TABLE</span> customers (
+  id         <span class="hljs-type">bigint</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name       text <span class="hljs-keyword">NOT NULL</span>,
+  prefecture text,
+  joined_on  <span class="hljs-type">date</span> <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> products (
+  id       <span class="hljs-type">bigint</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name     text <span class="hljs-keyword">NOT NULL</span>,
+  category text,
+  price    <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> orders (
+  id          <span class="hljs-type">bigint</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  customer_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> customers (id),
+  status      text <span class="hljs-keyword">NOT NULL</span>,
+  ordered_at  timestamptz <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> order_items (
+  order_id   <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> orders (id),
+  product_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> products (id),
+  quantity   <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span>,
+  unit_price <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span>,
+  <span class="hljs-keyword">PRIMARY KEY</span> (order_id, product_id)
+);
+
+<span class="hljs-keyword">INSERT INTO</span> customers <span class="hljs-keyword">VALUES</span>
+  (<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;山田&#x27;</span>, <span class="hljs-string">&#x27;東京&#x27;</span>, <span class="hljs-string">&#x27;2026-01-10&#x27;</span>),
+  (<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;佐藤&#x27;</span>, <span class="hljs-string">&#x27;大阪&#x27;</span>, <span class="hljs-string">&#x27;2026-02-03&#x27;</span>),
+  (<span class="hljs-number">3</span>, <span class="hljs-string">&#x27;鈴木&#x27;</span>, <span class="hljs-string">&#x27;東京&#x27;</span>, <span class="hljs-string">&#x27;2026-02-20&#x27;</span>),
+  (<span class="hljs-number">4</span>, <span class="hljs-string">&#x27;田中&#x27;</span>, <span class="hljs-keyword">NULL</span>,   <span class="hljs-string">&#x27;2026-03-01&#x27;</span>),
+  (<span class="hljs-number">5</span>, <span class="hljs-string">&#x27;高橋&#x27;</span>, <span class="hljs-string">&#x27;北海道&#x27;</span>, <span class="hljs-string">&#x27;2026-03-15&#x27;</span>);
+
+<span class="hljs-keyword">INSERT INTO</span> products <span class="hljs-keyword">VALUES</span>
+  (<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;りんご&#x27;</span>, <span class="hljs-string">&#x27;果物&#x27;</span>, <span class="hljs-number">150</span>),
+  (<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;みかん&#x27;</span>, <span class="hljs-string">&#x27;果物&#x27;</span>, <span class="hljs-number">80</span>),
+  (<span class="hljs-number">3</span>, <span class="hljs-string">&#x27;牛乳&#x27;</span>, <span class="hljs-string">&#x27;飲み物&#x27;</span>, <span class="hljs-number">220</span>),
+  (<span class="hljs-number">4</span>, <span class="hljs-string">&#x27;コーヒー&#x27;</span>, <span class="hljs-string">&#x27;飲み物&#x27;</span>, <span class="hljs-number">480</span>),
+  (<span class="hljs-number">5</span>, <span class="hljs-string">&#x27;食パン&#x27;</span>, <span class="hljs-string">&#x27;パン&#x27;</span>, <span class="hljs-number">260</span>),
+  (<span class="hljs-number">6</span>, <span class="hljs-string">&#x27;卵&#x27;</span>, <span class="hljs-keyword">NULL</span>, <span class="hljs-number">260</span>),
+  (<span class="hljs-number">7</span>, <span class="hljs-string">&#x27;花束&#x27;</span>, <span class="hljs-keyword">NULL</span>, <span class="hljs-number">1800</span>);
+
+<span class="hljs-keyword">INSERT INTO</span> orders <span class="hljs-keyword">VALUES</span>
+  (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;paid&#x27;</span>,     <span class="hljs-string">&#x27;2026-04-01 09:30+09&#x27;</span>),
+  (<span class="hljs-number">2</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;paid&#x27;</span>,     <span class="hljs-string">&#x27;2026-04-01 23:50+09&#x27;</span>),
+  (<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;canceled&#x27;</span>, <span class="hljs-string">&#x27;2026-04-03 12:00+09&#x27;</span>),
+  (<span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;paid&#x27;</span>,     <span class="hljs-string">&#x27;2026-04-04 08:15+09&#x27;</span>),
+  (<span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;paid&#x27;</span>,     <span class="hljs-string">&#x27;2026-04-06 19:00+09&#x27;</span>),
+  (<span class="hljs-number">6</span>, <span class="hljs-number">4</span>, <span class="hljs-string">&#x27;pending&#x27;</span>,  <span class="hljs-string">&#x27;2026-04-06 20:30+09&#x27;</span>);
+
+<span class="hljs-keyword">INSERT INTO</span> order_items <span class="hljs-keyword">VALUES</span>
+  (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">150</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">220</span>),
+  (<span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">1</span>, <span class="hljs-number">480</span>),
+  (<span class="hljs-number">3</span>, <span class="hljs-number">7</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1800</span>),
+  (<span class="hljs-number">4</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">140</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">260</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">6</span>, <span class="hljs-number">1</span>, <span class="hljs-number">260</span>),
+  (<span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">220</span>), (<span class="hljs-number">5</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">260</span>),
+  (<span class="hljs-number">6</span>, <span class="hljs-number">2</span>, <span class="hljs-number">10</span>, <span class="hljs-number">80</span>);
+</code></pre>
+<pre><code class="language-bash">psql shop <span class="hljs-attr">-f</span> ch18/shop.sql
+</code></pre>
+<h2 id="表行列主キー">表・行・列・主キー</h2>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products;
+</code></pre>
+<pre><code class="language-text"> id |   name   | category | price
+----+----------+----------+-------
+  1 | りんご   | 果物     |   150
+  2 | みかん   | 果物     |    80
+  3 | 牛乳     | 飲み物   |   220
+  4 | コーヒー | 飲み物   |   480
+  5 | 食パン   | パン     |   260
+  6 | 卵       |          |   260
+  7 | 花束     |          |  1800
+(7 rows)
+</code></pre>
+<ul>
+<li><strong>表（テーブル）</strong> は、同じ種類のものの集まり。Swift の <code>[Product]</code> にあたる</li>
+<li><strong>行</strong> は 1 件。<code>Product</code> のインスタンス 1 つ</li>
+<li><strong>列</strong> は項目。どの行も同じ列を持ち、型が決まっている</li>
+<li><strong>主キー</strong> は、行を 1 つに決める列。重複も空も許されない</li>
+</ul>
+<p>表と表は、主キーの値でつながります。注文の <code>customer_id</code> が 1 なら、<code>id</code> が 1 の利用者の注文です。Swift のようにオブジェクトへの参照を持つのではなく、値だけを持ちます。</p>
+<p>行には順番がありません。上の結果が <code>id</code> の順に見えるのは、たまたまです。順番が必要なら、必ず <code>ORDER BY</code> を書きます。</p>
+<h2 id="select-の基本">SELECT の基本</h2>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name, price
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> price <span class="hljs-operator">&gt;=</span> <span class="hljs-number">200</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price <span class="hljs-keyword">DESC</span>, name
+LIMIT <span class="hljs-number">3</span>;
+</code></pre>
+<pre><code class="language-text">   name   | price
+----------+-------
+ 花束     |  1800
+ コーヒー |   480
+ 卵       |   260
+(3 rows)
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>書き方</th>
+<th>意味</th>
+<th>Swift なら</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT name, price</code></td>
+<td>欲しい列</td>
+<td><code>map { ($0.name, $0.price) }</code></td>
+</tr>
+<tr>
+<td><code>WHERE price &gt;= 200</code></td>
+<td>行を絞る</td>
+<td><code>filter { $0.price &gt;= 200 }</code></td>
+</tr>
+<tr>
+<td><code>ORDER BY price DESC, name</code></td>
+<td>高い順。同じ値段なら名前の順</td>
+<td><code>sorted(by:)</code></td>
+</tr>
+<tr>
+<td><code>LIMIT 3</code></td>
+<td>先頭の 3 件</td>
+<td><code>prefix(3)</code></td>
+</tr>
+</tbody>
+</table></div><p><code>*</code> は全部の列という意味です。調べるときは便利ですが、アプリのコードでは欲しい列を書きます。列が増えたときに、使わないデータまで運ばないためです。</p>
+<h3 id="条件の書き方">条件の書き方</h3>
+<div class="table"><table><thead>
+<tr>
+<th>条件</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等しい・等しくない</td>
+<td><code>category = '果物'</code>、<code>category &lt;&gt; '果物'</code></td>
+</tr>
+<tr>
+<td>範囲</td>
+<td><code>price BETWEEN 100 AND 300</code>（両端を含む）</td>
+</tr>
+<tr>
+<td>どれか</td>
+<td><code>id IN (1, 3, 5)</code></td>
+</tr>
+<tr>
+<td>文字の一部</td>
+<td><code>name LIKE '%コー%'</code>（<code>%</code> は何文字でも）</td>
+</tr>
+<tr>
+<td>組み合わせ</td>
+<td><code>price &lt; 300 AND (category = 'パン' OR category = '果物')</code></td>
+</tr>
+</tbody>
+</table></div><p>文字列は<strong>一重引用符</strong>で囲みます。二重引用符は、列や表の名前を囲む記号です。<code>WHERE name = &quot;卵&quot;</code> と書くと、「卵という列がない」というエラーになります。</p>
+<h3 id="実行される順番">実行される順番</h3>
+<p>SQL は、書いた順番には実行されません。</p>
+<figure class="play" id="ch18-order"><figcaption><span class="hands">動かせる図</span>SQL の処理の順番</figcaption><div data-figure="ch18-order"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">SQL は、書いた順ではなく、この順で処理される</b><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><div style="flex:1 1 300px;padding:10px 8px;border-radius:8px;background:var(--tint)"><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:transparent;opacity:0.65"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--line)">5</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400">SELECT category, max(price) AS top</span></div><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:color-mix(in srgb, var(--accent) 20%, transparent);opacity:1"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--accent)">1</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:700">FROM products</span></div><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:transparent;opacity:0.65"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--line)">2</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400">WHERE price &lt; 1000</span></div><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:transparent;opacity:0.65"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--line)">3</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400">GROUP BY category</span></div><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:transparent;opacity:0.65"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--line)">4</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400">HAVING count(*) &gt;= 2</span></div><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:transparent;opacity:0.65"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--line)">6</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400">ORDER BY top DESC</span></div><div style="display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;background:transparent;opacity:0.65"><span style="flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.25px solid var(--line)">7</span><span style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;font-weight:400">LIMIT 1;</span></div></div><svg viewBox="0 0 360 246" role="img" aria-label="段ごとに残る行" style="flex:1 1 300px;max-width:420px;display:block"><text x="2" y="14" font-size="12.5" fill="var(--quiet)">products の行</text><text x="356" y="14" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)">7 行</text><g style="transition:transform .5s;transform:translate(98px, 24px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">りんご</text><text x="70" y="18" font-size="12" fill="var(--quiet)">果物</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">150</text></g><g style="transition:transform .5s;transform:translate(98px, 55px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">みかん</text><text x="70" y="18" font-size="12" fill="var(--quiet)">果物</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">80</text></g><g style="transition:transform .5s;transform:translate(98px, 86px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">牛乳</text><text x="70" y="18" font-size="12" fill="var(--quiet)">飲み物</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">220</text></g><g style="transition:transform .5s;transform:translate(98px, 117px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">コーヒー</text><text x="70" y="18" font-size="12" fill="var(--quiet)">飲み物</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">480</text></g><g style="transition:transform .5s;transform:translate(98px, 148px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">食パン</text><text x="70" y="18" font-size="12" fill="var(--quiet)">パン</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">260</text></g><g style="transition:transform .5s;transform:translate(98px, 179px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">卵</text><text x="70" y="18" font-size="12" fill="var(--quiet)">NULL</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">260</text></g><g style="transition:transform .5s;transform:translate(98px, 210px)" opacity="1"><rect width="156" height="26" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="10" y="18" font-size="13" fill="var(--ink)">花束</text><text x="70" y="18" font-size="12" fill="var(--quiet)">NULL</text><text x="146" y="18" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">1800</text></g></svg></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">再生</button><button type="button" disabled="" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:0.4;border:1px solid var(--line);background:transparent">前へ</button><button type="button" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">次へ</button><span style="color:var(--quiet)">1 / 7</span></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">最初に、products の 7 行を持ってきます。どの列を出すかは、まだ決まっていません。</div></div></div></figure>
+<p><code>SELECT</code> で付けた別名を <code>WHERE</code> で使えないのは、この順番のためです。<code>ORDER BY</code> は <code>SELECT</code> より後なので、別名を使えます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name, price <span class="hljs-operator">*</span> <span class="hljs-number">110</span> <span class="hljs-operator">/</span> <span class="hljs-number">100</span> <span class="hljs-keyword">AS</span> with_tax <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> with_tax <span class="hljs-operator">&gt;</span> <span class="hljs-number">500</span>;
+</code></pre>
+<pre><code class="language-text">ERROR:  column &quot;with_tax&quot; does not exist
+LINE 1: ...price * 110 / 100 AS with_tax FROM products WHERE with_tax &gt;...
+                                                             ^
+</code></pre>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name, price <span class="hljs-operator">*</span> <span class="hljs-number">110</span> <span class="hljs-operator">/</span> <span class="hljs-number">100</span> <span class="hljs-keyword">AS</span> with_tax <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> with_tax <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">2</span>;
+</code></pre>
+<pre><code class="language-text">   name   | with_tax
+----------+----------
+ 花束     |     1980
+ コーヒー |      528
+(2 rows)
+</code></pre>
+<h2 id="null値が分からない">NULL：値が分からない</h2>
+<p>卵と花束の <code>category</code> は空でした。空文字列ではなく、<code>NULL</code> です。Swift の <code>nil</code> に似ていますが、比べたときの動きが違います。</p>
+<p><code>NULL</code> は「分からない」という意味です。分からないものと比べた結果も、分かりません。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">NULL</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">AS</span> a, <span class="hljs-keyword">NULL</span> <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AS</span> b, <span class="hljs-number">1</span> <span class="hljs-operator">+</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">AS</span> c, <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">AS</span> d;
+</code></pre>
+<pre><code class="language-text"> a | b | c | d
+---+---+---+---
+   |   |   | t
+(1 row)
+</code></pre>
+<p><code>a</code>・<code>b</code>・<code>c</code> は、どれも <code>NULL</code> です。<code>t</code> は真を表します。そして <code>WHERE</code> は、<strong>真になった行だけ</strong>を残します。分からない行は落ちます。</p>
+<h3 id="3-つの罠">3 つの罠</h3>
+<p><strong>1. 「果物ではない」で、空の行が消える</strong></p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name, category <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> category <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;果物&#x27;</span>;
+</code></pre>
+<pre><code class="language-text">   name   | category
+----------+----------
+ 牛乳     | 飲み物
+ コーヒー | 飲み物
+ 食パン   | パン
+(3 rows)
+</code></pre>
+<p>卵と花束がありません。空も含めたいときは、<code>IS DISTINCT FROM</code> を使います。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name, category <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> category <span class="hljs-keyword">IS</span> <span class="hljs-keyword">DISTINCT</span> <span class="hljs-keyword">FROM</span> <span class="hljs-string">&#x27;果物&#x27;</span>;
+</code></pre>
+<pre><code class="language-text">   name   | category
+----------+----------
+ 牛乳     | 飲み物
+ コーヒー | 飲み物
+ 食パン   | パン
+ 卵       |
+ 花束     |
+(5 rows)
+</code></pre>
+<p><strong>2. <code>NOT IN</code> の一覧に <code>NULL</code> があると、1 件も返らない</strong></p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> prefecture <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;東京&#x27;</span>, <span class="hljs-keyword">NULL</span>);
+</code></pre>
+<pre><code class="language-text"> name
+------
+(0 rows)
+</code></pre>
+<p>「NULL と違うか」が分からないので、どの行も真になりません。一覧を別の表から作るときに、よく起きます。第 19 章の <code>NOT EXISTS</code> を使えば避けられます。</p>
+<p><strong>3. <code>count(列)</code> は、空の行を数えない</strong></p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> all_rows, <span class="hljs-built_in">count</span>(category) <span class="hljs-keyword">AS</span> has_category, <span class="hljs-built_in">count</span>(<span class="hljs-keyword">DISTINCT</span> category) <span class="hljs-keyword">AS</span> kinds
+<span class="hljs-keyword">FROM</span> products;
+</code></pre>
+<pre><code class="language-text"> all_rows | has_category | kinds
+----------+--------------+-------
+        7 |            5 |     3
+(1 row)
+</code></pre>
+<h3 id="表示するときに置き換える">表示するときに置き換える</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name, <span class="hljs-built_in">coalesce</span>(prefecture, <span class="hljs-string">&#x27;不明&#x27;</span>) <span class="hljs-keyword">AS</span> prefecture <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> prefecture <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>;
+</code></pre>
+<pre><code class="language-text"> name | prefecture
+------+------------
+ 田中 | 不明
+(1 row)
+</code></pre>
+<p><code>coalesce</code> は、左から見て最初の <code>NULL</code> でない値を返します。Swift の <code>??</code> です。</p>
+<h2 id="データを変える">データを変える</h2>
+<pre><code class="language-sql"><span class="hljs-keyword">INSERT INTO</span> products (id, name, category, price) <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">8</span>, <span class="hljs-string">&#x27;バター&#x27;</span>, <span class="hljs-string">&#x27;乳製品&#x27;</span>, <span class="hljs-number">420</span>);
+<span class="hljs-keyword">UPDATE</span> products <span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">270</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">6</span>;
+<span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">8</span>;
+</code></pre>
+<pre><code class="language-text">INSERT 0 1
+UPDATE 1
+DELETE 1
+</code></pre>
+<p><code>UPDATE 1</code> の数字は、変わった行の数です。<code>WHERE</code> を忘れると、<strong>全部の行</strong>が変わります。確認の画面は出ません。</p>
+<h3 id="事故を防ぐ手順">事故を防ぐ手順</h3>
+<p>本番のデータを手で直すときは、必ず次の順番で行います。</p>
+<ol>
+<li><code>BEGIN;</code> で始める。<code>COMMIT;</code> するまで、ほかの人には見えず、取り消せる</li>
+<li>同じ <code>WHERE</code> で <code>SELECT count(*)</code> を実行し、件数が思ったとおりかを見る</li>
+<li><code>UPDATE</code> を実行し、<code>UPDATE 1</code> の数字が 2 と同じかを見る</li>
+<li>合っていれば <code>COMMIT;</code>、違っていれば <code>ROLLBACK;</code></li>
+</ol>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> category <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;パン&#x27;</span>;
+<span class="hljs-keyword">UPDATE</span> products <span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> price <span class="hljs-operator">+</span> <span class="hljs-number">10</span> <span class="hljs-keyword">WHERE</span> category <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;パン&#x27;</span>
+RETURNING name, old.price <span class="hljs-keyword">AS</span> before, new.price <span class="hljs-keyword">AS</span> after;
+</code></pre>
+<pre><code class="language-text"> count
+-------
+     1
+(1 row)
+
+  name  | before | after
+--------+--------+-------
+ 食パン |    260 |   270
+(1 row)
+
+UPDATE 1
+</code></pre>
+<p><code>RETURNING</code> を付けると、変わった行をその場で返してくれます。<code>old</code> と <code>new</code> で前後を並べられるのは、PostgreSQL 18 からです。</p>
+<p>そもそも、本番のデータを手で直すこと自体を減らすべきです。手順をコードにし、テストし、誰かに見てもらってから実行します。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>データベースは、ポートで待つ別のプログラム。SQL で欲しい結果を頼む</li>
+<li>行に順番はない。必要なら <code>ORDER BY</code> を書く</li>
+<li>実行は <code>FROM</code>、<code>WHERE</code>、<code>SELECT</code>、<code>ORDER BY</code>、<code>LIMIT</code> の順</li>
+<li><code>NULL</code> は「分からない」。<code>=</code> では見つからず、<code>WHERE</code> で落ちる</li>
+<li>書き換えは <code>BEGIN</code> で始め、件数を確かめてから <code>COMMIT</code> する</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="18-1--結果を予想する"><span class="hands">18-1 ★</span>結果を予想する</h3>
+<p><code>shop</code> のデータで、それぞれ何件返りますか。予想してから実行してください。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> price <span class="hljs-operator">&gt;</span> <span class="hljs-number">260</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> category <span class="hljs-operator">=</span> <span class="hljs-keyword">NULL</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">NOT</span> (category <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;パン&#x27;</span>);
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> prefecture <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;東京&#x27;</span> <span class="hljs-keyword">OR</span> prefecture <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;東京&#x27;</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> prefecture <span class="hljs-keyword">FROM</span> customers;
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#18-1-の解答">18-1 の解答を見る</a></p>
+<h3 id="18-2--日本語から-sql-へ"><span class="hands">18-2 ★</span>日本語から SQL へ</h3>
+<ol>
+<li>200 円台の商品を、安い順に</li>
+<li>名前に「ん」を含む商品の名前</li>
+<li>2026 年 2 月に登録した利用者</li>
+<li>都道府県が分からない利用者の数</li>
+<li>いちばん高い商品の名前と値段</li>
+<li>種類が果物かパンで、200 円以下の商品</li>
+</ol>
+<p class="to-answer"><a href="../part04/answers.html#18-2-の解答">18-2 の解答を見る</a></p>
+<h3 id="18-3--swift-から-sql-へ"><span class="hands">18-3 ★★</span>Swift から SQL へ</h3>
+<p>次の処理を、1 つの SQL にしてください。<code>products</code> と同じ列を持つとします。</p>
+<pre><code class="language-swift"><span class="hljs-keyword">let</span> result <span class="hljs-operator">=</span> products
+    .<span class="hljs-property">filter</span> { (<span class="hljs-variable">$0</span>.category <span class="hljs-operator">??</span> <span class="hljs-string">&quot;その他&quot;</span>) <span class="hljs-operator">!=</span> <span class="hljs-string">&quot;飲み物&quot;</span> }
+    .<span class="hljs-property">sorted</span> { (<span class="hljs-variable">$0</span>.price, <span class="hljs-variable">$0</span>.id) <span class="hljs-operator">&lt;</span> (<span class="hljs-variable">$1</span>.price, <span class="hljs-variable">$1</span>.id) }
+    .<span class="hljs-title function_ invoke__">dropFirst</span>(<span class="hljs-number">2</span>)
+    .<span class="hljs-title function_ invoke__">prefix</span>(<span class="hljs-number">3</span>)
+    .<span class="hljs-property">map</span> { <span class="hljs-string">&quot;<span class="hljs-subst">\(<span class="hljs-variable">$0</span>.name)</span>（<span class="hljs-subst">\(<span class="hljs-variable">$0</span>.category <span class="hljs-operator">??</span> <span class="hljs-string">&quot;その他&quot;</span>)</span>）&quot;</span> }
+</code></pre>
+<p>100 万件の商品があるとき、アプリに全部持ってくる場合と、SQL に任せる場合の違いも書いてください。</p>
+<p class="to-answer"><a href="../part04/answers.html#18-3-の解答">18-3 の解答を見る</a></p>
+<h3 id="18-4--安全に直す"><span class="hands">18-4 ★★</span>安全に直す</h3>
+<p>「みかんの種類が『果物』ではなく『柑橘』だった。直してほしい」と頼まれました。</p>
+<ol>
+<li>本文の手順どおりに直し、実行した SQL をすべて <code>ch18/fix.sql</code> に残してください</li>
+<li>手順の途中で <code>ROLLBACK</code> し、元に戻ることを確かめてください</li>
+<li>ターミナルを 2 つ開き、片方で <code>COMMIT</code> する前に、もう片方で <code>SELECT</code> してください。何が見えますか</li>
+</ol>
+<p class="to-answer"><a href="../part04/answers.html#18-4-の解答">18-4 の解答を見る</a></p>
+<h3 id="18-5--続きを読み込む"><span class="hands">18-5 ★★</span>続きを読み込む</h3>
+<p>1 ページに 2 件ずつ、値段の安い順に商品を並べます。</p>
+<ol>
+<li><code>LIMIT</code> と <code>OFFSET</code> で、2 ページ目を取り出してください</li>
+<li>1 ページ目を見ている間に、90 円の商品が追加されました。2 ページ目はどうなりますか</li>
+<li>「前のページの最後の値段と <code>id</code>」を使って、続きを取り出す SQL を書いてください。2 の問題は起きますか</li>
+</ol>
+<p>ヒント：<code>(price, id) &gt; (150, 1)</code> のように、組で比べられます。</p>
+<p class="to-answer"><a href="../part04/answers.html#18-5-の解答">18-5 の解答を見る</a></p>
+<h3 id="18-6--小さな問い合わせ係を作る"><span class="hands">18-6 ★★★</span>小さな問い合わせ係を作る</h3>
+<p>データベースが中でしていることを、Ruby の配列でまねします。<code>NULL</code> にあたるのは <code>nil</code> です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch18/mini_table_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;mini_table&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MiniTableTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">ROWS</span> = [
+    { <span class="hljs-symbol">id:</span> <span class="hljs-number">1</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;りんご&quot;</span>, <span class="hljs-symbol">category:</span> <span class="hljs-string">&quot;果物&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">150</span> },
+    { <span class="hljs-symbol">id:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;みかん&quot;</span>, <span class="hljs-symbol">category:</span> <span class="hljs-string">&quot;果物&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">80</span> },
+    { <span class="hljs-symbol">id:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;牛乳&quot;</span>, <span class="hljs-symbol">category:</span> <span class="hljs-string">&quot;飲み物&quot;</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">220</span> },
+    { <span class="hljs-symbol">id:</span> <span class="hljs-number">4</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;卵&quot;</span>, <span class="hljs-symbol">category:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">price:</span> <span class="hljs-number">260</span> }
+  ].freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@products</span> = <span class="hljs-title class_">MiniTable</span>.new(<span class="hljs-variable constant_">ROWS</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">names</span>(<span class="hljs-params">query</span>) = query.to_a.map { |<span class="hljs-params">row</span>| row[<span class="hljs-symbol">:name</span>] }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>条件を重ねる
+    assert_equal <span class="hljs-string">%w[りんご]</span>, names(<span class="hljs-variable">@products</span>.where(<span class="hljs-symbol">:category</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-string">&quot;果物&quot;</span>).where(<span class="hljs-symbol">:price</span>, <span class="hljs-string">&quot;&gt;&quot;</span>, <span class="hljs-number">100</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_nil</span>との比較は真にならない
+    assert_equal <span class="hljs-string">%w[牛乳]</span>, names(<span class="hljs-variable">@products</span>.where(<span class="hljs-symbol">:category</span>, <span class="hljs-string">&quot;&lt;&gt;&quot;</span>, <span class="hljs-string">&quot;果物&quot;</span>))
+    assert_empty names(<span class="hljs-variable">@products</span>.where(<span class="hljs-symbol">:category</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-literal">nil</span>))
+    assert_equal <span class="hljs-string">%w[卵]</span>, names(<span class="hljs-variable">@products</span>.where_null(<span class="hljs-symbol">:category</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>書いた順番によらず<span class="hljs-variable constant_">SQL</span>の順で処理する
+    query = <span class="hljs-variable">@products</span>.limit(<span class="hljs-number">1</span>).select(<span class="hljs-symbol">:name</span>).order(<span class="hljs-symbol">:price</span>, <span class="hljs-symbol">:desc</span>).where(<span class="hljs-symbol">:price</span>, <span class="hljs-string">&quot;&lt;&quot;</span>, <span class="hljs-number">250</span>)
+    assert_equal [{ <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;牛乳&quot;</span> }], query.to_a
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_nil</span>は昇順の最後に並ぶ
+    assert_equal [<span class="hljs-string">&quot;果物&quot;</span>, <span class="hljs-string">&quot;果物&quot;</span>, <span class="hljs-string">&quot;飲み物&quot;</span>, <span class="hljs-literal">nil</span>], <span class="hljs-variable">@products</span>.order(<span class="hljs-symbol">:category</span>).to_a.map { |<span class="hljs-params">row</span>| row[<span class="hljs-symbol">:category</span>] }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>もとの問い合わせは変わらない
+    fruits = <span class="hljs-variable">@products</span>.where(<span class="hljs-symbol">:category</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-string">&quot;果物&quot;</span>)
+    fruits.where(<span class="hljs-symbol">:price</span>, <span class="hljs-string">&quot;&gt;&quot;</span>, <span class="hljs-number">100</span>)
+    assert_equal <span class="hljs-number">2</span>, fruits.to_a.size
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>知らない列や記号は例外にする
+    assert_raises(<span class="hljs-title class_">ArgumentError</span>) { <span class="hljs-variable">@products</span>.where(<span class="hljs-symbol">:color</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-string">&quot;赤&quot;</span>).to_a }
+    assert_raises(<span class="hljs-title class_">ArgumentError</span>) { <span class="hljs-variable">@products</span>.where(<span class="hljs-symbol">:price</span>, <span class="hljs-string">&quot;=&gt;&quot;</span>, <span class="hljs-number">1</span>) }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>where</code> を 2 回つなげる、<code>where</code> の前に <code>limit</code> を書く、といった使い方でも、SQL と同じ順番で処理してください。</p>
+<p class="to-answer"><a href="../part04/answers.html#18-6-の解答">18-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch18-relational-sql.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch19-joins-aggregation.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">19</span><b>第 19 章 結合と集計</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜデータベースを使うのか">なぜデータベースを使うのか</a></li><li class="h2"><a href="#準備">準備</a></li><li class="h3"><a href="#psql-の使い方">psql の使い方</a></li><li class="h3"><a href="#練習用のデータ">練習用のデータ</a></li><li class="h2"><a href="#表行列主キー">表・行・列・主キー</a></li><li class="h2"><a href="#select-の基本">SELECT の基本</a></li><li class="h3"><a href="#条件の書き方">条件の書き方</a></li><li class="h3"><a href="#実行される順番">実行される順番</a></li><li class="h2"><a href="#null値が分からない">NULL：値が分からない</a></li><li class="h3"><a href="#3-つの罠">3 つの罠</a></li><li class="h3"><a href="#表示するときに置き換える">表示するときに置き換える</a></li><li class="h2"><a href="#データを変える">データを変える</a></li><li class="h3"><a href="#事故を防ぐ手順">事故を防ぐ手順</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#18-1--結果を予想する">18-1 ★ 結果を予想する</a></li><li class="h3"><a href="#18-2--日本語から-sql-へ">18-2 ★ 日本語から SQL へ</a></li><li class="h3"><a href="#18-3--swift-から-sql-へ">18-3 ★★ Swift から SQL へ</a></li><li class="h3"><a href="#18-4--安全に直す">18-4 ★★ 安全に直す</a></li><li class="h3"><a href="#18-5--続きを読み込む">18-5 ★★ 続きを読み込む</a></li><li class="h3"><a href="#18-6--小さな問い合わせ係を作る">18-6 ★★★ 小さな問い合わせ係を作る</a></li></ul></nav></div></body></html>

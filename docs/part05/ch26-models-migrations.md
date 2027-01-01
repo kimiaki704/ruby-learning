@@ -251,7 +251,7 @@ end
 
 ![新しい列を足し、両方に書き、読む側を切り替え、使われなくなった古い列を消す](../images/ch26-1.png)
 
-**動かせる図**：[列の安全な変え方](https://kimiaki704.github.io/ruby-learning/figures/#ch26-expand)
+**動かせる図**：[列の安全な変え方](https://kimiaki704.github.io/ruby-learning/part05/ch26-models-migrations.html#ch26-expand)
 
 1. **足す。** `status` を足す。古いコードは、知らないまま動き続ける
 2. **両方に書く。** 新しいコードは、`done` と `status` の両方に書く

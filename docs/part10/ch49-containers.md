@@ -108,7 +108,7 @@ EXPOSE 3000
 CMD ["./bin/rails", "server"]
 ```
 
-**動かせる図**：[イメージの層](https://kimiaki704.github.io/ruby-learning/figures/#ch49-layers)
+**動かせる図**：[イメージの層](https://kimiaki704.github.io/ruby-learning/part10/ch49-containers.html#ch49-layers)
 
 - **gem が先、コードがあと。** コードを 1 行直しただけなら、gem は入れ直さない。検証では、はじめの 49 秒が、2 回目は 5 秒になった
 - **組み立てる場所を分ける。** 検証では、コンパイラーの入った段が 1.53 GB、最後のイメージが 817 MB。小さいほど、運ぶのが速く、穴も減る

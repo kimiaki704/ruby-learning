@@ -39,7 +39,7 @@ TCP では、データを送る前に「接続」を作ります。自分の声�
 
 ![3 ウェイハンドシェイク · 番号は説明用の値](../images/ch03-1.png)
 
-**動かせる図**：[接続の始まり](https://kimiaki704.github.io/ruby-learning/figures/#ch03-handshake)
+**動かせる図**：[接続の始まり](https://kimiaki704.github.io/ruby-learning/part01/ch03-tcp-udp.html#ch03-handshake)
 
 同時に、データに付ける番号の開始値も伝え合います。第 1 章の図にあった「② TCP 接続」の 1 往復が、これです。
 
@@ -103,7 +103,7 @@ p receiver.readpartial(1024)              # 残りを読む
 
 2 回に分けて書いた `HELLO` と `WORLD` がつながり、1 回で書いた `GOODBYE` が 2 つに分かれました。TCP が運ぶのはバイトの列だけで、「ここまでが 1 つのメッセージ」という情報は運びません。
 
-**動かせる図**：[読み書きの境目](https://kimiaki704.github.io/ruby-learning/figures/#ch03-stream)
+**動かせる図**：[読み書きの境目](https://kimiaki704.github.io/ruby-learning/part01/ch03-tcp-udp.html#ch03-stream)
 
 だから、区切り方はアプリの層で決めます。主な方法は 2 つです。
 

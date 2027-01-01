@@ -27,7 +27,7 @@ DNS は、世界中のサーバーが分担して管理する、巨大な対応�
 
 ![名前解決の流れ · 数字は順番](../images/ch04-1.png)
 
-**動かせる図**：[DNS の聞き方](https://kimiaki704.github.io/ruby-learning/figures/#ch04-dns)
+**動かせる図**：[DNS の聞き方](https://kimiaki704.github.io/ruby-learning/part01/ch04-dns.html#ch04-dns)
 
 1. アプリは OS に頼み、OS はフルリゾルバに聞きます。
 2. フルリゾルバがルートサーバーに聞くと、`.com` の担当を教えてもらえます。

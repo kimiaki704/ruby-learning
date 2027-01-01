@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 19 章　結合と集計｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="JOIN と LEFT JOIN を使い分け、行が増える・減る理由を説明できる。GROUP BY で集計し、WHERE と HAVING を区別できる。「一度も買っていない人」を、正しい方法で探せる。ウィンドウ関数で、順位と累計を出せる。日"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html" aria-current="page"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="4" data-path="part04/ch19-joins-aggregation.html" data-name="第 19 章 結合と集計"><header class="sign" data-part="4"><p>第 19 章</p><h1>結合と<wbr/>集計</h1><p class="sub">表をつなぎ、数える</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a><span class="ring" data-part="4" data-kind="chapter">19</span><a rel="next" href="../part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#表をつなぐjoin">表をつなぐ：JOIN</a></li><li class="h3"><a href="#left-join相手がいなくても残す">LEFT JOIN：相手がいなくても残す</a></li><li class="h3"><a href="#on-と-where-の違い">ON と WHERE の違い</a></li><li class="h2"><a href="#まとめて数えるgroup-by">まとめて数える：GROUP BY</a></li><li class="h3"><a href="#where-と-having">WHERE と HAVING</a></li><li class="h3"><a href="#条件ごとに分けて数える">条件ごとに分けて数える</a></li><li class="h3"><a href="#罠つなぐと合計が増える">罠：つなぐと、合計が増える</a></li><li class="h2"><a href="#問い合わせの中の問い合わせ">問い合わせの中の問い合わせ</a></li><li class="h3"><a href="#あるかないかexists">あるか、ないか：EXISTS</a></li><li class="h3"><a href="#名前を付けて段階に分けるwith">名前を付けて段階に分ける：WITH</a></li><li class="h2"><a href="#行を残したまま集計するウィンドウ関数">行を残したまま集計する：ウィンドウ関数</a></li><li class="h2"><a href="#日ごとに集計する">日ごとに集計する</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#19-1--行の数を予想する">19-1 ★ 行の数を予想する</a></li><li class="h3"><a href="#19-2--エラーを直す">19-2 ★ エラーを直す</a></li><li class="h3"><a href="#19-3--報告書を作る">19-3 ★★ 報告書を作る</a></li><li class="h3"><a href="#19-4--種類ごとの上位">19-4 ★★ 種類ごとの上位</a></li><li class="h3"><a href="#19-5--日ごとの売り上げと累計">19-5 ★★ 日ごとの売り上げと累計</a></li><li class="h3"><a href="#19-6--結合を自作する">19-6 ★★★ 結合を自作する</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li><code>JOIN</code> と <code>LEFT JOIN</code> を使い分け、行が増える・減る理由を説明できる</li>
+<li><code>GROUP BY</code> で集計し、<code>WHERE</code> と <code>HAVING</code> を区別できる</li>
+<li>「一度も買っていない人」を、正しい方法で探せる</li>
+<li>ウィンドウ関数で、順位と累計を出せる</li>
+<li>日本の日付で、売り上げを日ごとに集計できる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>注文の一覧画面を作るとき、API を 3 回呼んだことはありませんか。注文の一覧を取り、利用者の名前を取り、商品の名前を取って、アプリの中で <code>Dictionary(grouping:by:)</code> で組み合わせる。</p>
+<p>SQL なら、1 回の問い合わせで組み合わせた結果が返ります。データのある場所で組み合わせるほうが、運ぶ量も往復の回数も減ります。</p>
+<h2 id="表をつなぐjoin">表をつなぐ：JOIN</h2>
+<p>注文には <code>customer_id</code> しかありません。名前を並べて表示するには、<code>customers</code> とつなぎます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> orders.id, customers.name, orders.status
+<span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">JOIN</span> customers <span class="hljs-keyword">ON</span> customers.id <span class="hljs-operator">=</span> orders.customer_id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> orders.id;
+</code></pre>
+<pre><code class="language-text"> id | name |  status
+----+------+----------
+  1 | 山田 | paid
+  2 | 佐藤 | paid
+  3 | 山田 | canceled
+  4 | 鈴木 | paid
+  5 | 山田 | paid
+  6 | 田中 | pending
+(6 rows)
+</code></pre>
+<p><code>ON</code> には、つなぐ条件を書きます。表の名前が長いときは、別名を付けられます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> o.id, c.name, p.name <span class="hljs-keyword">AS</span> product, i.quantity <span class="hljs-operator">*</span> i.unit_price <span class="hljs-keyword">AS</span> amount
+<span class="hljs-keyword">FROM</span> orders o
+<span class="hljs-keyword">JOIN</span> customers c <span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> o.customer_id
+<span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+<span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.id <span class="hljs-operator">=</span> i.product_id
+<span class="hljs-keyword">WHERE</span> o.id <span class="hljs-operator">=</span> <span class="hljs-number">4</span>;
+</code></pre>
+<pre><code class="language-text"> id | name | product | amount
+----+------+---------+--------
+  4 | 鈴木 | りんご  |    140
+  4 | 鈴木 | 食パン  |    520
+  4 | 鈴木 | 卵      |    260
+(3 rows)
+</code></pre>
+<p><code>JOIN</code> は、条件に合う組み合わせを<strong>すべて</strong>並べます。注文 4 には明細が 3 行あるので、結果も 3 行になりました。行の数は、つなぐ相手の数で決まります。</p>
+<h3 id="left-join相手がいなくても残す">LEFT JOIN：相手がいなくても残す</h3>
+<figure class="play" id="ch19-join"><figcaption><span class="hands">動かせる図</span>JOIN</figcaption><div data-figure="ch19-join"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">相手のいない行を、残すか、落とすか</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">JOIN</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">LEFT JOIN</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">LEFT JOIN と WHERE</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">LEFT JOIN と ON</button></div><div style="padding:8px 12px;border-radius:8px;background:var(--tint);font-family:ui-monospace, Menlo, monospace;font-size:12.5px">FROM customers c <b style="padding:2px 5px;border-radius:5px;background:color-mix(in srgb, var(--accent) 20%, transparent)">JOIN</b> orders o ON o.customer_id = c.id</div><svg viewBox="0 0 680 246" role="img" aria-label="相手のいない行を、残すか、落とすか" style="display:block;width:100%"><text x="2" y="14" font-size="13.5" font-weight="600" fill="var(--ink)">customers（左）</text><text x="200" y="14" font-size="13.5" font-weight="600" fill="var(--ink)">orders（右）</text><text x="446" y="14" font-size="13.5" font-weight="600" fill="var(--ink)">結果は 6 行</text><text x="16" y="34" font-size="12" font-weight="400" fill="var(--quiet)">id</text><text x="44" y="34" font-size="12" font-weight="400" fill="var(--quiet)">name</text><text x="214" y="34" font-size="12" font-weight="400" fill="var(--quiet)">id</text><text x="242" y="34" font-size="12" font-weight="400" fill="var(--quiet)">customer_id</text><text x="322" y="34" font-size="12" font-weight="400" fill="var(--quiet)">status</text><text x="458" y="34" font-size="12" font-weight="400" fill="var(--quiet)">name</text><text x="522" y="34" font-size="12" font-weight="400" fill="var(--quiet)">order_id</text><text x="594" y="34" font-size="12" font-weight="400" fill="var(--quiet)">status</text><line x1="121" x2="199" y1="55" y2="55" stroke="var(--accent)" stroke-width="2" stroke-dasharray="none" opacity="1"></line><line x1="121" x2="199" y1="89" y2="89" stroke="var(--accent)" stroke-width="2" stroke-dasharray="none" opacity="1"></line><line x1="121" x2="199" y1="55" y2="123" stroke="var(--accent)" stroke-width="2" stroke-dasharray="none" opacity="1"></line><line x1="121" x2="199" y1="123" y2="157" stroke="var(--accent)" stroke-width="2" stroke-dasharray="none" opacity="1"></line><line x1="121" x2="199" y1="55" y2="191" stroke="var(--accent)" stroke-width="2" stroke-dasharray="none" opacity="1"></line><line x1="121" x2="199" y1="157" y2="225" stroke="var(--accent)" stroke-width="2" stroke-dasharray="none" opacity="1"></line><g style="cursor:pointer" opacity="1"><rect x="2" y="42" width="118" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="16" y="60" font-size="13.5" font-weight="400" fill="var(--ink)">1</text><text x="44" y="60" font-size="13.5" font-weight="600" fill="var(--ink)">山田</text></g><g style="cursor:pointer" opacity="1"><rect x="2" y="76" width="118" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="16" y="94" font-size="13.5" font-weight="400" fill="var(--ink)">2</text><text x="44" y="94" font-size="13.5" font-weight="600" fill="var(--ink)">佐藤</text></g><g style="cursor:pointer" opacity="1"><rect x="2" y="110" width="118" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="16" y="128" font-size="13.5" font-weight="400" fill="var(--ink)">3</text><text x="44" y="128" font-size="13.5" font-weight="600" fill="var(--ink)">鈴木</text></g><g style="cursor:pointer" opacity="1"><rect x="2" y="144" width="118" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="16" y="162" font-size="13.5" font-weight="400" fill="var(--ink)">4</text><text x="44" y="162" font-size="13.5" font-weight="600" fill="var(--ink)">田中</text></g><g style="cursor:pointer" opacity="1"><rect x="2" y="178" width="118" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="16" y="196" font-size="13.5" font-weight="400" fill="var(--ink)">5</text><text x="44" y="196" font-size="13.5" font-weight="600" fill="var(--ink)">高橋</text></g><g opacity="1"><rect x="200" y="42" width="196" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="214" y="60" font-size="13.5" font-weight="600" fill="var(--ink)">1</text><text x="242" y="60" font-size="13.5" font-weight="400" fill="var(--ink)">1</text><text x="322" y="60" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="200" y="76" width="196" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="214" y="94" font-size="13.5" font-weight="600" fill="var(--ink)">2</text><text x="242" y="94" font-size="13.5" font-weight="400" fill="var(--ink)">2</text><text x="322" y="94" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="200" y="110" width="196" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="214" y="128" font-size="13.5" font-weight="600" fill="var(--ink)">3</text><text x="242" y="128" font-size="13.5" font-weight="400" fill="var(--ink)">1</text><text x="322" y="128" font-size="13.5" font-weight="400" fill="var(--ink)">canceled</text></g><g opacity="1"><rect x="200" y="144" width="196" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="214" y="162" font-size="13.5" font-weight="600" fill="var(--ink)">4</text><text x="242" y="162" font-size="13.5" font-weight="400" fill="var(--ink)">3</text><text x="322" y="162" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="200" y="178" width="196" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="214" y="196" font-size="13.5" font-weight="600" fill="var(--ink)">5</text><text x="242" y="196" font-size="13.5" font-weight="400" fill="var(--ink)">1</text><text x="322" y="196" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="200" y="212" width="196" height="27" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.25"></rect><text x="214" y="230" font-size="13.5" font-weight="600" fill="var(--ink)">6</text><text x="242" y="230" font-size="13.5" font-weight="400" fill="var(--ink)">4</text><text x="322" y="230" font-size="13.5" font-weight="400" fill="var(--ink)">pending</text></g><g opacity="1"><rect x="446" y="42" width="230" height="24" rx="5" fill="var(--card)" stroke="var(--line)"></rect><text x="458" y="59" font-size="13.5" font-weight="600" fill="var(--ink)">山田</text><text x="522" y="59" font-size="13.5" font-weight="400" fill="var(--ink)">1</text><text x="594" y="59" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="446" y="70" width="230" height="24" rx="5" fill="var(--card)" stroke="var(--line)"></rect><text x="458" y="87" font-size="13.5" font-weight="600" fill="var(--ink)">山田</text><text x="522" y="87" font-size="13.5" font-weight="400" fill="var(--ink)">3</text><text x="594" y="87" font-size="13.5" font-weight="400" fill="var(--ink)">canceled</text></g><g opacity="1"><rect x="446" y="98" width="230" height="24" rx="5" fill="var(--card)" stroke="var(--line)"></rect><text x="458" y="115" font-size="13.5" font-weight="600" fill="var(--ink)">山田</text><text x="522" y="115" font-size="13.5" font-weight="400" fill="var(--ink)">5</text><text x="594" y="115" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="446" y="126" width="230" height="24" rx="5" fill="var(--card)" stroke="var(--line)"></rect><text x="458" y="143" font-size="13.5" font-weight="600" fill="var(--ink)">佐藤</text><text x="522" y="143" font-size="13.5" font-weight="400" fill="var(--ink)">2</text><text x="594" y="143" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="446" y="154" width="230" height="24" rx="5" fill="var(--card)" stroke="var(--line)"></rect><text x="458" y="171" font-size="13.5" font-weight="600" fill="var(--ink)">鈴木</text><text x="522" y="171" font-size="13.5" font-weight="400" fill="var(--ink)">4</text><text x="594" y="171" font-size="13.5" font-weight="400" fill="var(--ink)">paid</text></g><g opacity="1"><rect x="446" y="182" width="230" height="24" rx="5" fill="var(--card)" stroke="var(--line)"></rect><text x="458" y="199" font-size="13.5" font-weight="600" fill="var(--ink)">田中</text><text x="522" y="199" font-size="13.5" font-weight="400" fill="var(--ink)">6</text><text x="594" y="199" font-size="13.5" font-weight="400" fill="var(--ink)">pending</text></g></svg><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">相手のいる組み合わせだけが残ります。注文のない高橋さんは、出てきません。山田さんは注文が 3 つあるので、3 行になります。</div><span style="font-size:12.5px;color:var(--quiet)">左の名前を押すと、その人の行だけを目立たせます。</span></div></div></figure>
+<p><code>JOIN</code> では、注文のない高橋さんは出てきません。<code>LEFT JOIN</code> なら、右側を <code>NULL</code> で埋めて残します。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> c.name, o.id <span class="hljs-keyword">AS</span> order_id, o.status
+<span class="hljs-keyword">FROM</span> customers c
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.id
+<span class="hljs-keyword">WHERE</span> c.id <span class="hljs-keyword">IN</span> (<span class="hljs-number">4</span>, <span class="hljs-number">5</span>);
+</code></pre>
+<pre><code class="language-text"> name | order_id | status
+------+----------+---------
+ 田中 |        6 | pending
+ 高橋 |          |
+(2 rows)
+</code></pre>
+<h3 id="on-と-where-の違い">ON と WHERE の違い</h3>
+<p>「全員の名前と、支払い済みの注文」が欲しいとします。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> c.name, o.id <span class="hljs-keyword">AS</span> order_id
+<span class="hljs-keyword">FROM</span> customers c <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.id
+<span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> c.id;
+</code></pre>
+<pre><code class="language-text"> name | order_id
+------+----------
+ 山田 |        5
+ 山田 |        1
+ 佐藤 |        2
+ 鈴木 |        4
+(4 rows)
+</code></pre>
+<p>田中さんと高橋さんが消えました。<code>WHERE</code> は、つないだ後に働きます。<code>status</code> が <code>NULL</code> の行は真にならないので、落ちてしまいます。条件は <code>ON</code> に書きます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> c.name, o.id <span class="hljs-keyword">AS</span> order_id
+<span class="hljs-keyword">FROM</span> customers c <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.id <span class="hljs-keyword">AND</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> c.id;
+</code></pre>
+<pre><code class="language-text"> name | order_id
+------+----------
+ 山田 |        1
+ 山田 |        5
+ 佐藤 |        2
+ 鈴木 |        4
+ 田中 |
+ 高橋 |
+(6 rows)
+</code></pre>
+<h2 id="まとめて数えるgroup-by">まとめて数える：GROUP BY</h2>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> c.name, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> orders, <span class="hljs-built_in">min</span>(o.ordered_at)::<span class="hljs-type">date</span> <span class="hljs-keyword">AS</span> first_order
+<span class="hljs-keyword">FROM</span> orders o
+<span class="hljs-keyword">JOIN</span> customers c <span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> o.customer_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> c.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> orders <span class="hljs-keyword">DESC</span>, c.id;
+</code></pre>
+<pre><code class="language-text"> name | orders | first_order
+------+--------+-------------
+ 山田 |      3 | 2026-04-01
+ 佐藤 |      1 | 2026-04-01
+ 鈴木 |      1 | 2026-04-04
+ 田中 |      1 | 2026-04-06
+(4 rows)
+</code></pre>
+<p><code>GROUP BY</code> は、同じ値の行を 1 行にまとめます。まとめたあとに書けるのは、まとめる基準の列と、集計関数だけです。<code>o.status</code> をそのまま書くと、「どの行の値か決められない」というエラーになります。</p>
+<div class="table"><table><thead>
+<tr>
+<th>関数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count(*)</code></td>
+<td>行の数</td>
+</tr>
+<tr>
+<td><code>sum(x)</code>、<code>avg(x)</code></td>
+<td>合計、平均。<code>NULL</code> は飛ばす</td>
+</tr>
+<tr>
+<td><code>min(x)</code>、<code>max(x)</code></td>
+<td>最小、最大</td>
+</tr>
+<tr>
+<td><code>string_agg(x, '、')</code></td>
+<td>文字列をつなぐ</td>
+</tr>
+</tbody>
+</table></div><h3 id="where-と-having">WHERE と HAVING</h3>
+<p><code>WHERE</code> はまとめる前の行を、<code>HAVING</code> はまとめた後のグループを絞ります。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> p.category, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> sales
+<span class="hljs-keyword">FROM</span> order_items i
+<span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.id <span class="hljs-operator">=</span> i.product_id
+<span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.id <span class="hljs-operator">=</span> i.order_id
+<span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> p.category
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">300</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> sales <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<pre><code class="language-text"> category | sales
+----------+-------
+ 飲み物   |  1140
+ パン     |   780
+ 果物     |   440
+(3 rows)
+</code></pre>
+<h3 id="条件ごとに分けて数える">条件ごとに分けて数える</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> total,
+       <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>) <span class="hljs-keyword">AS</span> paid,
+       <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FILTER</span> (<span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;canceled&#x27;</span>) <span class="hljs-keyword">AS</span> canceled
+<span class="hljs-keyword">FROM</span> orders;
+</code></pre>
+<pre><code class="language-text"> total | paid | canceled
+-------+------+----------
+     6 |    4 |        1
+(1 row)
+</code></pre>
+<h3 id="罠つなぐと合計が増える">罠：つなぐと、合計が増える</h3>
+<p>「注文の数と、売り上げの合計」を、いっぺんに出そうとします。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> wrong_orders, <span class="hljs-built_in">count</span>(<span class="hljs-keyword">DISTINCT</span> o.id) <span class="hljs-keyword">AS</span> orders, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> sales
+<span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+<span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>;
+</code></pre>
+<pre><code class="language-text"> wrong_orders | orders | sales
+--------------+--------+-------
+            8 |      4 |  2620
+(1 row)
+</code></pre>
+<p>支払い済みの注文は 4 件なのに、<code>count(*)</code> は明細の行数を数えています。注文の側にある金額（送料など）を <code>sum</code> すると、明細の数だけ重複します。合計がおかしいときは、集計を外して行を眺め、同じ注文が何度も出ていないかを見てください。</p>
+<h2 id="問い合わせの中の問い合わせ">問い合わせの中の問い合わせ</h2>
+<h3 id="あるかないかexists">あるか、ないか：EXISTS</h3>
+<p>「一度も注文していない人」を探します。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> c.name
+<span class="hljs-keyword">FROM</span> customers c
+<span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> (<span class="hljs-keyword">SELECT</span> <span class="hljs-number">1</span> <span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">WHERE</span> o.customer_id <span class="hljs-operator">=</span> c.id);
+</code></pre>
+<pre><code class="language-text"> name
+------
+ 高橋
+(1 row)
+</code></pre>
+<p><code>EXISTS</code> は、中の問い合わせが 1 行でも見つければ真です。<code>NOT IN</code> と違い、<code>NULL</code> の罠がありません。</p>
+<h3 id="名前を付けて段階に分けるwith">名前を付けて段階に分ける：WITH</h3>
+<p>長い SQL は、<code>WITH</code> で部品に分けると読みやすくなります。Swift で途中の結果を定数に入れるのと同じです。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">WITH</span> order_totals <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">SELECT</span> order_id, <span class="hljs-built_in">sum</span>(quantity <span class="hljs-operator">*</span> unit_price) <span class="hljs-keyword">AS</span> total
+  <span class="hljs-keyword">FROM</span> order_items
+  <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> order_id
+)
+<span class="hljs-keyword">SELECT</span> o.id, c.name, t.total
+<span class="hljs-keyword">FROM</span> order_totals t
+<span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.id <span class="hljs-operator">=</span> t.order_id
+<span class="hljs-keyword">JOIN</span> customers c <span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> o.customer_id
+<span class="hljs-keyword">WHERE</span> t.total <span class="hljs-operator">&gt;</span> (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">avg</span>(total) <span class="hljs-keyword">FROM</span> order_totals)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> t.total <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<pre><code class="language-text"> id | name | total
+----+------+-------
+  3 | 山田 |  1800
+  4 | 鈴木 |   920
+(2 rows)
+</code></pre>
+<p>先に注文ごとに 1 行へまとめてからつないでいるので、重複の罠も起きません。</p>
+<h2 id="行を残したまま集計するウィンドウ関数">行を残したまま集計する：ウィンドウ関数</h2>
+<p><code>GROUP BY</code> は行をまとめてしまいます。「各注文と、その人の何回目の注文か」のように、行を残したまま計算したいときは、ウィンドウ関数を使います。</p>
+<figure class="still"><img src="../images/ch19-2.png" alt="" width="760" height="232" loading="lazy"><figcaption>GROUP BY は同じ人の行を 1 行にまとめ、ウィンドウ関数は行を残したまま番号や累計を付ける</figcaption></figure>
+<pre><code class="language-sql"><span class="hljs-keyword">WITH</span> totals <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">SELECT</span> o.id, o.customer_id, o.ordered_at, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> total
+  <span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+  <span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>
+  <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> o.id
+)
+<span class="hljs-keyword">SELECT</span> customer_id, id <span class="hljs-keyword">AS</span> order_id, total,
+       <span class="hljs-built_in">row_number</span>() <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">PARTITION</span> <span class="hljs-keyword">BY</span> customer_id <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at) <span class="hljs-keyword">AS</span> nth,
+       <span class="hljs-built_in">sum</span>(total) <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at) <span class="hljs-keyword">AS</span> running_total,
+       total <span class="hljs-operator">-</span> <span class="hljs-built_in">lag</span>(total) <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">PARTITION</span> <span class="hljs-keyword">BY</span> customer_id <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at) <span class="hljs-keyword">AS</span> diff
+<span class="hljs-keyword">FROM</span> totals
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at;
+</code></pre>
+<pre><code class="language-text"> customer_id | order_id | total | nth | running_total | diff
+-------------+----------+-------+-----+---------------+------
+           1 |        1 |   520 |   1 |           520 |
+           2 |        2 |   480 |   1 |          1000 |
+           3 |        4 |   920 |   1 |          1920 |
+           1 |        5 |   700 |   2 |          2620 |  180
+(4 rows)
+</code></pre>
+<ul>
+<li><code>PARTITION BY</code> は、計算の範囲を分ける。<code>GROUP BY</code> に似ているが、行は減らない</li>
+<li><code>ORDER BY</code> は、範囲の中での順番</li>
+<li><code>row_number()</code> は番号、<code>sum() OVER</code> は累計、<code>lag()</code> は 1 つ前の行の値</li>
+</ul>
+<h2 id="日ごとに集計する">日ごとに集計する</h2>
+<p>「4 月 1 日の売り上げ」は、どの国の 4 月 1 日でしょうか（第 12 章）。<code>ordered_at</code> は瞬間を表す型なので、集計の前に地域を決めます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> (ordered_at <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">&#x27;Asia/Tokyo&#x27;</span>)::<span class="hljs-type">date</span> <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>)
+<span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> ordered_at <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;2026-04-01 00:00+09&#x27;</span> <span class="hljs-keyword">AND</span> ordered_at <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2026-04-08 00:00+09&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>;
+</code></pre>
+<pre><code class="language-text">    day     | count
+------------+-------
+ 2026-04-01 |     2
+ 2026-04-03 |     1
+ 2026-04-04 |     1
+ 2026-04-06 |     2
+(4 rows)
+</code></pre>
+<p>注文のない日が抜けています。グラフにするなら、日付の一覧を先に作り、<code>LEFT JOIN</code> します。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> d::<span class="hljs-type">date</span> <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>, <span class="hljs-built_in">count</span>(o.id) <span class="hljs-keyword">AS</span> orders
+<span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-string">&#x27;2026-04-01&#x27;</span>::<span class="hljs-type">date</span>, <span class="hljs-string">&#x27;2026-04-07&#x27;</span>, <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;1 day&#x27;</span>) <span class="hljs-keyword">AS</span> d
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> (o.ordered_at <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">&#x27;Asia/Tokyo&#x27;</span>)::<span class="hljs-type">date</span> <span class="hljs-operator">=</span> d::<span class="hljs-type">date</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> d
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> d;
+</code></pre>
+<pre><code class="language-text">    day     | orders
+------------+--------
+ 2026-04-01 |      2
+ 2026-04-02 |      0
+ 2026-04-03 |      1
+ 2026-04-04 |      1
+ 2026-04-05 |      0
+ 2026-04-06 |      2
+ 2026-04-07 |      0
+(7 rows)
+</code></pre>
+<p>期間は「始まりを含み、終わりを含まない」形で書くと、つなぎ目で重なりも抜けも起きません。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li><code>JOIN</code> は、条件に合う組み合わせをすべて並べる。行の数は変わる</li>
+<li>相手がいなくても残すなら <code>LEFT JOIN</code>。相手への条件は <code>ON</code> に書く</li>
+<li><code>WHERE</code> はまとめる前、<code>HAVING</code> はまとめた後</li>
+<li>「ない」を探すなら <code>NOT EXISTS</code></li>
+<li>行を残したまま順位や累計を付けるなら、ウィンドウ関数</li>
+<li>日ごとの集計は、地域を決めてから日付にする</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="19-1--行の数を予想する"><span class="hands">19-1 ★</span>行の数を予想する</h3>
+<p><code>shop</code> のデータで、それぞれ何行返りますか。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> customers c <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.id;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> customers c <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.id;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products p <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.product_id <span class="hljs-operator">=</span> p.id;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> customers, products;
+<span class="hljs-keyword">SELECT</span> customer_id <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> customer_id;
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#19-1-の解答">19-1 の解答を見る</a></p>
+<h3 id="19-2--エラーを直す"><span class="hands">19-2 ★</span>エラーを直す</h3>
+<p>次の SQL は、どれも失敗するか、期待と違う結果になります。理由を説明し、直してください。</p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ① 種類ごとの、いちばん高い値段と、その商品の名前</span>
+<span class="hljs-keyword">SELECT</span> category, <span class="hljs-built_in">max</span>(price), name <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> category;
+
+<span class="hljs-comment">-- ② 2 回以上注文した人</span>
+<span class="hljs-keyword">SELECT</span> customer_id, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span> <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> customer_id;
+
+<span class="hljs-comment">-- ③ 商品ごとの売れた数。売れていない商品は 0 にしたい</span>
+<span class="hljs-keyword">SELECT</span> p.name, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> products p <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.product_id <span class="hljs-operator">=</span> p.id <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> p.id;
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#19-2-の解答">19-2 の解答を見る</a></p>
+<h3 id="19-3--報告書を作る"><span class="hands">19-3 ★★</span>報告書を作る</h3>
+<p>取り消した注文を除いて、次を 1 つずつの SQL で出してください。答えの表も載せます。</p>
+<ol>
+<li>商品ごとの、売れた個数と売り上げ。売れていない商品も 0 で出す</li>
+<li>都道府県ごとの、利用者の数と売り上げ。分からない人は「不明」にまとめる</li>
+<li>一度も注文されたことのない商品</li>
+<li>注文ごとの明細を「りんご×2、牛乳×1」のような文字列にしたもの</li>
+</ol>
+<pre><code class="language-text">   name   | quantity | sales
+----------+----------+-------
+ みかん   |       10 |   800
+ 食パン   |        3 |   780
+ 牛乳     |        3 |   660
+ コーヒー |        1 |   480
+ りんご   |        3 |   440
+ 卵       |        1 |   260
+ 花束     |        0 |     0
+(7 rows)
+
+ prefecture | customers | sales
+------------+-----------+-------
+ 東京       |         2 |  2140
+ 不明       |         1 |   800
+ 大阪       |         1 |   480
+ 北海道     |         1 |     0
+(4 rows)
+
+ name
+------
+ 花束
+(1 row)
+
+ id |          items
+----+--------------------------
+  1 | りんご×2、牛乳×1
+  2 | コーヒー×1
+  4 | りんご×1、食パン×2、卵×1
+  5 | 牛乳×2、食パン×1
+  6 | みかん×10
+(5 rows)
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#19-3-の解答">19-3 の解答を見る</a></p>
+<h3 id="19-4--種類ごとの上位"><span class="hands">19-4 ★★</span>種類ごとの上位</h3>
+<p>種類ごとに、値段の高い順で 1 位の商品だけを出してください。種類が空のものは「その他」とします。同じ値段が並んだときは、両方を出します。</p>
+<p><code>row_number</code>、<code>rank</code>、<code>dense_rank</code> の違いを調べ、どれを使うべきかも書いてください。</p>
+<p class="to-answer"><a href="../part04/answers.html#19-4-の解答">19-4 の解答を見る</a></p>
+<h3 id="19-5--日ごとの売り上げと累計"><span class="hands">19-5 ★★</span>日ごとの売り上げと累計</h3>
+<p>4 月 1 日から 7 日まで、日本時間の日ごとに、支払い済みの売り上げと、その日までの累計を出してください。売り上げのない日は 0 です。</p>
+<pre><code class="language-text">    day     | sales | running_total
+------------+-------+---------------
+ 2026-04-01 |  1000 |          1000
+ 2026-04-02 |     0 |          1000
+ 2026-04-03 |     0 |          1000
+ 2026-04-04 |   920 |          1920
+ 2026-04-05 |     0 |          1920
+ 2026-04-06 |   700 |          2620
+ 2026-04-07 |     0 |          2620
+(7 rows)
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#19-5-の解答">19-5 の解答を見る</a></p>
+<h3 id="19-6--結合を自作する"><span class="hands">19-6 ★★★</span>結合を自作する</h3>
+<p>データベースが <code>JOIN</code> を実行する方法は、1 つではありません。Ruby で 2 通りを書き、速さを比べてください。</p>
+<ul>
+<li><strong>入れ子ループ</strong>：左の 1 行ごとに、右を全部調べる</li>
+<li><strong>ハッシュ結合</strong>：右を先に Hash にし、左の 1 行ごとに引く</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch19/joins_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;joins&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">JoinsTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">CUSTOMERS</span> = [{ <span class="hljs-symbol">id:</span> <span class="hljs-number">1</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;山田&quot;</span> }, { <span class="hljs-symbol">id:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;佐藤&quot;</span> }, { <span class="hljs-symbol">id:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;高橋&quot;</span> }].freeze
+  <span class="hljs-variable constant_">ORDERS</span> = [{ <span class="hljs-symbol">order_id:</span> <span class="hljs-number">10</span>, <span class="hljs-symbol">customer_id:</span> <span class="hljs-number">1</span> }, { <span class="hljs-symbol">order_id:</span> <span class="hljs-number">11</span>, <span class="hljs-symbol">customer_id:</span> <span class="hljs-number">1</span> },
+            { <span class="hljs-symbol">order_id:</span> <span class="hljs-number">12</span>, <span class="hljs-symbol">customer_id:</span> <span class="hljs-number">2</span> }, { <span class="hljs-symbol">order_id:</span> <span class="hljs-number">13</span>, <span class="hljs-symbol">customer_id:</span> <span class="hljs-literal">nil</span> }].freeze
+
+  %i[nested_loop hash].each <span class="hljs-keyword">do</span> |<span class="hljs-params">method</span>|
+    <span class="hljs-built_in">define_method</span>(<span class="hljs-string">&quot;test_<span class="hljs-subst">#{method}</span>_合う組み合わせをすべて返す&quot;</span>) <span class="hljs-keyword">do</span>
+      rows = <span class="hljs-title class_">Joins</span>.public_send(method, <span class="hljs-variable constant_">CUSTOMERS</span>, <span class="hljs-variable constant_">ORDERS</span>, <span class="hljs-symbol">on:</span> %i[id customer_id])
+      assert_equal [[<span class="hljs-string">&quot;山田&quot;</span>, <span class="hljs-number">10</span>], [<span class="hljs-string">&quot;山田&quot;</span>, <span class="hljs-number">11</span>], [<span class="hljs-string">&quot;佐藤&quot;</span>, <span class="hljs-number">12</span>]], rows.map { |<span class="hljs-params">row</span>| row.values_at(<span class="hljs-symbol">:name</span>, <span class="hljs-symbol">:order_id</span>) }
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-built_in">define_method</span>(<span class="hljs-string">&quot;test_<span class="hljs-subst">#{method}</span>_左を残す&quot;</span>) <span class="hljs-keyword">do</span>
+      rows = <span class="hljs-title class_">Joins</span>.public_send(method, <span class="hljs-variable constant_">CUSTOMERS</span>, <span class="hljs-variable constant_">ORDERS</span>, <span class="hljs-symbol">on:</span> %i[id customer_id], <span class="hljs-symbol">left:</span> <span class="hljs-literal">true</span>)
+      assert_equal({ <span class="hljs-symbol">id:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;高橋&quot;</span>, <span class="hljs-symbol">order_id:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">customer_id:</span> <span class="hljs-literal">nil</span> }, rows.last)
+      assert_equal <span class="hljs-number">4</span>, rows.size
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_nil</span>どうしはつながらない
+    rows = <span class="hljs-title class_">Joins</span>.hash([{ <span class="hljs-symbol">id:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;?&quot;</span> }], <span class="hljs-variable constant_">ORDERS</span>, <span class="hljs-symbol">on:</span> %i[id customer_id])
+    assert_empty rows
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>第 21 章で、データベースがどちらを選んだかを見ます。</p>
+<p class="to-answer"><a href="../part04/answers.html#19-6-の解答">19-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch19-joins-aggregation.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch20-table-design.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">20</span><b>第 20 章 テーブル設計</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#表をつなぐjoin">表をつなぐ：JOIN</a></li><li class="h3"><a href="#left-join相手がいなくても残す">LEFT JOIN：相手がいなくても残す</a></li><li class="h3"><a href="#on-と-where-の違い">ON と WHERE の違い</a></li><li class="h2"><a href="#まとめて数えるgroup-by">まとめて数える：GROUP BY</a></li><li class="h3"><a href="#where-と-having">WHERE と HAVING</a></li><li class="h3"><a href="#条件ごとに分けて数える">条件ごとに分けて数える</a></li><li class="h3"><a href="#罠つなぐと合計が増える">罠：つなぐと、合計が増える</a></li><li class="h2"><a href="#問い合わせの中の問い合わせ">問い合わせの中の問い合わせ</a></li><li class="h3"><a href="#あるかないかexists">あるか、ないか：EXISTS</a></li><li class="h3"><a href="#名前を付けて段階に分けるwith">名前を付けて段階に分ける：WITH</a></li><li class="h2"><a href="#行を残したまま集計するウィンドウ関数">行を残したまま集計する：ウィンドウ関数</a></li><li class="h2"><a href="#日ごとに集計する">日ごとに集計する</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#19-1--行の数を予想する">19-1 ★ 行の数を予想する</a></li><li class="h3"><a href="#19-2--エラーを直す">19-2 ★ エラーを直す</a></li><li class="h3"><a href="#19-3--報告書を作る">19-3 ★★ 報告書を作る</a></li><li class="h3"><a href="#19-4--種類ごとの上位">19-4 ★★ 種類ごとの上位</a></li><li class="h3"><a href="#19-5--日ごとの売り上げと累計">19-5 ★★ 日ごとの売り上げと累計</a></li><li class="h3"><a href="#19-6--結合を自作する">19-6 ★★★ 結合を自作する</a></li></ul></nav></div></body></html>

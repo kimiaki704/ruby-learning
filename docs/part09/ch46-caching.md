@@ -46,7 +46,7 @@
 | `private, max-age=0, must-revalidate` | その人のブラウザだけ。使う前に、必ず確かめる | ふつうの画面と API（Rails の初期値） |
 | `no-store` | どこにも残さない | 再設定の画面、個人の大切な情報 |
 
-**動かせる図**：[キャッシュの置き場所](https://kimiaki704.github.io/ruby-learning/figures/#ch46-cache)
+**動かせる図**：[キャッシュの置き場所](https://kimiaki704.github.io/ruby-learning/part09/ch46-caching.html#ch46-cache)
 
 CSS や JavaScript の名前には、`app-1c2f3a.css` のように、中身のハッシュが入っています（第 32 章）。中身が変われば名前も変わるので、1 年置いても困りません。
 

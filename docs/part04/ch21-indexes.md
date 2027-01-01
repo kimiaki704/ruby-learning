@@ -120,7 +120,7 @@ Execution Time: 0.357 ms
 
 ![根から枝、葉へと 3 段たどるだけで、100 万件の中から目的の値の場所が分かる](../images/ch21-1.png)
 
-**動かせる図**：[索引のたどり方](https://kimiaki704.github.io/ruby-learning/figures/#ch21-btree)
+**動かせる図**：[索引のたどり方](https://kimiaki704.github.io/ruby-learning/part04/ch21-indexes.html#ch21-btree)
 
 PostgreSQL の索引は、B-tree という木の形をしています。1 つの箱に数百の値が入るので、100 万件でも 3 段、1 億件でも 4 段ほどで目的の場所に着きます。
 

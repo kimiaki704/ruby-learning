@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 41 章　守りの仕組み｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="主なセキュリティヘッダーの役割を言い、CSP を入れられる。サーバーが何台に増えても、正しく回数を制限できる。秘密情報をコードから分け、漏れたときの手順を言える。誰が何をしたかの記録を、安全に残せる。失敗したときに、止めるか通すかを決められ"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html" aria-current="page"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="8" data-path="part08/ch41-defenses.html" data-name="第 41 章 守りの仕組み"><header class="sign" data-part="8"><p>第 41 章</p><h1>守りの<wbr/>仕組み</h1><p class="sub">1 枚破られても、次で止める</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a><span class="ring" data-part="8" data-kind="chapter">41</span><a rel="next" href="../part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ヘッダーでブラウザに頼む">ヘッダーで、ブラウザに頼む</a></li><li class="h3"><a href="#csp動かしてよいものを宣言する">CSP：動かしてよいものを、宣言する</a></li><li class="h2"><a href="#回数を数える">回数を数える</a></li><li class="h3"><a href="#何ごとに数えるか">何ごとに数えるか</a></li><li class="h2"><a href="#秘密をコードから分ける">秘密を、コードから分ける</a></li><li class="h3"><a href="#漏れたら">漏れたら</a></li><li class="h2"><a href="#記録を残す">記録を残す</a></li><li class="h2"><a href="#失敗したときどちらに倒すか">失敗したとき、どちらに倒すか</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#41-1--ヘッダーを読む">41-1 ★ ヘッダーを読む</a></li><li class="h3"><a href="#41-2--秘密が漏れた">41-2 ★ 秘密が漏れた</a></li><li class="h3"><a href="#41-3--違反の知らせを受け取る">41-3 ★★ 違反の知らせを受け取る</a></li><li class="h3"><a href="#41-4--1-人をねらう攻撃を止める">41-4 ★★ 1 人をねらう攻撃を止める</a></li><li class="h3"><a href="#41-5--記録を見せる">41-5 ★★ 記録を見せる</a></li><li class="h3"><a href="#41-6--6-桁の数字">41-6 ★★★ 6 桁の数字</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>主なセキュリティヘッダーの役割を言い、CSP を入れられる</li>
+<li>サーバーが何台に増えても、正しく回数を制限できる</li>
+<li>秘密情報をコードから分け、漏れたときの手順を言える</li>
+<li>誰が何をしたかの記録を、安全に残せる</li>
+<li>失敗したときに、止めるか通すかを決められる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>iOS のアプリは、サンドボックス、権限の確認、App Transport Security、コード署名と、何枚もの壁に守られています。1 つのアプリに穴があっても、ほかのアプリのデータまでは届きません。</p>
+<p>Web のアプリでは、その壁を自分で立てます。前の章で直したのは、自分のコードの穴でした。この章では、<strong>穴が残っていても、被害を小さくする仕組み</strong>を足します。</p>
+<figure class="still"><img src="../images/part08-1.png" alt="" width="760" height="330" loading="lazy"><figcaption>入口、誰か・してよいか、中身の扱い、出口、土台の 5 段で守る</figcaption></figure>
+<h2 id="ヘッダーでブラウザに頼む">ヘッダーで、ブラウザに頼む</h2>
+<p>いまのアプリが返すヘッダーを見てみます。</p>
+<pre><code class="language-text">$ curl -sI http://localhost:3000/session/new
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+</code></pre>
+<p>Rails が、はじめから付けています。</p>
+<ul>
+<li><code>X-Frame-Options</code>：よそのサイトの枠の中に、自分の画面を表示させない。透明にして重ね、気づかないうちに押させる手口を防ぐ</li>
+<li><code>X-Content-Type-Options</code>：中身を見て種類を当て推量しない。画像のふりをした JavaScript を、動かさない</li>
+<li><code>Referrer-Policy</code>：よそのサイトへ移るとき、URL の細かい部分を伝えない</li>
+<li><code>Strict-Transport-Security</code>：次から必ず HTTPS でつなぐ。本番で <code>config.force_ssl = true</code> にすると付く（第 50 章）</li>
+</ul>
+<h3 id="csp動かしてよいものを宣言する">CSP：動かしてよいものを、宣言する</h3>
+<p>いちばん強力なのが、<code>Content-Security-Policy</code> です。「このページで動かしてよいのは、この JavaScript だけ」とブラウザに伝えます。XSS の穴が残っていても、仕込まれたほうは動きません。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/initializers/content_security_policy.rb</span>
+<span class="hljs-comment"># このページが読み込んでよいもの、送ってよい先を、ブラウザに伝える</span>
+<span class="hljs-title class_">Rails</span>.application.configure <span class="hljs-keyword">do</span>
+  config.content_security_policy <span class="hljs-keyword">do</span> |<span class="hljs-params">policy</span>|
+    policy.default_src <span class="hljs-symbol">:self</span>
+    policy.script_src  <span class="hljs-symbol">:self</span>
+    policy.style_src   <span class="hljs-symbol">:self</span>
+    policy.img_src     <span class="hljs-symbol">:self</span>, <span class="hljs-symbol">:data</span>
+    policy.object_src  <span class="hljs-symbol">:none</span>
+    policy.base_uri    <span class="hljs-symbol">:none</span>
+    policy.frame_ancestors <span class="hljs-symbol">:none</span>
+    <span class="hljs-comment"># Google でログインするときは、送信した先から、相手のサイトへ移る</span>
+    policy.form_action <span class="hljs-symbol">:self</span>, <span class="hljs-variable constant_">ENV</span>.fetch(<span class="hljs-string">&quot;GOOGLE_ISSUER&quot;</span>, <span class="hljs-string">&quot;https://accounts.google.com&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 自分で書いた &lt;script&gt; だけに付ける、合い言葉。Turbo で移っても変わらないように、セッションに置く</span>
+  config.content_security_policy_nonce_generator = -&gt;(request) { request.session[<span class="hljs-symbol">:csp_nonce</span>] |<span class="hljs-params"></span>|= <span class="hljs-title class_">SecureRandom</span>.base64(<span class="hljs-number">16</span>) }
+  config.content_security_policy_nonce_directives = <span class="hljs-string">%w[script-src style-src]</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><code>:self</code> は、自分のサイトにあるファイルだけ、という意味です</li>
+<li>HTML の中に直接書いた <code>&lt;script&gt;</code> は、合い言葉（nonce）が付いたものだけが動きます。Rails の <code>javascript_importmap_tags</code> は、自動で付けます</li>
+<li><code>form_action</code> は、フォームの送り先です。前に作った「Google でログイン」が止まらないように、相手も入れます</li>
+</ul>
+<p>雛形のファイルには、合い言葉として <code>request.session.id</code> を使う例が書いてあります。試したところ、<strong>初めて来た人の最初の画面だけ、JavaScript が動きませんでした。</strong> その時点では、まだセッションの番号がないからです。自分で作った値をセッションに入れれば、最初から動きます。こういうことは、ブラウザで新しいウィンドウを開いて確かめないと、気づけません。</p>
+<p>動いているサービスに足すときは、先に「知らせるだけ」にします。</p>
+<pre><code class="language-ruby">config.content_security_policy_report_only = <span class="hljs-literal">true</span>
+</code></pre>
+<p>1〜2 週間、違反の知らせを集め（演習 41-3）、直してから本番にします。</p>
+<p>効いているかは、開発者ツールのコンソールで試せます。</p>
+<pre><code class="language-js"><span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&quot;beforeend&quot;</span>, <span class="hljs-string">&#x27;&lt;img src=x onerror=&quot;alert(1)&quot;&gt;&#x27;</span>)
+</code></pre>
+<p><code>Executing inline event handler violates the following Content Security Policy directive…</code> と出て、何も起きなければ合格です。</p>
+<h2 id="回数を数える">回数を数える</h2>
+<p>第 37 章で、ログインに <code>rate_limit to: 10</code> と書きました。数はキャッシュに置かれます。では、<strong>そのキャッシュは、どこにありますか。</strong></p>
+<p>サーバーのプロセスを 2 つにして、続けて 40 回、間違ったパスワードを送ってみました。</p>
+<div class="table"><table><thead>
+<tr>
+<th>数を置く場所</th>
+<th>通った回数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>それぞれのプロセスのメモリー（<code>:memory_store</code>）</td>
+<td>20 回</td>
+</tr>
+<tr>
+<td>みんなで使う場所（<code>:redis_cache_store</code>）</td>
+<td>10 回</td>
+</tr>
+</tbody>
+</table></div><p>メモリーに置くと、プロセスがそれぞれ 10 回まで通します。10 個に増やせば、100 回です。<strong>数は、共有の場所で数えます。</strong></p>
+<p>Rails 8 の新しいアプリは、本番で Solid Cache を使います。キャッシュをデータベースに置くので、何台に増えても同じ数を見ます。大量のアクセスを受けるなら、Redis に替えます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/environments/production.rb</span>
+config.cache_store = <span class="hljs-symbol">:solid_cache_store</span>
+</code></pre>
+<h3 id="何ごとに数えるか">何ごとに数えるか</h3>
+<div class="table"><table><thead>
+<tr>
+<th>数える単位</th>
+<th>防げること</th>
+<th>気をつけること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP アドレス</td>
+<td>1 か所からの大量の試し</td>
+<td>会社や学校では、大勢が同じアドレスを使う</td>
+</tr>
+<tr>
+<td>アカウント</td>
+<td>1 人をねらった試し</td>
+<td>わざと失敗して、本人を締め出せる</td>
+</tr>
+<tr>
+<td>トークン</td>
+<td>1 つのアプリの使いすぎ</td>
+<td>ログインの前には使えない</td>
+</tr>
+</tbody>
+</table></div><p>1 つでは足りません。盗んだ一覧を使う攻撃は、何千ものアドレスから、1 人に 1 回ずつ試します。IP ごとの制限と、アカウントごとの制限を組み合わせます（演習 41-4）。</p>
+<p>断るときは、429 と <code>Retry-After</code> を返します（第 36 章）。入口の nginx や CDN でも、もっと手前で止められます。</p>
+<h2 id="秘密をコードから分ける">秘密を、コードから分ける</h2>
+<p>秘密とは、漏れると誰かがあなたのふりをできるものです。データベースのパスワード、Google の <code>client_secret</code>、APNs の鍵、そして <code>secret_key_base</code> です。</p>
+<div class="table"><table><thead>
+<tr>
+<th>置き場所</th>
+<th>向いている場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>環境変数</td>
+<td>本番の機械やコンテナに渡す。どの言語でも同じ</td>
+</tr>
+<tr>
+<td><code>config/credentials.yml.enc</code></td>
+<td>暗号化して Git に入れる。鍵の <code>config/master.key</code> だけは入れない</td>
+</tr>
+<tr>
+<td>クラウドの秘密の保管庫</td>
+<td>人数や秘密が増えたとき。誰がいつ読んだかも残る</td>
+</tr>
+</tbody>
+</table></div><p><code>bin/rails credentials:edit</code> で中身を書き、<code>Rails.application.credentials.dig(:google, :client_secret)</code> で読みます。どれを使うにしても、決まりは同じです。</p>
+<ul>
+<li><strong>開発用と本番用で、別の値にする。</strong> 開発用が漏れても、本番は無事</li>
+<li><strong>ないときは、起動しない。</strong> <code>ENV[&quot;X&quot;]</code> ではなく <code>ENV.fetch(&quot;X&quot;)</code> と書けば、入れ忘れにすぐ気づく</li>
+<li><strong>ログに出さない。</strong> <code>config/initializers/filter_parameter_logging.rb</code> に、隠す名前を足す</li>
+</ul>
+<h3 id="漏れたら">漏れたら</h3>
+<p>秘密を書いたファイルを、うっかり公開のリポジトリに入れてしまったとします。すぐに消して、もう一度コミットしても、<strong>履歴には残っています</strong>。公開の場所には、秘密を探して回るプログラムが、いつも動いています。</p>
+<p>消すより先に、<strong>使えなくする</strong>。これだけは覚えておいてください。細かい順番は、演習 41-2 で考えます。</p>
+<p><code>secret_key_base</code> は、Cookie や再設定のリンクの署名に使う鍵です。替えると、全員がログアウトします。それでも、漏れたと思ったら替えます。</p>
+<h2 id="記録を残す">記録を残す</h2>
+<p>「知らない人がメンバーに入っている。誰が入れたの？」と聞かれたとき、答えられますか。</p>
+<p>アプリのログとは別に、<strong>監査ログ</strong>を残します。人の操作のうち、あとで問題になりうるものだけを、表に書きます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261215100000_create_audit_events.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreateAuditEvents</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:audit_events</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.string <span class="hljs-symbol">:action</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>
+      <span class="hljs-comment"># 人やプロジェクトが消えても、記録は残す</span>
+      t.references <span class="hljs-symbol">:user</span>, <span class="hljs-symbol">foreign_key:</span> { <span class="hljs-symbol">on_delete:</span> <span class="hljs-symbol">:nullify</span> }
+      t.references <span class="hljs-symbol">:project</span>, <span class="hljs-symbol">foreign_key:</span> { <span class="hljs-symbol">on_delete:</span> <span class="hljs-symbol">:nullify</span> }
+      t.jsonb <span class="hljs-symbol">:details</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">default:</span> {}
+      t.string <span class="hljs-symbol">:ip_address</span>
+      t.datetime <span class="hljs-symbol">:created_at</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/audit_event.rb</span>
+<span class="hljs-comment"># あとから「誰が、いつ、何をしたか」をたどるための記録。足すだけで、変えない</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AuditEvent</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  belongs_to <span class="hljs-symbol">:user</span>, <span class="hljs-symbol">optional:</span> <span class="hljs-literal">true</span>
+  belongs_to <span class="hljs-symbol">:project</span>, <span class="hljs-symbol">optional:</span> <span class="hljs-literal">true</span>
+
+  validates <span class="hljs-symbol">:action</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>
+
+  <span class="hljs-comment"># details には、あとで人が読んで分かる言葉を入れる。パスワードやトークンは、決して入れない</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.record(action, <span class="hljs-symbol">user:</span> <span class="hljs-title class_">Current</span>.user, <span class="hljs-symbol">project:</span> <span class="hljs-literal">nil</span>, **details)
+    create!(<span class="hljs-symbol">action:</span> action, <span class="hljs-symbol">user:</span> user, <span class="hljs-symbol">project:</span> project, <span class="hljs-symbol">details:</span> details, <span class="hljs-symbol">ip_address:</span> <span class="hljs-title class_">Current</span>.ip_address)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">readonly?</span> = persisted?
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>Current</code> に <code>ip_address</code> を足し、リクエストの始めに入れておきます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># 役割を変えたとき（MembershipsController）</span>
+<span class="hljs-title class_">AuditEvent</span>.record(<span class="hljs-string">&quot;membership.role_changed&quot;</span>, <span class="hljs-symbol">project:</span> <span class="hljs-variable">@project</span>,
+  <span class="hljs-symbol">member:</span> <span class="hljs-variable">@membership</span>.user.name, <span class="hljs-symbol">from:</span> from, <span class="hljs-symbol">to:</span> role)
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/projects_controller.rb（一部）</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+  <span class="hljs-comment"># 消したのに記録がない、記録があるのに消えていない、をなくす</span>
+  <span class="hljs-title class_">Project</span>.transaction <span class="hljs-keyword">do</span>
+    <span class="hljs-title class_">AuditEvent</span>.record(<span class="hljs-string">&quot;project.destroyed&quot;</span>, <span class="hljs-symbol">project:</span> <span class="hljs-variable">@project</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name)
+    <span class="hljs-variable">@project</span>.destroy!
+  <span class="hljs-keyword">end</span>
+  redirect_to projects_url, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.destroyed&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><strong>変える仕事と、記録を、同じトランザクションに入れる。</strong> 片方だけが残ると、記録を信じられなくなります</li>
+<li><strong>人が読んで分かる値を残す。</strong> 番号だけだと、相手が消えたあとに意味が分かりません</li>
+<li><strong>秘密を入れない。</strong> 失敗したログインの、打ち込まれたパスワードも残してはいけません。隣のサービスのパスワードかもしれないからです</li>
+<li><strong>足すだけにする。</strong> <code>readonly?</code> は、うっかりを防ぐだけです。本気で守るなら、アプリが使うデータベースの利用者から、この表の <code>UPDATE</code> と <code>DELETE</code> の権限を外します</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/audit_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AuditTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;ログインの成功と失敗が、どこから来たかと一緒に残る&quot;</span> <span class="hljs-keyword">do</span>
+    post session_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">session:</span> { <span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;yamada@example.com&quot;</span>, <span class="hljs-symbol">password:</span> <span class="hljs-string">&quot;chigau-pasuwaado&quot;</span> } }, <span class="hljs-symbol">env:</span> { <span class="hljs-string">&quot;REMOTE_ADDR&quot;</span> =&gt; <span class="hljs-string">&quot;203.0.113.9&quot;</span> }
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+    failed, created = <span class="hljs-title class_">AuditEvent</span>.order(<span class="hljs-symbol">:id</span>).last(<span class="hljs-number">2</span>)
+    assert_equal [<span class="hljs-string">&quot;session.failed&quot;</span>, <span class="hljs-literal">nil</span>, <span class="hljs-string">&quot;203.0.113.9&quot;</span>, <span class="hljs-string">&quot;yamada@example.com&quot;</span>],
+      [failed.action, failed.user, failed.ip_address, failed.details[<span class="hljs-string">&quot;email&quot;</span>]]
+    assert_equal [<span class="hljs-string">&quot;session.created&quot;</span>, users(<span class="hljs-symbol">:yamada</span>)], [created.action, created.user]
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;役割を変えると、前と後が残る。失敗した変更は残らない&quot;</span> <span class="hljs-keyword">do</span>
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+    assert_difference -&gt; { <span class="hljs-title class_">AuditEvent</span>.where(<span class="hljs-symbol">action:</span> <span class="hljs-string">&quot;membership.role_changed&quot;</span>).count }, <span class="hljs-number">1</span> <span class="hljs-keyword">do</span>
+      patch project_membership_url(projects(<span class="hljs-symbol">:home</span>), memberships(<span class="hljs-symbol">:home_sato</span>)), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">membership:</span> { <span class="hljs-symbol">role:</span> <span class="hljs-string">&quot;viewer&quot;</span> } }
+      patch project_membership_url(projects(<span class="hljs-symbol">:home</span>), memberships(<span class="hljs-symbol">:home_sato</span>)), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">membership:</span> { <span class="hljs-symbol">role:</span> <span class="hljs-string">&quot;king&quot;</span> } }
+    <span class="hljs-keyword">end</span>
+    assert_equal({ <span class="hljs-string">&quot;member&quot;</span> =&gt; <span class="hljs-string">&quot;佐藤&quot;</span>, <span class="hljs-string">&quot;from&quot;</span> =&gt; <span class="hljs-string">&quot;member&quot;</span>, <span class="hljs-string">&quot;to&quot;</span> =&gt; <span class="hljs-string">&quot;viewer&quot;</span> }, <span class="hljs-title class_">AuditEvent</span>.last.details)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;プロジェクトを消しても、消した記録は残る&quot;</span> <span class="hljs-keyword">do</span>
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+    delete project_url(projects(<span class="hljs-symbol">:home</span>))
+    event = <span class="hljs-title class_">AuditEvent</span>.last
+    assert_equal [<span class="hljs-string">&quot;project.destroyed&quot;</span>, <span class="hljs-literal">nil</span>, <span class="hljs-string">&quot;家のこと&quot;</span>], [event.action, event.project, event.details[<span class="hljs-string">&quot;name&quot;</span>]]
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;書いた記録は、変えられない。秘密は入っていない&quot;</span> <span class="hljs-keyword">do</span>
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+    event = <span class="hljs-title class_">AuditEvent</span>.last
+    assert_raises(<span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">ReadOnlyRecord</span>) { event.update!(<span class="hljs-symbol">action:</span> <span class="hljs-string">&quot;nakatta-koto&quot;</span>) }
+    assert_raises(<span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">ReadOnlyRecord</span>) { event.destroy! }
+    assert_not_includes <span class="hljs-title class_">AuditEvent</span>.pluck(<span class="hljs-symbol">:details</span>).to_s, <span class="hljs-title class_">SignInHelper</span>::<span class="hljs-variable constant_">PASSWORD</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>記録するのは、ログインの成功と失敗、パスワードの変更、権限の変更、招待、削除、まとめての書き出しです。<strong>見ない記録は、ないのと同じです。</strong> 「1 時間に失敗が 100 回」のように、知らせる条件も決めておきます（第 51 章）。</p>
+<h2 id="失敗したときどちらに倒すか">失敗したとき、どちらに倒すか</h2>
+<p>守りの仕組みそのものが、壊れることもあります。そのとき、止めますか、通しますか。</p>
+<ul>
+<li>権限を調べられなかった → <strong>止める</strong></li>
+<li>漏れたパスワードの一覧に、つながらない → 通す（演習 37-5）</li>
+<li>回数を数える場所が、止まっている → 決めておく。ログインだけは止める、という手もある</li>
+<li>監査ログを書けなかった → 権限の変更なら <strong>止める</strong></li>
+</ul>
+<p>迷ったら、止めます。通すと決めた所には、理由をコメントに書き、記録を残してください。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>ヘッダーは、ブラウザに頼む守り。CSP は、知らせるだけの状態から始める</li>
+<li>回数は、全部のプロセスが見る場所で数える</li>
+<li>秘密はコードに書かない。漏れたら、消すより先に使えなくする</li>
+<li>監査ログには、誰が・何を・前と後を残す。秘密は残さない</li>
+<li>失敗したときの倒れ方を、前もって決めておく</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="41-1--ヘッダーを読む"><span class="hands">41-1 ★</span>ヘッダーを読む</h3>
+<p><code>curl -sI</code> で、よく使うサイトを 3 つ調べ、自分のアプリと比べてください。</p>
+<ol>
+<li><code>strict-transport-security</code> の秒数は、何日分ですか</li>
+<li><code>content-security-policy</code> に、<code>unsafe-inline</code> はありますか。あると、何が弱くなりますか</li>
+<li>Rails の <code>x-xss-protection</code> は、なぜ <code>0</code> なのでしょうか。調べてください</li>
+</ol>
+<p class="to-answer"><a href="../part08/answers.html#41-1-の解答">41-1 の解答を見る</a></p>
+<h3 id="41-2--秘密が漏れた"><span class="hands">41-2 ★</span>秘密が漏れた</h3>
+<p>Google の <code>client_secret</code> を書いたファイルを、公開リポジトリに push しました。5 分後に気づきました。次を、する順番に並べ、理由も書いてください。</p>
+<ul>
+<li>あ. リポジトリの履歴から消す</li>
+<li>い. 新しい <code>client_secret</code> を発行し、本番に入れる</li>
+<li>う. 古い <code>client_secret</code> を無効にする</li>
+<li>え. 監査ログと、Google の側の記録で、使われた形跡を調べる</li>
+<li>お. チームに知らせる</li>
+<li>か. 同じことが起きない仕組みを入れる</li>
+</ul>
+<p class="to-answer"><a href="../part08/answers.html#41-2-の解答例">41-2 の解答を見る</a></p>
+<h3 id="41-3--違反の知らせを受け取る"><span class="hands">41-3 ★★</span>違反の知らせを受け取る</h3>
+<p>CSP に <code>policy.report_uri &quot;/csp_reports&quot;</code> と書くと、ブラウザは、止めたものを JSON で知らせてきます。受け取って、ログに 1 行で残してください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/csp_reports_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CspReportsTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;知らせを受け取る。ログインは要らない&quot;</span> <span class="hljs-keyword">do</span>
+    report({ <span class="hljs-string">&quot;csp-report&quot;</span> =&gt; { <span class="hljs-string">&quot;document-uri&quot;</span> =&gt; <span class="hljs-string">&quot;https://tasks.example.com/&quot;</span>, <span class="hljs-string">&quot;blocked-uri&quot;</span> =&gt; <span class="hljs-string">&quot;inline&quot;</span> } }.to_json)
+    assert_response <span class="hljs-symbol">:no_content</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;おかしなもの、大きすぎるものでも落ちない&quot;</span> <span class="hljs-keyword">do</span>
+    [<span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;{&quot;</span>, <span class="hljs-string">&quot;[]&quot;</span>, <span class="hljs-string">&quot;1&quot;</span>, <span class="hljs-string">&quot;{}&quot;</span>, <span class="hljs-string">%({&quot;csp-report&quot;:1})</span>].each <span class="hljs-keyword">do</span> |<span class="hljs-params">body</span>|
+      report(body)
+      assert_response <span class="hljs-symbol">:bad_request</span>, body
+    <span class="hljs-keyword">end</span>
+    report(<span class="hljs-string">&quot;a&quot;</span> * <span class="hljs-number">20_000</span>)
+    assert_response <span class="hljs-symbol">:content_too_large</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;ログには、必要な項目だけを、1 行で残す。URL の ? から後ろは残さない&quot;</span> <span class="hljs-keyword">do</span>
+    text = <span class="hljs-title class_">CspReport</span>.new({ <span class="hljs-string">&quot;csp-report&quot;</span> =&gt; {
+      <span class="hljs-string">&quot;document-uri&quot;</span> =&gt; <span class="hljs-string">&quot;https://tasks.example.com/password/edit?token=himitsu&quot;</span>, <span class="hljs-string">&quot;effective-directive&quot;</span> =&gt; <span class="hljs-string">&quot;script-src&quot;</span>,
+      <span class="hljs-string">&quot;blocked-uri&quot;</span> =&gt; <span class="hljs-string">&quot;https://evil.example/a.js\nnise no gyou&quot;</span>, <span class="hljs-string">&quot;script-sample&quot;</span> =&gt; <span class="hljs-string">&quot;cookie&quot;</span>
+    } }.to_json).to_s
+    assert_equal <span class="hljs-string">&quot;document-uri=https://tasks.example.com/password/edit effective-directive=script-src &quot;</span> \
+                 <span class="hljs-string">&quot;blocked-uri=https://evil.example/a.js nise no gyou&quot;</span>, text
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">report</span>(<span class="hljs-params">body</span>) = post(<span class="hljs-string">&quot;/csp_reports&quot;</span>, <span class="hljs-symbol">params:</span> body, <span class="hljs-symbol">headers:</span> { <span class="hljs-string">&quot;Content-Type&quot;</span> =&gt; <span class="hljs-string">&quot;application/csp-report&quot;</span> })
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>この入口には、誰でも、何でも送れます。何に気をつけますか。</p>
+<p class="to-answer"><a href="../part08/answers.html#41-3-の解答">41-3 の解答を見る</a></p>
+<h3 id="41-4--1-人をねらう攻撃を止める"><span class="hands">41-4 ★★</span>1 人をねらう攻撃を止める</h3>
+<p>同じアカウントで 5 回続けて失敗したら、15 分のあいだ断る <code>LoginThrottle</code> を書き、ログインに組み込んでください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/login_throttle_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LoginThrottleTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  setup { <span class="hljs-variable">@store</span> = <span class="hljs-title class_">ActiveSupport::Cache::MemoryStore</span>.new }
+
+  test <span class="hljs-string">&quot;5 回失敗すると、15 分だけ断る&quot;</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-number">4</span>.times { throttle.failed }
+    assert_not throttle.blocked?
+    throttle.failed
+    assert throttle.blocked?
+    travel <span class="hljs-number">16</span>.minutes
+    assert_not throttle.blocked?
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;成功したら、数え直す&quot;</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-number">4</span>.times { throttle.failed }
+    throttle.succeeded
+    <span class="hljs-number">4</span>.times { throttle.failed }
+    assert_not throttle.blocked?
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;アカウントごとに数える。大文字と空白の違いは、同じとみなす&quot;</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-number">5</span>.times { throttle(<span class="hljs-string">&quot; Yamada@Example.com &quot;</span>).failed }
+    assert throttle(<span class="hljs-string">&quot;yamada@example.com&quot;</span>).blocked?
+    assert_not throttle(<span class="hljs-string">&quot;sato@example.com&quot;</span>).blocked?
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;アドレスを、キャッシュに書き残さない&quot;</span> <span class="hljs-keyword">do</span>
+    throttle.failed
+    assert_not_includes <span class="hljs-variable">@store</span>.instance_variable_get(<span class="hljs-symbol">:</span><span class="hljs-variable">@data</span>).keys.join, <span class="hljs-string">&quot;yamada&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">throttle</span>(<span class="hljs-params">email = <span class="hljs-string">&quot;yamada@example.com&quot;</span></span>) = <span class="hljs-title class_">LoginThrottle</span>.new(email, <span class="hljs-symbol">store:</span> <span class="hljs-variable">@store</span>)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>攻撃する人がわざと失敗すると、本人もログインできなくなります。どうやって助けますか。</p>
+<p class="to-answer"><a href="../part08/answers.html#41-4-の解答">41-4 の解答を見る</a></p>
+<h3 id="41-5--記録を見せる"><span class="hands">41-5 ★★</span>記録を見せる</h3>
+<p>プロジェクトを管理している人に、そのプロジェクトの記録を見せる画面を作ってください。<code>membership.role_changed</code> は、「佐藤さんの役割を「書ける」から「見るだけ」に変えた」のように、文で見せます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/audit_events_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AuditEventsTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-title class_">AuditEvent</span>.record(<span class="hljs-string">&quot;membership.role_changed&quot;</span>, <span class="hljs-symbol">user:</span> users(<span class="hljs-symbol">:yamada</span>), <span class="hljs-symbol">project:</span> projects(<span class="hljs-symbol">:home</span>), <span class="hljs-symbol">member:</span> <span class="hljs-string">&quot;&lt;b&gt;佐藤&lt;/b&gt;&quot;</span>, <span class="hljs-symbol">from:</span> <span class="hljs-string">&quot;member&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;viewer&quot;</span>)
+    <span class="hljs-title class_">AuditEvent</span>.record(<span class="hljs-string">&quot;membership.removed&quot;</span>, <span class="hljs-symbol">user:</span> users(<span class="hljs-symbol">:yamada</span>), <span class="hljs-symbol">project:</span> projects(<span class="hljs-symbol">:work</span>), <span class="hljs-symbol">member:</span> <span class="hljs-string">&quot;仕事の人&quot;</span>, <span class="hljs-symbol">role:</span> <span class="hljs-string">&quot;member&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;管理している人だけが、そのプロジェクトの記録を読める&quot;</span> <span class="hljs-keyword">do</span>
+    statuses = %i[tanaka suzuki sato yamada].map <span class="hljs-keyword">do</span> |<span class="hljs-params">person</span>|
+      sign_in_as users(person)
+      get project_audit_events_url(projects(<span class="hljs-symbol">:home</span>))
+      response.status
+    <span class="hljs-keyword">end</span>
+    assert_equal [<span class="hljs-number">404</span>, <span class="hljs-number">403</span>, <span class="hljs-number">403</span>, <span class="hljs-number">200</span>], statuses
+    assert_dom <span class="hljs-string">&quot;tbody tr&quot;</span>, <span class="hljs-number">1</span>
+    assert_dom <span class="hljs-string">&quot;tbody td&quot;</span>, <span class="hljs-string">&quot;&lt;b&gt;佐藤&lt;/b&gt;さんの役割を「書ける」から「見るだけ」に変えた&quot;</span>
+    assert_dom <span class="hljs-string">&quot;tbody b&quot;</span>, <span class="hljs-literal">false</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;知らない種類の記録も、消えずに見える&quot;</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-title class_">AuditEvent</span>.record(<span class="hljs-string">&quot;something.new&quot;</span>, <span class="hljs-symbol">user:</span> users(<span class="hljs-symbol">:yamada</span>), <span class="hljs-symbol">project:</span> projects(<span class="hljs-symbol">:home</span>))
+    sign_in_as users(<span class="hljs-symbol">:yamada</span>)
+    get project_audit_events_url(projects(<span class="hljs-symbol">:home</span>))
+    assert_dom <span class="hljs-string">&quot;tbody td&quot;</span>, <span class="hljs-string">&quot;something.new&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part08/answers.html#41-5-の解答">41-5 の解答を見る</a></p>
+<h3 id="41-6--6-桁の数字"><span class="hands">41-6 ★★★</span>6 桁の数字</h3>
+<p>認証アプリに出る、30 秒ごとに変わる 6 桁の数字を、自分で作って確かめてください。サーバーと端末が同じ合い言葉を持ち、時刻に署名して、そこから 6 桁を取り出しています。計算の手順は <a href="https://www.rfc-editor.org/rfc/rfc4226">RFC 4226</a> の 5.3 と <a href="https://www.rfc-editor.org/rfc/rfc6238">RFC 6238</a> の 4 にあります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch41/totp_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;totp&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TotpTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-comment"># RFC 6238 の例の合い言葉「12345678901234567890」を、Base32 で書いたもの</span>
+  <span class="hljs-variable constant_">SECRET</span> = <span class="hljs-string">&quot;GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&quot;</span>
+  <span class="hljs-variable constant_">NOW</span> = <span class="hljs-title class_">Time</span>.at(<span class="hljs-number">1_111_111_109</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span> = <span class="hljs-variable">@totp</span> = <span class="hljs-title class_">Totp</span>.new(<span class="hljs-variable constant_">SECRET</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>標準の例と同じ数字になる
+    { <span class="hljs-number">59</span> =&gt; <span class="hljs-string">&quot;287082&quot;</span>, <span class="hljs-number">1_111_111_109</span> =&gt; <span class="hljs-string">&quot;081804&quot;</span>, <span class="hljs-number">1_234_567_890</span> =&gt; <span class="hljs-string">&quot;005924&quot;</span>, <span class="hljs-number">20_000_000_000</span> =&gt; <span class="hljs-string">&quot;353130&quot;</span> }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">time, code</span>|
+      assert_equal code, <span class="hljs-variable">@totp</span>.at(<span class="hljs-title class_">Time</span>.at(time))
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>正しければ_その_30_秒の番号を返す
+    assert_equal <span class="hljs-number">1_111_111_109</span> / <span class="hljs-number">30</span>, <span class="hljs-variable">@totp</span>.verify(<span class="hljs-string">&quot;081804&quot;</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+    assert_equal <span class="hljs-number">1_111_111_109</span> / <span class="hljs-number">30</span>, <span class="hljs-variable">@totp</span>.verify(<span class="hljs-string">&quot; 081 804 &quot;</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>時計が_30_秒ずれていても通る_90_秒ずれたら通らない
+    assert <span class="hljs-variable">@totp</span>.verify(<span class="hljs-variable">@totp</span>.at(<span class="hljs-variable constant_">NOW</span> - <span class="hljs-number">30</span>), <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+    assert <span class="hljs-variable">@totp</span>.verify(<span class="hljs-variable">@totp</span>.at(<span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">30</span>), <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+    refute <span class="hljs-variable">@totp</span>.verify(<span class="hljs-variable">@totp</span>.at(<span class="hljs-variable constant_">NOW</span> - <span class="hljs-number">90</span>), <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>一度使った数字は_使えない
+    used = <span class="hljs-variable">@totp</span>.verify(<span class="hljs-string">&quot;081804&quot;</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+    refute <span class="hljs-variable">@totp</span>.verify(<span class="hljs-string">&quot;081804&quot;</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">5</span>, <span class="hljs-symbol">after:</span> used)
+    assert <span class="hljs-variable">@totp</span>.verify(<span class="hljs-variable">@totp</span>.at(<span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">30</span>), <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">30</span>, <span class="hljs-symbol">after:</span> used)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>おかしな入力は通らない
+    [<span class="hljs-literal">nil</span>, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;81804&quot;</span>, <span class="hljs-string">&quot;0818041&quot;</span>, <span class="hljs-string">&quot;０８１８０４&quot;</span>, <span class="hljs-string">&quot;abcdef&quot;</span>].each { |<span class="hljs-params">code</span>| refute <span class="hljs-variable">@totp</span>.verify(code, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>), code.inspect }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>新しい合い言葉は_毎回違い_認証アプリに渡す_URL_を作れる
+    refute_equal <span class="hljs-title class_">Totp</span>.generate_secret, <span class="hljs-title class_">Totp</span>.generate_secret
+    assert_match(<span class="hljs-regexp">/\A[A-Z2-7]{32}\z/</span>, <span class="hljs-title class_">Totp</span>.generate_secret)
+    assert_equal <span class="hljs-string">&quot;otpauth://totp/%E3%82%BF%E3%82%B9%E3%82%AF:yamada%40example.com?secret=<span class="hljs-subst">#{<span class="hljs-variable constant_">SECRET</span>}</span>&amp;issuer=%E3%82%BF%E3%82%B9%E3%82%AF&quot;</span>,
+      <span class="hljs-variable">@totp</span>.url(<span class="hljs-symbol">issuer:</span> <span class="hljs-string">&quot;タスク&quot;</span>, <span class="hljs-symbol">account:</span> <span class="hljs-string">&quot;yamada@example.com&quot;</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>合格したら、本物の認証アプリに登録し、同じ数字が出ることを見てください。</p>
+<p class="to-answer"><a href="../part08/answers.html#41-6-の解答">41-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part08/ch41-defenses.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part08/ch42-dependencies.html" data-part="8"><span>次は</span><span class="ring" data-part="8" data-kind="chapter">42</span><b>第 42 章 依存パッケージと診断</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ヘッダーでブラウザに頼む">ヘッダーで、ブラウザに頼む</a></li><li class="h3"><a href="#csp動かしてよいものを宣言する">CSP：動かしてよいものを、宣言する</a></li><li class="h2"><a href="#回数を数える">回数を数える</a></li><li class="h3"><a href="#何ごとに数えるか">何ごとに数えるか</a></li><li class="h2"><a href="#秘密をコードから分ける">秘密を、コードから分ける</a></li><li class="h3"><a href="#漏れたら">漏れたら</a></li><li class="h2"><a href="#記録を残す">記録を残す</a></li><li class="h2"><a href="#失敗したときどちらに倒すか">失敗したとき、どちらに倒すか</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#41-1--ヘッダーを読む">41-1 ★ ヘッダーを読む</a></li><li class="h3"><a href="#41-2--秘密が漏れた">41-2 ★ 秘密が漏れた</a></li><li class="h3"><a href="#41-3--違反の知らせを受け取る">41-3 ★★ 違反の知らせを受け取る</a></li><li class="h3"><a href="#41-4--1-人をねらう攻撃を止める">41-4 ★★ 1 人をねらう攻撃を止める</a></li><li class="h3"><a href="#41-5--記録を見せる">41-5 ★★ 記録を見せる</a></li><li class="h3"><a href="#41-6--6-桁の数字">41-6 ★★★ 6 桁の数字</a></li></ul></nav></div></body></html>

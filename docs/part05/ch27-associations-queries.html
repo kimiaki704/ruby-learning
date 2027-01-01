@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 27 章　関連とクエリ｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="表どうしの関係を、belongs_to と has_many で書ける。書いたコードから、どんな SQL が出るかを予想できる。N+1 問題を見つけ、includes で直せる。よく使う条件に scope で名前を付け、つなげて使える。1 "/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html" aria-current="page"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="5" data-path="part05/ch27-associations-queries.html" data-name="第 27 章 関連とクエリ"><header class="sign" data-part="5"><p>第 27 章</p><h1>関連と<wbr/>クエリ</h1><p class="sub">Active Record に SQL を書かせる</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a><span class="ring" data-part="5" data-kind="chapter">27</span><a rel="next" href="../part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#表を足す">表を足す</a></li><li class="h2"><a href="#関係を書く">関係を書く</a></li><li class="h2"><a href="#問い合わせはぎりぎりまで待つ">問い合わせは、ぎりぎりまで待つ</a></li><li class="h3"><a href="#似ているメソッド">似ているメソッド</a></li><li class="h2"><a href="#名前の付いた条件scope">名前の付いた条件：scope</a></li><li class="h2"><a href="#n1-問題">N+1 問題</a></li><li class="h3"><a href="#見逃さない仕組み">見逃さない仕組み</a></li><li class="h2"><a href="#数えるのはデータベースの仕事">数えるのは、データベースの仕事</a></li><li class="h2"><a href="#まとめて書く">まとめて書く</a></li><li class="h2"><a href="#トランザクションとロック">トランザクションとロック</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#27-1--何回問い合わせるか">27-1 ★ 何回問い合わせるか</a></li><li class="h3"><a href="#27-2--関係を書く">27-2 ★ 関係を書く</a></li><li class="h3"><a href="#27-3--絞り込み">27-3 ★★ 絞り込み</a></li><li class="h3"><a href="#27-4--全部のラベルを持つ">27-4 ★★ 全部のラベルを持つ</a></li><li class="h3"><a href="#27-5--忙しさを調べる">27-5 ★★ 忙しさを調べる</a></li><li class="h3"><a href="#27-6--親子のタスク">27-6 ★★★ 親子のタスク</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>表どうしの関係を、<code>belongs_to</code> と <code>has_many</code> で書ける</li>
+<li>書いたコードから、どんな SQL が出るかを予想できる</li>
+<li>N+1 問題を見つけ、<code>includes</code> で直せる</li>
+<li>よく使う条件に <code>scope</code> で名前を付け、つなげて使える</li>
+<li>1 件ずつ処理してはいけない場面を見分けられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>SwiftData では、<code>project.tasks</code> と書くと、中身が必要になったときに読み込まれました。Active Record も同じです。<strong>違うのは、その 1 回が、通信をまたぐ問い合わせになることです。</strong> 画面に 50 行あり、1 行ごとに担当者の名前を出すと、気づかないうちに 50 回の往復が起きます。</p>
+<p>第 23 章で、SQL を手で書いてこの問題を直しました。この章では、同じことを Active Record の言葉で書きます。便利な道具ほど、裏で何をしているかを見る習慣が大切です。</p>
+<h2 id="表を足す">表を足す</h2>
+<p>プロジェクト、コメント、ラベルを足し、タスクとつなぎます。</p>
+<figure class="still"><img src="../images/ch27-1.png" alt="" width="760" height="330" loading="lazy"><figcaption>プロジェクトはタスクを持ち、タスクは担当者・コメント・ラベルとつながる</figcaption></figure>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261204110000_add_project_and_assignee_to_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AddProjectAndAssigneeToTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">up</span>
+    add_reference <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:project</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>
+    add_reference <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">foreign_key:</span> { <span class="hljs-symbol">to_table:</span> <span class="hljs-symbol">:users</span> }
+
+    <span class="hljs-comment"># すでにあるタスクは、1 つのプロジェクトにまとめる</span>
+    execute <span class="hljs-string">&lt;&lt;~SQL
+      INSERT INTO projects (name, created_at, updated_at)
+      SELECT &#x27;はじめてのプロジェクト&#x27;, now(), now() WHERE EXISTS (SELECT 1 FROM tasks);
+      UPDATE tasks SET project_id = (SELECT min(id) FROM projects);
+    SQL</span>
+    change_column_null <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:project_id</span>, <span class="hljs-literal">false</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">down</span>
+    remove_reference <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:assignee</span>
+    remove_reference <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:project</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261204120000_create_comments.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreateComments</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:comments</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.references <span class="hljs-symbol">:task</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>
+      t.references <span class="hljs-symbol">:author</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> { <span class="hljs-symbol">to_table:</span> <span class="hljs-symbol">:users</span> }
+      t.text <span class="hljs-symbol">:body</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>
+
+      t.timestamps
+    <span class="hljs-keyword">end</span>
+    add_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:comments_count</span>, <span class="hljs-symbol">:integer</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">default:</span> <span class="hljs-number">0</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261204130000_create_labels.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreateLabels</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:labels</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.string <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">index:</span> { <span class="hljs-symbol">unique:</span> <span class="hljs-literal">true</span> }
+
+      t.timestamps
+    <span class="hljs-keyword">end</span>
+
+    create_table <span class="hljs-symbol">:task_labels</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.references <span class="hljs-symbol">:task</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">index:</span> <span class="hljs-literal">false</span>
+      t.references <span class="hljs-symbol">:label</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>
+      t.index %i[task_id label_id], <span class="hljs-symbol">unique:</span> <span class="hljs-literal">true</span>
+
+      t.timestamps
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>t.references :task</code> は、<code>task_id</code> という列と、その索引を作ります。<code>foreign_key: true</code> で、外部キーの制約も付きます。</p>
+<p>タスクとラベルは多対多です。間に <code>task_labels</code> を置き、同じ組み合わせが 2 つできないように、一意インデックスを付けました（第 20 章）。</p>
+<h2 id="関係を書く">関係を書く</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/project.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Project</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  has_many <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:destroy</span>
+
+  normalizes <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">with:</span> -&gt;(name) { name.squish }
+  validates <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">50</span> }
+
+  scope <span class="hljs-symbol">:active</span>, -&gt; { where(<span class="hljs-symbol">archived_at:</span> <span class="hljs-literal">nil</span>) }
+
+  <span class="hljs-comment"># 1 回の問い合わせで、タスクの数と終わった数も一緒に取り出す</span>
+  scope <span class="hljs-symbol">:with_progress</span>, -&gt; {
+    left_joins(<span class="hljs-symbol">:tasks</span>).group(<span class="hljs-symbol">:id</span>).select(
+      <span class="hljs-string">&quot;projects.*&quot;</span>,
+      <span class="hljs-string">&quot;count(tasks.id) AS tasks_count&quot;</span>,
+      <span class="hljs-string">&quot;count(tasks.id) FILTER (WHERE tasks.status = &#x27;done&#x27;) AS done_count&quot;</span>
+    )
+  }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Task</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  belongs_to <span class="hljs-symbol">:project</span>
+  belongs_to <span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;User&quot;</span>, <span class="hljs-symbol">optional:</span> <span class="hljs-literal">true</span>
+  has_many <span class="hljs-symbol">:comments</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:destroy</span>
+  has_many <span class="hljs-symbol">:task_labels</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:destroy</span>
+  has_many <span class="hljs-symbol">:labels</span>, <span class="hljs-symbol">through:</span> <span class="hljs-symbol">:task_labels</span>
+
+  enum <span class="hljs-symbol">:status</span>, { <span class="hljs-symbol">todo:</span> <span class="hljs-string">&quot;todo&quot;</span>, <span class="hljs-symbol">doing:</span> <span class="hljs-string">&quot;doing&quot;</span>, <span class="hljs-symbol">done:</span> <span class="hljs-string">&quot;done&quot;</span> }, <span class="hljs-symbol">validate:</span> <span class="hljs-literal">true</span>
+
+  normalizes <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">with:</span> -&gt;(title) { title.squish }
+
+  validates <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">100</span> }
+  validates <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">5_000</span> }
+
+  before_save <span class="hljs-symbol">:set_completed_at</span>, <span class="hljs-symbol">if:</span> <span class="hljs-symbol">:status_changed?</span>
+
+  scope <span class="hljs-symbol">:overdue</span>, -&gt; { not_done.where(<span class="hljs-symbol">due_on:</span> ...<span class="hljs-title class_">Date</span>.current) }
+  scope <span class="hljs-symbol">:due_soon</span>, -&gt;(days = <span class="hljs-number">3</span>) { not_done.where(<span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current..days.days.from_now.to_date) }
+  scope <span class="hljs-symbol">:by_due</span>, -&gt; { order(<span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">:id</span>) }
+  <span class="hljs-comment"># 終わっていないものを先に、締め切りの近い順。終わったものは、新しい順</span>
+  scope <span class="hljs-symbol">:for_list</span>, -&gt; { order(<span class="hljs-symbol">completed_at:</span> <span class="hljs-symbol">:desc</span>).by_due }
+  scope <span class="hljs-symbol">:titled</span>, -&gt;(word) { where(<span class="hljs-string">&quot;tasks.title LIKE ?&quot;</span>, <span class="hljs-string">&quot;%<span class="hljs-subst">#{sanitize_sql_like(word)}</span>%&quot;</span>) }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">overdue?</span>
+    due_on.present? &amp;&amp; due_on &lt; <span class="hljs-title class_">Date</span>.current &amp;&amp; !done?
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_completed_at</span>
+    <span class="hljs-variable language_">self</span>.completed_at = done? ? <span class="hljs-title class_">Time</span>.current : <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/comment.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Comment</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  belongs_to <span class="hljs-symbol">:task</span>, <span class="hljs-symbol">counter_cache:</span> <span class="hljs-literal">true</span>
+  belongs_to <span class="hljs-symbol">:author</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;User&quot;</span>
+
+  validates <span class="hljs-symbol">:body</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">2_000</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/user.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  has_many <span class="hljs-symbol">:assigned_tasks</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;Task&quot;</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-symbol">:assignee_id</span>, <span class="hljs-symbol">inverse_of:</span> <span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:nullify</span>
+  has_many <span class="hljs-symbol">:comments</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-symbol">:author_id</span>, <span class="hljs-symbol">inverse_of:</span> <span class="hljs-symbol">:author</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:restrict_with_error</span>
+
+  normalizes <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">with:</span> -&gt;(name) { name.squish }
+  normalizes <span class="hljs-symbol">:email</span>, <span class="hljs-symbol">with:</span> -&gt;(email) { email.strip.downcase }
+
+  validates <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">50</span> }
+  validates <span class="hljs-symbol">:email</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">uniqueness:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">format:</span> { <span class="hljs-symbol">with:</span> <span class="hljs-variable constant_">URI</span>::<span class="hljs-title class_">MailTo</span>::<span class="hljs-variable constant_">EMAIL_REGEXP</span>, <span class="hljs-symbol">allow_blank:</span> <span class="hljs-literal">true</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>書き方</th>
+<th>意味</th>
+<th>外部キーのある表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>belongs_to :project</code></td>
+<td>1 つの相手を指す</td>
+<td>自分</td>
+</tr>
+<tr>
+<td><code>has_many :tasks</code></td>
+<td>たくさんの相手から指される</td>
+<td>相手</td>
+</tr>
+<tr>
+<td><code>has_one :profile</code></td>
+<td>1 つの相手から指される</td>
+<td>相手</td>
+</tr>
+<tr>
+<td><code>has_many :labels, through: :task_labels</code></td>
+<td>間の表を通してつながる</td>
+<td>間の表</td>
+</tr>
+</tbody>
+</table></div><p>迷ったら、「<code>xxx_id</code> という列を持っているほうに <code>belongs_to</code>」と考えます。</p>
+<ul>
+<li><strong><code>belongs_to</code> は、相手がいないと保存できない。</strong> 担当者のように空でもよいものには、<code>optional: true</code> を付ける</li>
+<li><strong><code>dependent:</code> で、親を消したときの動きを決める。</strong> <code>:destroy</code> は子も 1 件ずつ消す。<code>:nullify</code> は外部キーを空にする。<code>:restrict_with_error</code> は、子がいるなら消させない</li>
+<li><strong>名前が規約どおりでないとき</strong>は、<code>class_name</code> や <code>foreign_key</code> で教える。担当者は <code>User</code> だが、<code>assignee</code> と呼びたい</li>
+</ul>
+<p>関係を書くと、メソッドが増えます。</p>
+<pre><code class="language-ruby">project.tasks                        <span class="hljs-comment"># このプロジェクトのタスク</span>
+project.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;掃除&quot;</span>)  <span class="hljs-comment"># project_id が入った状態で作る</span>
+task.labels &lt;&lt; label                 <span class="hljs-comment"># 間の表に 1 行足す</span>
+task.assignee&amp;.name                  <span class="hljs-comment"># いなければ nil</span>
+</code></pre>
+<p><code>counter_cache: true</code> は、コメントの数を <code>tasks.comments_count</code> に持っておく仕組みです。一覧に件数を出すたびに数えなくて済みます。</p>
+<h2 id="問い合わせはぎりぎりまで待つ">問い合わせは、ぎりぎりまで待つ</h2>
+<p><code>where</code> や <code>order</code> を書いても、SQL はまだ出ません。<code>each</code> や <code>to_a</code> で中身が必要になったときに、1 回だけ出ます。演習 23-6 の <code>Relation</code> と同じです。だから、条件をあとから足せます。</p>
+<pre><code class="language-ruby">tasks = project.tasks.not_done
+tasks = tasks.titled(params[<span class="hljs-symbol">:q</span>]) <span class="hljs-keyword">if</span> params[<span class="hljs-symbol">:q</span>].present?
+tasks = tasks.order(<span class="hljs-symbol">:due_on</span>).limit(<span class="hljs-number">20</span>)
+</code></pre>
+<p>どんな SQL になるかは、<code>to_sql</code> か、<code>bin/rails console</code> に出るログで見られます。</p>
+<div class="table"><table><thead>
+<tr>
+<th>書き方</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>where(status: &quot;todo&quot;, assignee_id: nil)</code></td>
+<td><code>status = 'todo' AND assignee_id IS NULL</code></td>
+</tr>
+<tr>
+<td><code>where(id: [1, 2])</code></td>
+<td><code>id IN (1, 2)</code></td>
+</tr>
+<tr>
+<td><code>where(due_on: ...Date.current)</code></td>
+<td><code>due_on &lt; '2026-12-26'</code></td>
+</tr>
+<tr>
+<td><code>where.not(status: &quot;done&quot;)</code></td>
+<td><code>status != 'done'</code></td>
+</tr>
+<tr>
+<td><code>a.or(b)</code></td>
+<td><code>a の条件 OR b の条件</code></td>
+</tr>
+<tr>
+<td><code>where(&quot;price &gt; ?&quot;, params[:min])</code></td>
+<td>値は、分けて安全に渡される</td>
+</tr>
+<tr>
+<td><code>joins(:labels)</code></td>
+<td><code>INNER JOIN</code></td>
+</tr>
+<tr>
+<td><code>left_joins(:tasks)</code></td>
+<td><code>LEFT OUTER JOIN</code></td>
+</tr>
+<tr>
+<td><code>where.missing(:tasks)</code></td>
+<td>相手が 1 件もないもの</td>
+</tr>
+<tr>
+<td><code>group(:status).count</code></td>
+<td><code>GROUP BY</code>。結果は Hash</td>
+</tr>
+</tbody>
+</table></div><p><code>where(&quot;title = '#{params[:q]}'&quot;)</code> のように、文字列に値を埋め込んではいけません。Active Record を使っていても、これだけは第 23 章と同じ穴が開きます。</p>
+<p><code>where.not(status: &quot;done&quot;)</code> は、<code>status</code> が <code>NULL</code> の行を落とします。第 18 章の罠は、ここにも残っています。</p>
+<h3 id="似ているメソッド">似ているメソッド</h3>
+<div class="table"><table><thead>
+<tr>
+<th>知りたいこと</th>
+<th>使うもの</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 件でもあるか</td>
+<td><code>exists?</code></td>
+<td>1 行だけ調べる</td>
+</tr>
+<tr>
+<td>件数</td>
+<td><code>count</code></td>
+<td>いつも <code>COUNT</code> を実行</td>
+</tr>
+<tr>
+<td>件数（一覧も使う）</td>
+<td><code>size</code></td>
+<td>読み込み済みなら数えるだけ。まだなら <code>COUNT</code></td>
+</tr>
+<tr>
+<td>値だけ欲しい</td>
+<td><code>pluck(:title)</code></td>
+<td>モデルを作らず、配列で返す</td>
+</tr>
+<tr>
+<td>全部を少しずつ</td>
+<td><code>find_each</code></td>
+<td>1,000 件ずつ読む</td>
+</tr>
+</tbody>
+</table></div><p><code>Task.all.map(&amp;:title)</code> は、10 万件のオブジェクトを作ってから、ほとんどを捨てます。<code>Task.pluck(:title)</code> なら、必要な列だけです。<code>Task.all.each</code> も、全部をメモリーに載せます。大量の行には <code>find_each</code> を使ってください。</p>
+<h2 id="名前の付いた条件scope">名前の付いた条件：scope</h2>
+<p><code>Task</code> に書いた <code>scope</code> は、よく使う条件に名前を付けたものです。</p>
+<pre><code class="language-ruby">project.tasks.overdue.by_due
+</code></pre>
+<p><code>where(due_on: ...Date.current)</code> を 5 か所に書くと、「終わったものは除く」という条件が、どこかで抜けます。名前を付けておけば、決まりは 1 か所です。</p>
+<p><code>-&gt; { }</code> で包むのは、呼ばれるたびに計算するためです。包まないと、サーバーが起動した日の日付のまま、何日も動き続けます。</p>
+<h2 id="n1-問題">N+1 問題</h2>
+<p>一覧に、担当者の名前を出します。</p>
+<pre><code class="language-ruby">project.tasks.each { |<span class="hljs-params">task</span>| puts task.assignee&amp;.name }
+</code></pre>
+<pre><code class="language-text">Task Load  SELECT &quot;tasks&quot;.* FROM &quot;tasks&quot; WHERE &quot;tasks&quot;.&quot;project_id&quot; = 2 ORDER BY &quot;tasks&quot;.&quot;id&quot; ASC
+User Load  SELECT &quot;users&quot;.* FROM &quot;users&quot; WHERE &quot;users&quot;.&quot;id&quot; = 2 LIMIT 1
+User Load  SELECT &quot;users&quot;.* FROM &quot;users&quot; WHERE &quot;users&quot;.&quot;id&quot; = 3 LIMIT 1
+CACHE User Load  SELECT &quot;users&quot;.* FROM &quot;users&quot; WHERE &quot;users&quot;.&quot;id&quot; = 2 LIMIT 1
+</code></pre>
+<p>タスクの数だけ、<code>users</code> を引きに行っています。使う相手を、先に伝えます。</p>
+<pre><code class="language-ruby">project.tasks.includes(<span class="hljs-symbol">:assignee</span>).each { |<span class="hljs-params">task</span>| puts task.assignee&amp;.name }
+</code></pre>
+<pre><code class="language-text">Task Load  SELECT &quot;tasks&quot;.* FROM &quot;tasks&quot; WHERE &quot;tasks&quot;.&quot;project_id&quot; = 2 ORDER BY &quot;tasks&quot;.&quot;id&quot; ASC
+User Load  SELECT &quot;users&quot;.* FROM &quot;users&quot; WHERE &quot;users&quot;.&quot;id&quot; IN (2, 3)
+</code></pre>
+<p>第 23 章で、<code>ANY</code> を使って手で書いたものと同じ形です。</p>
+<figure class="play" id="ch27-nplus"><figcaption><span class="hands">動かせる図</span>N+1</figcaption><div data-figure="ch27-nplus"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">一覧が 1 件増えるたびに、問い合わせも 1 回増える</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><label style="display:flex;align-items:center;gap:8px">タスク<input type="range" min="3" max="200" style="width:150px;accent-color:var(--accent)" value="20"/><b style="width:52px">20<!-- --> 件</b></label><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">DB は手元</button><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">DB は別のマシン</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">同時に動かす</button></div><div style="padding:9px 12px;border-radius:8px;border:1px solid var(--bad)"><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><b>1 件ずつ引く</b><code style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;color:var(--quiet)">project.tasks</code><span style="margin-left:auto">問い合わせ <b style="font-size:16px">21</b> 回<span>、<b style="font-size:16px;color:var(--bad)">23</b> ミリ秒</span></span></div><svg viewBox="0 0 560 22" role="img" aria-label="1 件ずつ引く" style="display:block;width:100%;margin-top:4px"><rect x="0" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--accent)" fill-opacity="1"></rect><rect x="26.666666666666668" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="53.333333333333336" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="80" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="106.66666666666667" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="133.33333333333334" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="160" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="186.66666666666669" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="213.33333333333334" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="240" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="266.6666666666667" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="293.33333333333337" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="320" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="346.6666666666667" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="373.33333333333337" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="400" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="426.6666666666667" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="453.33333333333337" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="480" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="506.6666666666667" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect><rect x="533.3333333333334" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--bad)" fill-opacity="0.75"></rect></svg></div><div style="padding:9px 12px;border-radius:8px;border:1px solid var(--good)"><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><b>先に伝える</b><code style="font-family:ui-monospace, Menlo, monospace;font-size:12.5px;color:var(--quiet)">project.tasks.includes(:assignee)</code><span style="margin-left:auto">問い合わせ <b style="font-size:16px">2</b> 回<span>、<b style="font-size:16px;color:var(--good)">2.2</b> ミリ秒</span></span></div><svg viewBox="0 0 560 22" role="img" aria-label="先に伝える" style="display:block;width:100%;margin-top:4px"><rect x="0" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--accent)" fill-opacity="1"></rect><rect x="26.666666666666668" y="2" width="24.666666666666668" height="18" rx="3" fill="var(--good)" fill-opacity="0.75"></rect></svg></div><div style="display:flex;flex-wrap:wrap;gap:12px"><div style="flex:1 1 290px;padding:8px 12px;border-radius:8px;background:var(--tint);font-family:ui-monospace, Menlo, monospace;font-size:12px;line-height:21px"><div>SELECT … FROM tasks WHERE project_id = 2</div><div>SELECT … FROM users WHERE id = 1 LIMIT 1</div><div>SELECT … FROM users WHERE id = 2 LIMIT 1</div><div>SELECT … FROM users WHERE id = 3 LIMIT 1</div><div style="color:var(--quiet)">… あと <!-- -->17<!-- --> 本</div></div><div style="flex:1 1 290px;padding:8px 12px;border-radius:8px;background:var(--tint);font-family:ui-monospace, Menlo, monospace;font-size:12px;line-height:21px"><div>SELECT … FROM tasks WHERE project_id = 2</div><div>SELECT … FROM users WHERE id IN (1, 2, 3, …)</div></div></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">別のマシンにあると、1 回ごとに往復の 1 ミリ秒がかかります。21 回なら、往復だけで 21 ミリ秒です。</div><span style="font-size:12.5px;color:var(--quiet)">時間は、第 23 章の測定値から計算したものです。担当者が全員違うときの数で、同じ人の 2 回目は CACHE になります。</span></div></div></figure>
+<div class="table"><table><thead>
+<tr>
+<th>メソッド</th>
+<th>方法</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preload</code></td>
+<td>表ごとに 1 回ずつ問い合わせる</td>
+<td>表示に使うだけのとき</td>
+</tr>
+<tr>
+<td><code>eager_load</code></td>
+<td><code>LEFT JOIN</code> で 1 回にする</td>
+<td>相手の列で絞り込むとき</td>
+</tr>
+<tr>
+<td><code>includes</code></td>
+<td>どちらかを Rails が選ぶ</td>
+<td>迷ったら、まずこれ</td>
+</tr>
+</tbody>
+</table></div><p>いくつもつなげられます。<code>includes(:assignee, :labels, comments: :author)</code> は、コメントと、その書いた人まで読みます。</p>
+<h3 id="見逃さない仕組み">見逃さない仕組み</h3>
+<p>N+1 は、手元の 3 件のデータでは遅くなりません。仕組みで見つけます。</p>
+<p><strong>ログを見る。</strong> 似た <code>SELECT</code> が並んでいたら、N+1 です。</p>
+<p><strong>テストで数える。</strong> 問い合わせの回数を確かめるテストを書けます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/task_query_test.rb（一部）</span>
+test <span class="hljs-string">&quot;一覧は、件数が増えても問い合わせの数が変わらない&quot;</span> <span class="hljs-keyword">do</span>
+  <span class="hljs-number">3</span>.times { |<span class="hljs-params">i</span>| projects(<span class="hljs-symbol">:home</span>).tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;タスク<span class="hljs-subst">#{i}</span>&quot;</span>, <span class="hljs-symbol">assignee:</span> users(<span class="hljs-symbol">:sato</span>), <span class="hljs-symbol">labels:</span> [labels(<span class="hljs-symbol">:urgent</span>)]) }
+  assert_queries_count(<span class="hljs-number">4</span>) <span class="hljs-keyword">do</span>
+    projects(<span class="hljs-symbol">:home</span>).tasks.includes(<span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">:labels</span>).each <span class="hljs-keyword">do</span> |<span class="hljs-params">task</span>|
+      [task.title, task.assignee&amp;.name, task.labels.map(&amp;<span class="hljs-symbol">:name</span>)]
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>4 回の内訳は、タスク、担当者、間の表、ラベルです。タスクを何件に増やしても、4 のままです。</p>
+<p><strong>止める。</strong> <code>strict_loading</code> を付けると、先に読んでいない相手に触れた瞬間に例外になります。</p>
+<pre><code class="language-text">&gt;&gt; Task.strict_loading.first.assignee
+ActiveRecord::StrictLoadingViolationError: `Task` is marked for strict_loading.
+The User association named `:assignee` cannot be lazily loaded.
+</code></pre>
+<h2 id="数えるのはデータベースの仕事">数えるのは、データベースの仕事</h2>
+<p>プロジェクトの一覧に「12 件中 5 件」と出したい。<code>project.tasks.count</code> と <code>project.tasks.done.count</code> を呼ぶと、1 行に 2 回ずつ問い合わせます。</p>
+<p><code>Project.with_progress</code> は、第 19 章の <code>LEFT JOIN</code> と <code>FILTER</code> で、1 回にまとめます。<code>AS tasks_count</code> と名前を付けた列は、<code>project.tasks_count</code> で読めます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/task_query_test.rb（一部）</span>
+test <span class="hljs-string">&quot;プロジェクトの進み具合を、1 回で取り出す&quot;</span> <span class="hljs-keyword">do</span>
+  tasks(<span class="hljs-symbol">:milk</span>).done!
+  assert_queries_count(<span class="hljs-number">1</span>) <span class="hljs-keyword">do</span>
+    rows = <span class="hljs-title class_">Project</span>.with_progress.order(<span class="hljs-symbol">:id</span>).to_h { |<span class="hljs-params">project</span>| [project.name, [project.done_count, project.tasks_count]] }
+    assert_equal({ <span class="hljs-string">&quot;家のこと&quot;</span> =&gt; [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], <span class="hljs-string">&quot;仕事&quot;</span> =&gt; [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>] }, rows)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>Active Record で書きにくいときは、無理をせず SQL を書いてください。<code>select</code> や <code>from</code> の一部だけを SQL にすることも、<code>Task.find_by_sql</code> で全部を書くこともできます。</p>
+<h2 id="まとめて書く">まとめて書く</h2>
+<p>1 万件のタスクを終わらせるのに、<code>each { |task| task.done! }</code> と書くと、1 件ごとに <code>BEGIN</code>・<code>UPDATE</code>・<code>COMMIT</code> で、3 万回ほどの往復になります。</p>
+<pre><code class="language-ruby">project.tasks.not_done.update_all(<span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;done&quot;</span>, <span class="hljs-symbol">completed_at:</span> <span class="hljs-title class_">Time</span>.current)
+<span class="hljs-title class_">Task</span>.insert_all(rows)                               <span class="hljs-comment"># rows は Hash の配列</span>
+<span class="hljs-title class_">Label</span>.upsert_all(rows, <span class="hljs-symbol">unique_by:</span> <span class="hljs-symbol">:name</span>)            <span class="hljs-comment"># あれば更新、なければ追加</span>
+</code></pre>
+<p>どれも 1 回の SQL です。ただし、検証もコールバックも動きません。<code>completed_at</code> を自分で入れているのは、そのためです。</p>
+<h2 id="トランザクションとロック">トランザクションとロック</h2>
+<p>第 22 章で学んだことは、次のように書きます。</p>
+<pre><code class="language-ruby"><span class="hljs-title class_">Task</span>.transaction <span class="hljs-keyword">do</span>                                 <span class="hljs-comment"># BEGIN 〜 COMMIT</span>
+  task.done!
+  project.update!(<span class="hljs-symbol">archived_at:</span> <span class="hljs-title class_">Time</span>.current)
+<span class="hljs-keyword">end</span>
+
+task.with_lock { task.update!(<span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;doing&quot;</span>) }    <span class="hljs-comment"># FOR UPDATE で押さえる</span>
+</code></pre>
+<p>ブロックの中で例外が起きると、<code>ROLLBACK</code> されて、例外はそのまま外へ出ます。<code>save</code> は失敗しても例外を投げないので、中では <code>save!</code> を使います。</p>
+<p>表に <code>lock_version</code> という整数の列を作ると、楽観的ロックも自動で効きます。古い画面から上書きしようとすると、<code>ActiveRecord::StaleObjectError</code> になります。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li><code>xxx_id</code> を持つほうが <code>belongs_to</code>。消えるときの動きを <code>dependent:</code> で決める</li>
+<li>問い合わせは、中身が必要になるまで出ない。<code>to_sql</code> とログで確かめる</li>
+<li>一覧で相手に触れるなら <code>includes</code>。回数をテストで固定する</li>
+<li>よく使う条件は <code>scope</code> にする。日付は <code>-&gt; { }</code> で包む</li>
+<li>数える、まとめて書くのは、SQL 1 回に任せる</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="27-1--何回問い合わせるか"><span class="hands">27-1 ★</span>何回問い合わせるか</h3>
+<p>プロジェクトが 10 件、タスクがそれぞれ 20 件あります。問い合わせは何回ですか。</p>
+<pre><code class="language-ruby">① <span class="hljs-title class_">Project</span>.all.each { |<span class="hljs-params">project</span>| puts project.name }
+② <span class="hljs-title class_">Project</span>.all.each { |<span class="hljs-params">project</span>| puts project.tasks.count }
+③ <span class="hljs-title class_">Project</span>.includes(<span class="hljs-symbol">:tasks</span>).each { |<span class="hljs-params">project</span>| puts project.tasks.size }
+④ <span class="hljs-title class_">Project</span>.includes(<span class="hljs-symbol">:tasks</span>).each { |<span class="hljs-params">project</span>| puts project.tasks.count }
+⑤ <span class="hljs-title class_">Project</span>.includes(<span class="hljs-symbol">:tasks</span>).each { |<span class="hljs-params">project</span>| puts project.tasks.not_done.to_a.size }
+</code></pre>
+<p class="to-answer"><a href="../part05/answers.html#27-1-の解答">27-1 の解答を見る</a></p>
+<h3 id="27-2--関係を書く"><span class="hands">27-2 ★</span>関係を書く</h3>
+<p>次の関係を、モデルと外部キーで表してください。</p>
+<ol>
+<li>本と著者。1 冊に何人もの著者がいる</li>
+<li>利用者と、その人の設定。設定は 1 人に 1 つ</li>
+<li>利用者どうしのフォロー</li>
+<li>社員と上司。上司も社員</li>
+<li>写真とコメント、記事とコメント。コメントの表は 1 つにしたい</li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#27-2-の解答">27-2 の解答を見る</a></p>
+<h3 id="27-3--絞り込み"><span class="hands">27-3 ★★</span>絞り込み</h3>
+<p><code>Task.filter_by(status:, assignee_id:, label:, q:)</code> を書いてください。渡されなかった条件、空の条件、知らない値は、無視します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/filter_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">FilterTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;渡された条件だけで絞る&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal <span class="hljs-number">3</span>, <span class="hljs-title class_">Task</span>.filter_by.count
+    assert_equal [tasks(<span class="hljs-symbol">:report</span>)], <span class="hljs-title class_">Task</span>.filter_by(<span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;done&quot;</span>)
+    assert_equal [tasks(<span class="hljs-symbol">:milk</span>)], <span class="hljs-title class_">Task</span>.filter_by(<span class="hljs-symbol">label:</span> <span class="hljs-string">&quot;買い物&quot;</span>, <span class="hljs-symbol">assignee_id:</span> users(<span class="hljs-symbol">:yamada</span>).id, <span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;牛乳&quot;</span>)
+    assert_empty <span class="hljs-title class_">Task</span>.filter_by(<span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;done&quot;</span>, <span class="hljs-symbol">label:</span> <span class="hljs-string">&quot;買い物&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;空や、知らない値は無視する&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal <span class="hljs-number">3</span>, <span class="hljs-title class_">Task</span>.filter_by(<span class="hljs-symbol">status:</span> <span class="hljs-string">&quot;deleted&quot;</span>, <span class="hljs-symbol">label:</span> <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;&quot;</span>).count
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;1 回の問い合わせで済み、行も増えない&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:milk</span>).labels &lt;&lt; labels(<span class="hljs-symbol">:urgent</span>)
+    assert_queries_count(<span class="hljs-number">1</span>) { assert_equal <span class="hljs-number">1</span>, <span class="hljs-title class_">Task</span>.filter_by(<span class="hljs-symbol">label:</span> <span class="hljs-string">&quot;買い物&quot;</span>).to_a.size }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>ヒント：<code>scope</code> の中で <code>nil</code> を返すと、「絞り込まない」という意味になります。</p>
+<p class="to-answer"><a href="../part05/answers.html#27-3-の解答">27-3 の解答を見る</a></p>
+<h3 id="27-4--全部のラベルを持つ"><span class="hands">27-4 ★★</span>全部のラベルを持つ</h3>
+<p>「買い物」と「急ぎ」の、両方が付いたタスクを探してください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/label_query_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LabelQueryTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;全部のラベルを持つタスク&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:bill</span>).labels = [labels(<span class="hljs-symbol">:shopping</span>), labels(<span class="hljs-symbol">:urgent</span>)]
+    assert_equal [tasks(<span class="hljs-symbol">:bill</span>)], <span class="hljs-title class_">Task</span>.labeled_all(<span class="hljs-string">&quot;買い物&quot;</span>, <span class="hljs-string">&quot;急ぎ&quot;</span>)
+    assert_equal <span class="hljs-number">2</span>, <span class="hljs-title class_">Task</span>.labeled_all(<span class="hljs-string">&quot;買い物&quot;</span>).count
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;ラベルのないタスク&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal [tasks(<span class="hljs-symbol">:bill</span>), tasks(<span class="hljs-symbol">:report</span>)].sort_by(&amp;<span class="hljs-symbol">:id</span>), <span class="hljs-title class_">Task</span>.unlabeled.sort_by(&amp;<span class="hljs-symbol">:id</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>joins(:labels).where(labels: { name: [&quot;買い物&quot;, &quot;急ぎ&quot;] })</code> では、なぜだめなのでしょうか。</p>
+<p class="to-answer"><a href="../part05/answers.html#27-4-の解答">27-4 の解答を見る</a></p>
+<h3 id="27-5--忙しさを調べる"><span class="hands">27-5 ★★</span>忙しさを調べる</h3>
+<p>メンバーごとに、終わっていないタスクの数と、締め切りを過ぎた数を、1 回の問い合わせで出してください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/workload_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">WorkloadTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  test <span class="hljs-string">&quot;人ごとの残りと、遅れている数を 1 回で取り出す&quot;</span> <span class="hljs-keyword">do</span>
+    tasks(<span class="hljs-symbol">:bill</span>).update!(<span class="hljs-symbol">assignee:</span> users(<span class="hljs-symbol">:yamada</span>))
+    assert_queries_count(<span class="hljs-number">1</span>) <span class="hljs-keyword">do</span>
+      rows = <span class="hljs-title class_">User</span>.with_workload.to_h { |<span class="hljs-params">user</span>| [user.name, [user.open_count, user.overdue_count]] }
+      assert_equal({ <span class="hljs-string">&quot;山田&quot;</span> =&gt; [<span class="hljs-number">2</span>, <span class="hljs-number">1</span>], <span class="hljs-string">&quot;佐藤&quot;</span> =&gt; [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>] }, rows)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part05/answers.html#27-5-の解答">27-5 の解答を見る</a></p>
+<h3 id="27-6--親子のタスク"><span class="hands">27-6 ★★★</span>親子のタスク</h3>
+<p>タスクの下に、タスクをぶら下げられるようにします。何段あっても、1 回の問い合わせで全部を取り出します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/tree_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TreeTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@trip</span> = projects(<span class="hljs-symbol">:home</span>).tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;旅行の準備&quot;</span>)
+    <span class="hljs-variable">@pack</span> = projects(<span class="hljs-symbol">:home</span>).tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;荷造り&quot;</span>, <span class="hljs-symbol">parent:</span> <span class="hljs-variable">@trip</span>)
+    <span class="hljs-variable">@shoes</span> = projects(<span class="hljs-symbol">:home</span>).tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;靴を洗う&quot;</span>, <span class="hljs-symbol">parent:</span> <span class="hljs-variable">@pack</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;何段でも、1 回で取り出す&quot;</span> <span class="hljs-keyword">do</span>
+    assert_queries_count(<span class="hljs-number">1</span>) { assert_equal [<span class="hljs-variable">@pack</span>, <span class="hljs-variable">@shoes</span>], <span class="hljs-variable">@trip</span>.descendants.order(<span class="hljs-symbol">:id</span>).to_a }
+    assert_empty <span class="hljs-variable">@shoes</span>.descendants
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;輪にはできない&quot;</span> <span class="hljs-keyword">do</span>
+    assert_not <span class="hljs-variable">@trip</span>.update(<span class="hljs-symbol">parent:</span> <span class="hljs-variable">@shoes</span>)
+    assert_not <span class="hljs-variable">@trip</span>.update(<span class="hljs-symbol">parent:</span> <span class="hljs-variable">@trip</span>)
+    assert <span class="hljs-variable">@shoes</span>.update(<span class="hljs-symbol">parent:</span> <span class="hljs-variable">@trip</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;親を消すと、下も消える&quot;</span> <span class="hljs-keyword">do</span>
+    assert_difference(<span class="hljs-string">&quot;Task.count&quot;</span>, -<span class="hljs-number">3</span>) { <span class="hljs-variable">@trip</span>.destroy! }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>SQL の <code>WITH RECURSIVE</code> を調べてください。Active Record では <code>with_recursive</code> と書きます。輪ができてしまうと、何が起きますか。</p>
+<p class="to-answer"><a href="../part05/answers.html#27-6-の解答">27-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch27-associations-queries.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch28-views-forms.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">28</span><b>第 28 章 ビューとフォーム</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#表を足す">表を足す</a></li><li class="h2"><a href="#関係を書く">関係を書く</a></li><li class="h2"><a href="#問い合わせはぎりぎりまで待つ">問い合わせは、ぎりぎりまで待つ</a></li><li class="h3"><a href="#似ているメソッド">似ているメソッド</a></li><li class="h2"><a href="#名前の付いた条件scope">名前の付いた条件：scope</a></li><li class="h2"><a href="#n1-問題">N+1 問題</a></li><li class="h3"><a href="#見逃さない仕組み">見逃さない仕組み</a></li><li class="h2"><a href="#数えるのはデータベースの仕事">数えるのは、データベースの仕事</a></li><li class="h2"><a href="#まとめて書く">まとめて書く</a></li><li class="h2"><a href="#トランザクションとロック">トランザクションとロック</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#27-1--何回問い合わせるか">27-1 ★ 何回問い合わせるか</a></li><li class="h3"><a href="#27-2--関係を書く">27-2 ★ 関係を書く</a></li><li class="h3"><a href="#27-3--絞り込み">27-3 ★★ 絞り込み</a></li><li class="h3"><a href="#27-4--全部のラベルを持つ">27-4 ★★ 全部のラベルを持つ</a></li><li class="h3"><a href="#27-5--忙しさを調べる">27-5 ★★ 忙しさを調べる</a></li><li class="h3"><a href="#27-6--親子のタスク">27-6 ★★★ 親子のタスク</a></li></ul></nav></div></body></html>

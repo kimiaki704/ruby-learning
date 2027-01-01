@@ -103,7 +103,7 @@ puts public_key.verify(nil, signature, "振込先: 山田、金額: 9000 円")  
 
 ![信頼の連鎖](../images/ch06-1.png)
 
-**動かせる図**：[証明書の確かめ方](https://kimiaki704.github.io/ruby-learning/figures/#ch06-certificate)
+**動かせる図**：[証明書の確かめ方](https://kimiaki704.github.io/ruby-learning/part01/ch06-tls.html#ch06-certificate)
 
 クライアントは、次のことを確かめます。1 つでも満たさなければ、接続をやめます。
 

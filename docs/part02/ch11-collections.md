@@ -182,7 +182,7 @@ slowest.each { |path, average| puts format("%-8s %.1fms", path, average) }
 
 ![計算する順番 · 下の lazy_order.rb の例](../images/ch11-1.png)
 
-**動かせる図**：[lazy の計算の順番](https://kimiaki704.github.io/ruby-learning/figures/#ch11-lazy)
+**動かせる図**：[lazy の計算の順番](https://kimiaki704.github.io/ruby-learning/part02/ch11-collections.html#ch11-lazy)
 
 ```ruby
 # ch11/lazy_order.rb

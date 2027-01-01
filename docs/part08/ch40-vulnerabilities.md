@@ -34,7 +34,7 @@
 
 入力の段階で「危ない記号を消す」のは、よい方法ではありません。`O'Brien` さんの名前も、`1 < 2` という題名も壊れます。何が危ないかは、行き先で変わるからです。
 
-**動かせる図**：[命令に化ける文字](https://kimiaki704.github.io/ruby-learning/figures/#ch40-escape)
+**動かせる図**：[命令に化ける文字](https://kimiaki704.github.io/ruby-learning/part08/ch40-vulnerabilities.html#ch40-escape)
 
 ### SQL
 
@@ -147,7 +147,7 @@ end
 
 ![よそのサイトのページが、利用者のブラウザに勝手な送信をさせる](../images/ch40-2.png)
 
-**動かせる図**：[CSRF](https://kimiaki704.github.io/ruby-learning/figures/#ch40-csrf)
+**動かせる図**：[CSRF](https://kimiaki704.github.io/ruby-learning/part08/ch40-vulnerabilities.html#ch40-csrf)
 
 ログイン中の人が、よそのサイトを開いたとします。そのページは、あなたのアプリへの送信を、裏で行えます。ブラウザが Cookie を付けて送ると、サーバーには本人の操作に見えます（CSRF）。
 

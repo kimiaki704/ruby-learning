@@ -27,7 +27,7 @@ Ruby の変数は、値を入れる箱ではありません。オブジェクト
 
 ![変数とオブジェクト · Swift の値型との違い](../images/ch08-1.png)
 
-**動かせる図**：[変数とオブジェクト](https://kimiaki704.github.io/ruby-learning/figures/#ch08-tags)
+**動かせる図**：[変数とオブジェクト](https://kimiaki704.github.io/ruby-learning/part02/ch08-values.html#ch08-tags)
 
 どんな値を代入しても同じです。Swift のクラスのインスタンスを代入したときの動きが、すべての値に当てはまると考えてください。
 

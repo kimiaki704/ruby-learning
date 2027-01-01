@@ -306,7 +306,7 @@ end
 
 ![POST で保存したあと 303 で一覧へ移動させ、ブラウザが GET で読み直す](../images/ch16-1.png)
 
-**動かせる図**：[303 での移動](https://kimiaki704.github.io/ruby-learning/figures/#ch16-prg)
+**動かせる図**：[303 での移動](https://kimiaki704.github.io/ruby-learning/part03/ch16-routing-views.html#ch16-prg)
 
 保存した直後に、そのまま HTML を返してはいけません。利用者が再読み込みすると、ブラウザは同じ POST をもう一度送ります。303 で移動させておけば、再読み込みされるのは GET です。
 

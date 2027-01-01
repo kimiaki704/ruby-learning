@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 32 章　CSS｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="どの指定が勝つかを、順番に沿って説明できる。Flexbox と Grid を使い分けて、画面を配置できる。幅が変わっても崩れない画面を、少ない指定で作れる。色と間隔に名前を付け、暗い表示にも対応できる。崩れたときに、開発者ツールで原因を探せ"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html" aria-current="page"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="6" data-path="part06/ch32-css.html" data-name="第 32 章 CSS"><header class="sign" data-part="6"><p>第 32 章</p><h1>CSS</h1><p class="sub">配置と、幅と、明るさ</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a><span class="ring" data-part="6" data-kind="chapter">32</span><a rel="next" href="../part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#当てはめる">当てはめる</a></li><li class="h3"><a href="#どの指定が勝つか">どの指定が勝つか</a></li><li class="h2"><a href="#箱">箱</a></li><li class="h3"><a href="#単位">単位</a></li><li class="h2"><a href="#並べる">並べる</a></li><li class="h2"><a href="#幅で切り替える">幅で切り替える</a></li><li class="h2"><a href="#部品">部品</a></li><li class="h3"><a href="#色だけで伝えない">色だけで伝えない</a></li><li class="h2"><a href="#暗い表示">暗い表示</a></li><li class="h2"><a href="#rails-で配る">Rails で配る</a></li><li class="h2"><a href="#崩れたとき">崩れたとき</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#32-1--どの色になるか">32-1 ★ どの色になるか</a></li><li class="h3"><a href="#32-2--flexbox-か-grid-か">32-2 ★ Flexbox か Grid か</a></li><li class="h3"><a href="#32-3--swiftui-を-css-に">32-3 ★★ SwiftUI を CSS に</a></li><li class="h3"><a href="#32-4--商品の一覧">32-4 ★★ 商品の一覧</a></li><li class="h3"><a href="#32-5--壊してみる">32-5 ★★ 壊してみる</a></li><li class="h3"><a href="#32-6--カレンダーを作り直す">32-6 ★★★ カレンダーを作り直す</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>どの指定が勝つかを、順番に沿って説明できる</li>
+<li>Flexbox と Grid を使い分けて、画面を配置できる</li>
+<li>幅が変わっても崩れない画面を、少ない指定で作れる</li>
+<li>色と間隔に名前を付け、暗い表示にも対応できる</li>
+<li>崩れたときに、開発者ツールで原因を探せる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>SwiftUI では、<code>HStack</code>、<code>VStack</code>、<code>Grid</code> を入れ子にして画面を組みました。Flutter の <code>Row</code> と <code>Column</code> も、同じ考え方です。CSS にも、ほとんど同じ部品があります。</p>
+<div class="table"><table><thead>
+<tr>
+<th>やりたいこと</th>
+<th>SwiftUI</th>
+<th>Flutter</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横に並べる</td>
+<td><code>HStack</code></td>
+<td><code>Row</code></td>
+<td><code>display: flex</code></td>
+</tr>
+<tr>
+<td>縦に並べる</td>
+<td><code>VStack</code></td>
+<td><code>Column</code></td>
+<td>何もしなくてよい</td>
+</tr>
+<tr>
+<td>間隔</td>
+<td><code>spacing: 16</code></td>
+<td><code>spacing: 16</code></td>
+<td><code>gap: 1rem</code></td>
+</tr>
+<tr>
+<td>端まで伸ばす</td>
+<td><code>Spacer()</code></td>
+<td><code>Expanded</code></td>
+<td><code>flex: 1</code></td>
+</tr>
+<tr>
+<td>格子</td>
+<td><code>LazyVGrid</code></td>
+<td><code>GridView</code></td>
+<td><code>display: grid</code></td>
+</tr>
+<tr>
+<td>内側の余白</td>
+<td><code>.padding()</code></td>
+<td><code>Padding</code></td>
+<td><code>padding</code></td>
+</tr>
+<tr>
+<td>重ねる</td>
+<td><code>ZStack</code></td>
+<td><code>Stack</code></td>
+<td>Grid の同じマスに置く</td>
+</tr>
+</tbody>
+</table></div><p>いちばん違うのは、<strong>画面の大きさを、こちらで決められない</strong>ことです。iPhone の機種は数えられますが、ブラウザの幅は無限にあります。文字の大きさも、利用者が変えます。だから「この幅ならこう」と決めるより、「幅に合わせて自然に変わる」ように書きます。</p>
+<h2 id="当てはめる">当てはめる</h2>
+<pre><code class="language-css"><span class="hljs-selector-class">.task</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.5rem</span>; }        <span class="hljs-comment">/* class=&quot;task&quot; の要素 */</span>
+<span class="hljs-selector-class">.task</span> <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: green; }         <span class="hljs-comment">/* その中のリンク */</span>
+<span class="hljs-selector-class">.task</span> &gt; <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>; }   <span class="hljs-comment">/* すぐ下の子だけ */</span>
+<span class="hljs-selector-class">.task</span><span class="hljs-selector-pseudo">:hover</span> { … }                 <span class="hljs-comment">/* 指しているとき */</span>
+<span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[aria-current=<span class="hljs-string">&quot;page&quot;</span>]</span> { … }      <span class="hljs-comment">/* 属性で選ぶ */</span>
+</code></pre>
+<p>名前は、見た目ではなく役割で付けます。<code>.red-text</code> と付けると、青に変えた日に困ります。<code>.error</code> なら、色が変わっても正しいままです。</p>
+<h3 id="どの指定が勝つか">どの指定が勝つか</h3>
+<p>同じ要素に、いくつもの指定が当てはまったとき、次の順番で決まります。</p>
+<ol>
+<li><strong>層。</strong> <code>@layer</code> で後ろに書いた層が勝つ。層に入れない指定は、どの層より強い</li>
+<li><strong>具体的さ。</strong> 同じ層なら、<code>#id</code> ＞ <code>.class</code>・<code>[属性]</code>・<code>:hover</code> ＞ <code>要素名</code> の順に強い</li>
+<li><strong>順番。</strong> それも同じなら、あとに書いたほう</li>
+</ol>
+<p>CSS が手に負えなくなる原因は、ほとんどが 2 です。勝てない指定に勝つために <code>#main .card p.note</code> と長く書き、次の人はもっと長く書く。最後は <code>!important</code> の撃ち合いになります。</p>
+<p>そこで、最初に層を決めます。</p>
+<pre><code class="language-css"><span class="hljs-comment">/* app/assets/stylesheets/application.css */</span>
+<span class="hljs-comment">/* 層の順番。後ろの層ほど強い。どのファイルが先に読まれても、この順番は変わらない */</span>
+<span class="hljs-keyword">@layer</span> base, layout, components;
+
+<span class="hljs-comment">/* 色と間隔は、ここで決めた名前だけを使う */</span>
+<span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attribute">color-scheme</span>: light dark;
+
+  <span class="hljs-attr">--text</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#1f2328</span>, <span class="hljs-number">#e8eaed</span>);
+  <span class="hljs-attr">--text-quiet</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#59636e</span>, <span class="hljs-number">#a8b0b9</span>);
+  <span class="hljs-attr">--surface</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#ffffff</span>, <span class="hljs-number">#16191d</span>);
+  <span class="hljs-attr">--surface-raised</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#f6f8fa</span>, <span class="hljs-number">#22262b</span>);
+  <span class="hljs-attr">--border</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#d1d9e0</span>, <span class="hljs-number">#3d444d</span>);
+  <span class="hljs-attr">--accent</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#0b57d0</span>, <span class="hljs-number">#8ab4f8</span>);
+  <span class="hljs-attr">--on-accent</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#ffffff</span>, <span class="hljs-number">#0b1a33</span>);
+  <span class="hljs-attr">--danger</span>: <span class="hljs-built_in">light-dark</span>(<span class="hljs-number">#b3261e</span>, <span class="hljs-number">#f2b8b5</span>);
+
+  <span class="hljs-attr">--space-1</span>: <span class="hljs-number">0.25rem</span>;
+  <span class="hljs-attr">--space-2</span>: <span class="hljs-number">0.5rem</span>;
+  <span class="hljs-attr">--space-3</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attr">--space-4</span>: <span class="hljs-number">1.5rem</span>;
+  <span class="hljs-attr">--space-5</span>: <span class="hljs-number">2.5rem</span>;
+  <span class="hljs-attr">--radius</span>: <span class="hljs-number">0.5rem</span>;
+}
+</code></pre>
+<p><code>base</code> より <code>components</code> が必ず勝つので、短い書き方のままで済みます。<code>stylesheet_link_tag :app</code> は、<code>app/assets/stylesheets/</code> の CSS を全部読み込みます。ファイルの順番に左右されないのも、層を決めたおかげです。</p>
+<h2 id="箱">箱</h2>
+<p>要素は、すべて四角い箱です。外から順に、<code>margin</code>（外の余白）、<code>border</code>（枠線）、<code>padding</code>（内の余白）、中身と並びます。</p>
+<p><code>width: 100%</code> に <code>padding</code> を足すと、標準では枠からはみ出します。<code>box-sizing: border-box</code> にすると、幅に余白と枠線を含めて数えます。SwiftUI の <code>.padding().frame(width:)</code> の感覚に近く、最初に全部の要素へ付けておくのが定番です。</p>
+<pre><code class="language-css"><span class="hljs-comment">/* app/assets/stylesheets/base.css */</span>
+<span class="hljs-keyword">@layer</span> base {
+  *, *<span class="hljs-selector-pseudo">::before</span>, *<span class="hljs-selector-pseudo">::after</span> { <span class="hljs-attribute">box-sizing</span>: border-box; }
+
+  <span class="hljs-selector-tag">body</span> {
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--surface);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text);
+    <span class="hljs-attribute">font-family</span>: system-ui, sans-serif;
+    <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+  }
+
+  <span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.5rem</span>; <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.3</span>; <span class="hljs-attribute">margin-block</span>: <span class="hljs-built_in">var</span>(--space-3); }
+  <span class="hljs-selector-tag">h2</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.125rem</span>; <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.4</span>; }
+  <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--accent); }
+
+  <span class="hljs-comment">/* 入力欄は、親の文字の大きさを受け継がない。iPhone で拡大されないように 16px 以上にする */</span>
+  <span class="hljs-selector-tag">input</span>, <span class="hljs-selector-tag">select</span>, <span class="hljs-selector-tag">textarea</span>, <span class="hljs-selector-tag">button</span> { <span class="hljs-attribute">font</span>: inherit; <span class="hljs-attribute">color</span>: inherit; }
+
+  <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:not</span>(<span class="hljs-selector-attr">[type=<span class="hljs-string">&quot;checkbox&quot;</span>]</span>, <span class="hljs-selector-attr">[type=<span class="hljs-string">&quot;submit&quot;</span>]</span>), <span class="hljs-selector-tag">select</span>, <span class="hljs-selector-tag">textarea</span> {
+    <span class="hljs-attribute">inline-size</span>: <span class="hljs-number">100%</span>;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-2);
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--surface);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius);
+  }
+
+  <span class="hljs-selector-pseudo">:focus-visible</span> { <span class="hljs-attribute">outline</span>: <span class="hljs-number">3px</span> solid <span class="hljs-built_in">var</span>(--accent); <span class="hljs-attribute">outline-offset</span>: <span class="hljs-number">2px</span>; }
+  <span class="hljs-selector-tag">main</span><span class="hljs-selector-pseudo">:focus</span> { <span class="hljs-attribute">outline</span>: none; }
+
+  <span class="hljs-selector-tag">table</span> { <span class="hljs-attribute">border-collapse</span>: collapse; <span class="hljs-attribute">inline-size</span>: <span class="hljs-number">100%</span>; }
+  <span class="hljs-selector-tag">th</span>, <span class="hljs-selector-tag">td</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-2); <span class="hljs-attribute">border-block-end</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border); <span class="hljs-attribute">text-align</span>: start; }
+}
+</code></pre>
+<h3 id="単位">単位</h3>
+<div class="table"><table><thead>
+<tr>
+<th>単位</th>
+<th>意味</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rem</code></td>
+<td>利用者が決めた文字の大きさ。ふつうは 16px</td>
+<td>文字、余白</td>
+</tr>
+<tr>
+<td><code>px</code></td>
+<td>画面の点</td>
+<td>枠線</td>
+</tr>
+<tr>
+<td><code>%</code>、<code>fr</code></td>
+<td>入れ物に対する割合、余りの分け前</td>
+<td>列の幅</td>
+</tr>
+<tr>
+<td><code>dvh</code></td>
+<td>画面の高さ。iPhone のアドレスバーの伸び縮みも考える</td>
+<td>全画面の配置</td>
+</tr>
+</tbody>
+</table></div><p>文字の大きさを <code>px</code> で書くと、ブラウザの設定で大きくしても変わりません。<code>rem</code> は、Dynamic Type に対応するのと同じことです。</p>
+<p><code>margin-left</code> の代わりに <code>margin-inline-start</code> と書いているのは、文字の進む向きで考えるためです。右から左へ書く言葉でも、そのまま正しく並びます。</p>
+<h2 id="並べる">並べる</h2>
+<figure class="still"><img src="../images/ch32-1.png" alt="" width="760" height="290" loading="lazy"><figcaption>Flexbox は横か縦の 1 方向に並べ、Grid は行と列の 2 方向にそろえる</figcaption></figure>
+<ul>
+<li><strong>Flexbox は、中身に合わせて並べる。</strong> ボタンの列、見出しと操作、タグの並び</li>
+<li><strong>Grid は、先に枠を決めて置く。</strong> カードの一覧、入力欄、名前と値の組</li>
+</ul>
+<pre><code class="language-css"><span class="hljs-comment">/* app/assets/stylesheets/layout.css */</span>
+<span class="hljs-keyword">@layer</span> layout {
+  <span class="hljs-selector-class">.site-header</span>, <span class="hljs-selector-tag">main</span> { <span class="hljs-attribute">max-inline-size</span>: <span class="hljs-number">60rem</span>; <span class="hljs-attribute">margin-inline</span>: auto; <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-3); }
+
+  <span class="hljs-selector-class">.site-header</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-wrap</span>: wrap;
+    <span class="hljs-attribute">align-items</span>: center;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-2) <span class="hljs-built_in">var</span>(--space-4);
+    <span class="hljs-attribute">border-block-end</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border);
+
+    &amp; <span class="hljs-selector-tag">nav</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3); }
+    &amp; <span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[aria-current=<span class="hljs-string">&quot;page&quot;</span>]</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text); <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>; <span class="hljs-attribute">text-decoration</span>: none; }
+  }
+
+  <span class="hljs-selector-class">.brand</span> { <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>; <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text); <span class="hljs-attribute">text-decoration</span>: none; }
+
+  <span class="hljs-comment">/* 見出しと、その画面でいちばん大事なボタン */</span>
+  <span class="hljs-selector-class">.page-header</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-wrap</span>: wrap;
+    <span class="hljs-attribute">align-items</span>: center;
+    <span class="hljs-attribute">justify-content</span>: space-between;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-2);
+  }
+
+  <span class="hljs-selector-class">.page-footer</span>, <span class="hljs-selector-class">.actions</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">flex-wrap</span>: wrap; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3); <span class="hljs-attribute">margin-block</span>: <span class="hljs-built_in">var</span>(--space-4); }
+
+  <span class="hljs-comment">/* 幅に合わせて、列の数が 1 から 3 まで変わる */</span>
+  <span class="hljs-selector-class">.projects</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fit, <span class="hljs-built_in">minmax</span>(<span class="hljs-built_in">min</span>(<span class="hljs-number">16rem</span>, <span class="hljs-number">100%</span>), <span class="hljs-number">1</span>fr));
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">list-style</span>: none;
+  }
+
+  <span class="hljs-comment">/* キーボードで移ってきたときだけ見える */</span>
+  <span class="hljs-selector-class">.skip-link</span> {
+    <span class="hljs-attribute">position</span>: absolute;
+    <span class="hljs-attribute">inset-block-start</span>: -<span class="hljs-number">10rem</span>;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-2) <span class="hljs-built_in">var</span>(--space-3);
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--surface);
+
+    &amp;<span class="hljs-selector-pseudo">:focus</span> { <span class="hljs-attribute">inset-block-start</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">z-index</span>: <span class="hljs-number">1</span>; }
+  }
+}
+</code></pre>
+<p><code>.page-header</code> は、見出しを左、ボタンを右に置きます。幅が足りなくなると、<code>flex-wrap: wrap</code> で自然に 2 段になります。</p>
+<p><code>.projects</code> の 1 行に、たくさんのことが詰まっています。</p>
+<pre><code class="language-css"><span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fit, <span class="hljs-built_in">minmax</span>(<span class="hljs-built_in">min</span>(<span class="hljs-number">16rem</span>, <span class="hljs-number">100%</span>), <span class="hljs-number">1</span>fr));
+</code></pre>
+<p>「1 列は 16rem 以上。入るだけ並べ、余りは等しく分ける。入れ物が 16rem より狭ければ、その幅にする」という意味です。スマートフォンなら 1 列、パソコンなら 3 列。画面の幅を、どこにも書いていません。</p>
+<figure class="play" id="ch32-layout"><figcaption><span class="hands">動かせる図</span>Grid と Flexbox</figcaption><div data-figure="ch32-layout"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">幅を動かして、並び方が変わる所を見る</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">Grid：カードの一覧</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">Flexbox：見出しとボタン</button></div><div style="display:flex;flex-wrap:wrap;gap:8px 24px"><label style="display:grid;grid-template-columns:auto minmax(0, 1fr) 62px;align-items:center;gap:8px;flex:1 1 250px">入れ物の幅<input type="range" min="240" max="1040" step="20" style="width:100%;accent-color:var(--accent)" value="880"/><b>880<!-- -->px</b></label><label style="display:grid;grid-template-columns:auto minmax(0, 1fr) 62px;align-items:center;gap:8px;flex:1 1 250px">1 列の最小<input type="range" min="8" max="24" step="1" style="width:100%;accent-color:var(--accent)" value="16"/><b>16<!-- -->rem</b></label></div><div style="padding:8px 12px;border-radius:8px;background:var(--tint);font-family:ui-monospace, Menlo, monospace;font-size:12.5px;line-height:23px"><span>display: grid;<br/>grid-template-columns: repeat(auto-fit, minmax(min(<b style="background:color-mix(in srgb, var(--accent) 22%, transparent);border-radius:4px;padding:1px 4px">16<!-- -->rem</b>, 100%), 1fr));</span></div><div tabindex="0" style="min-height:196px;overflow-x:auto;padding:5px;margin:-5px"><div style="width:528px;box-sizing:border-box;border-radius:8px;outline:2px dashed var(--line);outline-offset:3px;overflow:hidden;transition:width .2s"><div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(153.6px, 100%), 1fr));gap:9.6px"><div style="padding:7px 11px;border-radius:7px;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)"><b style="font-size:13px">家のこと</b><div style="height:5px;margin-top:5px;border-radius:3px;background:color-mix(in srgb, var(--accent) 22%, transparent)"><div style="width:40%;height:5px;border-radius:3px;background:var(--accent)"></div></div></div><div style="padding:7px 11px;border-radius:7px;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)"><b style="font-size:13px">引っこし</b><div style="height:5px;margin-top:5px;border-radius:3px;background:color-mix(in srgb, var(--accent) 22%, transparent)"><div style="width:75%;height:5px;border-radius:3px;background:var(--accent)"></div></div></div><div style="padding:7px 11px;border-radius:7px;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)"><b style="font-size:13px">夏の旅行</b><div style="height:5px;margin-top:5px;border-radius:3px;background:color-mix(in srgb, var(--accent) 22%, transparent)"><div style="width:20%;height:5px;border-radius:3px;background:var(--accent)"></div></div></div><div style="padding:7px 11px;border-radius:7px;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)"><b style="font-size:13px">英語の勉強</b><div style="height:5px;margin-top:5px;border-radius:3px;background:color-mix(in srgb, var(--accent) 22%, transparent)"><div style="width:60%;height:5px;border-radius:3px;background:var(--accent)"></div></div></div><div style="padding:7px 11px;border-radius:7px;border:1.5px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)"><b style="font-size:13px">健康診断</b><div style="height:5px;margin-top:5px;border-radius:3px;background:color-mix(in srgb, var(--accent) 22%, transparent)"><div style="width:90%;height:5px;border-radius:3px;background:var(--accent)"></div></div></div></div></div></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">いま 3 列です。1 列に 256px は要るので、880px には 3 列が入り、余りは等しく分けます。画面の幅は、CSS のどこにも書いていません。</div><span style="font-size:12.5px;color:var(--quiet)">点線が入れ物です。図は 6 割の大きさで描いています。</span></div></div></figure>
+<h2 id="幅で切り替える">幅で切り替える</h2>
+<p>自然に変わるだけでは足りないとき、条件を書きます。</p>
+<pre><code class="language-css"><span class="hljs-keyword">@media</span> (<span class="hljs-attribute">width</span> &gt;= <span class="hljs-number">48rem</span>) { … }                  <span class="hljs-comment">/* 画面の幅 */</span>
+<span class="hljs-selector-class">.sidebar</span> { <span class="hljs-attribute">container-type</span>: inline-size; }
+<span class="hljs-keyword">@container</span> (<span class="hljs-attribute">width</span> &gt;= <span class="hljs-number">30rem</span>) { … }              <span class="hljs-comment">/* 入れ物の幅 */</span>
+</code></pre>
+<p><code>@container</code> は、部品が置かれた場所の幅を見ます。同じカードを、広い本文にも狭い横の列にも置けるようになります。</p>
+<p>書くときは、<strong>狭い画面を先に</strong>作ります。狭い画面は、ほとんどの要素が縦に並ぶだけです。CSS がなくても、そうなっています。広い画面のときだけ、並べ方を足します。</p>
+<h2 id="部品">部品</h2>
+<pre><code class="language-css"><span class="hljs-comment">/* app/assets/stylesheets/components.css */</span>
+<span class="hljs-keyword">@layer</span> components {
+  <span class="hljs-selector-class">.button</span> {
+    <span class="hljs-attribute">display</span>: inline-block;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-2) <span class="hljs-built_in">var</span>(--space-3);
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--surface-raised);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius);
+    <span class="hljs-attribute">text-decoration</span>: none;
+    <span class="hljs-attribute">cursor</span>: pointer;
+
+    &amp;<span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--text-quiet); }
+    &amp;<span class="hljs-selector-class">.primary</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--accent); <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--accent); <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--on-accent); }
+    &amp;<span class="hljs-selector-class">.danger</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--danger); }
+    &amp;<span class="hljs-selector-class">.small</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-1) <span class="hljs-built_in">var</span>(--space-2); <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.875rem</span>; }
+  }
+
+  <span class="hljs-selector-class">.card</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-3); <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border); <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius); }
+  <span class="hljs-selector-class">.card</span> <span class="hljs-selector-tag">h2</span> { <span class="hljs-attribute">margin-block</span>: <span class="hljs-number">0</span> <span class="hljs-built_in">var</span>(--space-2); }
+  <span class="hljs-selector-class">.card</span> <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">margin-block-end</span>: <span class="hljs-number">0</span>; }
+
+  progress { <span class="hljs-attribute">inline-size</span>: <span class="hljs-number">100%</span>; <span class="hljs-attribute">accent-color</span>: <span class="hljs-built_in">var</span>(--accent); }
+  <span class="hljs-selector-class">.progress</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3); <span class="hljs-attribute">white-space</span>: nowrap; }
+
+  <span class="hljs-selector-class">.tasks</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">list-style</span>: none; }
+
+  <span class="hljs-selector-class">.task</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">5rem</span> <span class="hljs-number">1</span>fr;
+    <span class="hljs-attribute">align-items</span>: center;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3);
+    <span class="hljs-attribute">padding-block</span>: <span class="hljs-built_in">var</span>(--space-2);
+    <span class="hljs-attribute">border-block-end</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border);
+
+    &amp; <span class="hljs-selector-class">.button</span> { <span class="hljs-attribute">inline-size</span>: <span class="hljs-number">100%</span>; <span class="hljs-attribute">white-space</span>: nowrap; }
+    &amp;<span class="hljs-selector-class">.done</span> <span class="hljs-selector-class">.task-title</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text-quiet); <span class="hljs-attribute">text-decoration</span>: line-through; }
+  }
+
+  <span class="hljs-selector-class">.task-meta</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-wrap</span>: wrap;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-1) <span class="hljs-built_in">var</span>(--space-3);
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text-quiet);
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.875rem</span>;
+  }
+
+  <span class="hljs-selector-class">.badge</span> {
+    <span class="hljs-attribute">padding-inline</span>: <span class="hljs-built_in">var</span>(--space-2);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid currentcolor;
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">1rem</span>;
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.75rem</span>;
+
+    &amp;<span class="hljs-selector-class">.danger</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--danger); }
+  }
+
+  <span class="hljs-selector-class">.form</span> { <span class="hljs-attribute">display</span>: grid; <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3); <span class="hljs-attribute">max-inline-size</span>: <span class="hljs-number">40rem</span>; }
+  <span class="hljs-selector-class">.form</span> &gt; <span class="hljs-selector-attr">[type=<span class="hljs-string">&quot;submit&quot;</span>]</span> { <span class="hljs-attribute">justify-self</span>: start; }
+
+  <span class="hljs-selector-class">.field</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-1);
+
+    &amp; <span class="hljs-selector-tag">label</span> { <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>; }
+    &amp; <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.875rem</span>; }
+    &amp; <span class="hljs-selector-class">.hint</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text-quiet); }
+    &amp; <span class="hljs-selector-class">.error</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--danger); }
+    &amp; <span class="hljs-selector-attr">[aria-invalid=<span class="hljs-string">&quot;true&quot;</span>]</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--danger); }
+  }
+
+  <span class="hljs-selector-class">.field-row</span>, <span class="hljs-selector-class">.filter</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fit, <span class="hljs-built_in">minmax</span>(<span class="hljs-built_in">min</span>(<span class="hljs-number">8.5rem</span>, <span class="hljs-number">100%</span>), <span class="hljs-number">1</span>fr));
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3);
+    <span class="hljs-attribute">align-items</span>: end;
+  }
+
+  <span class="hljs-selector-class">.filter</span> { <span class="hljs-attribute">margin-block</span>: <span class="hljs-built_in">var</span>(--space-4); <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-3); <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--surface-raised); <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius); }
+
+  <span class="hljs-selector-class">.notice</span>, <span class="hljs-selector-class">.error-summary</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--space-2) <span class="hljs-built_in">var</span>(--space-3); <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius); <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--surface-raised); }
+  <span class="hljs-selector-class">.notice</span> { <span class="hljs-attribute">border-inline-start</span>: <span class="hljs-number">4px</span> solid <span class="hljs-built_in">var</span>(--accent); }
+  <span class="hljs-selector-class">.error-summary</span> { <span class="hljs-attribute">border-inline-start</span>: <span class="hljs-number">4px</span> solid <span class="hljs-built_in">var</span>(--danger); }
+
+  <span class="hljs-selector-class">.properties</span> { <span class="hljs-attribute">display</span>: grid; <span class="hljs-attribute">grid-template-columns</span>: max-content <span class="hljs-number">1</span>fr; <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-1) <span class="hljs-built_in">var</span>(--space-3); }
+  <span class="hljs-selector-class">.properties</span> <span class="hljs-selector-tag">dt</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text-quiet); }
+  <span class="hljs-selector-class">.properties</span> <span class="hljs-selector-tag">dd</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>; }
+
+  <span class="hljs-selector-class">.comment</span> { <span class="hljs-attribute">padding-block</span>: <span class="hljs-built_in">var</span>(--space-2); <span class="hljs-attribute">border-block-end</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--border); }
+  <span class="hljs-selector-class">.comment</span> <span class="hljs-selector-tag">header</span> { <span class="hljs-attribute">display</span>: flex; <span class="hljs-attribute">align-items</span>: center; <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--space-3); }
+  <span class="hljs-selector-class">.comment</span> <span class="hljs-selector-tag">form</span> { <span class="hljs-attribute">margin-inline-start</span>: auto; }
+
+  <span class="hljs-selector-class">.empty</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--text-quiet); }
+}
+</code></pre>
+<p><code>&amp;</code> は、外側のセレクタを指します。<code>.button { &amp;:hover { … } }</code> は <code>.button:hover</code> と同じです。2 段より深く入れ子にすると、また具体的さの戦いが始まります。</p>
+<h3 id="色だけで伝えない">色だけで伝えない</h3>
+<p>期限切れのタスクには、色のほかに「期限切れ」という文字を付けました。赤と灰色の区別が付かない人がいるからです。終わったタスクも、色を薄くするだけでなく、取り消し線を引いています。</p>
+<p>文字と背景の明るさの差は、ふつうの大きさの文字で 4.5 対 1 以上が目安です。Chrome の開発者ツールで色を選ぶと、比が表示されます。</p>
+<h2 id="暗い表示">暗い表示</h2>
+<p><code>light-dark(明るいときの色, 暗いときの色)</code> は、<code>color-scheme</code> の設定に合わせて、どちらかを選びます。色に名前を付けておいたので、部品の側は 1 行も変えずに済みました。</p>
+<figure class="still"><img src="../images/ch32-2.png" alt="" width="760" height="560.5" loading="lazy"><figcaption>広い画面では、絞り込みの欄が横に 4 つ並ぶ</figcaption></figure>
+<figure class="still"><img src="../images/ch32-3.png" alt="" width="570" height="532" loading="lazy"><figcaption>狭い画面では 2 列になる。右は、端末を暗い表示にしたとき</figcaption></figure>
+<h2 id="rails-で配る">Rails で配る</h2>
+<p>Propshaft は、<code>app/assets/</code> のファイルに、中身から計算した印を付けて配ります。</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/assets/components-4f8a7ba6.css&quot;</span>&gt;</span>
+</code></pre>
+<p>中身が変われば名前も変わるので、ブラウザには「1 年間、取り直さなくてよい」と伝えられます（第 5 章）。手元では何もしなくて構いません。本番では、<code>bin/rails assets:precompile</code> で前もって作ります。</p>
+<p>Tailwind CSS のように、小さなクラスを HTML に並べていく方法もあります。どちらを選んでも、Flexbox と Grid、層と具体的さの知識は同じように要ります。先に素の CSS を書けるようになっておけば、道具はすぐに覚えられます。</p>
+<h2 id="崩れたとき">崩れたとき</h2>
+<ol>
+<li>開発者ツールで、おかしな要素を選ぶ。箱の大きさと余白が、色で見える</li>
+<li><code>flex</code> か <code>grid</code> の印を押し、並びの線を出す</li>
+<li>打ち消し線の付いた指定を見る。別の指定に負けている</li>
+<li>指定を 1 つずつ外し、どれが原因かを突き止める</li>
+</ol>
+<div class="table"><table><thead>
+<tr>
+<th>症状</th>
+<th>よくある原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横にスクロールできてしまう</td>
+<td>長い URL や画像が、入れ物より広い。<code>overflow-wrap: anywhere</code>、<code>max-inline-size: 100%</code></td>
+</tr>
+<tr>
+<td>Flexbox の中で、長い文字が縮まない</td>
+<td>子に <code>min-inline-size: 0</code> を付ける</td>
+</tr>
+<tr>
+<td><code>margin-block</code> が効かない</td>
+<td>上下の余白は、隣どうしで重なって 1 つになる。<code>gap</code> を使う</td>
+</tr>
+<tr>
+<td><code>height: 100%</code> が効かない</td>
+<td>親の高さが決まっていない</td>
+</tr>
+<tr>
+<td>重なりの順番が変わらない</td>
+<td><code>z-index</code> は、同じ組の中でしか比べられない</td>
+</tr>
+</tbody>
+</table></div><h2 id="まとめ">まとめ</h2>
+<ul>
+<li>勝ち負けは、層、具体的さ、順番。層を先に決め、短く書く</li>
+<li>1 方向なら Flexbox、2 方向なら Grid。間は <code>gap</code></li>
+<li>狭い画面を先に作り、幅は中身に決めさせる</li>
+<li>色と間隔は、名前で使う。色だけで意味を伝えない</li>
+<li>困ったら、開発者ツールで箱を見る</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="32-1--どの色になるか"><span class="hands">32-1 ★</span>どの色になるか</h3>
+<p>①〜⑤ は、それぞれ何色ですか。理由も答えてください。</p>
+<pre><code class="language-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;ja&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>どの色になるか<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-keyword">@layer</span> base, components;
+
+  <span class="hljs-keyword">@layer</span> components { <span class="hljs-selector-class">.button</span> { <span class="hljs-attribute">color</span>: green; } }
+  <span class="hljs-keyword">@layer</span> base { <span class="hljs-selector-id">#save</span> { <span class="hljs-attribute">color</span>: red; } }
+
+  <span class="hljs-selector-class">.note</span> { <span class="hljs-attribute">color</span>: blue; }
+  <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">color</span>: gray; }
+  <span class="hljs-selector-class">.card</span> <span class="hljs-selector-class">.note</span> { <span class="hljs-attribute">color</span>: purple; }
+  <span class="hljs-selector-class">.card</span> <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">color</span>: orange; }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;save&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>① 保存<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;note&quot;</span>&gt;</span>② お知らせ<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;note&quot;</span>&gt;</span>③ お知らせ<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>④ 本文 <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/&quot;</span>&gt;</span>⑤ リンク<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</code></pre>
+<p class="to-answer"><a href="../part06/answers.html#32-1-の解答">32-1 の解答を見る</a></p>
+<h3 id="32-2--flexbox-か-grid-か"><span class="hands">32-2 ★</span>Flexbox か Grid か</h3>
+<p>どちらを使いますか。理由を一言で。</p>
+<ol>
+<li>記事の下に並ぶ、個数の決まっていないタグ</li>
+<li>写真の一覧</li>
+<li>入力欄のラベルを左、欄を右にそろえた、設定の画面</li>
+<li>画面の上の、左にロゴ、右にメニュー</li>
+<li>時間割</li>
+</ol>
+<p class="to-answer"><a href="../part06/answers.html#32-2-の解答">32-2 の解答を見る</a></p>
+<h3 id="32-3--swiftui-を-css-に"><span class="hands">32-3 ★★</span>SwiftUI を CSS に</h3>
+<p>次の画面を、HTML と CSS で書いてください。自己紹介が長くても、ボタンを押し出してはいけません。</p>
+<pre><code class="language-swift"><span class="hljs-type">HStack</span>(spacing: <span class="hljs-number">12</span>) {
+    <span class="hljs-type">Circle</span>().<span class="hljs-title function_ invoke__">frame</span>(width: <span class="hljs-number">48</span>, height: <span class="hljs-number">48</span>)
+    <span class="hljs-type">VStack</span>(alignment: .leading) {
+        <span class="hljs-type">Text</span>(user.name).<span class="hljs-title function_ invoke__">lineLimit</span>(<span class="hljs-number">1</span>)
+        <span class="hljs-type">Text</span>(user.bio).<span class="hljs-title function_ invoke__">lineLimit</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">font</span>(.caption)
+    }
+    <span class="hljs-type">Spacer</span>()
+    <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;フォロー&quot;</span>) { <span class="hljs-title function_ invoke__">follow</span>() }
+}
+.<span class="hljs-title function_ invoke__">padding</span>()
+</code></pre>
+<figure class="still"><img src="../images/ch32-4.png" alt="" width="362" height="86" loading="lazy"><figcaption>左に丸い画像、中央に名前と省略された自己紹介、右にフォローのボタン</figcaption></figure>
+<p class="to-answer"><a href="../part06/answers.html#32-3-の解答">32-3 の解答を見る</a></p>
+<h3 id="32-4--商品の一覧"><span class="hands">32-4 ★★</span>商品の一覧</h3>
+<p>幅に合わせて列の数が変わり、説明の長さが違っても、値段の位置がそろう一覧を作ってください。画像は 4 対 3、説明は 2 行までです。<code>@media</code> は使いません。</p>
+<figure class="still"><img src="../images/ch32-5.png" alt="" width="950" height="265.5" loading="lazy"><figcaption>幅 260・420・800 ピクセルで、1 列・2 列・4 列に変わる</figcaption></figure>
+<p class="to-answer"><a href="../part06/answers.html#32-4-の解答">32-4 の解答を見る</a></p>
+<h3 id="32-5--壊してみる"><span class="hands">32-5 ★★</span>壊してみる</h3>
+<p>自分のアプリに、次のデータを入れてください。崩れた場所を直します。</p>
+<ol>
+<li>空白のない、100 文字のタイトル（<code>aaaa…</code> や、長い URL）</li>
+<li>20 個のラベルが付いたタスク</li>
+<li>担当も締め切りもないタスク</li>
+<li>ブラウザの文字を 200% に拡大した画面</li>
+</ol>
+<p class="to-answer"><a href="../part06/answers.html#32-5-の解答">32-5 の解答を見る</a></p>
+<h3 id="32-6--カレンダーを作り直す"><span class="hands">32-6 ★★★</span>カレンダーを作り直す</h3>
+<p>演習 28-6 のカレンダーを、広いところでは 7 列の格子、狭いところでは予定のある日だけの一覧にしてください。HTML は 1 つだけです。</p>
+<figure class="still"><img src="../images/ch32-6.png" alt="" width="900" height="461.5" loading="lazy"><figcaption>広いときは月の格子、狭いときは予定のある日だけが縦に並ぶ</figcaption></figure>
+<p><code>@container</code> を使います。<code>&lt;table&gt;</code> と <code>&lt;ol&gt;</code> の、どちらで書くのがよいと思いますか。</p>
+<p class="to-answer"><a href="../part06/answers.html#32-6-の解答">32-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part06/ch32-css.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part06/ch33-javascript.html" data-part="6"><span>次は</span><span class="ring" data-part="6" data-kind="chapter">33</span><b>第 33 章 JavaScript</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#当てはめる">当てはめる</a></li><li class="h3"><a href="#どの指定が勝つか">どの指定が勝つか</a></li><li class="h2"><a href="#箱">箱</a></li><li class="h3"><a href="#単位">単位</a></li><li class="h2"><a href="#並べる">並べる</a></li><li class="h2"><a href="#幅で切り替える">幅で切り替える</a></li><li class="h2"><a href="#部品">部品</a></li><li class="h3"><a href="#色だけで伝えない">色だけで伝えない</a></li><li class="h2"><a href="#暗い表示">暗い表示</a></li><li class="h2"><a href="#rails-で配る">Rails で配る</a></li><li class="h2"><a href="#崩れたとき">崩れたとき</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#32-1--どの色になるか">32-1 ★ どの色になるか</a></li><li class="h3"><a href="#32-2--flexbox-か-grid-か">32-2 ★ Flexbox か Grid か</a></li><li class="h3"><a href="#32-3--swiftui-を-css-に">32-3 ★★ SwiftUI を CSS に</a></li><li class="h3"><a href="#32-4--商品の一覧">32-4 ★★ 商品の一覧</a></li><li class="h3"><a href="#32-5--壊してみる">32-5 ★★ 壊してみる</a></li><li class="h3"><a href="#32-6--カレンダーを作り直す">32-6 ★★★ カレンダーを作り直す</a></li></ul></nav></div></body></html>

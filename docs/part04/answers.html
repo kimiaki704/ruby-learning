@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 4 部　解答と解説｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="先に自分の答えを書いてから読んでください。コードの解答は一例です。動きが仕様どおりなら、書き方が違っていても正解です。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html" aria-current="page"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="4" data-path="part04/answers.html" data-name="第 4 部 解答"><header class="sign" data-part="4"><p>第 4 部</p><h1>解答と<wbr/>解説</h1><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a><span class="ring" data-part="4" data-kind="answers">答</span><a rel="next" href="../part05/index.html"><span class="ring" data-part="5" data-kind="part">5</span><span class="station">Rails</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#第-18-章">第 18 章</a></li><li class="h3"><a href="#18-1-の解答">18-1 の解答</a></li><li class="h3"><a href="#18-2-の解答">18-2 の解答</a></li><li class="h3"><a href="#18-3-の解答">18-3 の解答</a></li><li class="h3"><a href="#18-4-の解答">18-4 の解答</a></li><li class="h3"><a href="#18-5-の解答">18-5 の解答</a></li><li class="h3"><a href="#18-6-の解答">18-6 の解答</a></li><li class="h2"><a href="#第-19-章">第 19 章</a></li><li class="h3"><a href="#19-1-の解答">19-1 の解答</a></li><li class="h3"><a href="#19-2-の解答">19-2 の解答</a></li><li class="h3"><a href="#19-3-の解答">19-3 の解答</a></li><li class="h3"><a href="#19-4-の解答">19-4 の解答</a></li><li class="h3"><a href="#19-5-の解答">19-5 の解答</a></li><li class="h3"><a href="#19-6-の解答">19-6 の解答</a></li><li class="h2"><a href="#第-20-章">第 20 章</a></li><li class="h3"><a href="#20-1-の解答">20-1 の解答</a></li><li class="h3"><a href="#20-2-の解答">20-2 の解答</a></li><li class="h3"><a href="#20-3-の解答">20-3 の解答</a></li><li class="h3"><a href="#20-4-の解答">20-4 の解答</a></li><li class="h3"><a href="#20-5-の解答">20-5 の解答</a></li><li class="h3"><a href="#20-6-の解答">20-6 の解答</a></li><li class="h2"><a href="#第-21-章">第 21 章</a></li><li class="h3"><a href="#21-1-の解答">21-1 の解答</a></li><li class="h3"><a href="#21-2-の解答">21-2 の解答</a></li><li class="h3"><a href="#21-3-の解答">21-3 の解答</a></li><li class="h3"><a href="#21-4-の解答">21-4 の解答</a></li><li class="h3"><a href="#21-5-の解答">21-5 の解答</a></li><li class="h3"><a href="#21-6-の解答">21-6 の解答</a></li><li class="h2"><a href="#第-22-章">第 22 章</a></li><li class="h3"><a href="#22-1-の解答">22-1 の解答</a></li><li class="h3"><a href="#22-2-の解答">22-2 の解答</a></li><li class="h3"><a href="#22-3-の解答">22-3 の解答</a></li><li class="h3"><a href="#22-4-の解答">22-4 の解答</a></li><li class="h3"><a href="#22-5-の解答">22-5 の解答</a></li><li class="h3"><a href="#22-6-の解答">22-6 の解答</a></li><li class="h2"><a href="#第-23-章">第 23 章</a></li><li class="h3"><a href="#23-1-の解答">23-1 の解答</a></li><li class="h3"><a href="#23-2-の解答">23-2 の解答</a></li><li class="h3"><a href="#23-3-の解答">23-3 の解答</a></li><li class="h3"><a href="#23-4-の解答">23-4 の解答</a></li><li class="h3"><a href="#23-5-の解答">23-5 の解答</a></li><li class="h3"><a href="#23-6-の解答">23-6 の解答</a></li><li class="h2"><a href="#総合演習">総合演習</a></li><li class="h3"><a href="#参考実装">参考実装</a></li><li class="h3"><a href="#仕上げの-2-の答え">仕上げの 2 の答え</a></li></ul></details><div class="article"><p>先に自分の答えを書いてから読んでください。コードの解答は一例です。動きが仕様どおりなら、書き方が違っていても正解です。</p>
+<h2 id="第-18-章">第 18 章</h2>
+<h3 id="18-1-の解答">18-1 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch18-relational-sql.html#18-1--結果を予想する">18-1 結果を予想する</a></p>
+<p>上から 2、0、4、4、4 件です。</p>
+<ul>
+<li>2 つ目：<code>= NULL</code> は、いつも「分からない」になる。探すなら <code>IS NULL</code></li>
+<li>3 つ目：種類が空の卵と花束は、<code>NOT</code> を付けても「分からない」のまま。だから出てこない</li>
+<li>4 つ目：「東京か、東京以外か」と聞いても、都道府県が空の田中さんは出てこない</li>
+<li>5 つ目：<code>DISTINCT</code> は、<code>NULL</code> を 1 種類として数える</li>
+</ul>
+<h3 id="18-2-の解答">18-2 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch18-relational-sql.html#18-2--日本語から-sql-へ">18-2 日本語から SQL へ</a></p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> price <span class="hljs-keyword">BETWEEN</span> <span class="hljs-number">200</span> <span class="hljs-keyword">AND</span> <span class="hljs-number">299</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price, id;
+<span class="hljs-keyword">SELECT</span> name <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> name <span class="hljs-keyword">LIKE</span> <span class="hljs-string">&#x27;%ん%&#x27;</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> joined_on <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;2026-02-01&#x27;</span> <span class="hljs-keyword">AND</span> joined_on <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2026-03-01&#x27;</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> prefecture <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>;
+<span class="hljs-keyword">SELECT</span> name, price <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price <span class="hljs-keyword">DESC</span>, id LIMIT <span class="hljs-number">1</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> category <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;果物&#x27;</span>, <span class="hljs-string">&#x27;パン&#x27;</span>) <span class="hljs-keyword">AND</span> price <span class="hljs-operator">&lt;=</span> <span class="hljs-number">200</span>;
+</code></pre>
+<p>3 つ目は「3 月 1 日より前」と書くと、月の日数を考えずに済みます。日時の列でも、同じ形で正しく動きます。</p>
+<h3 id="18-3-の解答">18-3 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch18-relational-sql.html#18-3--swift-から-sql-へ">18-3 Swift から SQL へ</a></p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> name <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;（&#x27;</span> <span class="hljs-operator">||</span> <span class="hljs-built_in">coalesce</span>(category, <span class="hljs-string">&#x27;その他&#x27;</span>) <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;）&#x27;</span> <span class="hljs-keyword">AS</span> label
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> <span class="hljs-built_in">coalesce</span>(category, <span class="hljs-string">&#x27;その他&#x27;</span>) <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;飲み物&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price, id
+LIMIT <span class="hljs-number">3</span> <span class="hljs-keyword">OFFSET</span> <span class="hljs-number">2</span>;
+</code></pre>
+<pre><code class="language-text">     label
+----------------
+ 食パン（パン）
+ 卵（その他）
+ 花束（その他）
+(3 rows)
+</code></pre>
+<p>アプリに全部持ってくると、100 万件が通信路を流れ、メモリーに載り、そのほとんどが捨てられます。SQL に任せれば、流れるのは 3 件です。絞り込み・並べ替え・件数の制限は、データのある場所で行います。</p>
+<h3 id="18-4-の解答">18-4 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch18-relational-sql.html#18-4--安全に直す">18-4 安全に直す</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch18/fix.sql</span>
+<span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">SELECT</span> id, name, category <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> name <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;みかん&#x27;</span>;
+<span class="hljs-keyword">UPDATE</span> products <span class="hljs-keyword">SET</span> category <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;柑橘&#x27;</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">2</span> RETURNING id, name, category;
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p><code>COMMIT</code> するまで、もう片方のターミナルには「果物」が見えます。確定していない変更は、ほかの人には見えません（第 22 章）。</p>
+<p>直す相手は、名前ではなく <code>id</code> で指定しました。「みかん」という商品が、もう 1 つ増えているかもしれないからです。</p>
+<h3 id="18-5-の解答">18-5 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch18-relational-sql.html#18-5--続きを読み込む">18-5 続きを読み込む</a></p>
+<ol>
+<li><code>SELECT * FROM products ORDER BY price, id LIMIT 2 OFFSET 2;</code> で、牛乳と食パンが出ます。</li>
+<li>90 円の商品が 2 番目に入り、りんごが 3 番目にずれます。2 ページ目に、さっき見たりんごがもう一度出ます。</li>
+<li>1 ページ目の最後は、150 円で <code>id</code> が 1 のりんごです。</li>
+</ol>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> id, name, price <span class="hljs-keyword">FROM</span> products <span class="hljs-keyword">WHERE</span> (price, id) <span class="hljs-operator">&gt;</span> (<span class="hljs-number">150</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price, id LIMIT <span class="hljs-number">2</span>;
+</code></pre>
+<pre><code class="language-text"> id |  name  | price
+----+--------+-------
+  3 | 牛乳   |   220
+  5 | 食パン |   260
+(2 rows)
+</code></pre>
+<p>「150 円の次から」と場所を値で伝えるので、前に何が増えても影響を受けません。</p>
+<h3 id="18-6-の解答">18-6 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch18-relational-sql.html#18-6--小さな問い合わせ係を作る">18-6 小さな問い合わせ係を作る</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch18/mini_table.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MiniTable</span>
+  <span class="hljs-variable constant_">OPERATORS</span> = { <span class="hljs-string">&quot;=&quot;</span> =&gt; <span class="hljs-symbol">:==</span>, <span class="hljs-string">&quot;&lt;&gt;&quot;</span> =&gt; <span class="hljs-symbol">:</span>!=, <span class="hljs-string">&quot;&lt;&quot;</span> =&gt; <span class="hljs-symbol">:&lt;</span>, <span class="hljs-string">&quot;&lt;=&quot;</span> =&gt; <span class="hljs-symbol">:&lt;=</span>, <span class="hljs-string">&quot;&gt;&quot;</span> =&gt; <span class="hljs-symbol">:&gt;</span>, <span class="hljs-string">&quot;&gt;=&quot;</span> =&gt; <span class="hljs-symbol">:&gt;=</span> }.freeze
+  <span class="hljs-title class_">Query</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:conditions</span>, <span class="hljs-symbol">:order</span>, <span class="hljs-symbol">:limit</span>, <span class="hljs-symbol">:columns</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">rows, query = <span class="hljs-title class_">Query</span>.new(<span class="hljs-symbol">conditions:</span> [], <span class="hljs-symbol">order:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">columns:</span> <span class="hljs-literal">nil</span></span>))
+    <span class="hljs-variable">@rows</span> = rows
+    <span class="hljs-variable">@query</span> = query
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># どのメソッドも、条件を足した新しい MiniTable を返すだけ。まだ何も探さない</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">where</span>(<span class="hljs-params">column, operator, value</span>)
+    method = <span class="hljs-variable constant_">OPERATORS</span>.fetch(operator) { <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;使えない記号です: <span class="hljs-subst">#{operator}</span>&quot;</span> }
+    <span class="hljs-comment"># nil が混ざった比較は「分からない」なので、真にしない</span>
+    add(-&gt;(row) { !row[column].<span class="hljs-literal">nil</span>? &amp;&amp; !value.<span class="hljs-literal">nil</span>? &amp;&amp; row[column].public_send(method, value) }, column)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">where_null</span>(<span class="hljs-params">column</span>) = add(-&gt;(row) { row[column].<span class="hljs-literal">nil</span>? }, column)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">order</span>(<span class="hljs-params">column, direction = <span class="hljs-symbol">:asc</span></span>) = with(<span class="hljs-symbol">order:</span> [column, direction])
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">limit</span>(<span class="hljs-params">count</span>) = with(<span class="hljs-symbol">limit:</span> count)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">select</span>(<span class="hljs-params">*columns</span>) = with(<span class="hljs-symbol">columns:</span> columns)
+
+  <span class="hljs-comment"># ここで初めて実行する。順番は WHERE → ORDER BY → LIMIT → SELECT</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_a</span>
+    rows = <span class="hljs-variable">@rows</span>.select { |<span class="hljs-params">row</span>| <span class="hljs-variable">@query</span>.conditions.all? { |<span class="hljs-params">condition</span>| condition.call(row) } }
+    rows = sort(rows) <span class="hljs-keyword">if</span> <span class="hljs-variable">@query</span>.order
+    rows = rows.first(<span class="hljs-variable">@query</span>.limit) <span class="hljs-keyword">if</span> <span class="hljs-variable">@query</span>.limit
+    <span class="hljs-variable">@query</span>.columns ? rows.map { |<span class="hljs-params">row</span>| row.slice(*<span class="hljs-variable">@query</span>.columns) } : rows
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">with</span>(<span class="hljs-params">**changes</span>) = <span class="hljs-title class_">MiniTable</span>.new(<span class="hljs-variable">@rows</span>, <span class="hljs-variable">@query</span>.with(**changes))
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">condition, column</span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;ない列です: <span class="hljs-subst">#{column}</span>&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-variable">@rows</span>.empty? |<span class="hljs-params"></span>| <span class="hljs-variable">@rows</span>.first.key?(column)
+
+    with(<span class="hljs-symbol">conditions:</span> <span class="hljs-variable">@query</span>.conditions + [condition])
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># nil は、昇順なら最後、降順なら最初（PostgreSQL と同じ）</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">sort</span>(<span class="hljs-params">rows</span>)
+    column, direction = <span class="hljs-variable">@query</span>.order
+    empty, filled = rows.partition { |<span class="hljs-params">row</span>| row[column].<span class="hljs-literal">nil</span>? }
+    sorted = filled.sort_by { |<span class="hljs-params">row</span>| row[column] } + empty
+    direction == <span class="hljs-symbol">:desc</span> ? sorted.reverse : sorted
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>条件を足すたびに、新しい <code>MiniTable</code> を返す。<code>to_a</code> を呼ぶまで何も探さないので、書いた順番に左右されない</li>
+<li><code>limit</code> を先に書いても、実行は <code>WHERE</code> のあと。Rails の <code>where</code> や <code>limit</code> をつなげられるのも、同じ理由</li>
+<li>条件をためて、最後にまとめて実行する。この形は、演習 23-6 と第 27 章でもう一度出てくる</li>
+</ul>
+<h2 id="第-19-章">第 19 章</h2>
+<h3 id="19-1-の解答">19-1 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch19-joins-aggregation.html#19-1--行の数を予想する">19-1 行の数を予想する</a></p>
+<p>上から 6、7、10、35、4 行です。</p>
+<ul>
+<li>2 つ目は、注文のない高橋さんのぶん 1 行多い</li>
+<li>3 つ目は、明細が 10 行。どの商品も、少なくとも 1 回は明細にある</li>
+<li>4 つ目は、条件のない結合。5 人 × 7 商品の、全部の組み合わせになる</li>
+<li>5 つ目は、注文したことのある 4 人</li>
+</ul>
+<h3 id="19-2-の解答">19-2 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch19-joins-aggregation.html#19-2--エラーを直す">19-2 エラーを直す</a></p>
+<p>① <code>name</code> は、まとめた行のどれを出すかが決まらないので、エラーになります。「まとまりごとの 1 位」は、19-4 の形で書きます。</p>
+<p>② <code>WHERE</code> は、まとめる前に働きます。まとめた結果で絞るのは <code>HAVING</code> です。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> customer_id, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> customer_id <span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>;
+</code></pre>
+<p>③ <code>LEFT JOIN</code> は、売れていない商品にも 1 行を残します。<code>count(*)</code> はその行を数えるので、1 になります。<code>count(i.product_id)</code> なら、<code>NULL</code> を数えません。「売れた数」が個数なら、<code>coalesce(sum(i.quantity), 0)</code> です。</p>
+<h3 id="19-3-の解答">19-3 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch19-joins-aggregation.html#19-3--報告書を作る">19-3 報告書を作る</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch19/reports.sql</span>
+<span class="hljs-comment">-- 1. 商品ごとの、売れた個数と売り上げ</span>
+<span class="hljs-keyword">SELECT</span> p.name, <span class="hljs-built_in">coalesce</span>(<span class="hljs-built_in">sum</span>(s.quantity), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> quantity, <span class="hljs-built_in">coalesce</span>(<span class="hljs-built_in">sum</span>(s.quantity <span class="hljs-operator">*</span> s.unit_price), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> sales
+<span class="hljs-keyword">FROM</span> products p
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> (
+  <span class="hljs-keyword">SELECT</span> i.<span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> order_items i <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.id <span class="hljs-operator">=</span> i.order_id <span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;canceled&#x27;</span>
+) s <span class="hljs-keyword">ON</span> s.product_id <span class="hljs-operator">=</span> p.id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> p.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> sales <span class="hljs-keyword">DESC</span>, p.id;
+
+<span class="hljs-comment">-- 2. 都道府県ごとの、利用者の数と売り上げ</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">coalesce</span>(c.prefecture, <span class="hljs-string">&#x27;不明&#x27;</span>) <span class="hljs-keyword">AS</span> prefecture,
+       <span class="hljs-built_in">count</span>(<span class="hljs-keyword">DISTINCT</span> c.id) <span class="hljs-keyword">AS</span> customers,
+       <span class="hljs-built_in">coalesce</span>(<span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> sales
+<span class="hljs-keyword">FROM</span> customers c
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.customer_id <span class="hljs-operator">=</span> c.id <span class="hljs-keyword">AND</span> o.status <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;canceled&#x27;</span>
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> c.prefecture
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> sales <span class="hljs-keyword">DESC</span>, prefecture;
+
+<span class="hljs-comment">-- 3. 一度も注文されたことのない商品（取り消しも、注文された数に入れない）</span>
+<span class="hljs-keyword">SELECT</span> p.name
+<span class="hljs-keyword">FROM</span> products p
+<span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> (
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-number">1</span> <span class="hljs-keyword">FROM</span> order_items i <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.id <span class="hljs-operator">=</span> i.order_id
+  <span class="hljs-keyword">WHERE</span> i.product_id <span class="hljs-operator">=</span> p.id <span class="hljs-keyword">AND</span> o.status <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;canceled&#x27;</span>
+);
+
+<span class="hljs-comment">-- 4. 注文ごとの明細</span>
+<span class="hljs-keyword">SELECT</span> o.id, string_agg(p.name <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;×&#x27;</span> <span class="hljs-operator">||</span> i.quantity, <span class="hljs-string">&#x27;、&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> p.id) <span class="hljs-keyword">AS</span> items
+<span class="hljs-keyword">FROM</span> orders o
+<span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+<span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.id <span class="hljs-operator">=</span> i.product_id
+<span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;canceled&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> o.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> o.id;
+</code></pre>
+<p>1 つ目では、取り消しを除いてから結合しました。結合したあとに <code>WHERE o.status &lt;&gt; 'canceled'</code> と書くと、売れていない商品の行まで消えます。</p>
+<p>2 つ目の <code>count(DISTINCT c.id)</code> は、注文や明細の数だけ行が増えるのを打ち消すためです。</p>
+<h3 id="19-4-の解答">19-4 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch19-joins-aggregation.html#19-4--種類ごとの上位">19-4 種類ごとの上位</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch19/top.sql</span>
+<span class="hljs-keyword">WITH</span> ranked <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">coalesce</span>(category, <span class="hljs-string">&#x27;その他&#x27;</span>) <span class="hljs-keyword">AS</span> category, name, price,
+         <span class="hljs-built_in">rank</span>() <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">PARTITION</span> <span class="hljs-keyword">BY</span> <span class="hljs-built_in">coalesce</span>(category, <span class="hljs-string">&#x27;その他&#x27;</span>) <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price <span class="hljs-keyword">DESC</span>) <span class="hljs-keyword">AS</span> position
+  <span class="hljs-keyword">FROM</span> products
+)
+<span class="hljs-keyword">SELECT</span> category, name, price <span class="hljs-keyword">FROM</span> ranked <span class="hljs-keyword">WHERE</span> position <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> category;
+</code></pre>
+<pre><code class="language-text"> category |   name   | price
+----------+----------+-------
+ その他   | 花束     |  1800
+ パン     | 食パン   |   260
+ 果物     | りんご   |   150
+ 飲み物   | コーヒー |   480
+(4 rows)
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>関数</th>
+<th>同じ値段が 2 つあると</th>
+<th>次の番号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>row_number</code></td>
+<td>1、2（どちらが先かは決まらない）</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>rank</code></td>
+<td>1、1</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>dense_rank</code></td>
+<td>1、1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div><p>「1 位を両方出す」なら <code>rank</code> です。<code>dense_rank</code> でも結果は同じですが、上から 3 位までを出すときに違いが現れます。</p>
+<h3 id="19-5-の解答">19-5 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch19-joins-aggregation.html#19-5--日ごとの売り上げと累計">19-5 日ごとの売り上げと累計</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch19/daily.sql</span>
+<span class="hljs-keyword">WITH</span> daily <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">SELECT</span> (o.ordered_at <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">&#x27;Asia/Tokyo&#x27;</span>)::<span class="hljs-type">date</span> <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> sales
+  <span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+  <span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span>
+  <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>
+)
+<span class="hljs-keyword">SELECT</span> d::<span class="hljs-type">date</span> <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>,
+       <span class="hljs-built_in">coalesce</span>(daily.sales, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> sales,
+       <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">coalesce</span>(daily.sales, <span class="hljs-number">0</span>)) <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> d) <span class="hljs-keyword">AS</span> running_total
+<span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-string">&#x27;2026-04-01&#x27;</span>::<span class="hljs-type">date</span>, <span class="hljs-string">&#x27;2026-04-07&#x27;</span>, <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;1 day&#x27;</span>) <span class="hljs-keyword">AS</span> d
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> daily <span class="hljs-keyword">ON</span> daily.day <span class="hljs-operator">=</span> d::<span class="hljs-type">date</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> d;
+</code></pre>
+<ul>
+<li>日付の一覧を <code>generate_series</code> で作り、売り上げを <code>LEFT JOIN</code> する。これで、売り上げのない日も残る</li>
+<li>日付は、日本時間に直してから切り出す。4 月 1 日 23 時 50 分の注文は、協定世界時でも 4 月 1 日。しかし 4 月 4 日 8 時 15 分の注文は、直さないと 4 月 3 日になる</li>
+</ul>
+<h3 id="19-6-の解答">19-6 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch19-joins-aggregation.html#19-6--結合を自作する">19-6 結合を自作する</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch19/joins.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Joins</span>
+  <span class="hljs-comment"># 左の 1 行ごとに、右を全部調べる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.nested_loop(left_rows, right_rows, <span class="hljs-symbol">on:</span>, <span class="hljs-symbol">left:</span> <span class="hljs-literal">false</span>)
+    combine(left_rows, right_rows, left) <span class="hljs-keyword">do</span> |<span class="hljs-params">row</span>|
+      right_rows.select { |<span class="hljs-params">other</span>| !row[on.first].<span class="hljs-literal">nil</span>? &amp;&amp; row[on.first] == other[on.last] }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 右を先に Hash にしておき、左の 1 行ごとに引く</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.hash(left_rows, right_rows, <span class="hljs-symbol">on:</span>, <span class="hljs-symbol">left:</span> <span class="hljs-literal">false</span>)
+    index = right_rows.reject { |<span class="hljs-params">row</span>| row[on.last].<span class="hljs-literal">nil</span>? }.group_by { |<span class="hljs-params">row</span>| row[on.last] }
+    combine(left_rows, right_rows, left) { |<span class="hljs-params">row</span>| index.fetch(row[on.first], []) }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.combine(left_rows, right_rows, keep_left)
+    empty = right_rows.empty? ? {} : right_rows.first.transform_values { <span class="hljs-literal">nil</span> }
+    left_rows.flat_map <span class="hljs-keyword">do</span> |<span class="hljs-params">row</span>|
+      matches = <span class="hljs-keyword">yield</span>(row)
+      matches = [empty] <span class="hljs-keyword">if</span> matches.empty? &amp;&amp; keep_left
+      matches.map { |<span class="hljs-params">other</span>| row.merge(other) }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+  private_class_method <span class="hljs-symbol">:combine</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-variable constant_">__FILE__</span> == <span class="hljs-variable">$PROGRAM_NAME</span>
+  users = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">2_000</span>) { |<span class="hljs-params">i</span>| { <span class="hljs-symbol">id:</span> i, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;user<span class="hljs-subst">#{i}</span>&quot;</span> } }
+  orders = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">5_000</span>) { |<span class="hljs-params">i</span>| { <span class="hljs-symbol">order_id:</span> i, <span class="hljs-symbol">customer_id:</span> i % <span class="hljs-number">2_000</span> } }
+  %i[nested_loop hash].each <span class="hljs-keyword">do</span> |<span class="hljs-params">method</span>|
+    started = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+    <span class="hljs-title class_">Joins</span>.public_send(method, users, orders, <span class="hljs-symbol">on:</span> %i[id customer_id])
+    puts format(<span class="hljs-string">&quot;%-12s %.3f 秒&quot;</span>, method, <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) - started)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">nested_loop  0.622 秒
+hash         0.004 秒
+</code></pre>
+<p>利用者 2,000 人と注文 5,000 件で、入れ子ループは 1,000 万回、ハッシュ結合は 7,000 回ほどの処理です。どちらかが数件しかないときは、Hash を作る手間がない入れ子ループが勝ちます。データベースは、件数を見積もって選んでいます。</p>
+<h2 id="第-20-章">第 20 章</h2>
+<h3 id="20-1-の解答">20-1 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch20-table-design.html#20-1--型を選ぶ">20-1 型を選ぶ</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>型と制約</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>numeric(8, 2) CHECK (weight &gt; 0)</code></td>
+<td>小数を正確に持つ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>numeric(4, 3) CHECK (rate BETWEEN 0 AND 1)</code></td>
+<td>お金の計算に使うので、<code>float</code> は避ける</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>date</code></td>
+<td>時刻も時間帯も関係ない</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>timestamptz</code>、<code>NULL</code> を許す</td>
+<td>一度もログインしていない人がいる</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>text</code></td>
+<td>計算しない。先頭の 0 や <code>+81</code> を残す</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>boolean NOT NULL DEFAULT false</code></td>
+<td><code>NULL</code> を許すと、3 つの状態になってしまう</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>time</code> の列を 2 つ</td>
+<td>日付は関係ない。日をまたぐ店があるなら、<code>opens_at &lt; closes_at</code> の制約は付けない</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>jsonb</code></td>
+<td>形が決まっていない。よく使う項目は、普通の列に取り出す</td>
+</tr>
+</tbody>
+</table></div><p>6 は「いつ公開したか」の <code>published_at timestamptz</code> にする手もあります。<code>NULL</code> なら未公開で、あとから日時も分かります。</p>
+<h3 id="20-2-の解答">20-2 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch20-table-design.html#20-2--制約で防ぐ">20-2 制約で防ぐ</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- 1</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">UNIQUE</span> INDEX <span class="hljs-keyword">ON</span> customers (<span class="hljs-built_in">lower</span>(email));
+<span class="hljs-comment">-- 2</span>
+<span class="hljs-keyword">ALTER TABLE</span> order_items <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">CHECK</span> (quantity <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>);
+<span class="hljs-comment">-- 3</span>
+<span class="hljs-keyword">ALTER TABLE</span> orders <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">CHECK</span> (status <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;pending&#x27;</span>, <span class="hljs-string">&#x27;paid&#x27;</span>, <span class="hljs-string">&#x27;canceled&#x27;</span>));
+<span class="hljs-comment">-- 4</span>
+<span class="hljs-keyword">ALTER TABLE</span> orders <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">CHECK</span> (shipped_at <span class="hljs-operator">&gt;=</span> ordered_at);
+<span class="hljs-comment">-- 5</span>
+<span class="hljs-keyword">ALTER TABLE</span> order_items <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">FOREIGN KEY</span> (product_id) <span class="hljs-keyword">REFERENCES</span> products (id);
+<span class="hljs-comment">-- 6</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">UNIQUE</span> INDEX <span class="hljs-keyword">ON</span> addresses (customer_id) <span class="hljs-keyword">WHERE</span> is_default;
+</code></pre>
+<p>4 は、発送前で <code>shipped_at</code> が <code>NULL</code> なら「分からない」になり、通ります。<code>CHECK</code> は、偽のときだけ断るからです。</p>
+<p>6 の条件付きの一意インデックスは、「〜の中では 1 つだけ」を表すときの決まった形です。</p>
+<h3 id="20-3-の解答">20-3 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch20-table-design.html#20-3--図書館の貸し出し">20-3 図書館の貸し出し</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch20/library.sql</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> loans, copies, book_authors, authors, books, members;
+
+<span class="hljs-keyword">CREATE TABLE</span> members (
+  id    <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name  text <span class="hljs-keyword">NOT NULL</span>,
+  phone text <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> books (
+  id    <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  isbn  text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span>,
+  title text <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> authors (
+  id   <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name text <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-comment">-- 多対多：1 冊に著者が何人いてもよく、1 人が何冊書いてもよい</span>
+<span class="hljs-keyword">CREATE TABLE</span> book_authors (
+  book_id   <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> books (id),
+  author_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> authors (id),
+  position  <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span>,                        <span class="hljs-comment">-- 表紙に並ぶ順番</span>
+  <span class="hljs-keyword">PRIMARY KEY</span> (book_id, author_id),
+  <span class="hljs-keyword">UNIQUE</span> (book_id, position)
+);
+
+<span class="hljs-comment">-- 同じ本が何冊もある。貸すのは「本」ではなく、棚にある 1 冊ずつ</span>
+<span class="hljs-keyword">CREATE TABLE</span> copies (
+  id      <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  book_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> books (id)
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> loans (
+  id          <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  copy_id     <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> copies (id),
+  member_id   <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> members (id),
+  lent_on     <span class="hljs-type">date</span> <span class="hljs-keyword">NOT NULL</span>,
+  due_on      <span class="hljs-type">date</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (due_on <span class="hljs-operator">&gt;=</span> lent_on),
+  returned_on <span class="hljs-type">date</span> <span class="hljs-keyword">CHECK</span> (returned_on <span class="hljs-operator">&gt;=</span> lent_on)  <span class="hljs-comment">-- まだ返っていなければ NULL</span>
+);
+<span class="hljs-comment">-- 返っていない貸し出しは、1 冊につき 1 件まで</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">UNIQUE</span> INDEX loans_active_key <span class="hljs-keyword">ON</span> loans (copy_id) <span class="hljs-keyword">WHERE</span> returned_on <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>;
+</code></pre>
+<p>いちばん大事なのは、「本」と「棚にある 1 冊」を分けることです。貸し出しの相手は、棚の 1 冊です。返却予定日は、貸出日から計算できますが、延長や休館日で変わるので、列として持たせました。</p>
+<h3 id="20-4-の解答">20-4 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch20-table-design.html#20-4--会議室の予約">20-4 会議室の予約</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch20/rooms.sql</span>
+<span class="hljs-comment">-- 部屋の番号と期間を、1 つの索引で扱うため</span>
+<span class="hljs-keyword">CREATE</span> EXTENSION IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> btree_gist;
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> reservations;
+
+<span class="hljs-keyword">CREATE TABLE</span> reservations (
+  id      <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  room_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span>,
+  during  tstzrange <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (<span class="hljs-keyword">NOT</span> isempty(during)),
+  guest   text <span class="hljs-keyword">NOT NULL</span>,
+  <span class="hljs-comment">-- 同じ部屋で、期間が重なる行を許さない</span>
+  <span class="hljs-keyword">UNIQUE</span> (room_id, during <span class="hljs-keyword">WITHOUT</span> <span class="hljs-keyword">OVERLAPS</span>)
+);
+</code></pre>
+<p>「調べてから入れる」方法では、2 人が同時に調べ、どちらも「空いている」と判断し、2 つとも入ります。調べることと入れることの間に、すきまがあるからです。制約は、入れる瞬間にデータベースが確かめるので、すきまがありません。</p>
+<p><code>WITHOUT OVERLAPS</code> は、PostgreSQL 18 で入った書き方です。それより前の版では、<code>EXCLUDE USING gist (room_id WITH =, during WITH &amp;&amp;)</code> と書きます。</p>
+<h3 id="20-5-の解答">20-5 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch20-table-design.html#20-5--レビューとタグを足す">20-5 レビューとタグを足す</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch20/reviews.sql</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> product_tags, tags, reviews;
+
+<span class="hljs-keyword">CREATE TABLE</span> reviews (
+  order_id   <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span>,
+  product_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span>,
+  rating     <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (rating <span class="hljs-keyword">BETWEEN</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> <span class="hljs-number">5</span>),
+  body       text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">CHECK</span> (length(body) <span class="hljs-operator">&lt;=</span> <span class="hljs-number">2000</span>),
+  created_at timestamptz <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now(),
+  <span class="hljs-keyword">PRIMARY KEY</span> (order_id, product_id),
+  <span class="hljs-comment">-- 注文の明細にない組み合わせは、書けない</span>
+  <span class="hljs-keyword">FOREIGN KEY</span> (order_id, product_id) <span class="hljs-keyword">REFERENCES</span> order_items (order_id, product_id) <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> tags (
+  id   <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (name <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;&#x27;</span>)
+);
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">UNIQUE</span> INDEX tags_name_key <span class="hljs-keyword">ON</span> tags (<span class="hljs-built_in">lower</span>(name));
+
+<span class="hljs-keyword">CREATE TABLE</span> product_tags (
+  product_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> products (id) <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE,
+  tag_id     <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> tags (id) <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE,
+  <span class="hljs-keyword">PRIMARY KEY</span> (product_id, tag_id)
+);
+<span class="hljs-keyword">CREATE</span> INDEX product_tags_tag_id_idx <span class="hljs-keyword">ON</span> product_tags (tag_id);
+</code></pre>
+<ul>
+<li><code>(order_id, product_id)</code> の組で、明細を外部キーにする。買っていない人は、書きたくても書けない</li>
+<li>その組が主キーなので、注文ごとに 1 件だけになる</li>
+<li>タグは、<code>lower(name)</code> の一意インデックスで大文字と小文字を同じとみなす。ひらがなとカタカナは、もともと別の文字</li>
+</ul>
+<h3 id="20-6-の解答">20-6 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch20-table-design.html#20-6--データを引っ越す">20-6 データを引っ越す</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch20/migrate.sql</span>
+<span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-comment">-- 突き合わせのために、古い番号を残す</span>
+<span class="hljs-keyword">ALTER TABLE</span> orders <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">COLUMN</span> legacy_number text <span class="hljs-keyword">UNIQUE</span>;
+
+<span class="hljs-keyword">CREATE</span> TEMP <span class="hljs-keyword">TABLE</span> lines <span class="hljs-keyword">ON</span> <span class="hljs-keyword">COMMIT</span> <span class="hljs-keyword">DROP</span> <span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">SELECT</span> s.注文番号 <span class="hljs-keyword">AS</span> number,
+       to_date(s.注文日, <span class="hljs-string">&#x27;YYYY/MM/DD&#x27;</span>) <span class="hljs-keyword">AS</span> ordered_on,
+       <span class="hljs-built_in">trim</span>(s.名前) <span class="hljs-keyword">AS</span> customer,
+       <span class="hljs-built_in">lower</span>(<span class="hljs-built_in">trim</span>(s.メール)) <span class="hljs-keyword">AS</span> email,
+       split_part(item, <span class="hljs-string">&#x27;:&#x27;</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">AS</span> product,
+       split_part(item, <span class="hljs-string">&#x27;:&#x27;</span>, <span class="hljs-number">2</span>)::<span class="hljs-type">integer</span> <span class="hljs-keyword">AS</span> unit_price,
+       split_part(item, <span class="hljs-string">&#x27;:&#x27;</span>, <span class="hljs-number">3</span>)::<span class="hljs-type">integer</span> <span class="hljs-keyword">AS</span> quantity
+<span class="hljs-keyword">FROM</span> sheet s, string_to_table(s.商品, <span class="hljs-string">&#x27;,&#x27;</span>) <span class="hljs-keyword">AS</span> item;
+
+<span class="hljs-keyword">INSERT INTO</span> customers (name, email)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> <span class="hljs-keyword">ON</span> (email) customer, email <span class="hljs-keyword">FROM</span> lines <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> email, ordered_on;
+
+<span class="hljs-comment">-- いまの値段は、いちばん新しい注文のものにする</span>
+<span class="hljs-keyword">INSERT INTO</span> products (name, price)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> <span class="hljs-keyword">ON</span> (product) product, unit_price <span class="hljs-keyword">FROM</span> lines <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> product, ordered_on <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-keyword">INSERT INTO</span> orders (customer_id, status, ordered_at, legacy_number)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> c.id, <span class="hljs-string">&#x27;paid&#x27;</span>, l.ordered_on::<span class="hljs-type">timestamp</span> <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">&#x27;Asia/Tokyo&#x27;</span>, l.number
+<span class="hljs-keyword">FROM</span> lines l <span class="hljs-keyword">JOIN</span> customers c <span class="hljs-keyword">ON</span> c.email <span class="hljs-operator">=</span> l.email
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> l.number;
+
+<span class="hljs-keyword">INSERT INTO</span> order_items (order_id, product_id, quantity, unit_price)
+<span class="hljs-keyword">SELECT</span> o.id, p.id, l.quantity, l.unit_price
+<span class="hljs-keyword">FROM</span> lines l
+<span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.legacy_number <span class="hljs-operator">=</span> l.number
+<span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.name <span class="hljs-operator">=</span> l.product;
+
+<span class="hljs-comment">-- 検算：もとの表の合計と、1 件ずつ比べる。0 行なら成功</span>
+<span class="hljs-keyword">SELECT</span> s.注文番号, s.合計 <span class="hljs-keyword">AS</span> before, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> after
+<span class="hljs-keyword">FROM</span> sheet s
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> orders o <span class="hljs-keyword">ON</span> o.legacy_number <span class="hljs-operator">=</span> s.注文番号
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> s.注文番号, s.合計
+<span class="hljs-keyword">HAVING</span> s.合計::<span class="hljs-type">integer</span> <span class="hljs-keyword">IS</span> <span class="hljs-keyword">DISTINCT</span> <span class="hljs-keyword">FROM</span> <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price);
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<pre><code class="language-text">BEGIN
+ALTER TABLE
+SELECT 6
+INSERT 0 3
+INSERT 0 4
+INSERT 0 4
+INSERT 0 6
+ 注文番号 | before | after
+----------+--------+-------
+(0 rows)
+
+COMMIT
+</code></pre>
+<ul>
+<li>全体を 1 つのトランザクションに入れる。PostgreSQL では、<code>ALTER TABLE</code> も取り消せる</li>
+<li>先に 1 商品 1 行の <code>lines</code> を作ると、あとの文がすべて単純になる</li>
+<li>最後の検算が 0 行なら、合計がすべて一致している。<code>IS DISTINCT FROM</code> は、<code>NULL</code> も比べられる <code>&lt;&gt;</code></li>
+</ul>
+<h2 id="第-21-章">第 21 章</h2>
+<h3 id="21-1-の解答">21-1 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch21-indexes.html#21-1--どの索引が役に立つか">21-1 どの索引が役に立つか</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>役に立つか</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>立つ</td>
+<td>先頭の列が等号、次の列が範囲。理想の形</td>
+</tr>
+<tr>
+<td>②</td>
+<td>ふつうは立たない</td>
+<td>先頭の列の条件がない</td>
+</tr>
+<tr>
+<td>③</td>
+<td>とても立つ</td>
+<td><code>canceled</code> の中は、もう日時の順に並んでいる。端から 10 件読むだけ</td>
+</tr>
+<tr>
+<td>④</td>
+<td>立たない</td>
+<td>「以外」は範囲にならない</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>立たない</td>
+<td>列を加工している</td>
+</tr>
+</tbody>
+</table></div><p>② には補足があります。PostgreSQL 18 には、先頭の列の種類が少ないとき、<code>canceled</code> の中、<code>paid</code> の中、<code>pending</code> の中、と飛びながら探す仕組みが入りました。このデータでも、<code>EXPLAIN</code> すると索引が使われます。それでも、よく使う検索なら <code>ordered_at</code> だけの索引を作るほうが確実です。</p>
+<p>④ で欲しいのが <code>pending</code> と <code>canceled</code> なら、<code>status IN ('pending', 'canceled')</code> と書けば使えます。</p>
+<h3 id="21-2-の解答">21-2 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch21-indexes.html#21-2--計画を読む">21-2 計画を読む</a></p>
+<ol>
+<li>いちばん内側にある、<code>customers</code> の <code>Seq Scan</code> です。その結果で Hash を作ってから、<code>orders</code> を読み始めます。</li>
+<li>5 万人の Hash を作る <code>Hash</code> です。外側の箱の時間には、内側の時間が含まれています。引き算して考えます。</li>
+<li>641 件の注文のために、<code>customers</code> の索引を 641 回引くより、一度に全部読むほうが速いと見積もったからです。</li>
+<li><code>ORDER BY o.ordered_at DESC LIMIT 5</code> を付けると、<code>Nested Loop</code> に変わります。注文を新しい順に 5 件だけ読み、利用者を 5 回引いて終わりです。手元では、10 ミリ秒が 0.1 ミリ秒になりました。</li>
+</ol>
+<h3 id="21-3-の解答">21-3 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch21-indexes.html#21-3--4-つの遅い-sql">21-3 4 つの遅い SQL</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch21/fast.sql</span>
+<span class="hljs-comment">-- ①</span>
+<span class="hljs-keyword">CREATE</span> INDEX orders_pending_idx <span class="hljs-keyword">ON</span> orders (ordered_at) <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span>;
+<span class="hljs-keyword">CREATE</span> INDEX orders_ordered_at_idx <span class="hljs-keyword">ON</span> orders (ordered_at);  <span class="hljs-comment">-- ②</span>
+<span class="hljs-comment">-- ③</span>
+<span class="hljs-keyword">CREATE</span> INDEX customers_email_prefix_idx <span class="hljs-keyword">ON</span> customers (<span class="hljs-built_in">lower</span>(email) text_pattern_ops);
+<span class="hljs-comment">-- ④</span>
+<span class="hljs-keyword">CREATE</span> INDEX orders_customer_id_ordered_at_idx <span class="hljs-keyword">ON</span> orders (customer_id, ordered_at);
+ANALYZE;
+\timing <span class="hljs-keyword">on</span>
+<span class="hljs-comment">-- ① そのまま</span>
+<span class="hljs-keyword">SELECT</span> id, customer_id, ordered_at <span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at LIMIT <span class="hljs-number">20</span>;
+
+<span class="hljs-comment">-- ② 列を加工せず、範囲で絞る</span>
+<span class="hljs-keyword">SELECT</span> p.name, <span class="hljs-built_in">sum</span>(i.quantity <span class="hljs-operator">*</span> i.unit_price) <span class="hljs-keyword">AS</span> sales
+<span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">JOIN</span> order_items i <span class="hljs-keyword">ON</span> i.order_id <span class="hljs-operator">=</span> o.id <span class="hljs-keyword">JOIN</span> products p <span class="hljs-keyword">ON</span> p.id <span class="hljs-operator">=</span> i.product_id
+<span class="hljs-keyword">WHERE</span> o.status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;paid&#x27;</span> <span class="hljs-keyword">AND</span> o.ordered_at <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;2026-11-01+09&#x27;</span> <span class="hljs-keyword">AND</span> o.ordered_at <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2026-12-01+09&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> p.id <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> sales <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">-- ③ そのまま</span>
+<span class="hljs-keyword">SELECT</span> id, email <span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">WHERE</span> <span class="hljs-built_in">lower</span>(email) <span class="hljs-keyword">LIKE</span> <span class="hljs-string">&#x27;user4999%&#x27;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> id;
+
+<span class="hljs-comment">-- ④ そのまま</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> customers c
+<span class="hljs-keyword">WHERE</span> (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">max</span>(o.ordered_at) <span class="hljs-keyword">FROM</span> orders o <span class="hljs-keyword">WHERE</span> o.customer_id <span class="hljs-operator">=</span> c.id) <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2025-11-26+09&#x27;</span>;
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>前</th>
+<th>後</th>
+<th>直し方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>36.6 ミリ秒</td>
+<td>0.5 ミリ秒</td>
+<td><code>pending</code> だけの小さな索引</td>
+</tr>
+<tr>
+<td>②</td>
+<td>451 ミリ秒</td>
+<td>225 ミリ秒</td>
+<td>月の範囲で絞る。索引も使う</td>
+</tr>
+<tr>
+<td>③</td>
+<td>10.8 ミリ秒</td>
+<td>0.6 ミリ秒</td>
+<td>前方一致に使える索引</td>
+</tr>
+<tr>
+<td>④</td>
+<td>100 秒待っても終わらず</td>
+<td>104 ミリ秒</td>
+<td><code>(customer_id, ordered_at)</code> の索引</td>
+</tr>
+</tbody>
+</table></div><p>② は半分にしかなりません。1 か月ぶんの注文に、200 万行の明細をつなぐ仕事が残るからです。もっと速くするには、日ごとの合計を別の表に持ちます。速さと引き換えに、二重に持つ手間が増えます。</p>
+<p>④ は、利用者 5 万人のそれぞれについて、100 万行を最初から最後まで読んでいました。索引があれば、1 人につき 1 か所を見るだけです。</p>
+<h3 id="21-4-の解答">21-4 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch21-indexes.html#21-4--同じ時刻の行">21-4 同じ時刻の行</a></p>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE</span> INDEX orders_ordered_at_id_idx <span class="hljs-keyword">ON</span> orders (ordered_at, id);
+
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> (ordered_at, id) <span class="hljs-operator">&lt;</span> (<span class="hljs-string">&#x27;2025-12-14 10:41+09&#x27;</span>, <span class="hljs-number">500000</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ordered_at <span class="hljs-keyword">DESC</span>, id <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">20</span>;
+</code></pre>
+<p><code>ordered_at</code> だけで区切ると、同じ時刻の 3 件のうち 2 件で前のページが終わったとき、残りの 1 件を飛ばします。<code>id</code> は重ならないので、組にすれば位置が 1 つに決まります。</p>
+<h3 id="21-5-の解答">21-5 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch21-indexes.html#21-5--代償を測る">21-5 代償を測る</a></p>
+<p>手元では、索引が主キーだけなら 0.43 秒、3 つ足すと 0.94 秒でした。2 倍以上です。</p>
+<pre><code class="language-sql">\timing <span class="hljs-keyword">on</span>
+<span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">DROP</span> INDEX orders_customer_id_ordered_at_idx, orders_ordered_at_idx, orders_pending_idx;
+<span class="hljs-keyword">INSERT INTO</span> orders (customer_id, status, ordered_at)
+<span class="hljs-keyword">SELECT</span> <span class="hljs-number">1</span> <span class="hljs-operator">+</span> (random() <span class="hljs-operator">*</span> <span class="hljs-number">9999</span>)::<span class="hljs-type">int</span>, <span class="hljs-string">&#x27;paid&#x27;</span>, now() <span class="hljs-operator">-</span> random() <span class="hljs-operator">*</span> <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;700 days&#x27;</span>
+<span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">100000</span>);
+<span class="hljs-keyword">ROLLBACK</span>;
+</code></pre>
+<p><code>DROP INDEX</code> も取り消せるので、<code>ROLLBACK</code> すれば索引は元に戻ります。ただし、実行している間は表がロックされます。本番で試してはいけません。</p>
+<h3 id="21-6-の解答">21-6 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch21-indexes.html#21-6--並んだ索引を自作する">21-6 並んだ索引を自作する</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch21/sorted_index.rb</span>
+<span class="hljs-comment"># (1 列目, 2 列目) の順に並べた索引。二分探索で、必要な範囲だけを読む</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SortedIndex</span>
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:comparisons</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">rows, first, second</span>)
+    <span class="hljs-variable">@columns</span> = [first, second]
+    <span class="hljs-variable">@entries</span> = rows.map { |<span class="hljs-params">row</span>| [row.values_at(*<span class="hljs-variable">@columns</span>), row] }.sort_by(&amp;<span class="hljs-symbol">:first</span>)
+    <span class="hljs-variable">@comparisons</span> = <span class="hljs-number">0</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">first, range = <span class="hljs-literal">nil</span></span>)
+    <span class="hljs-variable">@comparisons</span> = <span class="hljs-number">0</span>
+    from = lower_bound([first, range&amp;.<span class="hljs-keyword">begin</span>])
+    <span class="hljs-variable">@entries</span>.drop(from).lazy
+            .take_while { |<span class="hljs-params">(value, second), _</span>| value == first &amp;&amp; within?(range, second) }
+            .map(&amp;<span class="hljs-symbol">:last</span>).to_a
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 正しい場所を探して差し込む。後ろの要素は、すべて 1 つずつずれる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">row</span>)
+    key = row.values_at(*<span class="hljs-variable">@columns</span>)
+    <span class="hljs-variable">@entries</span>.insert(lower_bound(key), [key, row])
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-comment"># target 以上になる、最初の位置</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">lower_bound</span>(<span class="hljs-params">target</span>)
+    <span class="hljs-variable">@entries</span>.bsearch_index <span class="hljs-keyword">do</span> |<span class="hljs-params">key, _</span>|
+      <span class="hljs-variable">@comparisons</span> += <span class="hljs-number">1</span>
+      (key.first &lt;=&gt; target.first).nonzero? ? key.first &gt; target.first : target.last.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| key.last &gt;= target.last
+    <span class="hljs-keyword">end</span> |<span class="hljs-params"></span>| <span class="hljs-variable">@entries</span>.size
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">within?</span>(<span class="hljs-params">range, value</span>) = range.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| range.<span class="hljs-keyword">end</span>.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| value &lt;= range.<span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>配列は、途中に差し込むと、後ろの要素を全部ずらします。B-tree は、数百件ずつの箱に分けて持ちます。差し込んでも、ずれるのは箱の中だけです。箱がいっぱいになったら 2 つに分け、親に目次を 1 つ足します。</p>
+<p>箱に少し空きを残しておく理由も、箱の大きさがディスクを読む単位にそろえてある理由も、ここから分かります。</p>
+<h2 id="第-22-章">第 22 章</h2>
+<h3 id="22-1-の解答">22-1 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch22-transactions.html#22-1--見える値を予想する">22-1 見える値を予想する</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th><code>READ COMMITTED</code></th>
+<th><code>REPEATABLE READ</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>20</td>
+</tr>
+<tr>
+<td>7</td>
+<td>15</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div><p>3 では、B がまだ確定していないので、どちらも 20 です。5 で差が出ます。7 は、新しいトランザクションなので、どちらも最新の値です。</p>
+<h3 id="22-2-の解答">22-2 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch22-transactions.html#22-2--方法を選ぶ">22-2 方法を選ぶ</a></p>
+<ol>
+<li><code>UPDATE … SET likes = likes + 1</code>。読んでから書かず、1 つの文で行う</li>
+<li><code>(user_id, article_id)</code> の一意制約と、<code>ON CONFLICT DO NOTHING</code></li>
+<li>楽観的ロック。編集に何分もかかるので、行を押さえ続けてはいけない</li>
+<li>複数の行を見て判断するので、<code>SERIALIZABLE</code> にして失敗したらやり直すか、利用者の行を <code>FOR UPDATE</code> で押さえて 1 列に並ばせる</li>
+<li><code>REPEATABLE READ READ ONLY</code>。10 本の <code>SELECT</code> が、同じ瞬間のデータを見る</li>
+</ol>
+<h3 id="22-3-の解答">22-3 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch22-transactions.html#22-3--座席の予約">22-3 座席の予約</a></p>
+<pre><code class="language-sql">\<span class="hljs-keyword">set</span> <span class="hljs-keyword">member</span> random(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)
+\<span class="hljs-keyword">set</span> seat random(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>)
+<span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-comment">-- 同じ人の予約を、1 列に並ばせる</span>
+<span class="hljs-keyword">SELECT</span> id <span class="hljs-keyword">FROM</span> members <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> :<span class="hljs-keyword">member</span> <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">UPDATE</span>;
+<span class="hljs-keyword">UPDATE</span> seats <span class="hljs-keyword">SET</span> member_id <span class="hljs-operator">=</span> :<span class="hljs-keyword">member</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> :seat <span class="hljs-keyword">AND</span> member_id <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>
+  <span class="hljs-keyword">AND</span> (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> seats <span class="hljs-keyword">WHERE</span> member_id <span class="hljs-operator">=</span> :<span class="hljs-keyword">member</span>) <span class="hljs-operator">&lt;</span> <span class="hljs-number">4</span>;
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p>「1 人 4 席まで」は、複数の行を数えないと分かりません。同じ人の予約が 2 つ同時に来ると、どちらも「まだ 3 席」と数え、5 席になります。そこで、先に <code>members</code> の 1 行を押さえます。同じ人の処理だけが 1 列に並び、ほかの人は待ちません。</p>
+<h3 id="22-4-の解答">22-4 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch22-transactions.html#22-4--二重に請求しない">22-4 二重に請求しない</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch22/pay_setup.sql</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> payments;
+<span class="hljs-keyword">CREATE TABLE</span> payments (
+  id              <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  idempotency_key text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span>,
+  amount          <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (amount <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>)
+);
+</code></pre>
+<pre><code class="language-sql">\<span class="hljs-keyword">set</span> request random(<span class="hljs-number">1</span>, <span class="hljs-number">20</span>)
+<span class="hljs-keyword">WITH</span> created <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">INSERT INTO</span> payments (idempotency_key, amount) <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;request-&#x27;</span> <span class="hljs-operator">||</span> :request, <span class="hljs-number">500</span>)
+  <span class="hljs-keyword">ON</span> CONFLICT (idempotency_key) DO NOTHING
+  RETURNING id
+)
+<span class="hljs-keyword">SELECT</span> id, <span class="hljs-literal">true</span> <span class="hljs-keyword">AS</span> created <span class="hljs-keyword">FROM</span> created
+<span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+<span class="hljs-keyword">SELECT</span> id, <span class="hljs-literal">false</span> <span class="hljs-keyword">FROM</span> payments <span class="hljs-keyword">WHERE</span> idempotency_key <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;request-&#x27;</span> <span class="hljs-operator">||</span> :request
+LIMIT <span class="hljs-number">1</span>;
+</code></pre>
+<p><code>ON CONFLICT DO NOTHING</code> は、もう行があれば何も返しません。そこで 2 つ目の <code>SELECT</code> で、すでにある行を返します。</p>
+<p>まれに 0 行になることがあります。まったく同じ瞬間に、ほかの人が入れた直後だと、2 つ目の <code>SELECT</code> からはまだ見えないためです。0 行なら、もう一度 <code>SELECT</code> すれば見つかります。</p>
+<h3 id="22-5-の解答">22-5 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch22-transactions.html#22-5--デッドロックを起こして直す">22-5 デッドロックを起こして、直す</a></p>
+<p>手元では、500 件のうち 138 件がデッドロックで失敗しました。順番をそろえると、0 件になりました。</p>
+<pre><code class="language-sql">\<span class="hljs-keyword">set</span> a random(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)
+\<span class="hljs-keyword">set</span> b random(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)
+<span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-comment">-- 使う行を、いつも同じ順番で先に押さえる</span>
+<span class="hljs-keyword">SELECT</span> product_id <span class="hljs-keyword">FROM</span> stocks <span class="hljs-keyword">WHERE</span> product_id <span class="hljs-keyword">IN</span> (:a, :b) <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> product_id <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">UPDATE</span>;
+<span class="hljs-keyword">UPDATE</span> stocks <span class="hljs-keyword">SET</span> quantity <span class="hljs-operator">=</span> quantity <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> product_id <span class="hljs-operator">=</span> :a;
+\sleep <span class="hljs-number">2</span> ms
+<span class="hljs-keyword">UPDATE</span> stocks <span class="hljs-keyword">SET</span> quantity <span class="hljs-operator">=</span> quantity <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> product_id <span class="hljs-operator">=</span> :b;
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p>1 人が 1 → 2 の順、もう 1 人が 2 → 1 の順に押さえると、互いに相手を待ちます。全員が小さい番号から押さえれば、輪になりません。第 14 章の <code>Mutex</code> と同じ直し方です。</p>
+<h3 id="22-6-の解答">22-6 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch22-transactions.html#22-6--仕事の順番待ち">22-6 仕事の順番待ち</a></p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch22/jobs_setup.sql</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> job_logs, jobs;
+<span class="hljs-keyword">CREATE TABLE</span> jobs (
+  id     <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  run_at timestamptz <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now(),
+  done_at timestamptz
+);
+<span class="hljs-keyword">CREATE</span> INDEX jobs_waiting_idx <span class="hljs-keyword">ON</span> jobs (run_at, id) <span class="hljs-keyword">WHERE</span> done_at <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>;
+<span class="hljs-keyword">CREATE TABLE</span> job_logs (job_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span>);  <span class="hljs-comment">-- 何回実行されたかを数える</span>
+<span class="hljs-keyword">INSERT INTO</span> jobs <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">FROM</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>);
+</code></pre>
+<pre><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">WITH</span> job <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">SELECT</span> id <span class="hljs-keyword">FROM</span> jobs
+  <span class="hljs-keyword">WHERE</span> done_at <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">AND</span> run_at <span class="hljs-operator">&lt;=</span> now()
+  <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> run_at, id
+  LIMIT <span class="hljs-number">1</span>
+  <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">SKIP</span> LOCKED            <span class="hljs-comment">-- ほかの人が取り組み中の仕事は、飛ばす</span>
+), log <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">INSERT INTO</span> job_logs <span class="hljs-keyword">SELECT</span> id <span class="hljs-keyword">FROM</span> job
+)
+<span class="hljs-keyword">UPDATE</span> jobs <span class="hljs-keyword">SET</span> done_at <span class="hljs-operator">=</span> clock_timestamp() <span class="hljs-keyword">FROM</span> job <span class="hljs-keyword">WHERE</span> jobs.id <span class="hljs-operator">=</span> job.id;
+\sleep <span class="hljs-number">5</span> ms
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<ul>
+<li><code>FOR UPDATE SKIP LOCKED</code> は、押さえられている行を、待たずに飛ばす</li>
+<li>仕事が終わるまでトランザクションを開いたままにする。作業員が落ちれば接続が切れ、ロックが外れ、ほかの人が拾える</li>
+<li>仕事の途中で落ちると、もう一度最初から実行される。だから仕事のほうも、2 回実行されても困らないように作る（第 45 章）</li>
+</ul>
+<h2 id="第-23-章">第 23 章</h2>
+<h3 id="23-1-の解答">23-1 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch23-from-ruby.html#23-1--安全なものを選ぶ">23-1 安全なものを選ぶ</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>安全か</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>安全</td>
+<td>基本の形</td>
+</tr>
+<tr>
+<td>②</td>
+<td>安全。ただし勧めない</td>
+<td><code>to_i</code> で必ず数になる。しかし、<code>to_i</code> を忘れた瞬間に穴が開く</td>
+</tr>
+<tr>
+<td>③</td>
+<td>危ない</td>
+<td>列の名前は <code>$1</code> にできない。使ってよい並び順の表から選ぶ</td>
+</tr>
+<tr>
+<td>④</td>
+<td>命令は変わらない</td>
+<td>ただし <code>%</code> や <code>_</code> が記号として働く。探したい文字そのものにするなら、<code>\</code> を付ける</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>安全。ただし並ばない</td>
+<td><code>$1</code> はただの値。全部の行で同じ値なので、並び順に影響しない</td>
+</tr>
+</tbody>
+</table></div><p>③ は <code>SORTS.fetch(params[&quot;sort&quot;])</code> のように直します。表にない値は、例外になります。</p>
+<h3 id="23-2-の解答">23-2 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch23-from-ruby.html#23-2--接続を数える">23-2 接続を数える</a></p>
+<ol>
+<li>サーバーが 3 × 4 × 5 ＝ 60 本、ジョブが 2 × 10 ＝ 20 本で、合わせて 80 本です。</li>
+<li>120 ＋ 20 ＝ 140 本になり、上限の 100 を超えます。超えたぶんは <code>sorry, too many clients already</code> という例外になります。台数を増やしたのに、エラーが増えます。</li>
+<li>例：スレッドの数を見直す。間に PgBouncer を置く。<code>max_connections</code> を増やす（1 本ごとにメモリーを使うので、限度がある）。</li>
+</ol>
+<h3 id="23-3-の解答">23-3 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch23-from-ruby.html#23-3--条件の組み合わせで探す">23-3 条件の組み合わせで探す</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch23/product_search.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ProductSearch</span>
+  <span class="hljs-variable constant_">SORTS</span> = { <span class="hljs-string">&quot;new&quot;</span> =&gt; <span class="hljs-string">&quot;id DESC&quot;</span>, <span class="hljs-string">&quot;price&quot;</span> =&gt; <span class="hljs-string">&quot;price, id&quot;</span> }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">connection</span>)
+    <span class="hljs-variable">@db</span> = connection
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>(<span class="hljs-params"><span class="hljs-symbol">keyword:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">price:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">in_stock:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">sort:</span> <span class="hljs-string">&quot;new&quot;</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-number">20</span></span>)
+    order = <span class="hljs-variable constant_">SORTS</span>.fetch(sort) { <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;使えない並び順です: <span class="hljs-subst">#{sort}</span>&quot;</span> }
+    <span class="hljs-variable">@values</span> = []
+    conditions = []
+    conditions &lt;&lt; <span class="hljs-string">&quot;name LIKE <span class="hljs-subst">#{bind(<span class="hljs-string">&quot;%<span class="hljs-subst">#{escape(keyword)}</span>%&quot;</span>)}</span>&quot;</span> <span class="hljs-keyword">if</span> keyword
+    conditions &lt;&lt; <span class="hljs-string">&quot;price &gt;= <span class="hljs-subst">#{bind(price.<span class="hljs-keyword">begin</span>)}</span>&quot;</span> <span class="hljs-keyword">if</span> price&amp;.<span class="hljs-keyword">begin</span>
+    conditions &lt;&lt; <span class="hljs-string">&quot;price &lt;= <span class="hljs-subst">#{bind(price.<span class="hljs-keyword">end</span>)}</span>&quot;</span> <span class="hljs-keyword">if</span> price&amp;.<span class="hljs-keyword">end</span>
+    conditions &lt;&lt; <span class="hljs-string">&quot;stock &gt; 0&quot;</span> <span class="hljs-keyword">if</span> in_stock
+    where = conditions.empty? ? <span class="hljs-string">&quot;&quot;</span> : <span class="hljs-string">&quot;WHERE <span class="hljs-subst">#{conditions.join(<span class="hljs-string">&quot; AND &quot;</span>)}</span>&quot;</span>
+
+    <span class="hljs-comment"># 文字列に埋め込むのは、このクラスが作った部品だけ。値は、すべて $1、$2 … で渡す</span>
+    <span class="hljs-variable">@db</span>.exec_params(<span class="hljs-string">&quot;SELECT id, name, price FROM products <span class="hljs-subst">#{where}</span> ORDER BY <span class="hljs-subst">#{order}</span> LIMIT <span class="hljs-subst">#{bind(limit)}</span>&quot;</span>, <span class="hljs-variable">@values</span>).to_a
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-comment"># 値を覚えておき、SQL には番号だけを書く</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">bind</span>(<span class="hljs-params">value</span>)
+    <span class="hljs-variable">@values</span> &lt;&lt; value
+    <span class="hljs-string">&quot;$<span class="hljs-subst">#{<span class="hljs-variable">@values</span>.size}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">escape</span>(<span class="hljs-params">text</span>) = text.gsub(<span class="hljs-regexp">/[\\%_]/</span>) { |<span class="hljs-params">char</span>| <span class="hljs-string">&quot;\\<span class="hljs-subst">#{char}</span>&quot;</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>SQL の文字列に埋め込んでいるのは、自分のコードに書いた部品だけです。利用者から来た値は、すべて <code>bind</code> を通ります。</p>
+<h3 id="23-4-の解答">23-4 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch23-from-ruby.html#23-4--マイグレーション">23-4 マイグレーション</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch23/migrator.rb</span>
+require_relative <span class="hljs-string">&quot;database&quot;</span>
+
+<span class="hljs-comment"># db/migrate/001_….sql を、番号の順に 1 回だけ実行する</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Migrator</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Error</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">LOCK_ID</span> = <span class="hljs-number">20_261_226</span>                       <span class="hljs-comment"># ほかの処理と重ならない、好きな数</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">connection, dir</span>)
+    <span class="hljs-variable">@db</span> = connection
+    <span class="hljs-variable">@dir</span> = dir
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 実行したものの名前を返す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>
+    <span class="hljs-comment"># 2 台のサーバーが同時に始めても、1 台ずつにする</span>
+    <span class="hljs-variable">@db</span>.exec(<span class="hljs-string">&quot;SELECT pg_advisory_lock(<span class="hljs-subst">#{<span class="hljs-variable constant_">LOCK_ID</span>}</span>)&quot;</span>)
+    <span class="hljs-variable">@db</span>.exec(<span class="hljs-string">&quot;CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY)&quot;</span>)
+    pending.each { |<span class="hljs-params">path</span>| apply(path) }.map { |<span class="hljs-params">path</span>| version(path) }
+  <span class="hljs-keyword">ensure</span>
+    <span class="hljs-variable">@db</span>.exec(<span class="hljs-string">&quot;SELECT pg_advisory_unlock(<span class="hljs-subst">#{<span class="hljs-variable constant_">LOCK_ID</span>}</span>)&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">version</span>(<span class="hljs-params">path</span>) = <span class="hljs-title class_">File</span>.basename(path, <span class="hljs-string">&quot;.sql&quot;</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">pending</span>
+    done = <span class="hljs-variable">@db</span>.exec(<span class="hljs-string">&quot;SELECT version FROM schema_migrations&quot;</span>).map { |<span class="hljs-params">row</span>| row[<span class="hljs-string">&quot;version&quot;</span>] }
+    <span class="hljs-title class_">Dir</span>.glob(<span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@dir</span>}</span>/*.sql&quot;</span>).sort.reject { |<span class="hljs-params">path</span>| done.<span class="hljs-keyword">include</span>?(version(path)) }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 変更と「実行した」という記録を、同じトランザクションに入れる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">apply</span>(<span class="hljs-params">path</span>)
+    <span class="hljs-title class_">Database</span>.transaction(<span class="hljs-variable">@db</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-variable">@db</span>.exec(<span class="hljs-title class_">File</span>.read(path))
+      <span class="hljs-variable">@db</span>.exec_params(<span class="hljs-string">&quot;INSERT INTO schema_migrations (version) VALUES ($1)&quot;</span>, [version(path)])
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">rescue</span> <span class="hljs-variable constant_">PG</span>::<span class="hljs-title class_">Error</span> =&gt; error
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{version(path)}</span> が失敗しました: <span class="hljs-subst">#{error.message.lines.first}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-variable constant_">__FILE__</span> == <span class="hljs-variable">$PROGRAM_NAME</span>
+  names = <span class="hljs-title class_">Migrator</span>.new(<span class="hljs-title class_">Database</span>.connect, <span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">0</span>, <span class="hljs-string">&quot;db/migrate&quot;</span>)).run
+  puts names.empty? ? <span class="hljs-string">&quot;新しい変更はありません&quot;</span> : names.map { |<span class="hljs-params">name</span>| <span class="hljs-string">&quot;実行: <span class="hljs-subst">#{name}</span>&quot;</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>変更と記録を、同じトランザクションに入れる。途中で失敗すれば、両方とも残らない</li>
+<li><code>pg_advisory_lock</code> は、表や行ではなく「数」に対するロック。2 台が同時に始めても、1 台ずつになる</li>
+<li><code>CREATE INDEX CONCURRENTLY</code> のように、トランザクションの中で実行できない文もある。その扱いは、第 26 章で学ぶ</li>
+</ul>
+<h3 id="23-5-の解答">23-5 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch23-from-ruby.html#23-5--まとめて入れる">23-5 まとめて入れる</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch23/bulk_insert.rb</span>
+require_relative <span class="hljs-string">&quot;database&quot;</span>
+
+<span class="hljs-variable constant_">ROWS</span> = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">20_000</span>) { |<span class="hljs-params">i</span>| [<span class="hljs-string">&quot;商品<span class="hljs-subst">#{i}</span>&quot;</span>, <span class="hljs-number">100</span> + (i % <span class="hljs-number">900</span>), <span class="hljs-number">10</span>] }
+db = <span class="hljs-title class_">Database</span>.connect
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">measure</span>(<span class="hljs-params">db, label</span>)
+  <span class="hljs-title class_">Database</span>.transaction(db) <span class="hljs-keyword">do</span>
+    started = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+    <span class="hljs-keyword">yield</span>
+    puts format(<span class="hljs-string">&quot;%-20s %5.2f 秒&quot;</span>, label, <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) - started)
+    <span class="hljs-keyword">raise</span> <span class="hljs-variable constant_">PG</span>::<span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;元に戻す&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">rescue</span> <span class="hljs-variable constant_">PG</span>::<span class="hljs-title class_">Error</span> =&gt; error
+  <span class="hljs-keyword">raise</span> <span class="hljs-keyword">unless</span> error.message == <span class="hljs-string">&quot;元に戻す&quot;</span>
+<span class="hljs-keyword">end</span>
+
+measure(db, <span class="hljs-string">&quot;1 行ずつ&quot;</span>) <span class="hljs-keyword">do</span>
+  <span class="hljs-variable constant_">ROWS</span>.each { |<span class="hljs-params">row</span>| db.exec_params(<span class="hljs-string">&quot;INSERT INTO products (name, price, stock) VALUES ($1, $2, $3)&quot;</span>, row) }
+<span class="hljs-keyword">end</span>
+
+measure(db, <span class="hljs-string">&quot;1,000 行ずつ&quot;</span>) <span class="hljs-keyword">do</span>
+  <span class="hljs-variable constant_">ROWS</span>.each_slice(<span class="hljs-number">1_000</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">rows</span>|
+    marks = rows.each_index.map { |<span class="hljs-params">i</span>| <span class="hljs-string">&quot;($<span class="hljs-subst">#{(i * <span class="hljs-number">3</span>) + <span class="hljs-number">1</span>}</span>, $<span class="hljs-subst">#{(i * <span class="hljs-number">3</span>) + <span class="hljs-number">2</span>}</span>, $<span class="hljs-subst">#{(i * <span class="hljs-number">3</span>) + <span class="hljs-number">3</span>}</span>)&quot;</span> }.join(<span class="hljs-string">&quot;, &quot;</span>)
+    db.exec_params(<span class="hljs-string">&quot;INSERT INTO products (name, price, stock) VALUES <span class="hljs-subst">#{marks}</span>&quot;</span>, rows.flatten)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+measure(db, <span class="hljs-string">&quot;COPY&quot;</span>) <span class="hljs-keyword">do</span>
+  db.copy_data(<span class="hljs-string">&quot;COPY products (name, price, stock) FROM STDIN&quot;</span>, <span class="hljs-variable constant_">PG</span>::<span class="hljs-title class_">TextEncoder</span>::<span class="hljs-title class_">CopyRow</span>.new) <span class="hljs-keyword">do</span>
+    <span class="hljs-variable constant_">ROWS</span>.each { |<span class="hljs-params">row</span>| db.put_copy_data(row.map(&amp;<span class="hljs-symbol">:to_s</span>)) }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">1 行ずつ                 1.32 秒
+1,000 行ずつ             0.08 秒
+COPY                  0.03 秒
+</code></pre>
+<p>1 行ずつだと、2 万回の往復が必要です。同じマシンでもこの差なので、離れたサーバーではもっと開きます。値の数には上限（65,535 個）があるので、まとめるときは 1,000 行くらいに区切ります。</p>
+<h3 id="23-6-の解答">23-6 の解答</h3>
+<p class="to-question">問題：<a href="../part04/ch23-from-ruby.html#23-6--小さな-activerecord">23-6 小さな ActiveRecord</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch23/mini_record.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MiniRecord</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">RecordNotFound</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 条件をためておき、中身が必要になったときに 1 回だけ問い合わせる</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Relation</span>
+    <span class="hljs-keyword">include</span> <span class="hljs-title class_">Enumerable</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">model, <span class="hljs-symbol">conditions:</span> [], <span class="hljs-symbol">order:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-literal">nil</span></span>)
+      <span class="hljs-variable">@model</span> = model
+      <span class="hljs-variable">@conditions</span> = conditions
+      <span class="hljs-variable">@order</span> = order
+      <span class="hljs-variable">@limit</span> = limit
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">where</span>(<span class="hljs-params">**pairs</span>) = with(<span class="hljs-symbol">conditions:</span> <span class="hljs-variable">@conditions</span> + pairs.to_a)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">order</span>(<span class="hljs-params">column</span>) = with(<span class="hljs-symbol">order:</span> <span class="hljs-variable">@model</span>.check_column(column))
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">limit</span>(<span class="hljs-params">count</span>) = with(<span class="hljs-symbol">limit:</span> <span class="hljs-title class_">Integer</span>(count))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">each</span>(<span class="hljs-params">&amp;</span>)
+      <span class="hljs-variable">@records</span> |<span class="hljs-params"></span>|= load
+      <span class="hljs-variable">@records</span>.each(&amp;)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">private</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">with</span>(<span class="hljs-params">**changes</span>)
+      <span class="hljs-title class_">Relation</span>.new(<span class="hljs-variable">@model</span>, **{ <span class="hljs-symbol">conditions:</span> <span class="hljs-variable">@conditions</span>, <span class="hljs-symbol">order:</span> <span class="hljs-variable">@order</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-variable">@limit</span> }.merge(changes))
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">load</span>
+      values = []
+      bind = -&gt;(value) { <span class="hljs-string">&quot;$<span class="hljs-subst">#{values.push(value).size}</span>&quot;</span> }
+      sql = <span class="hljs-string">&quot;SELECT * FROM <span class="hljs-subst">#{<span class="hljs-variable">@model</span>.table_name}</span>&quot;</span>
+      sql += <span class="hljs-string">&quot; WHERE <span class="hljs-subst">#{<span class="hljs-variable">@conditions</span>.map { |<span class="hljs-params">pair</span>| condition(*pair, bind) }</span>.join(&quot;</span> <span class="hljs-variable constant_">AND</span> <span class="hljs-string">&quot;)}&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">@conditions</span>.any?
+      sql += <span class="hljs-string">&quot; ORDER BY <span class="hljs-subst">#{<span class="hljs-variable">@order</span>}</span>&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">@order</span>
+      sql += <span class="hljs-string">&quot; LIMIT <span class="hljs-subst">#{<span class="hljs-variable">@limit</span>}</span>&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">@limit</span>
+      <span class="hljs-variable">@model</span>.query(sql, values).map { |<span class="hljs-params">row</span>| <span class="hljs-variable">@model</span>.new(row) }
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">condition</span>(<span class="hljs-params">column, value, bind</span>)
+      column = <span class="hljs-variable">@model</span>.check_column(column)
+      <span class="hljs-keyword">case</span> value
+      <span class="hljs-keyword">when</span> <span class="hljs-literal">nil</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span> IS NULL&quot;</span>
+      <span class="hljs-keyword">when</span> <span class="hljs-title class_">Array</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span> IN (<span class="hljs-subst">#{value.map(&amp;bind).join(<span class="hljs-string">&quot;, &quot;</span>)}</span>)&quot;</span>
+      <span class="hljs-keyword">when</span> <span class="hljs-title class_">Range</span>
+        parts = []
+        parts &lt;&lt; <span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span> &gt;= <span class="hljs-subst">#{bind.call(value.<span class="hljs-keyword">begin</span>)}</span>&quot;</span> <span class="hljs-keyword">if</span> value.<span class="hljs-keyword">begin</span>
+        parts &lt;&lt; <span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span> <span class="hljs-subst">#{value.exclude_end? ? <span class="hljs-string">&quot;&lt;&quot;</span> : <span class="hljs-string">&quot;&lt;=&quot;</span>}</span> <span class="hljs-subst">#{bind.call(value.<span class="hljs-keyword">end</span>)}</span>&quot;</span> <span class="hljs-keyword">if</span> value.<span class="hljs-keyword">end</span>
+        parts.join(<span class="hljs-string">&quot; AND &quot;</span>)
+      <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span> = <span class="hljs-subst">#{bind.call(value)}</span>&quot;</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">class</span> &lt;&lt; <span class="hljs-variable language_">self</span>
+    <span class="hljs-built_in">attr_accessor</span> <span class="hljs-symbol">:connection</span>, <span class="hljs-symbol">:logger</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">table_name</span> = <span class="hljs-string">&quot;<span class="hljs-subst">#{name.split(<span class="hljs-string">&quot;::&quot;</span>).last.downcase}</span>s&quot;</span>
+
+    <span class="hljs-comment"># 表の列を、データベースに聞く。1 回聞いたら覚えておく</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">columns</span>
+      <span class="hljs-variable">@columns</span> |<span class="hljs-params"></span>|= query(<span class="hljs-string">&quot;SELECT column_name FROM information_schema.columns WHERE table_name = $1&quot;</span>, [table_name])
+                   .map { |<span class="hljs-params">row</span>| row[<span class="hljs-string">&quot;column_name&quot;</span>] }.each { |<span class="hljs-params">column</span>| define_accessors(column) }
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">check_column</span>(<span class="hljs-params">column</span>)
+      columns.<span class="hljs-keyword">include</span>?(column.to_s) ? column.to_s : <span class="hljs-keyword">raise</span>(<span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{table_name}</span> にない列です: <span class="hljs-subst">#{column}</span>&quot;</span>)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">where</span>(<span class="hljs-params">**pairs</span>) = <span class="hljs-title class_">Relation</span>.new(<span class="hljs-variable language_">self</span>).where(**pairs)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">id</span>) = where(<span class="hljs-symbol">id:</span> id).first |<span class="hljs-params"></span>| <span class="hljs-keyword">raise</span>(<span class="hljs-title class_">RecordNotFound</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span> が見つかりません: <span class="hljs-subst">#{id}</span>&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>(<span class="hljs-params">**attributes</span>)
+      names = attributes.keys.map { |<span class="hljs-params">name</span>| check_column(name) }
+      marks = names.each_index.map { |<span class="hljs-params">i</span>| <span class="hljs-string">&quot;$<span class="hljs-subst">#{i + <span class="hljs-number">1</span>}</span>&quot;</span> }
+      sql = <span class="hljs-string">&quot;INSERT INTO <span class="hljs-subst">#{table_name}</span> (<span class="hljs-subst">#{names.join(<span class="hljs-string">&quot;, &quot;</span>)}</span>) VALUES (<span class="hljs-subst">#{marks.join(<span class="hljs-string">&quot;, &quot;</span>)}</span>) RETURNING *&quot;</span>
+      new(query(sql, attributes.values).first)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">query</span>(<span class="hljs-params">sql, values</span>)
+      <span class="hljs-title class_">MiniRecord</span>.logger&amp;.call(sql)
+      <span class="hljs-title class_">MiniRecord</span>.connection.exec_params(sql, values).to_a
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">private</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">define_accessors</span>(<span class="hljs-params">column</span>)
+      <span class="hljs-built_in">define_method</span>(column) { <span class="hljs-variable">@attributes</span>[column] }
+      <span class="hljs-built_in">define_method</span>(<span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span>=&quot;</span>) { |<span class="hljs-params">value</span>| <span class="hljs-variable">@attributes</span>[column] = value }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">attributes</span>)
+    <span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.columns  <span class="hljs-comment"># 初めて使うときに、メソッドを用意する</span>
+    <span class="hljs-variable">@attributes</span> = attributes
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">save</span>
+    names = <span class="hljs-variable">@attributes</span>.keys - [<span class="hljs-string">&quot;id&quot;</span>]
+    pairs = names.each_with_index.map { |<span class="hljs-params">name, i</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span> = $<span class="hljs-subst">#{i + <span class="hljs-number">1</span>}</span>&quot;</span> }.join(<span class="hljs-string">&quot;, &quot;</span>)
+    sql = <span class="hljs-string">&quot;UPDATE <span class="hljs-subst">#{<span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.table_name}</span> SET <span class="hljs-subst">#{pairs}</span> WHERE id = $<span class="hljs-subst">#{names.size + <span class="hljs-number">1</span>}</span>&quot;</span>
+    <span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.query(sql, [*<span class="hljs-variable">@attributes</span>.values_at(*names), id])
+    <span class="hljs-variable language_">self</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>列の名前をデータベースに聞き、<code>define_method</code> で読み書きのメソッドを作る。だから、クラスの中身は空でよい</li>
+<li><code>where</code> は <code>Relation</code> を返すだけ。<code>each</code> が呼ばれて、初めて問い合わせる。結果は覚えておき、2 回目は問い合わせない</li>
+<li>列の名前は、必ず <code>check_column</code> を通す。表にある列の名前だけが、SQL に入る</li>
+</ul>
+<p>ActiveRecord も、この 3 つを同じ考え方で行っています。</p>
+<h2 id="総合演習">総合演習</h2>
+<h3 id="参考実装">参考実装</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE TABLE</span> customers (
+  id         <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name       text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (name <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;&#x27;</span>),
+  email      text <span class="hljs-keyword">NOT NULL</span>,
+  created_at timestamptz <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now()
+);
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">UNIQUE</span> INDEX customers_email_key <span class="hljs-keyword">ON</span> customers (<span class="hljs-built_in">lower</span>(email));
+
+<span class="hljs-keyword">CREATE TABLE</span> products (
+  id    <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name  text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (name <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;&#x27;</span>),
+  price <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (price <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span>),
+  stock <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-number">0</span> <span class="hljs-keyword">CHECK</span> (stock <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span>)
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> orders (
+  id          <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  customer_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> customers (id),
+  status      text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">&#x27;pending&#x27;</span> <span class="hljs-keyword">CHECK</span> (status <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;pending&#x27;</span>, <span class="hljs-string">&#x27;paid&#x27;</span>, <span class="hljs-string">&#x27;canceled&#x27;</span>)),
+  ordered_at  timestamptz <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now()
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> order_items (
+  order_id   <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> orders (id) <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE,
+  product_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> products (id),
+  quantity   <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (quantity <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>),
+  unit_price <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (unit_price <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span>),
+  <span class="hljs-keyword">PRIMARY KEY</span> (order_id, product_id)
+);
+<span class="hljs-keyword">CREATE</span> INDEX order_items_product_id_idx <span class="hljs-keyword">ON</span> order_items (product_id);
+</code></pre>
+<pre><code class="language-sql"><span class="hljs-keyword">CREATE TABLE</span> payments (
+  id              <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  <span class="hljs-comment">-- 1 つの注文に、支払いは 1 回</span>
+  order_id        <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span> <span class="hljs-keyword">REFERENCES</span> orders (id),
+  idempotency_key text <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span>,
+  amount          <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">CHECK</span> (amount <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span>),
+  paid_at         timestamptz <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> now()
+);
+</code></pre>
+<pre><code class="language-sql"><span class="hljs-comment">-- マイページの履歴。等号の列を先に、並べ替えの列を後に</span>
+<span class="hljs-keyword">CREATE</span> INDEX orders_customer_id_ordered_at_id_idx <span class="hljs-keyword">ON</span> orders (customer_id, ordered_at <span class="hljs-keyword">DESC</span>, id <span class="hljs-keyword">DESC</span>);
+<span class="hljs-comment">-- 期間で絞る集計</span>
+<span class="hljs-keyword">CREATE</span> INDEX orders_ordered_at_idx <span class="hljs-keyword">ON</span> orders (ordered_at);
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># shopdb/lib/shop.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;date&quot;</span>
+require_relative <span class="hljs-string">&quot;../../ch23/database&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Shop</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Error</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Invalid</span> &lt; <span class="hljs-title class_ inherited__">Error</span>; <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">OutOfStock</span> &lt; <span class="hljs-title class_ inherited__">Error</span>; <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">AlreadyPaid</span> &lt; <span class="hljs-title class_ inherited__">Error</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">connection</span>)
+    <span class="hljs-variable">@db</span> = connection
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># items は { 商品の id =&gt; 個数 }</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">place_order</span>(<span class="hljs-params"><span class="hljs-symbol">customer_id:</span>, <span class="hljs-symbol">items:</span></span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Invalid</span>, <span class="hljs-string">&quot;商品を選んでください&quot;</span> <span class="hljs-keyword">if</span> items.empty? |<span class="hljs-params"></span>| items.values.any? { |<span class="hljs-params">quantity</span>| quantity &lt; <span class="hljs-number">1</span> }
+
+    <span class="hljs-title class_">Database</span>.transaction(<span class="hljs-variable">@db</span>) <span class="hljs-keyword">do</span>
+      order_id = value(<span class="hljs-string">&quot;INSERT INTO orders (customer_id) VALUES ($1) RETURNING id&quot;</span>, customer_id)
+      items.sort.each { |<span class="hljs-params">product_id, quantity</span>| take(order_id, product_id, quantity) }
+      order_id
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 同じ key なら、何度呼ばれても 1 回だけ支払い、同じ結果を返す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">pay</span>(<span class="hljs-params"><span class="hljs-symbol">order_id:</span>, <span class="hljs-symbol">key:</span></span>)
+    <span class="hljs-title class_">Database</span>.transaction(<span class="hljs-variable">@db</span>) <span class="hljs-keyword">do</span>
+      status = lock_order(order_id)
+      paid = row(<span class="hljs-string">&quot;SELECT id, order_id, amount FROM payments WHERE idempotency_key = $1&quot;</span>, key)
+      <span class="hljs-keyword">next</span> paid <span class="hljs-keyword">if</span> paid
+      <span class="hljs-keyword">raise</span> <span class="hljs-title class_">AlreadyPaid</span>, <span class="hljs-string">&quot;支払い済みです: 注文 <span class="hljs-subst">#{order_id}</span>&quot;</span> <span class="hljs-keyword">if</span> status == <span class="hljs-string">&quot;paid&quot;</span>
+      <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Invalid</span>, <span class="hljs-string">&quot;支払えない注文です: <span class="hljs-subst">#{order_id}</span>&quot;</span> <span class="hljs-keyword">if</span> status != <span class="hljs-string">&quot;pending&quot;</span>
+
+      exec(<span class="hljs-string">&quot;UPDATE orders SET status = &#x27;paid&#x27; WHERE id = $1&quot;</span>, order_id)
+      row(<span class="hljs-string">&lt;&lt;~SQL, order_id, key)
+        INSERT INTO payments (order_id, idempotency_key, amount)
+        SELECT $1, $2, sum(quantity * unit_price) FROM order_items WHERE order_id = $1
+        RETURNING id, order_id, amount
+      SQL</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 取り消したら true。すでに取り消されていれば false</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">cancel</span>(<span class="hljs-params"><span class="hljs-symbol">order_id:</span></span>)
+    <span class="hljs-title class_">Database</span>.transaction(<span class="hljs-variable">@db</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-keyword">next</span> <span class="hljs-literal">false</span> <span class="hljs-keyword">if</span> lock_order(order_id) == <span class="hljs-string">&quot;canceled&quot;</span>
+
+      exec(<span class="hljs-string">&quot;UPDATE orders SET status = &#x27;canceled&#x27; WHERE id = $1&quot;</span>, order_id)
+      <span class="hljs-comment"># 注文するときと同じ、商品の id の順に押さえてから戻す</span>
+      exec(<span class="hljs-string">&lt;&lt;~SQL, order_id)
+        WITH locked AS (
+          SELECT p.id, i.quantity FROM products p JOIN order_items i ON i.product_id = p.id
+          WHERE i.order_id = $1 ORDER BY p.id FOR UPDATE OF p
+        )
+        UPDATE products SET stock = stock + locked.quantity FROM locked WHERE products.id = locked.id
+      SQL</span>
+      <span class="hljs-literal">true</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># after には、前のページの最後の行を渡す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">history</span>(<span class="hljs-params"><span class="hljs-symbol">customer_id:</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-number">20</span>, <span class="hljs-symbol">after:</span> <span class="hljs-literal">nil</span></span>)
+    exec(<span class="hljs-string">&lt;&lt;~SQL, customer_id, limit, after&amp;.fetch(&quot;ordered_at&quot;), after&amp;.fetch(&quot;id&quot;)).to_a
+      SELECT o.id, o.status, o.ordered_at, sum(i.quantity * i.unit_price) AS total
+      FROM (
+        SELECT * FROM orders
+        WHERE customer_id = $1 AND ($3::timestamptz IS NULL OR (ordered_at, id) &lt; ($3::timestamptz, $4::bigint))
+        ORDER BY ordered_at DESC, id DESC LIMIT $2
+      ) o
+      JOIN order_items i ON i.order_id = o.id
+      GROUP BY o.id, o.status, o.ordered_at
+      ORDER BY o.ordered_at DESC, o.id DESC
+    SQL</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">daily_sales</span>(<span class="hljs-params"><span class="hljs-symbol">from:</span>, <span class="hljs-symbol">to:</span></span>)
+    exec(<span class="hljs-string">&lt;&lt;~SQL, from, to).to_a
+      WITH daily AS (
+        SELECT (o.ordered_at AT TIME ZONE &#x27;Asia/Tokyo&#x27;)::date AS day, sum(i.quantity * i.unit_price) AS sales
+        FROM orders o JOIN order_items i ON i.order_id = o.id
+        WHERE o.status = &#x27;paid&#x27; AND <span class="hljs-subst">#{within(<span class="hljs-string">&quot;o.ordered_at&quot;</span>)}</span>
+        GROUP BY day
+      )
+      SELECT d::date AS day, coalesce(sales, 0)::bigint AS sales,
+             sum(coalesce(sales, 0)) OVER (ORDER BY d)::bigint AS running_total
+      FROM generate_series($1::date, $2::date, interval &#x27;1 day&#x27;) AS d
+      LEFT JOIN daily ON daily.day = d::date
+      ORDER BY d
+    SQL</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">top_products</span>(<span class="hljs-params"><span class="hljs-symbol">from:</span>, <span class="hljs-symbol">to:</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-number">10</span></span>)
+    exec(<span class="hljs-string">&lt;&lt;~SQL, from, to, limit).to_a
+      SELECT * FROM (
+        SELECT p.id, p.name, sum(i.quantity)::bigint AS quantity, rank() OVER (ORDER BY sum(i.quantity) DESC) AS position
+        FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
+        WHERE o.status = &#x27;paid&#x27; AND <span class="hljs-subst">#{within(<span class="hljs-string">&quot;o.ordered_at&quot;</span>)}</span>
+        GROUP BY p.id
+      ) ranked
+      WHERE position &lt;= $3
+      ORDER BY position, id
+    SQL</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># since 以降に、一度も注文していない人</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">inactive_customers</span>(<span class="hljs-params"><span class="hljs-symbol">since:</span></span>)
+    exec(<span class="hljs-string">&lt;&lt;~SQL, since).to_a
+      SELECT c.id, c.name FROM customers c
+      WHERE NOT EXISTS (
+        SELECT 1 FROM orders o
+        WHERE o.customer_id = c.id AND o.ordered_at &gt;= ($1::date)::timestamp AT TIME ZONE &#x27;Asia/Tokyo&#x27;
+      )
+      ORDER BY c.id
+    SQL</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">exec</span>(<span class="hljs-params">sql, *values</span>) = <span class="hljs-variable">@db</span>.exec_params(sql, values)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">row</span>(<span class="hljs-params">sql, *</span>) = exec(sql, *).first
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">value</span>(<span class="hljs-params">sql, *</span>) = row(sql, *)&amp;.values&amp;.first
+
+  <span class="hljs-comment"># $1 の日の始まりから、$2 の日の終わりまで。列を加工しないので、索引が使える</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">within</span>(<span class="hljs-params">column</span>)
+    <span class="hljs-string">&quot;<span class="hljs-subst">#{column}</span> &gt;= ($1::date)::timestamp AT TIME ZONE &#x27;Asia/Tokyo&#x27; &quot;</span> \
+      <span class="hljs-string">&quot;AND <span class="hljs-subst">#{column}</span> &lt; ($2::date + 1)::timestamp AT TIME ZONE &#x27;Asia/Tokyo&#x27;&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 同じ注文への操作を、1 列に並ばせる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">lock_order</span>(<span class="hljs-params">id</span>)
+    value(<span class="hljs-string">&quot;SELECT status FROM orders WHERE id = $1 FOR UPDATE&quot;</span>, id) |<span class="hljs-params"></span>| <span class="hljs-keyword">raise</span>(<span class="hljs-title class_">Invalid</span>, <span class="hljs-string">&quot;注文がありません: <span class="hljs-subst">#{id}</span>&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">take</span>(<span class="hljs-params">order_id, product_id, quantity</span>)
+    price = value(<span class="hljs-string">&quot;UPDATE products SET stock = stock - $2 WHERE id = $1 AND stock &gt;= $2 RETURNING price&quot;</span>, product_id, quantity)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">OutOfStock</span>, <span class="hljs-string">&quot;在庫が足りません: 商品 <span class="hljs-subst">#{product_id}</span>&quot;</span> <span class="hljs-keyword">if</span> price.<span class="hljs-literal">nil</span>?
+
+    exec(<span class="hljs-string">&quot;INSERT INTO order_items VALUES ($1, $2, $3, $4)&quot;</span>, order_id, product_id, quantity, price)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>手元では、4 つの報告書がそれぞれ 0.3、37、22、4 ミリ秒でした。</p>
+<ul>
+<li><code>place_order</code> は、商品を <code>id</code> の順に処理する。<code>{ 1 =&gt; 1, 2 =&gt; 1 }</code> と <code>{ 2 =&gt; 1, 1 =&gt; 1 }</code> が同時に来ても、デッドロックにならない</li>
+<li><code>cancel</code> も、同じ順番で商品を押さえる。別の機能どうしでも、順番をそろえる</li>
+<li><code>pay</code> は、注文の行を押さえてから支払いを調べる。同じ注文への操作は 1 列に並ぶので、「調べてから入れる」でも、すきまがない</li>
+</ul>
+<h3 id="仕上げの-2-の答え">仕上げの 2 の答え</h3>
+<p><code>FOR UPDATE</code> を外して何度か実行すると、2 つのテストが失敗します。同時に動くタイミング次第なので、通ってしまう回もあります。</p>
+<ul>
+<li><strong>同じキーで送り直す：</strong> お金は 1 回しか動きません。<code>payments</code> の一意制約が守っています。ただし、遅れた側は <code>PG::UniqueViolation</code> という例外になり、「同じ結果を返す」という約束は守れません</li>
+<li><strong>取り消すと在庫が 1 回だけ戻る：</strong> こちらには、守ってくれる制約がありません。5 人とも「まだ取り消されていない」と読み、在庫が何回も戻ります</li>
+</ul>
+<p>制約は、壊れたデータを防ぐ最後の守りです。ロックは、正しい順番と、気持ちのよい動きを作ります。両方を使ってください。</p>
+</div><footer class="ending"><a class="next" href="../part05/index.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="part">5</span><b>第 5 部 Rails</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#第-18-章">第 18 章</a></li><li class="h3"><a href="#18-1-の解答">18-1 の解答</a></li><li class="h3"><a href="#18-2-の解答">18-2 の解答</a></li><li class="h3"><a href="#18-3-の解答">18-3 の解答</a></li><li class="h3"><a href="#18-4-の解答">18-4 の解答</a></li><li class="h3"><a href="#18-5-の解答">18-5 の解答</a></li><li class="h3"><a href="#18-6-の解答">18-6 の解答</a></li><li class="h2"><a href="#第-19-章">第 19 章</a></li><li class="h3"><a href="#19-1-の解答">19-1 の解答</a></li><li class="h3"><a href="#19-2-の解答">19-2 の解答</a></li><li class="h3"><a href="#19-3-の解答">19-3 の解答</a></li><li class="h3"><a href="#19-4-の解答">19-4 の解答</a></li><li class="h3"><a href="#19-5-の解答">19-5 の解答</a></li><li class="h3"><a href="#19-6-の解答">19-6 の解答</a></li><li class="h2"><a href="#第-20-章">第 20 章</a></li><li class="h3"><a href="#20-1-の解答">20-1 の解答</a></li><li class="h3"><a href="#20-2-の解答">20-2 の解答</a></li><li class="h3"><a href="#20-3-の解答">20-3 の解答</a></li><li class="h3"><a href="#20-4-の解答">20-4 の解答</a></li><li class="h3"><a href="#20-5-の解答">20-5 の解答</a></li><li class="h3"><a href="#20-6-の解答">20-6 の解答</a></li><li class="h2"><a href="#第-21-章">第 21 章</a></li><li class="h3"><a href="#21-1-の解答">21-1 の解答</a></li><li class="h3"><a href="#21-2-の解答">21-2 の解答</a></li><li class="h3"><a href="#21-3-の解答">21-3 の解答</a></li><li class="h3"><a href="#21-4-の解答">21-4 の解答</a></li><li class="h3"><a href="#21-5-の解答">21-5 の解答</a></li><li class="h3"><a href="#21-6-の解答">21-6 の解答</a></li><li class="h2"><a href="#第-22-章">第 22 章</a></li><li class="h3"><a href="#22-1-の解答">22-1 の解答</a></li><li class="h3"><a href="#22-2-の解答">22-2 の解答</a></li><li class="h3"><a href="#22-3-の解答">22-3 の解答</a></li><li class="h3"><a href="#22-4-の解答">22-4 の解答</a></li><li class="h3"><a href="#22-5-の解答">22-5 の解答</a></li><li class="h3"><a href="#22-6-の解答">22-6 の解答</a></li><li class="h2"><a href="#第-23-章">第 23 章</a></li><li class="h3"><a href="#23-1-の解答">23-1 の解答</a></li><li class="h3"><a href="#23-2-の解答">23-2 の解答</a></li><li class="h3"><a href="#23-3-の解答">23-3 の解答</a></li><li class="h3"><a href="#23-4-の解答">23-4 の解答</a></li><li class="h3"><a href="#23-5-の解答">23-5 の解答</a></li><li class="h3"><a href="#23-6-の解答">23-6 の解答</a></li><li class="h2"><a href="#総合演習">総合演習</a></li><li class="h3"><a href="#参考実装">参考実装</a></li><li class="h3"><a href="#仕上げの-2-の答え">仕上げの 2 の答え</a></li></ul></nav></div></body></html>

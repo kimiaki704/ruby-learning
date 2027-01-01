@@ -199,7 +199,7 @@ grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 
 「1 列は 16rem 以上。入るだけ並べ、余りは等しく分ける。入れ物が 16rem より狭ければ、その幅にする」という意味です。スマートフォンなら 1 列、パソコンなら 3 列。画面の幅を、どこにも書いていません。
 
-**動かせる図**：[Grid と Flexbox](https://kimiaki704.github.io/ruby-learning/figures/#ch32-layout)
+**動かせる図**：[Grid と Flexbox](https://kimiaki704.github.io/ruby-learning/part06/ch32-css.html#ch32-layout)
 
 ## 幅で切り替える
 

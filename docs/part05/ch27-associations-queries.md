@@ -273,7 +273,7 @@ User Load  SELECT "users".* FROM "users" WHERE "users"."id" IN (2, 3)
 
 第 23 章で、`ANY` を使って手で書いたものと同じ形です。
 
-**動かせる図**：[N+1](https://kimiaki704.github.io/ruby-learning/figures/#ch27-nplus)
+**動かせる図**：[N+1](https://kimiaki704.github.io/ruby-learning/part05/ch27-associations-queries.html#ch27-nplus)
 
 | メソッド | 方法 | 使いどころ |
 | --- | --- | --- |

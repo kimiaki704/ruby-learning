@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 25 章　ルーティングとコントローラ｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="resources が作る 7 つのアクションを、メソッドとパスから答えられる。迷ったときに、アクションを増やさずにリソースを増やせる。送られてきた値を params.expect で受け取り、余計なものを捨てられる。状態コードとリダイレク"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html" aria-current="page"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="5" data-path="part05/ch25-routing-controllers.html" data-name="第 25 章 ルーティングとコントローラ"><header class="sign" data-part="5"><p>第 25 章</p><h1>ルーティングと<wbr/>コントローラ</h1><p class="sub">7 つの動きにそろえる</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a><span class="ring" data-part="5" data-kind="chapter">25</span><a rel="next" href="../part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#最初のモデル">最初のモデル</a></li><li class="h2"><a href="#resources7-つのアクション">resources：7 つのアクション</a></li><li class="h3"><a href="#8-つ目が欲しくなったら">8 つ目が欲しくなったら</a></li><li class="h2"><a href="#コントローラ">コントローラ</a></li><li class="h3"><a href="#フィルタ">フィルタ</a></li><li class="h3"><a href="#見つからないとき">見つからないとき</a></li><li class="h3"><a href="#描くか移るか">描くか、移るか</a></li><li class="h2"><a href="#値を受け取る">値を受け取る</a></li><li class="h2"><a href="#クッキーとセッション">クッキーとセッション</a></li><li class="h2"><a href="#返す形を分ける">返す形を分ける</a></li><li class="h2"><a href="#テストで確かめる">テストで確かめる</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#25-1--道順を読む">25-1 ★ 道順を読む</a></li><li class="h3"><a href="#25-2--名詞を探す">25-2 ★ 名詞を探す</a></li><li class="h3"><a href="#25-3--コピーを作る">25-3 ★★ コピーを作る</a></li><li class="h3"><a href="#25-4--探す">25-4 ★★ 探す</a></li><li class="h3"><a href="#25-5--見つからないときの画面">25-5 ★★ 見つからないときの画面</a></li><li class="h3"><a href="#25-6--まとめて終わらせる">25-6 ★★★ まとめて終わらせる</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li><code>resources</code> が作る 7 つのアクションを、メソッドとパスから答えられる</li>
+<li>迷ったときに、アクションを増やさずにリソースを増やせる</li>
+<li>送られてきた値を <code>params.expect</code> で受け取り、余計なものを捨てられる</li>
+<li>状態コードとリダイレクトを正しく返せる</li>
+<li>コントローラの動きを、リクエストのテストで確かめられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>iOS の画面遷移を思い出してください。一覧があり、1 件を押すと詳しい画面、右上の＋で作る画面、編集を押すと変更の画面。どのアプリでも、だいたいこの形です。</p>
+<p>Rails は、この「よくある形」に 7 つの名前を付けました。名前がそろっていると、初めて見るコードでも、どこに何があるかが分かります。</p>
+<p>コントローラの役目は、<code>UIViewController</code> より狭いものです。リクエストを受け、モデルに頼み、結果を返す。それだけです。画面の部品も、業務の決まりも、ここには置きません。</p>
+<h2 id="最初のモデル">最初のモデル</h2>
+<p>動かすものがないと始まらないので、小さな <code>Task</code> を用意します。中身は、次の章で詳しく学びます。</p>
+<pre><code class="language-bash">bin/rails generate model Task title:string <span class="hljs-keyword">done</span>:boolean
+</code></pre>
+<p>作られたファイルを、次のように直します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261201100000_create_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreateTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:tasks</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.string <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>
+      t.boolean <span class="hljs-symbol">:done</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">default:</span> <span class="hljs-literal">false</span>
+
+      t.timestamps
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Task</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  validates <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">100</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-bash">bin/rails db:migrate
+</code></pre>
+<h2 id="resources7-つのアクション">resources：7 つのアクション</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/routes.rb</span>
+<span class="hljs-title class_">Rails</span>.application.routes.draw <span class="hljs-keyword">do</span>
+  get <span class="hljs-string">&quot;up&quot;</span> =&gt; <span class="hljs-string">&quot;rails/health#show&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:rails_health_check</span>
+
+  resources <span class="hljs-symbol">:tasks</span> <span class="hljs-keyword">do</span>
+    resource <span class="hljs-symbol">:completion</span>, <span class="hljs-symbol">only:</span> %i[create destroy]
+  <span class="hljs-keyword">end</span>
+
+  root <span class="hljs-string">&quot;tasks#index&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>resources :tasks</code> の 1 行で、次の道が全部できます。</p>
+<pre><code class="language-text">$ bin/rails routes -c tasks
+   Prefix Verb   URI Pattern               Controller#Action
+    tasks GET    /tasks(.:format)          tasks#index
+          POST   /tasks(.:format)          tasks#create
+ new_task GET    /tasks/new(.:format)      tasks#new
+edit_task GET    /tasks/:id/edit(.:format) tasks#edit
+     task GET    /tasks/:id(.:format)      tasks#show
+          PATCH  /tasks/:id(.:format)      tasks#update
+          PUT    /tasks/:id(.:format)      tasks#update
+          DELETE /tasks/:id(.:format)      tasks#destroy
+     root GET    /                         tasks#index
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>アクション</th>
+<th>すること</th>
+<th>画面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td>一覧</td>
+<td>ある</td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td>1 件</td>
+<td>ある</td>
+</tr>
+<tr>
+<td><code>new</code></td>
+<td>作るためのフォーム</td>
+<td>ある</td>
+</tr>
+<tr>
+<td><code>create</code></td>
+<td>作る</td>
+<td>失敗したときだけ、<code>new</code> を出し直す</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td>変えるためのフォーム</td>
+<td>ある</td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>変える</td>
+<td>失敗したときだけ、<code>edit</code> を出し直す</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>消す</td>
+<td>ない</td>
+</tr>
+</tbody>
+</table></div><p>左端の <code>Prefix</code> に <code>_path</code> や <code>_url</code> を付けると、URL を作るメソッドになります。<code>task_path(task)</code> は <code>/tasks/12</code>、<code>task_url(task)</code> は <code>http://…/tasks/12</code> です。URL を文字列で書かないでください。変えたときに、直し忘れが出ます。</p>
+<p>使わない道は、作らないでおきます。</p>
+<pre><code class="language-ruby">resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">only:</span> %i[index show]
+resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">except:</span> <span class="hljs-symbol">:destroy</span>
+</code></pre>
+<h3 id="8-つ目が欲しくなったら">8 つ目が欲しくなったら</h3>
+<p>「終わったことにする」を足したくなりました。<code>post &quot;/tasks/:id/finish&quot;</code> のようにアクションを増やすと、すぐに <code>finish</code>、<code>unfinish</code>、<code>archive</code>、<code>copy</code> と並び、名前の付け方もばらばらになります。</p>
+<p>代わりに、<strong>名詞を探します。</strong> 「完了」というものを作る、消す、と考えると、7 つの中に収まります。</p>
+<pre><code class="language-text">$ bin/rails routes -c completions
+         Prefix Verb   URI Pattern                          Controller#Action
+task_completion DELETE /tasks/:task_id/completion(.:format) completions#destroy
+                POST   /tasks/:task_id/completion(.:format) completions#create
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/completions_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CompletionsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_task</span>
+
+  <span class="hljs-comment"># POST /tasks/:task_id/completion</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@task</span>.update!(<span class="hljs-symbol">done:</span> <span class="hljs-literal">true</span>)
+    redirect_back_or_to tasks_url, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># DELETE /tasks/:task_id/completion</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@task</span>.update!(<span class="hljs-symbol">done:</span> <span class="hljs-literal">false</span>)
+    redirect_back_or_to tasks_url, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_task</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.find(params.expect(<span class="hljs-symbol">:task_id</span>))
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>resource</code> と単数で書いたのは、1 つのタスクに完了は 1 つだからです。番号が要らないので、パスに <code>:id</code> が付きません。</p>
+<p>この考え方は、API を設計するときにも、そのまま使えます（第 35 章）。</p>
+<h2 id="コントローラ">コントローラ</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/tasks_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TasksController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_task</span>, <span class="hljs-symbol">only:</span> %i[show edit update destroy]
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">index</span>
+    <span class="hljs-variable">@tasks</span> = <span class="hljs-title class_">Task</span>.order(<span class="hljs-symbol">:done</span>, <span class="hljs-symbol">:id</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">new</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.new(task_params)
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@task</span>.save
+      redirect_to <span class="hljs-variable">@task</span>, <span class="hljs-symbol">notice:</span> <span class="hljs-string">&quot;タスクを作りました&quot;</span>
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:new</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">edit</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@task</span>.update(task_params)
+      redirect_to <span class="hljs-variable">@task</span>, <span class="hljs-symbol">notice:</span> <span class="hljs-string">&quot;タスクを変更しました&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:edit</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@task</span>.destroy!
+    redirect_to tasks_url, <span class="hljs-symbol">notice:</span> <span class="hljs-string">&quot;タスクを消しました&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_task</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.find(params.expect(<span class="hljs-symbol">:id</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">task_params</span>
+    params.expect(<span class="hljs-symbol">task:</span> [<span class="hljs-symbol">:title</span>])
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>上から順に見ていきます。</p>
+<h3 id="フィルタ">フィルタ</h3>
+<p><code>before_action :set_task</code> は、アクションの前に呼ばれます。第 17 章で作ったものと同じです。フィルタの中で <code>redirect_to</code> や <code>head</code> を呼ぶと、アクションは実行されません。</p>
+<p>フィルタを増やしすぎると、何が起きるのかを追えなくなります。「同じ 1 件を取り出す」「ログインを確かめる」くらいに留めてください。</p>
+<h3 id="見つからないとき">見つからないとき</h3>
+<p><code>Task.find</code> は、見つからないと <code>ActiveRecord::RecordNotFound</code> を投げます。Rails は、これを 404 に変えます。<code>if</code> で調べる必要はありません。<code>find_by(id: …)</code> は、見つからないと <code>nil</code> を返します。ないことが普通にありえるときは、こちらを使います。</p>
+<h3 id="描くか移るか">描くか、移るか</h3>
+<ul>
+<li><strong>保存できた：</strong> <code>redirect_to</code>。再読み込みしても、もう一度送られない（第 16 章）</li>
+<li><strong>保存できなかった：</strong> <code>render :new</code>。入力した値とエラーを持ったまま、同じ画面を出す</li>
+</ul>
+<p><code>render</code> は、ビューを選ぶだけです。<code>new</code> アクションは実行されません。</p>
+<div class="table"><table><thead>
+<tr>
+<th>場面</th>
+<th>状態コード</th>
+<th>書き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作って移る</td>
+<td>302</td>
+<td><code>redirect_to @task</code></td>
+</tr>
+<tr>
+<td>変えて・消して移る</td>
+<td>303</td>
+<td><code>status: :see_other</code></td>
+</tr>
+<tr>
+<td>検証に失敗</td>
+<td>422</td>
+<td><code>status: :unprocessable_content</code></td>
+</tr>
+<tr>
+<td>本文のない返事</td>
+<td>204 など</td>
+<td><code>head :no_content</code></td>
+</tr>
+</tbody>
+</table></div><p><code>PATCH</code> や <code>DELETE</code> のあとは、303 にします。302 だと、ブラウザが同じメソッドで移動先を呼ぶことがあるからです。</p>
+<p><code>notice:</code> は、次のページで 1 回だけ使えるお知らせです。フラッシュと呼びます。レイアウトの <code>&lt;%= notice %&gt;</code> で表示します。</p>
+<h2 id="値を受け取る">値を受け取る</h2>
+<p><code>params</code> には、パス、クエリ、本文の値が全部入っています。どれも利用者が自由に決められる値です。</p>
+<pre><code class="language-ruby"><span class="hljs-title class_">Task</span>.new(params[<span class="hljs-symbol">:task</span>])   <span class="hljs-comment"># ActiveModel::ForbiddenAttributesError になる</span>
+</code></pre>
+<p>もしこれが通ると、フォームにない項目まで書き換えられます。利用者の表に <code>admin</code> という列があれば、<code>user[admin]=1</code> と足して送るだけで、管理者になれてしまいます。そこで、<strong>受け取るものを、名前で許します。</strong></p>
+<pre><code class="language-ruby">params.expect(<span class="hljs-symbol">task:</span> [<span class="hljs-symbol">:title</span>])
+params.expect(<span class="hljs-symbol">task:</span> [<span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:due_on</span>, { <span class="hljs-symbol">label_ids:</span> [] }])  <span class="hljs-comment"># 配列も許す</span>
+params.expect(<span class="hljs-symbol">:id</span>)
+</code></pre>
+<p><code>expect</code> は、許していない項目を捨てます。形が違えば、400 を返します。<code>?task=こんにちは</code> のように、Hash のはずのところに文字列が来ても、アプリの奥まで届きません。</p>
+<p>Rails 7 までは <code>params.require(:task).permit(:title)</code> と書きました。いまも使えますが、形が違うと 500 になる場面があります。新しく書くなら <code>expect</code> を選んでください。</p>
+<p>受け取った値の中身が正しいかは、モデルが調べます。コントローラが見るのは、形だけです。</p>
+<h2 id="クッキーとセッション">クッキーとセッション</h2>
+<pre><code class="language-ruby">session[<span class="hljs-symbol">:last_project_id</span>] = project.id
+cookies.permanent[<span class="hljs-symbol">:theme</span>] = <span class="hljs-string">&quot;dark&quot;</span>
+</code></pre>
+<p>セッションの中身は、暗号化されてクッキーに入ります。第 17 章で見たとおり、小さな値だけを入れます。モデルを丸ごと入れてはいけません。</p>
+<h2 id="返す形を分ける">返す形を分ける</h2>
+<p>同じ URL で、HTML と JSON を返し分けられます。</p>
+<pre><code class="language-ruby">respond_to <span class="hljs-keyword">do</span> |<span class="hljs-params">format</span>|
+  format.html
+  format.json { render <span class="hljs-symbol">json:</span> <span class="hljs-variable">@tasks</span>.as_json(<span class="hljs-symbol">only:</span> %i[id title done]) }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>/tasks.json</code> か、<code>Accept: application/json</code> で JSON になります。この教材では、アプリ向けの API は別のコントローラに分けます（第 36 章）。画面と API では、変わる理由も速さも違うからです。</p>
+<h2 id="テストで確かめる">テストで確かめる</h2>
+<p>ブラウザの代わりに、テストからリクエストを送ります。</p>
+<pre><code class="language-yaml"><span class="hljs-comment"># test/fixtures/tasks.yml</span>
+<span class="hljs-attr">milk:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">牛乳を買う</span>
+  <span class="hljs-attr">done:</span> <span class="hljs-literal">false</span>
+
+<span class="hljs-attr">report:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">週報を書く</span>
+  <span class="hljs-attr">done:</span> <span class="hljs-literal">true</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/tasks_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TasksTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;一覧から詳しいページへ進める&quot;</span> <span class="hljs-keyword">do</span>
+    get tasks_url
+    assert_response <span class="hljs-symbol">:success</span>
+    assert_dom <span class="hljs-string">&quot;li a&quot;</span>, <span class="hljs-string">&quot;牛乳を買う&quot;</span>
+
+    get task_url(tasks(<span class="hljs-symbol">:milk</span>))
+    assert_dom <span class="hljs-string">&quot;h1&quot;</span>, <span class="hljs-string">&quot;牛乳を買う&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;作ると、そのタスクのページへ移る&quot;</span> <span class="hljs-keyword">do</span>
+    assert_difference(<span class="hljs-string">&quot;Task.count&quot;</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">do</span>
+      post tasks_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task:</span> { <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span> } }
+    <span class="hljs-keyword">end</span>
+    assert_redirected_to task_url(<span class="hljs-title class_">Task</span>.last)
+    follow_redirect!
+    assert_dom <span class="hljs-string">&quot;[role=status]&quot;</span>, <span class="hljs-string">&quot;タスクを作りました&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;タイトルが空なら、422 で同じ画面を出す&quot;</span> <span class="hljs-keyword">do</span>
+    assert_no_difference(<span class="hljs-string">&quot;Task.count&quot;</span>) <span class="hljs-keyword">do</span>
+      post tasks_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task:</span> { <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;&quot;</span> } }
+    <span class="hljs-keyword">end</span>
+    assert_response <span class="hljs-number">422</span>
+    assert_dom <span class="hljs-string">&quot;[role=alert]&quot;</span>, <span class="hljs-regexp">/入力してください/</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;形の違う入力は 400&quot;</span> <span class="hljs-keyword">do</span>
+    post tasks_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task:</span> <span class="hljs-string">&quot;こんにちは&quot;</span> }
+    assert_response <span class="hljs-symbol">:bad_request</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;許していない項目は無視する&quot;</span> <span class="hljs-keyword">do</span>
+    patch task_url(tasks(<span class="hljs-symbol">:milk</span>)), <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task:</span> { <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;豆乳を買う&quot;</span>, <span class="hljs-symbol">done:</span> <span class="hljs-literal">true</span> } }
+    assert_equal [<span class="hljs-string">&quot;豆乳を買う&quot;</span>, <span class="hljs-literal">false</span>], tasks(<span class="hljs-symbol">:milk</span>).reload.values_at(<span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:done</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;終わったことにして、戻せる&quot;</span> <span class="hljs-keyword">do</span>
+    post task_completion_url(tasks(<span class="hljs-symbol">:milk</span>))
+    assert_predicate tasks(<span class="hljs-symbol">:milk</span>).reload, <span class="hljs-symbol">:done?</span>
+    delete task_completion_url(tasks(<span class="hljs-symbol">:milk</span>))
+    assert_not_predicate tasks(<span class="hljs-symbol">:milk</span>).reload, <span class="hljs-symbol">:done?</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;ないタスクは 404&quot;</span> <span class="hljs-keyword">do</span>
+    get task_url(<span class="hljs-number">0</span>)
+    assert_response <span class="hljs-symbol">:not_found</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>fixtures</code> は、テストの前に入れておくデータです。<code>tasks(:milk)</code> で呼び出せます。1 件ごとにトランザクションで包まれ、終わると元に戻ります。第 23 章で作った仕組みと同じです。</p>
+<p>ビューのコードは、次のとおりです。詳しくは第 28 章で学びます。</p>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/layouts/application.html.erb %&gt;</span><span class="language-xml">
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;ja&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>&lt;%=</span><span class="language-ruby"> content_for(<span class="hljs-symbol">:title</span>) |<span class="hljs-params"></span>| <span class="hljs-string">&quot;タスク管理&quot;</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width,initial-scale=1&quot;</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> csrf_meta_tags </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> csp_meta_tag </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> <span class="hljs-keyword">yield</span> <span class="hljs-symbol">:head</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> stylesheet_link_tag <span class="hljs-symbol">:app</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>&lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;タスク管理&quot;</span>, root_path </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+    &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> notice </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;status&quot;</span>&gt;</span>&lt;%=</span><span class="language-ruby"> notice </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-keyword">yield</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/tasks/index.html.erb %&gt;</span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>タスク<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;新しいタスク&quot;</span>, new_task_path </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+  &lt;%</span><span class="language-ruby"> <span class="hljs-variable">@tasks</span>.each <span class="hljs-keyword">do</span> |<span class="hljs-params">task</span>| </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+      &lt;%=</span><span class="language-ruby"> link_to task.title, task </span><span class="language-xml">%&gt;
+      &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> task.done? </span><span class="language-xml">%&gt;
+        &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;戻す&quot;</span>, task_completion_path(task), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span> </span><span class="language-xml">%&gt;
+      &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">else</span> </span><span class="language-xml">%&gt;
+        &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;終わった&quot;</span>, task_completion_path(task) </span><span class="language-xml">%&gt;
+      &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/tasks/_form.html.erb %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">model:</span> task <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  &lt;%</span><span class="language-ruby"> task.errors.full_messages.each <span class="hljs-keyword">do</span> |<span class="hljs-params">message</span>| </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>&lt;%=</span><span class="language-ruby"> message </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+
+  &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:title</span>, <span class="hljs-string">&quot;タイトル&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.text_field <span class="hljs-symbol">:title</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.submit <span class="hljs-string">&quot;保存する&quot;</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p><code>new.html.erb</code> と <code>edit.html.erb</code> は、見出しと <code>&lt;%= render &quot;form&quot;, task: @task %&gt;</code> だけです。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li><code>resources</code> の 7 つに収める。収まらなければ、名詞を探して新しいリソースにする</li>
+<li>コントローラは、受けて、頼んで、返すだけ</li>
+<li>受け取る値は <code>params.expect</code> で名前を挙げる。余計なものは捨て、形が違えば 400</li>
+<li>成功したら移る。失敗したら 422 で同じ画面を出す</li>
+<li>動きは、リクエストのテストで確かめる</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="25-1--道順を読む"><span class="hands">25-1 ★</span>道順を読む</h3>
+<p><code>config/routes.rb</code> が本文のとおりのとき、どのアクションが呼ばれますか。なければ「404」と答えてください。</p>
+<ol>
+<li><code>GET /tasks/new</code></li>
+<li><code>PATCH /tasks/5</code></li>
+<li><code>GET /tasks/5/completion</code></li>
+<li><code>POST /tasks/5/completion</code></li>
+<li><code>DELETE /tasks</code></li>
+<li><code>GET /tasks/abc</code></li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#25-1-の解答">25-1 の解答を見る</a></p>
+<h3 id="25-2--名詞を探す"><span class="hands">25-2 ★</span>名詞を探す</h3>
+<p>次の操作を、7 つのアクションだけで表してください。<code>config/routes.rb</code> の書き方と、コントローラの名前を答えます。</p>
+<ol>
+<li>記事を公開する、非公開に戻す</li>
+<li>パスワードを変える</li>
+<li>ログインする、ログアウトする</li>
+<li>カートの中身を全部消す</li>
+<li>利用者を、別の部署に移す</li>
+<li>タスクの並び順を変える</li>
+</ol>
+<p class="to-answer"><a href="../part05/answers.html#25-2-の解答">25-2 の解答を見る</a></p>
+<h3 id="25-3--コピーを作る"><span class="hands">25-3 ★★</span>コピーを作る</h3>
+<p>タスクのコピーを作り、変更の画面へ移ってください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/copies_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CopiesTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;コピーを作り、変更の画面へ移る&quot;</span> <span class="hljs-keyword">do</span>
+    assert_difference(<span class="hljs-string">&quot;Task.count&quot;</span>, <span class="hljs-number">1</span>) { post task_copy_url(tasks(<span class="hljs-symbol">:report</span>)) }
+    copy = <span class="hljs-title class_">Task</span>.order(<span class="hljs-symbol">:id</span>).last
+    assert_equal [<span class="hljs-string">&quot;週報を書くのコピー&quot;</span>, <span class="hljs-literal">false</span>], copy.values_at(<span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:done</span>)
+    assert_redirected_to edit_task_url(copy)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;もとのタスクが長くても、100 文字に収まる&quot;</span> <span class="hljs-keyword">do</span>
+    long = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;あ&quot;</span> * <span class="hljs-number">100</span>)
+    post task_copy_url(long)
+    assert_response <span class="hljs-symbol">:redirect</span>
+    assert_operator <span class="hljs-title class_">Task</span>.order(<span class="hljs-symbol">:id</span>).last.title.size, <span class="hljs-symbol">:&lt;=</span>, <span class="hljs-number">100</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part05/answers.html#25-3-の解答">25-3 の解答を見る</a></p>
+<h3 id="25-4--探す"><span class="hands">25-4 ★★</span>探す</h3>
+<p>一覧に、<code>?q=牛乳&amp;state=open</code> のような絞り込みを足してください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/search_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SearchTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;言葉と状態で絞れる&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal <span class="hljs-string">%w[牛乳を買う]</span>, titles(<span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;牛乳&quot;</span>)
+    assert_equal <span class="hljs-string">%w[週報を書く]</span>, titles(<span class="hljs-symbol">state:</span> <span class="hljs-string">&quot;done&quot;</span>)
+    assert_equal [], titles(<span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;牛乳&quot;</span>, <span class="hljs-symbol">state:</span> <span class="hljs-string">&quot;done&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;おかしな値は無視する&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal <span class="hljs-number">2</span>, titles(<span class="hljs-symbol">state:</span> <span class="hljs-string">&quot;&#x27;; --&quot;</span>).size
+    assert_equal <span class="hljs-number">2</span>, titles(<span class="hljs-symbol">q:</span> { <span class="hljs-symbol">a:</span> <span class="hljs-number">1</span> }).size
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;% は、ただの文字として探す&quot;</span> <span class="hljs-keyword">do</span>
+    assert_equal [], titles(<span class="hljs-symbol">q:</span> <span class="hljs-string">&quot;%&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">titles</span>(<span class="hljs-params">params</span>)
+    get tasks_url, <span class="hljs-symbol">params:</span> params
+    assert_response <span class="hljs-symbol">:success</span>
+    css_select(<span class="hljs-string">&quot;main li a&quot;</span>).map(&amp;<span class="hljs-symbol">:text</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>params.expect</code> は使えますか。使わないほうがよいとしたら、なぜですか。</p>
+<p class="to-answer"><a href="../part05/answers.html#25-4-の解答">25-4 の解答を見る</a></p>
+<h3 id="25-5--見つからないときの画面"><span class="hands">25-5 ★★</span>見つからないときの画面</h3>
+<p>どのコントローラでも、見つからないときに同じ画面を返します。JSON で頼まれたら、JSON で返します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/not_found_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">NotFoundTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  test <span class="hljs-string">&quot;HTML には HTML で、JSON には JSON で返す&quot;</span> <span class="hljs-keyword">do</span>
+    get task_url(<span class="hljs-number">0</span>)
+    assert_response <span class="hljs-symbol">:not_found</span>
+    assert_dom <span class="hljs-string">&quot;h1&quot;</span>, <span class="hljs-string">&quot;見つかりません&quot;</span>
+
+    get task_url(<span class="hljs-number">0</span>), <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:json</span>
+    assert_response <span class="hljs-symbol">:not_found</span>
+    assert_equal({ <span class="hljs-string">&quot;error&quot;</span> =&gt; { <span class="hljs-string">&quot;code&quot;</span> =&gt; <span class="hljs-string">&quot;not_found&quot;</span> } }, response.parsed_body)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>rescue_from</code> を使います。演習 17-4 で自作したものと同じ考え方です。<code>StandardError</code> を受け止めてはいけないのは、なぜでしょうか。</p>
+<p class="to-answer"><a href="../part05/answers.html#25-5-の解答">25-5 の解答を見る</a></p>
+<h3 id="25-6--まとめて終わらせる"><span class="hands">25-6 ★★★</span>まとめて終わらせる</h3>
+<p>チェックを付けたタスクを、1 回の操作で終わらせます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/bulk_completions_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BulkCompletionsTest</span> &lt; <span class="hljs-title class_ inherited__">ActionDispatch::IntegrationTest</span>
+  setup { <span class="hljs-variable">@other</span> = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>) }
+
+  test <span class="hljs-string">&quot;まとめて終わらせる&quot;</span> <span class="hljs-keyword">do</span>
+    post bulk_completion_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task_ids:</span> [tasks(<span class="hljs-symbol">:milk</span>).id, <span class="hljs-variable">@other</span>.id] }
+    assert_redirected_to tasks_url
+    assert_equal <span class="hljs-number">0</span>, <span class="hljs-title class_">Task</span>.where(<span class="hljs-symbol">done:</span> <span class="hljs-literal">false</span>).count
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;1 つでもなければ、何も変えない&quot;</span> <span class="hljs-keyword">do</span>
+    post bulk_completion_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task_ids:</span> [<span class="hljs-variable">@other</span>.id, <span class="hljs-number">0</span>] }
+    assert_response <span class="hljs-symbol">:not_found</span>
+    assert_not <span class="hljs-variable">@other</span>.reload.done?
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;空や、多すぎるときは断る&quot;</span> <span class="hljs-keyword">do</span>
+    post bulk_completion_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task_ids:</span> [] }
+    assert_response <span class="hljs-symbol">:bad_request</span>
+    post bulk_completion_url, <span class="hljs-symbol">params:</span> { <span class="hljs-symbol">task_ids:</span> (<span class="hljs-number">1</span>..<span class="hljs-number">101</span>).to_a }
+    assert_response <span class="hljs-number">413</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>/tasks/complete_all</code> のようなアクションを足さずに、どんなリソースにしますか。</p>
+<p class="to-answer"><a href="../part05/answers.html#25-6-の解答">25-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch25-routing-controllers.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch26-models-migrations.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">26</span><b>第 26 章 モデルとマイグレーション</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#最初のモデル">最初のモデル</a></li><li class="h2"><a href="#resources7-つのアクション">resources：7 つのアクション</a></li><li class="h3"><a href="#8-つ目が欲しくなったら">8 つ目が欲しくなったら</a></li><li class="h2"><a href="#コントローラ">コントローラ</a></li><li class="h3"><a href="#フィルタ">フィルタ</a></li><li class="h3"><a href="#見つからないとき">見つからないとき</a></li><li class="h3"><a href="#描くか移るか">描くか、移るか</a></li><li class="h2"><a href="#値を受け取る">値を受け取る</a></li><li class="h2"><a href="#クッキーとセッション">クッキーとセッション</a></li><li class="h2"><a href="#返す形を分ける">返す形を分ける</a></li><li class="h2"><a href="#テストで確かめる">テストで確かめる</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#25-1--道順を読む">25-1 ★ 道順を読む</a></li><li class="h3"><a href="#25-2--名詞を探す">25-2 ★ 名詞を探す</a></li><li class="h3"><a href="#25-3--コピーを作る">25-3 ★★ コピーを作る</a></li><li class="h3"><a href="#25-4--探す">25-4 ★★ 探す</a></li><li class="h3"><a href="#25-5--見つからないときの画面">25-5 ★★ 見つからないときの画面</a></li><li class="h3"><a href="#25-6--まとめて終わらせる">25-6 ★★★ まとめて終わらせる</a></li></ul></nav></div></body></html>

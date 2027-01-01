@@ -63,7 +63,7 @@ WHERE o.id = 4;
 
 ![JOIN は相手のいる行だけを残し、LEFT JOIN は相手がいない左の行も NULL で埋めて残す](../images/ch19-1.png)
 
-**動かせる図**：[JOIN](https://kimiaki704.github.io/ruby-learning/figures/#ch19-join)
+**動かせる図**：[JOIN](https://kimiaki704.github.io/ruby-learning/part04/ch19-joins-aggregation.html#ch19-join)
 
 `JOIN` では、注文のない高橋さんは出てきません。`LEFT JOIN` なら、右側を `NULL` で埋めて残します。
 

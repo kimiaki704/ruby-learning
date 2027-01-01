@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 22 章　トランザクション｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="ACID の 4 つを、起きる困りごとと結びつけて説明できる。同時に書くと壊れる例を再現し、3 つの直し方から選べる。分離レベルの違いを、2 つのターミナルで確かめられる。二重の登録や請求を、制約で防げる。デッドロックが起きる理由を説明し、"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html" aria-current="page"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="4" data-path="part04/ch22-transactions.html" data-name="第 22 章 トランザクション"><header class="sign" data-part="4"><p>第 22 章</p><h1>トランザクション</h1><p class="sub">途中の状態を見せない</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a><span class="ring" data-part="4" data-kind="chapter">22</span><a rel="next" href="../part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#全部かなしか">全部か、なしか</a></li><li class="h2"><a href="#同時に買うと売りすぎる">同時に買うと、売りすぎる</a></li><li class="h2"><a href="#3-つの直し方">3 つの直し方</a></li><li class="h3"><a href="#1-1-つの-sql-で確かめて減らす">1. 1 つの SQL で、確かめて減らす</a></li><li class="h3"><a href="#2-先に行を押さえる">2. 先に行を押さえる</a></li><li class="h3"><a href="#3-変わっていたらやり直す">3. 変わっていたら、やり直す</a></li><li class="h2"><a href="#分離レベル">分離レベル</a></li><li class="h3"><a href="#やってみよう2-つのターミナル">やってみよう：2 つのターミナル</a></li><li class="h3"><a href="#行のロックでは防げない例">行のロックでは防げない例</a></li><li class="h2"><a href="#二重の登録を防ぐ">二重の登録を防ぐ</a></li><li class="h2"><a href="#デッドロック">デッドロック</a></li><li class="h2"><a href="#トランザクションは短く">トランザクションは短く</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#22-1--見える値を予想する">22-1 ★ 見える値を予想する</a></li><li class="h3"><a href="#22-2--方法を選ぶ">22-2 ★ 方法を選ぶ</a></li><li class="h3"><a href="#22-3--座席の予約">22-3 ★★ 座席の予約</a></li><li class="h3"><a href="#22-4--二重に請求しない">22-4 ★★ 二重に請求しない</a></li><li class="h3"><a href="#22-5--デッドロックを起こして直す">22-5 ★★ デッドロックを起こして、直す</a></li><li class="h3"><a href="#22-6--仕事の順番待ち">22-6 ★★★ 仕事の順番待ち</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>ACID の 4 つを、起きる困りごとと結びつけて説明できる</li>
+<li>同時に書くと壊れる例を再現し、3 つの直し方から選べる</li>
+<li>分離レベルの違いを、2 つのターミナルで確かめられる</li>
+<li>二重の登録や請求を、制約で防げる</li>
+<li>デッドロックが起きる理由を説明し、避けられる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>SwiftData の <code>save()</code> を呼ぶ前にアプリが落ちると、変更は残りません。逆に、<code>save()</code> が終われば全部残ります。「全部か、なしか」という考え方は、同じです。</p>
+<p>違うのは、相手の数です。アプリの中では、変更するのは自分だけでした。サーバーでは、同じ行を、同じ瞬間に、別の人が書き換えています。「読んでから書く」までの間に何が起きるかを、いつも考える必要があります。</p>
+<h2 id="全部かなしか">全部か、なしか</h2>
+<p>送金は、2 つの書き込みでできています。A さんから引き、B さんに足す。間でサーバーが落ちたら、お金が消えます。</p>
+<p><code>BEGIN</code> と <code>COMMIT</code> で囲むと、間の書き込みは 1 つのまとまりになります。これがトランザクションです。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">UPDATE</span> accounts <span class="hljs-keyword">SET</span> balance <span class="hljs-operator">=</span> balance <span class="hljs-operator">-</span> <span class="hljs-number">1000</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+<span class="hljs-keyword">UPDATE</span> accounts <span class="hljs-keyword">SET</span> balance <span class="hljs-operator">=</span> balance <span class="hljs-operator">+</span> <span class="hljs-number">1000</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">2</span>;
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p>途中でエラーになったり、接続が切れたりすると、全部がなかったことになります。<code>BEGIN</code> を書かない SQL は、1 文ずつが小さなトランザクションです。</p>
+<div class="table"><table><thead>
+<tr>
+<th>ACID</th>
+<th>約束</th>
+<th>困りごと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomicity（原子性）</td>
+<td>全部か、なしか</td>
+<td>引いただけで、足されない</td>
+</tr>
+<tr>
+<td>Consistency（一貫性）</td>
+<td>制約を破ったまま終わらない</td>
+<td>残高がマイナスになる</td>
+</tr>
+<tr>
+<td>Isolation（分離性）</td>
+<td>途中の状態を、ほかの人に見せない</td>
+<td>引いた直後の合計を読まれる</td>
+</tr>
+<tr>
+<td>Durability（永続性）</td>
+<td><code>COMMIT</code> が返ったら、電源が落ちても残る</td>
+<td>完了と表示したのに、消えている</td>
+</tr>
+</tbody>
+</table></div><p>永続性のために、データベースは <code>COMMIT</code> を返す前に、変更の記録をディスクに書き終えます。この記録を WAL と呼びます。</p>
+<h2 id="同時に買うと売りすぎる">同時に買うと、売りすぎる</h2>
+<p>第 14 章の「在庫 1 つに 10 人」を、データベースで再現します。</p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch22/tickets.sql</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> sales, tickets;
+<span class="hljs-keyword">CREATE TABLE</span> tickets (
+  id    <span class="hljs-type">bigint</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  name  text <span class="hljs-keyword">NOT NULL</span>,
+  stock <span class="hljs-type">integer</span> <span class="hljs-keyword">NOT NULL</span>
+);
+<span class="hljs-keyword">CREATE TABLE</span> sales (
+  id        <span class="hljs-type">bigint</span> GENERATED ALWAYS <span class="hljs-keyword">AS</span> <span class="hljs-keyword">IDENTITY</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  ticket_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">REFERENCES</span> tickets (id)
+);
+<span class="hljs-keyword">INSERT INTO</span> tickets <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;ライブ&#x27;</span>, <span class="hljs-number">20</span>);
+</code></pre>
+<pre><code class="language-bash">createdb tx_lab
+psql tx_lab <span class="hljs-attr">-f</span> ch22/tickets.sql
+</code></pre>
+<p>PostgreSQL に付いてくる <code>pgbench</code> は、同じ SQL を大勢から同時に送る道具です。アプリがしがちな「読んで、確かめて、書く」を、そのまま書きます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">SELECT</span> stock <span class="hljs-keyword">FROM</span> tickets <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> \gset
+\if :stock <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
+  \sleep <span class="hljs-number">5</span> ms
+  <span class="hljs-keyword">UPDATE</span> tickets <span class="hljs-keyword">SET</span> stock <span class="hljs-operator">=</span> :stock <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">INSERT INTO</span> sales (ticket_id) <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>);
+\endif
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p><code>\gset</code> は、結果の列を変数に入れる命令です。<code>:stock</code> で使えます。10 人が 5 回ずつ、合わせて 50 回買います。</p>
+<pre><code class="language-bash">pgbench <span class="hljs-attr">-n</span> <span class="hljs-attr">-c</span> 10 <span class="hljs-attr">-t</span> 5 <span class="hljs-attr">-f</span> ch22/buy_unsafe.sql tx_lab
+psql tx_lab <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;SELECT stock, (SELECT count(*) FROM sales) AS sold FROM tickets&quot;</span>
+</code></pre>
+<pre><code class="language-text"> stock | sold
+-------+------
+    15 |   50
+(1 row)
+</code></pre>
+<p>20 枚しかないチケットが 50 枚売れ、在庫はまだ残っています。<code>BEGIN</code> と <code>COMMIT</code> で囲んだだけでは、防げません。</p>
+<figure class="play" id="ch22-lost"><figcaption><span class="hands">動かせる図</span>同時の更新</figcaption><div data-figure="ch22-lost"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">同じ値を読んで書くと、1 人分が消える</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">読んでから書く</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">1 つの SQL で減らす</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">FOR UPDATE で押さえる</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">番号で確かめる</button></div><svg viewBox="0 0 680 312" role="img" aria-label="2 人が同時に在庫を減らすときの流れ" style="display:block;width:100%"><g><line x1="100" x2="100" y1="34" y2="310" stroke="var(--line)" stroke-dasharray="2 5"></line><rect x="34" y="3" width="132" height="31" rx="8" fill="var(--card)"></rect><rect x="34" y="3" width="132" height="31" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"></rect><text x="100" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">A さん</text></g><g><line x1="340" x2="340" y1="34" y2="310" stroke="var(--line)" stroke-dasharray="2 5"></line><rect x="274" y="3" width="132" height="31" rx="8" fill="var(--card)"></rect><rect x="274" y="3" width="132" height="31" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"></rect><text x="340" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">tickets の行</text></g><g><line x1="580" x2="580" y1="34" y2="310" stroke="var(--line)" stroke-dasharray="2 5"></line><rect x="514" y="3" width="132" height="31" rx="8" fill="var(--card)"></rect><rect x="514" y="3" width="132" height="31" rx="8" fill="var(--accent)" fill-opacity="0" stroke="var(--line)" stroke-width="1.25"></rect><text x="580" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">B さん</text></g><g opacity="1"><text x="220" y="67" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">20 と読む</text><line x1="333" x2="114" y1="74" y2="74" stroke="var(--accent)" stroke-width="2.5"></line><path d="M106 74l9 -5v10z" fill="var(--accent)"></path></g><g opacity="0.3"><text x="460" y="107" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--ink)">20 と読む</text><line x1="347" x2="566" y1="114" y2="114" stroke="var(--line)" stroke-width="1.25"></line><path d="M574 114l-9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="220" y="147" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--ink)">20 − 1 = 19 と書く</text><line x1="107" x2="326" y1="154" y2="154" stroke="var(--line)" stroke-width="1.25"></line><path d="M334 154l-9 -5v10z" fill="var(--line)"></path></g><g opacity="0.3"><text x="460" y="187" text-anchor="middle" font-size="13.5" font-weight="400" fill="var(--ink)">20 − 1 = 19 と書く</text><line x1="573" x2="354" y1="194" y2="194" stroke="var(--line)" stroke-width="1.25"></line><path d="M346 194l9 -5v10z" fill="var(--line)"></path></g></svg><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><span style="display:inline-flex;align-items:baseline;gap:8px;padding:3px 14px;border-radius:8px;border:1px solid var(--line)"><span style="font-size:13px;color:var(--quiet)">在庫</span><b style="font-size:17px;color:var(--ink)">20</b></span><span style="display:inline-flex;align-items:baseline;gap:8px;padding:3px 14px;border-radius:8px;border:1px solid var(--line)"><span style="font-size:13px;color:var(--quiet)">売れた数</span><b style="font-size:17px;color:var(--ink)">0</b></span></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">再生</button><button type="button" disabled="" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:0.4;border:1px solid var(--line);background:transparent">前へ</button><button type="button" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">次へ</button><span style="color:var(--quiet)">1 / 4</span></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">A さんが在庫を読みました。20 枚です。</div></div></div></figure>
+<p>2 人とも 20 を読み、2 人とも 19 と書いた。1 人分の書き込みが、消えたことになります。</p>
+<h2 id="3-つの直し方">3 つの直し方</h2>
+<h3 id="1-1-つの-sql-で確かめて減らす">1. 1 つの SQL で、確かめて減らす</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">WITH</span> bought <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">UPDATE</span> tickets <span class="hljs-keyword">SET</span> stock <span class="hljs-operator">=</span> stock <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> stock <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> RETURNING id
+)
+<span class="hljs-keyword">INSERT INTO</span> sales (ticket_id) <span class="hljs-keyword">SELECT</span> id <span class="hljs-keyword">FROM</span> bought;
+\sleep <span class="hljs-number">5</span> ms
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p><code>stock = stock - 1</code> は、読んだ値ではなく、<strong>その瞬間の値</strong>から引きます。同じ行を 2 人が更新しようとすると、後の人は前の人の <code>COMMIT</code> を待ち、最新の値で条件を確かめ直します。</p>
+<pre><code class="language-text"> stock | sold
+-------+------
+     0 |   20
+(1 row)
+</code></pre>
+<p>迷ったら、まずこの形にできないかを考えます。</p>
+<h3 id="2-先に行を押さえる">2. 先に行を押さえる</h3>
+<p>判断にアプリの計算が必要なら、読むときにロックします。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">SELECT</span> stock <span class="hljs-keyword">FROM</span> tickets <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">UPDATE</span> \gset
+\if :stock <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
+  \sleep <span class="hljs-number">5</span> ms
+  <span class="hljs-keyword">UPDATE</span> tickets <span class="hljs-keyword">SET</span> stock <span class="hljs-operator">=</span> :stock <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">INSERT INTO</span> sales (ticket_id) <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>);
+\endif
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<p><code>FOR UPDATE</code> を付けると、<code>COMMIT</code> か <code>ROLLBACK</code> まで、ほかの人はその行を書き換えられません。<code>FOR UPDATE</code> で読むこともできず、列に並びます。第 14 章の <code>Mutex</code> が、行ごとに付いていると考えてください。ただし、付けずに読むだけの人は待たされません。</p>
+<h3 id="3-変わっていたらやり直す">3. 変わっていたら、やり直す</h3>
+<p>行に <code>version</code> という番号を持たせ、読んだときの番号のままなら書きます。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">UPDATE</span> articles <span class="hljs-keyword">SET</span> title <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;新しい題&#x27;</span>, version <span class="hljs-operator">=</span> version <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> version <span class="hljs-operator">=</span> <span class="hljs-number">7</span>;
+</code></pre>
+<p><code>UPDATE 0</code> なら、誰かが先に書き換えています。もう一度読んで、利用者に知らせます。楽観的ロックと呼ばれ、画面を開いてから保存するまでに何分もかかる編集画面に向いています。</p>
+<div class="table"><table><thead>
+<tr>
+<th>方法</th>
+<th>向いている場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条件付きの <code>UPDATE</code></td>
+<td>在庫、残高、回数。計算が SQL で書ける</td>
+</tr>
+<tr>
+<td><code>FOR UPDATE</code></td>
+<td>読んだ値で、アプリが複雑な判断をする</td>
+</tr>
+<tr>
+<td>楽観的ロック</td>
+<td>人が編集する。ぶつかることは、めったにない</td>
+</tr>
+</tbody>
+</table></div><h2 id="分離レベル">分離レベル</h2>
+<p>ほかの人の変更が、いつ見えるかの決まりです。</p>
+<h3 id="やってみよう2-つのターミナル"><span class="hands">やってみよう</span>2 つのターミナル</h3>
+<p>ターミナルを 2 つ開き、どちらも <code>psql tx_lab</code> でつなぎます。上から順に実行してください。</p>
+<div class="table"><table><thead>
+<tr>
+<th>順番</th>
+<th>A</th>
+<th>B</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>BEGIN;</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>SELECT stock FROM tickets;</code></td>
+<td></td>
+<td>20</td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td><code>UPDATE tickets SET stock = 19;</code></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>SELECT stock FROM tickets;</code></td>
+<td></td>
+<td><strong>19</strong>。同じトランザクションの中で、値が変わった</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>COMMIT;</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p>今度は、1 行目を <code>BEGIN ISOLATION LEVEL REPEATABLE READ;</code> に変えて、もう一度実行します。4 で見えるのは、2 と同じ値です。始めたときの写真を、最後まで見続けるからです。</p>
+<p>PostgreSQL は、行を書き換えるとき、古い行を消さずに新しい行を足します。だから、人によって違う時点の写真を見せられます。この仕組みを MVCC と呼びます。読む人は書く人を待たず、書く人も読む人を待ちません。要らなくなった古い行は、<code>VACUUM</code> があとで片づけます。</p>
+<div class="table"><table><thead>
+<tr>
+<th>分離レベル</th>
+<th>見えるもの</th>
+<th>起きること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READ COMMITTED</code>（既定）</td>
+<td>1 文ごとに、最新の写真</td>
+<td>読み直すと、値が変わる</td>
+</tr>
+<tr>
+<td><code>REPEATABLE READ</code></td>
+<td>最初の文の写真を、最後まで</td>
+<td>誰かが先に書き換えた行を更新すると、エラーになる</td>
+</tr>
+<tr>
+<td><code>SERIALIZABLE</code></td>
+<td>1 人ずつ順番に実行したのと同じ結果</td>
+<td>矛盾しそうなら、どちらかがエラーになる</td>
+</tr>
+</tbody>
+</table></div><p>まとまった集計や、書き出しの処理には <code>REPEATABLE READ</code> が向いています。途中で数字がずれないからです。</p>
+<h3 id="行のロックでは防げない例">行のロックでは防げない例</h3>
+<p>「管理者は、必ず 1 人以上残す」という決まりがあり、いま 2 人います。2 人が同時に、自分を管理者から外そうとしました。</p>
+<ol>
+<li>A も B も、管理者の数を数える。2 人いるので、外してよいと判断する</li>
+<li>A は自分の行を、B は自分の行を書き換える。<strong>違う行</strong>なので、ぶつからない</li>
+<li>2 人とも <code>COMMIT</code> でき、管理者がいなくなる</li>
+</ol>
+<p><code>REPEATABLE READ</code> でも防げません。<code>SERIALIZABLE</code> にすると、後から <code>COMMIT</code> したほうが断られます。</p>
+<pre><code class="language-text">ERROR:  could not serialize access due to read/write dependencies among transactions
+</code></pre>
+<p>エラーになったら、<strong>最初からやり直す</strong>のが決まりです。やり直す仕組みとセットで使います。もう 1 つの方法は、管理者が属する組織の行を <code>FOR UPDATE</code> で押さえ、全員を同じ列に並ばせることです。</p>
+<h2 id="二重の登録を防ぐ">二重の登録を防ぐ</h2>
+<p>「登録」ボタンを 2 回押された。通信が切れて、アプリがもう一度送ってきた（第 7 章）。どちらも、同じリクエストが 2 回届きます。</p>
+<p>アプリで「もう登録されているか」を調べても、同時に来れば両方が通ります。止めるのは <code>UNIQUE</code> 制約です。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">INSERT INTO</span> payments (idempotency_key, amount) <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;a81f…&#x27;</span>, <span class="hljs-number">500</span>)
+<span class="hljs-keyword">ON</span> CONFLICT (idempotency_key) DO NOTHING;
+</code></pre>
+<p><code>idempotency_key</code> は、アプリが 1 回の操作ごとに作る値です。送り直すときは、同じ値を付けます。<code>ON CONFLICT</code> は、ぶつかったときの動きを決めます。<code>DO UPDATE SET …</code> と書けば、上書きにもなります。</p>
+<h2 id="デッドロック">デッドロック</h2>
+<p>A が 1 番の行を、B が 2 番の行を押さえました。次に A が 2 番を、B が 1 番を求めると、永遠に待ち合います。PostgreSQL は 1 秒ほどで気づき、片方を止めます。</p>
+<pre><code class="language-text">ERROR:  deadlock detected
+</code></pre>
+<p>防ぎ方は、第 14 章と同じです。<strong>いつも同じ順番で押さえます。</strong> 複数の行を更新するときは、先に <code>ORDER BY id FOR UPDATE</code> で全部を押さえるのが確実です。</p>
+<h2 id="トランザクションは短く">トランザクションは短く</h2>
+<p><code>COMMIT</code> するまで、押さえた行は離しません。長いトランザクションは、大勢を待たせます。</p>
+<ul>
+<li><strong>中で外部の API を呼ばない。</strong> 相手が 30 秒黙ると、行も 30 秒押さえたままになる。しかも、API の呼び出しは <code>ROLLBACK</code> で取り消せない</li>
+<li><strong>人の操作を待たない。</strong> 画面を開いている間、<code>BEGIN</code> のままにしない</li>
+<li><strong>時間切れを決めておく。</strong> <code>lock_timeout</code>、<code>statement_timeout</code>、<code>idle_in_transaction_session_timeout</code> を設定する</li>
+</ul>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>トランザクションは「全部か、なしか」。ただし、囲むだけでは売りすぎは防げない</li>
+<li>まず条件付きの <code>UPDATE</code>。だめなら <code>FOR UPDATE</code>、人の編集なら楽観的ロック</li>
+<li>分離レベルは、見える写真の違い。上のレベルでは、エラーとやり直しがセット</li>
+<li>二重の登録は、<code>UNIQUE</code> と <code>ON CONFLICT</code> で防ぐ</li>
+<li>押さえる順番をそろえ、短く終わらせる</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="22-1--見える値を予想する"><span class="hands">22-1 ★</span>見える値を予想する</h3>
+<p><code>tickets</code> の在庫は 20 です。A の 3 回の <code>SELECT</code> で見える値を、<code>READ COMMITTED</code> と <code>REPEATABLE READ</code> のそれぞれで答えてください。</p>
+<ol>
+<li>A：<code>BEGIN …;</code></li>
+<li>B：<code>BEGIN; UPDATE tickets SET stock = 15;</code></li>
+<li>A：<code>SELECT stock FROM tickets;</code></li>
+<li>B：<code>COMMIT;</code></li>
+<li>A：<code>SELECT stock FROM tickets;</code></li>
+<li>A：<code>COMMIT;</code></li>
+<li>A：<code>SELECT stock FROM tickets;</code></li>
+</ol>
+<p class="to-answer"><a href="../part04/answers.html#22-1-の解答">22-1 の解答を見る</a></p>
+<h3 id="22-2--方法を選ぶ"><span class="hands">22-2 ★</span>方法を選ぶ</h3>
+<p>次の場面で、どの方法を使いますか。</p>
+<ol>
+<li>記事の「いいね」の数を 1 増やす</li>
+<li>1 人が 1 つの記事に、2 回「いいね」できないようにする</li>
+<li>社内の規程を、複数の人が編集する</li>
+<li>クーポンの残り枚数と、利用者の会員ランクと、購入履歴を見て、使えるかを判断する</li>
+<li>月末の売り上げ表を、10 本の <code>SELECT</code> で作る</li>
+</ol>
+<p class="to-answer"><a href="../part04/answers.html#22-2-の解答">22-2 の解答を見る</a></p>
+<h3 id="22-3--座席の予約"><span class="hands">22-3 ★★</span>座席の予約</h3>
+<p><code>ch22/seats_setup.sql</code> で 5 人と 100 席を用意します。「同じ席は 1 人だけ」「1 人 4 席まで」を守る <code>ch22/reserve.sql</code> を、<code>pgbench</code> 用に書いてください。</p>
+<pre><code class="language-sql"><span class="hljs-comment">-- ch22/seats_setup.sql</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> IF <span class="hljs-keyword">EXISTS</span> seats, members;
+<span class="hljs-keyword">CREATE TABLE</span> members (id <span class="hljs-type">bigint</span> <span class="hljs-keyword">PRIMARY KEY</span>);
+<span class="hljs-keyword">CREATE TABLE</span> seats (
+  id        <span class="hljs-type">bigint</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+  member_id <span class="hljs-type">bigint</span> <span class="hljs-keyword">REFERENCES</span> members (id)      <span class="hljs-comment">-- 空席なら NULL</span>
+);
+<span class="hljs-keyword">INSERT INTO</span> members <span class="hljs-keyword">SELECT</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>);
+<span class="hljs-keyword">INSERT INTO</span> seats (id) <span class="hljs-keyword">SELECT</span> generate_series(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>);
+</code></pre>
+<pre><code class="language-bash">pgbench <span class="hljs-attr">-n</span> <span class="hljs-attr">-c</span> 10 <span class="hljs-attr">-t</span> 30 <span class="hljs-attr">-f</span> ch22/reserve.sql tx_lab
+psql tx_lab <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;SELECT member_id, count(*) FROM seats WHERE member_id IS NOT NULL GROUP BY member_id&quot;</span>
+</code></pre>
+<p>全員が、ちょうど 4 席になるはずです。先頭に次の 2 行を書くと、人と席を乱数で選べます。</p>
+<pre><code class="language-sql">\<span class="hljs-keyword">set</span> <span class="hljs-keyword">member</span> random(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)
+\<span class="hljs-keyword">set</span> seat random(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>)
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#22-3-の解答">22-3 の解答を見る</a></p>
+<h3 id="22-4--二重に請求しない"><span class="hands">22-4 ★★</span>二重に請求しない</h3>
+<p><code>payments</code> という表を作り、同じ <code>idempotency_key</code> で何度送られても、1 件だけ作り、いつも同じ <code>id</code> を返す SQL を書いてください。初めて作ったかどうかも返します。</p>
+<p><code>pgbench</code> で 20 種類のキーを 200 回送り、行がちょうど 20 になることを確かめます。</p>
+<p class="to-answer"><a href="../part04/answers.html#22-4-の解答">22-4 の解答を見る</a></p>
+<h3 id="22-5--デッドロックを起こして直す"><span class="hands">22-5 ★★</span>デッドロックを起こして、直す</h3>
+<p>次の SQL は、2 つの商品の在庫を減らします。10 人で同時に実行すると、何割が失敗しますか。失敗が 0 になるように直してください。</p>
+<pre><code class="language-sql">\<span class="hljs-keyword">set</span> a random(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)
+\<span class="hljs-keyword">set</span> b random(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)
+<span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-keyword">UPDATE</span> stocks <span class="hljs-keyword">SET</span> quantity <span class="hljs-operator">=</span> quantity <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> product_id <span class="hljs-operator">=</span> :a;
+\sleep <span class="hljs-number">2</span> ms
+<span class="hljs-keyword">UPDATE</span> stocks <span class="hljs-keyword">SET</span> quantity <span class="hljs-operator">=</span> quantity <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">WHERE</span> product_id <span class="hljs-operator">=</span> :b;
+<span class="hljs-keyword">COMMIT</span>;
+</code></pre>
+<pre><code class="language-bash">psql tx_lab <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;CREATE TABLE stocks (product_id bigint PRIMARY KEY, quantity integer NOT NULL)&quot;</span>
+psql tx_lab <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;INSERT INTO stocks SELECT n, 10000 FROM generate_series(1, 5) AS n&quot;</span>
+pgbench <span class="hljs-attr">-n</span> <span class="hljs-attr">-c</span> 10 <span class="hljs-attr">-t</span> 50 <span class="hljs-attr">-f</span> ch22/stock_deadlock.sql tx_lab
+</code></pre>
+<p class="to-answer"><a href="../part04/answers.html#22-5-の解答">22-5 の解答を見る</a></p>
+<h3 id="22-6--仕事の順番待ち"><span class="hands">22-6 ★★★</span>仕事の順番待ち</h3>
+<p>メールの送信のような仕事を <code>jobs</code> という表に入れ、10 人の作業員が 1 つずつ取り出して片づけます。</p>
+<ul>
+<li>同じ仕事を、2 人が取らない</li>
+<li>前の人が取り組んでいる仕事は、待たずに飛ばす</li>
+<li>作業員が途中で落ちたら、その仕事はほかの人が拾える</li>
+</ul>
+<p><code>FOR UPDATE SKIP LOCKED</code> を調べてください。Rails 標準の Solid Queue も、同じ仕組みで動いています（第 45 章）。</p>
+<p class="to-answer"><a href="../part04/answers.html#22-6-の解答">22-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch22-transactions.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch23-from-ruby.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">23</span><b>第 23 章 Ruby から使う</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#全部かなしか">全部か、なしか</a></li><li class="h2"><a href="#同時に買うと売りすぎる">同時に買うと、売りすぎる</a></li><li class="h2"><a href="#3-つの直し方">3 つの直し方</a></li><li class="h3"><a href="#1-1-つの-sql-で確かめて減らす">1. 1 つの SQL で、確かめて減らす</a></li><li class="h3"><a href="#2-先に行を押さえる">2. 先に行を押さえる</a></li><li class="h3"><a href="#3-変わっていたらやり直す">3. 変わっていたら、やり直す</a></li><li class="h2"><a href="#分離レベル">分離レベル</a></li><li class="h3"><a href="#やってみよう2-つのターミナル">やってみよう：2 つのターミナル</a></li><li class="h3"><a href="#行のロックでは防げない例">行のロックでは防げない例</a></li><li class="h2"><a href="#二重の登録を防ぐ">二重の登録を防ぐ</a></li><li class="h2"><a href="#デッドロック">デッドロック</a></li><li class="h2"><a href="#トランザクションは短く">トランザクションは短く</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#22-1--見える値を予想する">22-1 ★ 見える値を予想する</a></li><li class="h3"><a href="#22-2--方法を選ぶ">22-2 ★ 方法を選ぶ</a></li><li class="h3"><a href="#22-3--座席の予約">22-3 ★★ 座席の予約</a></li><li class="h3"><a href="#22-4--二重に請求しない">22-4 ★★ 二重に請求しない</a></li><li class="h3"><a href="#22-5--デッドロックを起こして直す">22-5 ★★ デッドロックを起こして、直す</a></li><li class="h3"><a href="#22-6--仕事の順番待ち">22-6 ★★★ 仕事の順番待ち</a></li></ul></nav></div></body></html>

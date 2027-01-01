@@ -39,7 +39,7 @@ IP の仕事は、宛先のアドレスまでパケットを運ぶことだけ�
 
 `/` の後ろが 1 増えるごとに、個数は半分になります。数字が大きいほど、範囲は狭くなります。
 
-**動かせる図**：[CIDR の範囲](https://kimiaki704.github.io/ruby-learning/figures/#ch02-cidr)
+**動かせる図**：[CIDR の範囲](https://kimiaki704.github.io/ruby-learning/part01/ch02-ip.html#ch02-cidr)
 
 クラウドのファイアウォール設定で `0.0.0.0/0` を見たら、世界中に開いているという意味です。Web サーバーの 443 番なら普通の設定ですが、データベースのポートなら事故の一歩手前です。
 
@@ -71,7 +71,7 @@ IPAddr.new("192.168.1.10").to_i.to_s(2)   # => "11000000101010000000000100001010
 
 ![NAT · iPhone と Mac が同じサーバーに繋ぐ場合](../images/ch02-1.png)
 
-**動かせる図**：[NAT](https://kimiaki704.github.io/ruby-learning/figures/#ch02-nat)
+**動かせる図**：[NAT](https://kimiaki704.github.io/ruby-learning/part01/ch02-ip.html#ch02-nat)
 
 返事が届くと、ルーターは対応表を見て元の機器に渡します。サーバーを作る側にとっては、次の 2 つが大事です。
 

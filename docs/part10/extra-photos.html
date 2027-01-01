@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>補講　写真を預かる｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="写真の受け取り方を 3 つ比べて、選べる。署名付き URL を渡しても安全な理由を、説明できる。届いたファイルを、名前ではなく中身で確かめられる。撮った場所を消し、縮めてから配れる。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html" aria-current="page"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="10" data-path="part10/extra-photos.html" data-name="補講 写真を預かる"><header class="sign" data-part="10"><p>補講</p><h1>写真を<wbr/>預かる</h1><p class="sub">大きなファイルの道筋</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a><span class="ring" data-part="10" data-kind="extra">補</span><a rel="next" href="../part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#3-つの受け取り方">3 つの受け取り方</a></li><li class="h2"><a href="#置き場">置き場</a></li><li class="h2"><a href="#許可証を渡す">許可証を渡す</a></li><li class="h2"><a href="#rails-で作る">Rails で作る</a></li><li class="h2"><a href="#届いたものを信じない">届いたものを、信じない</a></li><li class="h2"><a href="#見せる">見せる</a></li><li class="h2"><a href="#片付ける">片付ける</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#アプリから送る">アプリから送る</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#補-1--受け取り方を選ぶ">補-1 ★ 受け取り方を選ぶ</a></li><li class="h3"><a href="#補-2--足りない守りを数える">補-2 ★ 足りない守りを数える</a></li><li class="h3"><a href="#補-3--許可証を作る">補-3 ★★ 許可証を作る</a></li><li class="h3"><a href="#補-4--先頭だけで見分ける">補-4 ★★ 先頭だけで見分ける</a></li><li class="h3"><a href="#補-5--画質を変えずに場所だけ消す">補-5 ★★★ 画質を変えずに、場所だけ消す</a></li></ul></details><div class="article"><p>第 24 章で <code>rails new</code> をしたとき、ファイルの保存を外しました。ここで足します。写真や動画を扱わないなら、飛ばして第 52 章へ進んでかまいません。</p>
+<h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>写真の受け取り方を 3 つ比べて、選べる</li>
+<li>署名付き URL を渡しても安全な理由を、説明できる</li>
+<li>届いたファイルを、名前ではなく中身で確かめられる</li>
+<li>撮った場所を消し、縮めてから配れる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>写真は、1 枚で数 MB あります。いつものリクエストの、数千倍です。電車の中では途中で切れますし、送り終わる前にアプリを閉じる人もいます。</p>
+<p><code>URLSession</code> には、アプリを閉じても送り続ける、バックグラウンドの仕組みがあります。条件は、<strong>メモリーの中身ではなく、ファイルから送ること</strong>です。これから作る形は、写真のファイルをそのまま 1 回 <code>PUT</code> するだけなので、この仕組みに乗せられます。</p>
+<h2 id="3-つの受け取り方">3 つの受け取り方</h2>
+<p>10 MB の写真を、3 通りで受け取って比べました。</p>
+<div class="table"><table><thead>
+<tr>
+<th>受け取り方</th>
+<th>サーバーを通る量</th>
+<th>増えるメモリー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON に入れる。中身を文字に直す（Base64）</td>
+<td>13.3 MB</td>
+<td>35 MB</td>
+</tr>
+<tr>
+<td>フォームで送る（multipart）</td>
+<td>10 MB</td>
+<td>18 MB</td>
+</tr>
+<tr>
+<td>許可だけ出し、置き場へ直接送ってもらう</td>
+<td>0.1 KB</td>
+<td>ほぼ 0</td>
+</tr>
+</tbody>
+</table></div><p>1 つ目は、文字に直す分だけ、3 割大きくなります。2 つ目は、ブラウザのフォームの形で、第 5 部の CSV の取り込みもこれでした。小さなものなら、これで十分です。</p>
+<p>写真や動画には、3 つ目を使います。10 人が同時に送ってきても、アプリのサーバーは忙しくなりません。</p>
+<h2 id="置き場">置き場</h2>
+<p><strong>オブジェクトストレージ</strong>は、名前と中身だけを預かる、大きな棚です。S3 や Cloud Storage がこれにあたります。</p>
+<p>アプリのサーバーのディスクには置けません。2 台に増やすと、片方にしかないからです（第 7 章）。コンテナなら、入れ替えるたびに消えます（第 49 章）。データベースに入れると、バックアップが重くなります。</p>
+<p>棚は、公開しません。入れるときも、見せるときも、短いあいだだけ使える許可証を渡します。</p>
+<h2 id="許可証を渡す">許可証を渡す</h2>
+<figure class="still"><img src="../images/part10-extra-1.png" alt="" width="760" height="376" loading="lazy"><figcaption>アプリは Rails から許可証をもらい、写真は置き場へ直接送る。Rails のワーカーが確かめ、作り直す</figcaption></figure>
+<p>許可証は、<strong>署名付き URL</strong> です。Rails が作ったものをほどくと、こう書いてあります（見やすく縮めました）。</p>
+<pre><code class="language-text">{&quot;key&quot;:&quot;qf2ldnvj6ak8…&quot;,&quot;content_type&quot;:&quot;image/jpeg&quot;,&quot;content_length&quot;:4311062,
+ &quot;checksum&quot;:&quot;YyHKslDW6DqL0ccb3pYdEA==&quot;}   05:30:34 まで
+</code></pre>
+<p>「この名前で、JPEG を、4,311,062 バイト、5 時 30 分まで」。隠してはいません。かわりに、サーバーだけが知る鍵で署名してあるので、1 文字でも変えると通りません。Cookie の印鑑（第 17 章）と同じです。</p>
+<p>置き場は、誰が送ってきたかを知りません。許可証だけを見ます。<strong>ログインと権限を確かめるのは、許可証を出すときです。</strong></p>
+<ul>
+<li><strong>期限は短く。</strong> 拾った人が、あとから使えないように</li>
+<li><strong>種類と大きさも、署名に入れる。</strong> 4 MB の写真の許可証で、1 GB の動画は置けない</li>
+<li><strong>名前は、こちらで決める。</strong> 送られてきた名前を使うと、ほかの人のものを上書きされたり、<code>../</code> を混ぜられたりする</li>
+</ul>
+<h2 id="rails-で作る">Rails で作る</h2>
+<p>Rails の道具は <strong>Active Storage</strong> です。外してあったので、戻します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/application.rb（変わる所だけ）</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;active_storage/engine&quot;</span>  <span class="hljs-comment"># 行の頭の # を外す</span>
+
+config.active_storage.draw_routes = <span class="hljs-literal">false</span>  <span class="hljs-comment"># 用意された入口を、全部閉じる</span>
+</code></pre>
+<pre><code class="language-yaml"><span class="hljs-comment"># config/storage.yml</span>
+<span class="hljs-attr">local:</span>
+  <span class="hljs-attr">service:</span> <span class="hljs-string">Disk</span>
+  <span class="hljs-attr">root:</span> &lt;%=<span class="language-ruby"> <span class="hljs-title class_">Rails</span>.root.join(<span class="hljs-string">&quot;storage&quot;</span>) </span>%&gt;
+
+<span class="hljs-attr">test:</span>
+  <span class="hljs-attr">service:</span> <span class="hljs-string">Disk</span>
+  <span class="hljs-attr">root:</span> &lt;%=<span class="language-ruby"> <span class="hljs-title class_">Rails</span>.root.join(<span class="hljs-string">&quot;tmp/storage&quot;</span>) </span>%&gt;
+
+<span class="hljs-attr">amazon:</span>
+  <span class="hljs-attr">service:</span> <span class="hljs-string">S3</span>
+  <span class="hljs-attr">region:</span> <span class="hljs-string">ap-northeast-1</span>
+  <span class="hljs-attr">bucket:</span> &lt;%=<span class="language-ruby"> <span class="hljs-variable constant_">ENV</span>[<span class="hljs-string">&quot;PHOTO_BUCKET&quot;</span>] </span>%&gt;
+  <span class="hljs-attr">access_key_id:</span> &lt;%=<span class="language-ruby"> <span class="hljs-title class_">Rails</span>.application.credentials.dig(<span class="hljs-symbol">:aws</span>, <span class="hljs-symbol">:access_key_id</span>) </span>%&gt;
+  <span class="hljs-attr">secret_access_key:</span> &lt;%=<span class="language-ruby"> <span class="hljs-title class_">Rails</span>.application.credentials.dig(<span class="hljs-symbol">:aws</span>, <span class="hljs-symbol">:secret_access_key</span>) </span>%&gt;
+</code></pre>
+<p><code>config/environments/</code> の 3 つのファイルに、<code>config.active_storage.service = :local</code> のように書きます。テストは <code>:test</code>、本番は <code>:amazon</code> です。S3 とつなぐ <code>aws-sdk-s3</code> も、版を固定して <code>Gemfile</code> に足します（第 42 章）。</p>
+<pre><code class="language-bash">bin/rails active_storage:install  <span class="hljs-comment"># 置き場の記録を持つ表</span>
+bin/rails generate model Photo task:references user:references upload:references
+</code></pre>
+<p>できたマイグレーションを、次のように直します。置き場の記録は、<code>active_storage_blobs</code> という表に入ります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261229060000_create_photos.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CreatePhotos</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    create_table <span class="hljs-symbol">:photos</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">t</span>|
+      t.references <span class="hljs-symbol">:task</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>
+      t.references <span class="hljs-symbol">:user</span>, <span class="hljs-symbol">null:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-comment"># 届いたままのもの。作り直したら消す</span>
+      t.references <span class="hljs-symbol">:upload</span>, <span class="hljs-symbol">foreign_key:</span> { <span class="hljs-symbol">to_table:</span> <span class="hljs-symbol">:active_storage_blobs</span> }
+      t.timestamps
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>用意された入口を閉じたのは、ログインを見ないものがあるからです。使うのは、手元のディスクを置き場の代わりにする、2 本だけです。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/routes.rb（足す所だけ）</span>
+scope <span class="hljs-title class_">ActiveStorage</span>.routes_prefix <span class="hljs-keyword">do</span>
+  put <span class="hljs-string">&quot;disk/:encoded_token&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;active_storage/disk#update&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:update_rails_disk_service</span>
+  get <span class="hljs-string">&quot;disk/:encoded_key/*filename&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;active_storage/disk#show&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:rails_disk_service</span>
+<span class="hljs-keyword">end</span>
+
+resources <span class="hljs-symbol">:photos</span>, <span class="hljs-symbol">only:</span> %i[show]  <span class="hljs-comment"># 画面用</span>
+
+<span class="hljs-comment"># api/v1 の中</span>
+resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">only:</span> %i[show update destroy] <span class="hljs-keyword">do</span>
+  resources <span class="hljs-symbol">:photos</span>, <span class="hljs-symbol">only:</span> %i[create]
+<span class="hljs-keyword">end</span>
+resources <span class="hljs-symbol">:photos</span>, <span class="hljs-symbol">only:</span> %i[show] <span class="hljs-keyword">do</span>
+  resource <span class="hljs-symbol">:arrival</span>, <span class="hljs-symbol">only:</span> %i[update]
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>テストを流すと、2 つ落ちます。「ログインせずに開けるページは、これだけ」（第 37 章）と、「全部の API が、説明書に載っている」（第 7 部の総合演習）です。どちらも、新しい入口を見つけてくれました。1 つ目は、署名を確かめる入口だと分かっているので、一覧に足します。2 つ目は、説明書を書き足します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/photo.rb</span>
+<span class="hljs-comment"># タスクに付ける写真。upload は届いたままのもの、image は配ってよい形に作り直したもの</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Photo</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  <span class="hljs-variable constant_">TYPES</span> = <span class="hljs-string">%w[image/jpeg image/png image/heic]</span>.freeze
+  <span class="hljs-variable constant_">LIMIT</span> = <span class="hljs-number">20</span>.megabytes
+
+  belongs_to <span class="hljs-symbol">:task</span>, <span class="hljs-symbol">touch:</span> <span class="hljs-literal">true</span>
+  belongs_to <span class="hljs-symbol">:user</span>
+  belongs_to <span class="hljs-symbol">:upload</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;ActiveStorage::Blob&quot;</span>, <span class="hljs-symbol">optional:</span> <span class="hljs-literal">true</span>
+  has_one_attached <span class="hljs-symbol">:image</span>
+
+  validate <span class="hljs-symbol">:upload_is_a_photo</span>, <span class="hljs-symbol">on:</span> <span class="hljs-symbol">:create</span>
+
+  after_destroy_commit -&gt; { upload&amp;.purge_later }
+
+  scope <span class="hljs-symbol">:ready</span>, -&gt; { joins(<span class="hljs-symbol">:image_attachment</span>) }
+  scope <span class="hljs-symbol">:visible_to</span>, -&gt;(user) { where(<span class="hljs-symbol">task:</span> user.visible_tasks) }
+  scope <span class="hljs-symbol">:left_behind</span>, -&gt; { where.missing(<span class="hljs-symbol">:image_attachment</span>).where(<span class="hljs-symbol">created_at:</span> ...<span class="hljs-number">1</span>.day.ago) }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">ready?</span> = image.attached?
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">arrived?</span> = upload.present? &amp;&amp; upload.service.exist?(upload.key)
+
+  <span class="hljs-comment"># 作り直したものに置き換え、届いたままのものを消す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">replace_with</span>(<span class="hljs-params">file</span>)
+    original = upload
+    transaction <span class="hljs-keyword">do</span>
+      image.attach(<span class="hljs-symbol">io:</span> file, <span class="hljs-symbol">filename:</span> <span class="hljs-string">&quot;photo.jpg&quot;</span>, <span class="hljs-symbol">content_type:</span> <span class="hljs-string">&quot;image/jpeg&quot;</span>)
+      update!(<span class="hljs-symbol">upload:</span> <span class="hljs-literal">nil</span>)
+    <span class="hljs-keyword">end</span>
+    original.purge
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">upload_is_a_photo</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> upload &amp;&amp; <span class="hljs-variable constant_">TYPES</span>.<span class="hljs-keyword">include</span>?(upload.content_type) &amp;&amp; upload.byte_size&amp;.between?(<span class="hljs-number">1</span>, <span class="hljs-variable constant_">LIMIT</span>)
+
+    errors.add(<span class="hljs-symbol">:upload</span>, <span class="hljs-symbol">:invalid</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>Task</code> と <code>User</code> には、<code>has_many :photos, dependent: :destroy</code> を足します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/api/v1/photos_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Api::V1::PhotosController</span> &lt; <span class="hljs-title class_ inherited__">Api::V1::BaseController</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">ActiveStorage::SetCurrent</span>
+
+  <span class="hljs-comment"># GET /api/v1/photos/:id</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    photo = <span class="hljs-title class_">Photo</span>.visible_to(<span class="hljs-title class_">Current</span>.user).find(params[<span class="hljs-symbol">:id</span>])
+    render <span class="hljs-symbol">json:</span> { <span class="hljs-symbol">id:</span> photo.id, <span class="hljs-symbol">ready:</span> photo.ready?, <span class="hljs-symbol">url:</span> (photo.image.url(<span class="hljs-symbol">expires_in:</span> <span class="hljs-number">5</span>.minutes) <span class="hljs-keyword">if</span> photo.ready?) }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># POST /api/v1/tasks/:task_id/photos　写真はまだ受け取らない。置き場への許可証を渡す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    task = find_task(params[<span class="hljs-symbol">:task_id</span>])
+    authorize!(<span class="hljs-symbol">:edit_tasks</span>, task.project)
+
+    <span class="hljs-comment"># 名前は、もらわない。置き場での名前は、Rails が毎回ちがうものを作る</span>
+    file = params.permit(<span class="hljs-symbol">:content_type</span>, <span class="hljs-symbol">:byte_size</span>, <span class="hljs-symbol">:checksum</span>).merge(<span class="hljs-symbol">filename:</span> <span class="hljs-string">&quot;upload&quot;</span>)
+    upload = <span class="hljs-title class_">ActiveStorage::Blob</span>.new(file)
+    photo = task.photos.create!(<span class="hljs-symbol">user:</span> <span class="hljs-title class_">Current</span>.user, <span class="hljs-symbol">upload:</span> upload)
+    ticket = { <span class="hljs-symbol">url:</span> upload.service_url_for_direct_upload(<span class="hljs-symbol">expires_in:</span> <span class="hljs-number">5</span>.minutes),
+               <span class="hljs-symbol">headers:</span> upload.service_headers_for_direct_upload }
+    render <span class="hljs-symbol">json:</span> { <span class="hljs-symbol">id:</span> photo.id, <span class="hljs-symbol">ready:</span> <span class="hljs-literal">false</span>, <span class="hljs-symbol">upload:</span> ticket }, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:created</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>「送り終わりました」は、言葉だけでは信じません。置き場を見て決めます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/api/v1/arrivals_controller.rb</span>
+<span class="hljs-comment"># 「送り終わりました」を受け取る。言葉ではなく、置き場を見て決める</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Api::V1::ArrivalsController</span> &lt; <span class="hljs-title class_ inherited__">Api::V1::BaseController</span>
+  <span class="hljs-comment"># PUT /api/v1/photos/:photo_id/arrival　何度送っても、結果は同じ</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>
+    photo = <span class="hljs-title class_">Current</span>.user.photos.visible_to(<span class="hljs-title class_">Current</span>.user).find(params[<span class="hljs-symbol">:photo_id</span>])
+    <span class="hljs-keyword">return</span> head <span class="hljs-symbol">:accepted</span> <span class="hljs-keyword">if</span> photo.ready?
+    <span class="hljs-keyword">return</span> problem(<span class="hljs-symbol">:conflict</span>, <span class="hljs-string">&quot;not-arrived&quot;</span>, <span class="hljs-string">&quot;まだ届いていません&quot;</span>) <span class="hljs-keyword">unless</span> photo.arrived?
+
+    <span class="hljs-title class_">PreparePhotoJob</span>.perform_later(photo)
+    head <span class="hljs-symbol">:accepted</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="届いたものを信じない">届いたものを、信じない</h2>
+<p>署名で守れるのは、「言ったとおりの大きさと種類で送ってきた」ところまでです。<code>image/jpeg</code> と名乗る HTML かもしれません。</p>
+<ul>
+<li><strong>種類は、中身で見分ける。</strong> 画像の先頭の数バイトは、種類ごとに決まっている</li>
+<li><strong>開くのは、別のプロセスで。</strong> 画像を読むプログラムには、何度も穴が見つかっている。落ちても固まっても、ワーカーを巻き込まない</li>
+<li><strong>広さに上限を付ける。</strong> 1.2 MB の PNG でも、縦横が 20,000 あると、開いたときに 1.2 GB になる</li>
+<li><strong>もとのまま配らない。</strong> 写真には、撮った場所が入っていることがある。作り直したものだけを配る</li>
+</ul>
+<p>縮める道具は libvips です。<code>brew install vips</code> で入ります。広さの上限（<code>VIPS_MAX_COORD</code>）は 8.16 からの機能で、古い版では黙って無視されます。<code>vips --version</code> で確かめてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/photo_maker.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;timeout&quot;</span>
+
+<span class="hljs-comment"># 届いたファイルから、配ってよい写真を作る。開くのは別のプロセスなので、落ちても固まっても、ワーカーは無事</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PhotoMaker</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Refused</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">SECONDS</span> = <span class="hljs-number">30</span>
+  <span class="hljs-comment"># よく試された読み手だけを使う。縦や横が 17,000 を超えるものは、開かない</span>
+  <span class="hljs-variable constant_">LIMITS</span> = { <span class="hljs-string">&quot;VIPS_BLOCK_UNTRUSTED&quot;</span> =&gt; <span class="hljs-string">&quot;1&quot;</span>, <span class="hljs-string">&quot;VIPS_MAX_COORD&quot;</span> =&gt; <span class="hljs-string">&quot;17000&quot;</span> }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">file</span>) = <span class="hljs-variable">@file</span> = file
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>
+    type = <span class="hljs-title class_">Marcel</span>::<span class="hljs-title class_">MimeType</span>.<span class="hljs-keyword">for</span>(<span class="hljs-variable">@file</span>)  <span class="hljs-comment"># 名前ではなく、中身で見分ける</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Refused</span>, <span class="hljs-string">&quot;写真ではない（<span class="hljs-subst">#{type}</span>）&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-title class_">Photo</span>::<span class="hljs-variable constant_">TYPES</span>.<span class="hljs-keyword">include</span>?(type)
+
+    <span class="hljs-title class_">Tempfile</span>.create([<span class="hljs-string">&quot;photo&quot;</span>, <span class="hljs-string">&quot;.jpg&quot;</span>], <span class="hljs-symbol">binmode:</span> <span class="hljs-literal">true</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">made</span>|
+      run <span class="hljs-string">&quot;vipsthumbnail&quot;</span>, <span class="hljs-variable">@file</span>.path, <span class="hljs-string">&quot;--size&quot;</span>, <span class="hljs-string">&quot;2048x2048&gt;&quot;</span>, <span class="hljs-string">&quot;--output-profile&quot;</span>, <span class="hljs-string">&quot;srgb&quot;</span>,
+          <span class="hljs-string">&quot;--output&quot;</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{made.path}</span>[Q=82,keep=none]&quot;</span>
+      <span class="hljs-keyword">yield</span> made
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">*command</span>)
+    pid = <span class="hljs-title class_">Process</span>.spawn(<span class="hljs-variable constant_">LIMITS</span>, *command, <span class="hljs-symbol">in:</span> <span class="hljs-symbol">:close</span>, <span class="hljs-symbol">out:</span> <span class="hljs-title class_">File</span>::<span class="hljs-variable constant_">NULL</span>, <span class="hljs-symbol">err:</span> <span class="hljs-title class_">File</span>::<span class="hljs-variable constant_">NULL</span>)
+    _, status = <span class="hljs-title class_">Timeout</span>.timeout(<span class="hljs-variable constant_">SECONDS</span>) { <span class="hljs-title class_">Process</span>.wait2(pid) }
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Refused</span>, <span class="hljs-string">&quot;開けない&quot;</span> <span class="hljs-keyword">unless</span> status.success?
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">Timeout</span>::<span class="hljs-title class_">Error</span>
+    <span class="hljs-title class_">Process</span>.kill(<span class="hljs-symbol">:KILL</span>, pid)
+    <span class="hljs-title class_">Process</span>.wait(pid)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Refused</span>, <span class="hljs-string">&quot;時間がかかりすぎる&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/jobs/prepare_photo_job.rb</span>
+<span class="hljs-comment"># 届いた写真を確かめ、作り直す。写真でなければ、行ごと消す</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PreparePhotoJob</span> &lt; <span class="hljs-title class_ inherited__">ApplicationJob</span>
+  <span class="hljs-comment"># 2 つのワーカーが同時に始め、先に終わったほうが、もとの写真を消した</span>
+  discard_on <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">FileNotFoundError</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">perform</span>(<span class="hljs-params">photo</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> photo.upload.<span class="hljs-literal">nil</span>?  <span class="hljs-comment"># 2 回目。もう終わっている</span>
+
+    photo.upload.open { |<span class="hljs-params">file</span>| <span class="hljs-title class_">PhotoMaker</span>.new(file).call { |<span class="hljs-params">made</span>| photo.replace_with(made) } }
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">PhotoMaker</span>::<span class="hljs-title class_">Refused</span>, <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">IntegrityError</span> =&gt; error
+    logger.info(<span class="hljs-string">&quot;写真を断った: <span class="hljs-subst">#{error.message}</span>&quot;</span>)
+    photo.destroy!
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>4.3 MB の写真を通すと、0.3 秒で 0.76 MB になりました。横向きに寝ていた写真は起き、撮った場所は消えています。縦横 20,000 の PNG は、0.03 秒で断られました。</p>
+<p>Active Storage にも、縮めた写真を作る <code>variant</code> があります。使わなかったのは、もとの写真を残さないためと、開く所を別のプロセスに分けるためです。</p>
+<p>本番のイメージには、第 49 章の <code>Dockerfile</code> の「動かすのに要るもの」に、<code>libvips-tools</code> と、HEIC を読む <code>libheif-plugin-libde265</code> を足します。</p>
+<h2 id="見せる">見せる</h2>
+<p>画面から見るときも、見てよい人かを確かめてから、短いあいだだけ使える URL へ送ります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/photos_controller.rb</span>
+<span class="hljs-comment"># 見てよい人かを確かめてから、5 分だけ使える URL へ送る</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PhotosController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">ActiveStorage::SetCurrent</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    photo = <span class="hljs-title class_">Photo</span>.visible_to(<span class="hljs-title class_">Current</span>.user).ready.find(params[<span class="hljs-symbol">:id</span>])
+    redirect_to photo.image.url(<span class="hljs-symbol">expires_in:</span> <span class="hljs-number">5</span>.minutes), <span class="hljs-symbol">allow_other_host:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-erb"><span class="language-xml">&lt;%</span><span class="language-ruby"> <span class="hljs-variable">@task</span>.photos.ready.order(<span class="hljs-symbol">:id</span>).each.with_index(<span class="hljs-number">1</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">photo, number</span>| </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> image_tag photo_path(photo), <span class="hljs-symbol">alt:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@task</span>.title}</span> の写真 <span class="hljs-subst">#{number}</span>&quot;</span>, <span class="hljs-symbol">loading:</span> <span class="hljs-string">&quot;lazy&quot;</span>, <span class="hljs-symbol">width:</span> <span class="hljs-number">320</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p>置き場が別のドメインなら、CSP の <code>img_src</code>（第 41 章）に、そのドメインを足します。ブラウザから直接送るなら、置き場の側に CORS の許しも要ります（第 33 章）。</p>
+<h2 id="片付ける">片付ける</h2>
+<p>許可証だけもらって、送ってこない人がいます。<code>CleanUpJob</code>（演習 45-5）の <code>perform</code> の終わりに足します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># 許可証をもらったまま、送られてこなかったもの。どこにも付いていないファイル</span>
+<span class="hljs-title class_">Photo</span>.left_behind.find_each(&amp;<span class="hljs-symbol">:destroy!</span>)
+<span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">Blob</span>.unattached.where(<span class="hljs-symbol">created_at:</span> ...<span class="hljs-number">2</span>.days.ago).find_each(&amp;<span class="hljs-symbol">:purge_later</span>)
+</code></pre>
+<h2 id="テスト">テスト</h2>
+<p><code>test/fixtures/files/photo.jpg</code> に、撮った場所の入った JPEG を 1 枚置いて動かします。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/integration/api/v1/photos_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Api::V1::PhotosTest</span> &lt; <span class="hljs-title class_ inherited__">ApiTestCase</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">ActiveJob::TestHelper</span>
+
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-variable">@task</span> = tasks(<span class="hljs-symbol">:milk</span>)
+    <span class="hljs-variable">@bytes</span> = file_fixture(<span class="hljs-string">&quot;photo.jpg&quot;</span>).binread  <span class="hljs-comment"># 撮った場所が入っている写真</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;許可証をもらい、置き場へ送り、作り直した写真を受け取る&quot;</span> <span class="hljs-keyword">do</span>
+    id, upload = ticket.values_at(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;upload&quot;</span>)
+    assert_equal <span class="hljs-number">204</span>, send_to_storage(upload, <span class="hljs-variable">@bytes</span>)
+
+    perform_enqueued_jobs { put <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>/arrival&quot;</span> }
+    assert_response <span class="hljs-symbol">:accepted</span>
+    get <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>&quot;</span>
+    assert_schema <span class="hljs-string">&quot;Photo&quot;</span>
+    assert_equal <span class="hljs-literal">true</span>, json[<span class="hljs-string">&quot;ready&quot;</span>]
+
+    get json[<span class="hljs-string">&quot;url&quot;</span>]
+    assert_equal <span class="hljs-string">&quot;image/jpeg&quot;</span>, response.media_type
+    assert_includes <span class="hljs-variable">@bytes</span>, <span class="hljs-string">&quot;Exif&quot;</span>
+    assert_not_includes response.body, <span class="hljs-string">&quot;Exif&quot;</span>
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">Blob</span>.count, <span class="hljs-string">&quot;届いたままの写真が残っている&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;許可証と違うものは、置き場が断る&quot;</span> <span class="hljs-keyword">do</span>
+    upload = ticket[<span class="hljs-string">&quot;upload&quot;</span>]
+    assert_equal <span class="hljs-number">422</span>, send_to_storage(upload, <span class="hljs-variable">@bytes</span> + <span class="hljs-string">&quot;x&quot;</span>)
+    assert_equal <span class="hljs-number">422</span>, send_to_storage(upload, <span class="hljs-variable">@bytes</span>, <span class="hljs-string">&quot;Content-Type&quot;</span> =&gt; <span class="hljs-string">&quot;text/html&quot;</span>)
+    assert_equal <span class="hljs-number">422</span>, send_to_storage(upload, <span class="hljs-variable">@bytes</span>.reverse)
+    assert_equal <span class="hljs-number">404</span>, send_to_storage(upload.merge(<span class="hljs-string">&quot;url&quot;</span> =&gt; <span class="hljs-string">&quot;<span class="hljs-subst">#{upload[<span class="hljs-string">&quot;url&quot;</span>]}</span>x&quot;</span>), <span class="hljs-variable">@bytes</span>)
+
+    travel <span class="hljs-number">6</span>.minutes
+    assert_equal <span class="hljs-number">404</span>, send_to_storage(upload, <span class="hljs-variable">@bytes</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;写真でないもの、大きすぎるもの、おかしな数には、許可証を出さない&quot;</span> <span class="hljs-keyword">do</span>
+    assert_no_difference -&gt; { <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">Blob</span>.count } <span class="hljs-keyword">do</span>
+      [{ <span class="hljs-symbol">content_type:</span> <span class="hljs-string">&quot;text/html&quot;</span> }, { <span class="hljs-symbol">content_type:</span> <span class="hljs-literal">nil</span> }, { <span class="hljs-symbol">byte_size:</span> <span class="hljs-number">21</span>.megabytes }, { <span class="hljs-symbol">byte_size:</span> <span class="hljs-number">0</span> },
+       { <span class="hljs-symbol">byte_size:</span> <span class="hljs-string">&quot;99999999999999999999&quot;</span> }, { <span class="hljs-symbol">byte_size:</span> <span class="hljs-string">&quot;たくさん&quot;</span> }].each <span class="hljs-keyword">do</span> |<span class="hljs-params">change</span>|
+        ticket(**change)
+        assert_response <span class="hljs-symbol">:unprocessable_content</span>, change.inspect
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;届いていないのに、届いたと言われても、信じない&quot;</span> <span class="hljs-keyword">do</span>
+    put <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{ticket[<span class="hljs-string">&quot;id&quot;</span>]}</span>/arrival&quot;</span>
+    assert_response <span class="hljs-symbol">:conflict</span>
+    assert_no_enqueued_jobs
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;何度知らせても、作り直すのは 1 回&quot;</span> <span class="hljs-keyword">do</span>
+    id, upload = ticket.values_at(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;upload&quot;</span>)
+    send_to_storage(upload, <span class="hljs-variable">@bytes</span>)
+    <span class="hljs-number">2</span>.times { put <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>/arrival&quot;</span> }
+    assert_enqueued_jobs <span class="hljs-number">2</span>, <span class="hljs-symbol">only:</span> <span class="hljs-title class_">PreparePhotoJob</span>
+
+    perform_enqueued_jobs
+    assert_equal [<span class="hljs-literal">true</span>, <span class="hljs-number">1</span>], [<span class="hljs-title class_">Photo</span>.find(id).ready?, <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">Blob</span>.count]
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;名札だけ JPEG の、別のものは、消す&quot;</span> <span class="hljs-keyword">do</span>
+    page = <span class="hljs-string">&quot;&lt;html&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/html&gt;&quot;</span>
+    id, upload = ticket(page).values_at(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;upload&quot;</span>)
+    assert_equal <span class="hljs-number">204</span>, send_to_storage(upload, page)
+    perform_enqueued_jobs { put <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>/arrival&quot;</span> }
+
+    get <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>&quot;</span>
+    assert_response <span class="hljs-symbol">:not_found</span>
+    assert_equal <span class="hljs-number">0</span>, <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">Blob</span>.count
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;見るだけの人は送れない。入っていない人には、写真があることも教えない&quot;</span> <span class="hljs-keyword">do</span>
+    id = ticket[<span class="hljs-string">&quot;id&quot;</span>]
+    <span class="hljs-variable">@token</span> = users(<span class="hljs-symbol">:suzuki</span>).sessions.issue_token
+    ticket
+    assert_response <span class="hljs-symbol">:forbidden</span>
+    put <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>/arrival&quot;</span>
+    assert_response <span class="hljs-symbol">:not_found</span>
+
+    <span class="hljs-variable">@token</span> = users(<span class="hljs-symbol">:tanaka</span>).sessions.issue_token
+    get <span class="hljs-string">&quot;/api/v1/photos/<span class="hljs-subst">#{id}</span>&quot;</span>
+    assert_response <span class="hljs-symbol">:not_found</span>
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;送られてこなかったものは、1 日たったら片付ける&quot;</span> <span class="hljs-keyword">do</span>
+    ticket
+    travel <span class="hljs-number">25</span>.hours
+    perform_enqueued_jobs { <span class="hljs-title class_">CleanUpJob</span>.perform_now }
+    assert_equal [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>], [<span class="hljs-title class_">Photo</span>.count, <span class="hljs-title class_">ActiveStorage</span>::<span class="hljs-title class_">Blob</span>.count]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">ticket</span>(<span class="hljs-params">bytes = <span class="hljs-variable">@bytes</span>, **changes</span>)
+    file = { <span class="hljs-symbol">content_type:</span> <span class="hljs-string">&quot;image/jpeg&quot;</span>, <span class="hljs-symbol">byte_size:</span> bytes.bytesize, <span class="hljs-symbol">checksum:</span> <span class="hljs-title class_">Open</span>SSL::<span class="hljs-title class_">Digest</span>::<span class="hljs-variable constant_">MD5</span>.base64digest(bytes) }
+    post <span class="hljs-string">&quot;/api/v1/tasks/<span class="hljs-subst">#{<span class="hljs-variable">@task</span>.id}</span>/photos&quot;</span>, <span class="hljs-symbol">params:</span> file.merge(changes), <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:json</span>
+    json
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 置き場は、誰が送ってきたかを見ない。許可証だけを見る</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">send_to_storage</span>(<span class="hljs-params">upload, bytes, headers = {}</span>)
+    process(<span class="hljs-symbol">:put</span>, upload[<span class="hljs-string">&quot;url&quot;</span>], <span class="hljs-symbol">params:</span> bytes, <span class="hljs-symbol">headers:</span> upload[<span class="hljs-string">&quot;headers&quot;</span>].merge(headers))
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="アプリから送る">アプリから送る</h2>
+<pre><code class="language-swift"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Ticket</span>: <span class="hljs-title class_ inherited__">Decodable</span> {
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Upload</span>: <span class="hljs-title class_ inherited__">Decodable</span> { <span class="hljs-keyword">let</span> url: <span class="hljs-type">URL</span>; <span class="hljs-keyword">let</span> headers: [<span class="hljs-type">String</span>: <span class="hljs-type">String</span>] }
+    <span class="hljs-keyword">let</span> id: <span class="hljs-type">Int</span>
+    <span class="hljs-keyword">let</span> upload: <span class="hljs-type">Upload</span>
+}
+
+<span class="hljs-comment">/// 許可証のとおりに、置き場へ直接送る。トークンは付けない</span>
+<span class="hljs-keyword">func</span> <span class="hljs-title function_">send</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">file</span>: <span class="hljs-type">URL</span>, <span class="hljs-params">with</span> <span class="hljs-params">ticket</span>: <span class="hljs-type">Ticket</span>) <span class="hljs-keyword">async</span> <span class="hljs-keyword">throws</span> {
+    <span class="hljs-keyword">var</span> request <span class="hljs-operator">=</span> <span class="hljs-type">URLRequest</span>(url: ticket.upload.url)
+    request.<span class="hljs-property">httpMethod</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;PUT&quot;</span>
+    request.<span class="hljs-property">allHTTPHeaderFields</span> <span class="hljs-operator">=</span> ticket.<span class="hljs-property">upload</span>.<span class="hljs-property">headers</span>
+    <span class="hljs-keyword">let</span> (<span class="hljs-keyword">_</span>, response) <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-type">URLSession</span>.<span class="hljs-property">shared</span>.<span class="hljs-title function_ invoke__">upload</span>(for: request, fromFile: file)
+    <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> http <span class="hljs-operator">=</span> response <span class="hljs-keyword">as?</span> <span class="hljs-type">HTTPURLResponse</span>, <span class="hljs-number">200</span><span class="hljs-operator">..&lt;</span><span class="hljs-number">300</span> <span class="hljs-operator">~=</span> http.<span class="hljs-property">statusCode</span> <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">throw</span> <span class="hljs-type">URLError</span>(.badServerResponse)
+    }
+}
+</code></pre>
+<p>許可証をもらうときに送る <code>checksum</code> は、中身の MD5 です。CryptoKit の <code>Insecure.MD5</code> で作ります。途中で壊れていないかを見るだけで、守りには使っていません。</p>
+<p>アプリを閉じても送り続けるなら、<code>URLSessionConfiguration.background</code> と <code>uploadTask(with:fromFile:)</code> に替えます。いつ送り始めるかを iOS が決めるので、許可証の期限は長めにします。S3 が期限を見るのは、リクエストが届いた瞬間だけです。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>大きなものは、アプリのサーバーを通さない。許可証を渡し、置き場へ直接送ってもらう</li>
+<li>許可証には、名前、種類、大きさ、期限を書いて、まとめて署名する</li>
+<li>届いたものは、中身で見分け、別のプロセスで開き、作り直してから配る</li>
+<li>見せるときも、権限を確かめてから、短いあいだだけ使える URL を渡す</li>
+<li>送られてこなかったものを、毎日片付ける</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="補-1--受け取り方を選ぶ"><span class="hands">補-1 ★</span>受け取り方を選ぶ</h3>
+<p>3 つの受け取り方のどれを使い、何に気をつけますか。</p>
+<ol>
+<li>端末で 200 KB に縮めた、プロフィールの絵</li>
+<li>30 分の動画</li>
+<li>経費のレシート。Web の画面から、写真と PDF を 10 枚まとめて送る</li>
+<li>コメントへの「いいね」の絵文字</li>
+</ol>
+<p class="to-answer"><a href="../part10/answers.html#補-1-の解答">補-1 の解答を見る</a></p>
+<h3 id="補-2--足りない守りを数える"><span class="hands">補-2 ★</span>足りない守りを数える</h3>
+<p>直すためのコードです。足りない所が、少なくとも 6 つあります。</p>
+<pre><code class="language-ruby"><span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+  name = params[<span class="hljs-symbol">:filename</span>]
+  <span class="hljs-title class_">File</span>.binwrite(<span class="hljs-string">&quot;public/uploads/<span class="hljs-subst">#{name}</span>&quot;</span>, <span class="hljs-title class_">Base64</span>.decode64(params[<span class="hljs-symbol">:data</span>]))
+  <span class="hljs-title class_">Photo</span>.create(<span class="hljs-symbol">task_id:</span> params[<span class="hljs-symbol">:task_id</span>], <span class="hljs-symbol">path:</span> name)
+  render <span class="hljs-symbol">json:</span> { <span class="hljs-symbol">url:</span> <span class="hljs-string">&quot;/uploads/<span class="hljs-subst">#{name}</span>&quot;</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part10/answers.html#補-2-の解答">補-2 の解答を見る</a></p>
+<h3 id="補-3--許可証を作る"><span class="hands">補-3 ★★</span>許可証を作る</h3>
+<p>署名付き URL を作る <code>UploadTicket</code> を書いてください。渡す側の <code>issue</code> と、置き場の側の <code>verify</code> です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># photo/upload_ticket_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;upload_ticket&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">UploadTicketTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">NOW</span> = <span class="hljs-title class_">Time</span>.utc(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">29</span>, <span class="hljs-number">10</span>)
+  <span class="hljs-variable constant_">OFFICE</span> = <span class="hljs-title class_">UploadTicket</span>.new(<span class="hljs-symbol">secret:</span> <span class="hljs-string">&quot;k&quot;</span> * <span class="hljs-number">32</span>, <span class="hljs-symbol">base:</span> <span class="hljs-string">&quot;https://storage.example.com&quot;</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span> = <span class="hljs-variable">@url</span> = <span class="hljs-variable constant_">OFFICE</span>.issue(<span class="hljs-string">&quot;photos/abc.jpg&quot;</span>, <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;image/jpeg&quot;</span>, <span class="hljs-symbol">size:</span> <span class="hljs-number">4_000</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>決めたとおりに送れば_置く場所が返る
+    assert_equal <span class="hljs-string">&quot;photos/abc.jpg&quot;</span>, check(<span class="hljs-variable">@url</span>)
+    assert_equal <span class="hljs-string">&quot;photos/abc.jpg&quot;</span>, check(<span class="hljs-variable">@url</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">299</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_5_</span>分たったら_使えない
+    assert_nil check(<span class="hljs-variable">@url</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">301</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>送り方が_1_つでも違えば_断る
+    assert_nil check(<span class="hljs-variable">@url</span>, <span class="hljs-symbol">method:</span> <span class="hljs-string">&quot;GET&quot;</span>)
+    assert_nil check(<span class="hljs-variable">@url</span>, <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;text/html&quot;</span>)
+    assert_nil check(<span class="hljs-variable">@url</span>, <span class="hljs-symbol">size:</span> <span class="hljs-number">4_001</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_URL_</span>を書き換えたら_断る
+    assert_nil check(<span class="hljs-variable">@url</span>.sub(<span class="hljs-string">&quot;abc.jpg&quot;</span>, <span class="hljs-string">&quot;xyz.jpg&quot;</span>))
+    assert_nil check(<span class="hljs-variable">@url</span>.sub(<span class="hljs-regexp">/expires=\d+/</span>, <span class="hljs-string">&quot;expires=<span class="hljs-subst">#{(<span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">86_400</span>).to_i}</span>&quot;</span>), <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span> + <span class="hljs-number">600</span>)
+    assert_nil check(<span class="hljs-variable">@url</span>.sub(<span class="hljs-regexp">/signature=\h+/</span>, <span class="hljs-string">&quot;signature=&quot;</span>))
+    assert_nil check(<span class="hljs-string">&quot;https://storage.example.com/photos/abc.jpg&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>ほかの鍵で作ったものは_断る
+    other = <span class="hljs-title class_">UploadTicket</span>.new(<span class="hljs-symbol">secret:</span> <span class="hljs-string">&quot;x&quot;</span> * <span class="hljs-number">32</span>, <span class="hljs-symbol">base:</span> <span class="hljs-string">&quot;https://storage.example.com&quot;</span>)
+    assert_nil check(other.issue(<span class="hljs-string">&quot;photos/abc.jpg&quot;</span>, <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;image/jpeg&quot;</span>, <span class="hljs-symbol">size:</span> <span class="hljs-number">4_000</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 項目をただつなげて署名すると、&quot;a/1&quot; と &quot;2&quot; の組が、&quot;a/&quot; と &quot;12&quot; の組と同じになる</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>つなぎ目をずらしても_通らない
+    url = <span class="hljs-variable constant_">OFFICE</span>.issue(<span class="hljs-string">&quot;photos/1&quot;</span>, <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;2image/png&quot;</span>, <span class="hljs-symbol">size:</span> <span class="hljs-number">10</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span>)
+    assert_nil check(url.sub(<span class="hljs-string">&quot;photos/1&quot;</span>, <span class="hljs-string">&quot;photos/12&quot;</span>), <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;image/png&quot;</span>, <span class="hljs-symbol">size:</span> <span class="hljs-number">10</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">url, <span class="hljs-symbol">method:</span> <span class="hljs-string">&quot;PUT&quot;</span>, <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;image/jpeg&quot;</span>, <span class="hljs-symbol">size:</span> <span class="hljs-number">4_000</span>, <span class="hljs-symbol">now:</span> <span class="hljs-variable constant_">NOW</span></span>)
+    <span class="hljs-variable constant_">OFFICE</span>.verify(method, url, <span class="hljs-symbol">type:</span> type, <span class="hljs-symbol">size:</span> size, <span class="hljs-symbol">now:</span> now)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part10/answers.html#補-3-の解答">補-3 の解答を見る</a></p>
+<h3 id="補-4--先頭だけで見分ける"><span class="hands">補-4 ★★</span>先頭だけで見分ける</h3>
+<p>先頭の数十バイトから、画像の種類と大きさを読む <code>ImageProbe</code> を書いてください。全部を開かなくても、広すぎる画像を断れるようになります。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># photo/image_probe_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;image_probe&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ImageProbeTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">PNG</span> = <span class="hljs-string">&quot;89504E470D0A1A0A0000000D4948445200000FC000000BD00802000000&quot;</span>.freeze
+  <span class="hljs-variable constant_">GIF</span> = <span class="hljs-string">&quot;4749463839614001F000&quot;</span>.freeze
+  <span class="hljs-comment"># 先頭の印、Exif（中に、160 × 120 の見本の写真が入っている）、大きさ</span>
+  <span class="hljs-variable constant_">JPEG</span> = <span class="hljs-string">%w[FFD8 FFE10014 457869660000 FFC0001108007800A003 0000 FFC20011 080BD00FC003]</span>.join
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>種類と大きさが分かる
+    assert_equal [<span class="hljs-string">&quot;image/png&quot;</span>, <span class="hljs-number">4032</span>, <span class="hljs-number">3024</span>], probe(<span class="hljs-variable constant_">PNG</span>).deconstruct
+    assert_equal [<span class="hljs-string">&quot;image/gif&quot;</span>, <span class="hljs-number">320</span>, <span class="hljs-number">240</span>], probe(<span class="hljs-variable constant_">GIF</span>).deconstruct
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_JPEG_</span>は_区切りをたどる
+    assert_equal [<span class="hljs-string">&quot;image/jpeg&quot;</span>, <span class="hljs-number">4032</span>, <span class="hljs-number">3024</span>], probe(<span class="hljs-variable constant_">JPEG</span>).deconstruct
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>名前が_jpg_でも_中身を見る
+    assert_nil <span class="hljs-title class_">ImageProbe</span>.call(<span class="hljs-string">&quot;&lt;html&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/html&gt;&quot;</span>)
+    assert_nil <span class="hljs-title class_">ImageProbe</span>.call(<span class="hljs-string">&quot;&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>大きさの所まで届いていなければ_nil
+    { <span class="hljs-variable constant_">PNG</span> =&gt; <span class="hljs-number">24</span>, <span class="hljs-variable constant_">GIF</span> =&gt; <span class="hljs-number">10</span>, <span class="hljs-variable constant_">JPEG</span> =&gt; <span class="hljs-number">33</span> }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">hex, needed</span>|
+      bytes = [hex].pack(<span class="hljs-string">&quot;H*&quot;</span>)
+      needed.times { |<span class="hljs-params">size</span>| assert_nil <span class="hljs-title class_">ImageProbe</span>.call(bytes.byteslice(<span class="hljs-number">0</span>, size)), <span class="hljs-string">&quot;<span class="hljs-subst">#{size}</span> バイト&quot;</span> }
+      refute_nil <span class="hljs-title class_">ImageProbe</span>.call(bytes.byteslice(<span class="hljs-number">0</span>, needed))
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">probe</span>(<span class="hljs-params">hex</span>) = <span class="hljs-title class_">ImageProbe</span>.call([hex].pack(<span class="hljs-string">&quot;H*&quot;</span>))
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>JPEG は、「<code>FF</code>、種類、長さ（2 バイト。自分の 2 バイトを含む）、中身」の区切りが並んでいます。大きさは、種類が <code>C0</code>〜<code>CF</code>（<code>C4</code>、<code>C8</code>、<code>CC</code> を除く）の区切りに、「精度 1 バイト、縦 2 バイト、横 2 バイト」の順で入っています。</p>
+<p class="to-answer"><a href="../part10/answers.html#補-4-の解答">補-4 の解答を見る</a></p>
+<h3 id="補-5--画質を変えずに場所だけ消す"><span class="hands">補-5 ★★★</span>画質を変えずに、場所だけ消す</h3>
+<p>作り直すと、少しずつ画質が落ちます。JPEG の画像の部分には触れず、撮った場所だけを取り除く <code>JpegCleaner</code> を書いてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># photo/jpeg_cleaner_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;jpeg_cleaner&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">JpegCleanerTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-variable constant_">SECRET</span> = <span class="hljs-string">&quot;35.6812N 139.7671E&quot;</span>.freeze  <span class="hljs-comment"># 消えてほしい、撮った場所</span>
+  <span class="hljs-variable constant_">TABLES</span> = [[<span class="hljs-number">0xDB</span>, <span class="hljs-string">&quot;tables&quot;</span>], [<span class="hljs-number">0xC0</span>, <span class="hljs-string">&quot;size&quot;</span>], [<span class="hljs-number">0xC4</span>, <span class="hljs-string">&quot;codes&quot;</span>]].freeze
+  <span class="hljs-comment"># FF 00 と FF D0 は、画像の一部。区切りではない</span>
+  <span class="hljs-variable constant_">SCAN</span> = <span class="hljs-string">&quot;\x11\xFF\x00\x22\xFF\xD0\x33&quot;</span>.b
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>場所と_ひとことを_消す
+    photo = jpeg([<span class="hljs-number">0xE1</span>, exif(<span class="hljs-number">1</span>)], [<span class="hljs-number">0xE1</span>, <span class="hljs-string">&quot;http://ns.adobe.com/xap/1.0/\0<span class="hljs-subst">#{<span class="hljs-variable constant_">SECRET</span>}</span>&quot;</span>], [<span class="hljs-number">0xED</span>, <span class="hljs-variable constant_">SECRET</span>], [<span class="hljs-number">0xFE</span>, <span class="hljs-variable constant_">SECRET</span>])
+    assert_equal jpeg, <span class="hljs-title class_">JpegCleaner</span>.call(photo)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>向きは_残す
+    [exif(<span class="hljs-number">6</span>), exif(<span class="hljs-number">6</span>, <span class="hljs-symbol">little:</span> <span class="hljs-literal">true</span>)].each <span class="hljs-keyword">do</span> |<span class="hljs-params">data</span>|
+      cleaned = <span class="hljs-title class_">JpegCleaner</span>.call(jpeg([<span class="hljs-number">0xE1</span>, data]))
+      refute_includes cleaned, <span class="hljs-variable constant_">SECRET</span>
+      assert_equal jpeg([<span class="hljs-number">0xE1</span>, <span class="hljs-string">&quot;Exif\0\0MM\0*&quot;</span>.b + [<span class="hljs-number">8</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0x112</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">6</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>].pack(<span class="hljs-string">&quot;Nn3Nn2N&quot;</span>)]), cleaned
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>色を決めるものは_残す
+    photo = jpeg([<span class="hljs-number">0xE0</span>, <span class="hljs-string">&quot;JFIF\0...&quot;</span>], [<span class="hljs-number">0xE2</span>, <span class="hljs-string">&quot;ICC_PROFILE\0...&quot;</span>], [<span class="hljs-number">0xEE</span>, <span class="hljs-string">&quot;Adobe...&quot;</span>])
+    assert_equal photo, <span class="hljs-title class_">JpegCleaner</span>.call(photo)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># iPhone の写真には、うしろに別の写真が続くものがある。そちらにも、場所が入っている</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>終わりの印より_うしろは_捨てる
+    photo = jpeg([<span class="hljs-number">0xE2</span>, <span class="hljs-string">&quot;MPF\0...&quot;</span>]) + jpeg([<span class="hljs-number">0xE1</span>, exif(<span class="hljs-number">1</span>)])
+    assert_equal jpeg, <span class="hljs-title class_">JpegCleaner</span>.call(photo)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>何回かに分けて送る_JPEG
+    twice = <span class="hljs-string">&quot;\xFF\xD8&quot;</span>.b + part(<span class="hljs-number">0xDA</span>, <span class="hljs-string">&quot;a&quot;</span>) + <span class="hljs-variable constant_">SCAN</span> + part(<span class="hljs-number">0xC4</span>, <span class="hljs-string">&quot;codes&quot;</span>) + part(<span class="hljs-number">0xDA</span>, <span class="hljs-string">&quot;b&quot;</span>) + <span class="hljs-variable constant_">SCAN</span> + <span class="hljs-string">&quot;\xFF\xD9&quot;</span>.b
+    assert_equal twice, <span class="hljs-title class_">JpegCleaner</span>.call(twice)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>壊れたものは_断る
+    whole = jpeg([<span class="hljs-number">0xE1</span>, exif(<span class="hljs-number">6</span>)])
+    [<span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;GIF89a&quot;</span>, *(<span class="hljs-number">0</span>...whole.bytesize).map { |<span class="hljs-params">size</span>| whole.byteslice(<span class="hljs-number">0</span>, size) }].each <span class="hljs-keyword">do</span> |<span class="hljs-params">bytes</span>|
+      assert_raises(<span class="hljs-title class_">JpegCleaner</span>::<span class="hljs-title class_">Broken</span>, bytes.inspect) { <span class="hljs-title class_">JpegCleaner</span>.call(bytes) }
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-comment"># 向きが書いてあるはずの場所が、でたらめ</span>
+    lost = <span class="hljs-string">&quot;Exif\0\0MM\0*\xFF\xFF\xFF\xFF&quot;</span>.b
+    assert_equal jpeg, <span class="hljs-title class_">JpegCleaner</span>.call(jpeg([<span class="hljs-number">0xE1</span>, lost]))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">part</span>(<span class="hljs-params">kind, data</span>) = [<span class="hljs-number">0xFF</span>, kind, data.bytesize + <span class="hljs-number">2</span>].pack(<span class="hljs-string">&quot;CCn&quot;</span>) + data.b
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">jpeg</span>(<span class="hljs-params">*extra</span>)
+    parts = [*extra, *<span class="hljs-variable constant_">TABLES</span>, [<span class="hljs-number">0xDA</span>, <span class="hljs-string">&quot;start&quot;</span>]].map { |<span class="hljs-params">kind, data</span>| part(kind, data) }
+    [<span class="hljs-string">&quot;\xFF\xD8&quot;</span>.b, *parts, <span class="hljs-variable constant_">SCAN</span>, <span class="hljs-string">&quot;\xFF\xD9&quot;</span>.b].join
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 機種、向き、場所の順に 3 項目</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">exif</span>(<span class="hljs-params">turn, <span class="hljs-symbol">little:</span> <span class="hljs-literal">false</span></span>)
+    short, long = little ? <span class="hljs-string">%w[v V]</span> : <span class="hljs-string">%w[n N]</span>
+    entries = [[<span class="hljs-number">0x110</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">0x41424300</span>], [<span class="hljs-number">0x112</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>, little ? turn : turn &lt;&lt; <span class="hljs-number">16</span>], [<span class="hljs-number">0x8825</span>, <span class="hljs-number">4</span>, <span class="hljs-number">1</span>, <span class="hljs-number">50</span>]]
+    <span class="hljs-string">&quot;Exif\0\0&quot;</span>.b + (little ? <span class="hljs-string">&quot;II*\0&quot;</span> : <span class="hljs-string">&quot;MM\0*&quot;</span>).b + [<span class="hljs-number">8</span>, <span class="hljs-number">3</span>].pack(long + short) +
+      entries.map { |<span class="hljs-params">entry</span>| entry.pack(<span class="hljs-string">&quot;<span class="hljs-subst">#{short}</span>2<span class="hljs-subst">#{long}</span>2&quot;</span>) }.join + [<span class="hljs-number">0</span>].pack(long) + <span class="hljs-variable constant_">SECRET</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>合格したら、自分の iPhone で撮った写真（JPEG）を通し、Mac の「プレビュー」の「インスペクタ」で、前と後を比べます。</p>
+<p class="to-answer"><a href="../part10/answers.html#補-5-の解答">補-5 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part10/extra-photos.html"/>補講を読み終えた</label><a class="next" href="../part10/ch52-graduation.html" data-part="10"><span>次は</span><span class="ring" data-part="10" data-kind="chapter">52</span><b>第 52 章 卒業制作</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#3-つの受け取り方">3 つの受け取り方</a></li><li class="h2"><a href="#置き場">置き場</a></li><li class="h2"><a href="#許可証を渡す">許可証を渡す</a></li><li class="h2"><a href="#rails-で作る">Rails で作る</a></li><li class="h2"><a href="#届いたものを信じない">届いたものを、信じない</a></li><li class="h2"><a href="#見せる">見せる</a></li><li class="h2"><a href="#片付ける">片付ける</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#アプリから送る">アプリから送る</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#補-1--受け取り方を選ぶ">補-1 ★ 受け取り方を選ぶ</a></li><li class="h3"><a href="#補-2--足りない守りを数える">補-2 ★ 足りない守りを数える</a></li><li class="h3"><a href="#補-3--許可証を作る">補-3 ★★ 許可証を作る</a></li><li class="h3"><a href="#補-4--先頭だけで見分ける">補-4 ★★ 先頭だけで見分ける</a></li><li class="h3"><a href="#補-5--画質を変えずに場所だけ消す">補-5 ★★★ 画質を変えずに、場所だけ消す</a></li></ul></nav></div></body></html>

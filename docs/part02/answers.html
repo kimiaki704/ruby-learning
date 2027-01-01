@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 2 部　解答と解説｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="先に自分の答えを書いてから読んでください。コードの解答は一例です。動きが仕様どおりなら、書き方が違っていても正解です。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html" aria-current="page"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="2" data-path="part02/answers.html" data-name="第 2 部 解答"><header class="sign" data-part="2"><p>第 2 部</p><h1>解答と<wbr/>解説</h1><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a><span class="ring" data-part="2" data-kind="answers">答</span><a rel="next" href="../part03/index.html"><span class="ring" data-part="3" data-kind="part">3</span><span class="station">Web <wbr/>サーバーと <wbr/>Rack</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#第-8-章">第 8 章</a></li><li class="h3"><a href="#8-1-の解答">8-1 の解答</a></li><li class="h3"><a href="#8-2-の解答">8-2 の解答</a></li><li class="h3"><a href="#8-3-の解答">8-3 の解答</a></li><li class="h3"><a href="#8-4-の解答">8-4 の解答</a></li><li class="h3"><a href="#8-5-の解答">8-5 の解答</a></li><li class="h3"><a href="#8-6-の解答">8-6 の解答</a></li><li class="h2"><a href="#第-9-章">第 9 章</a></li><li class="h3"><a href="#9-1-の解答">9-1 の解答</a></li><li class="h3"><a href="#9-2-の解答">9-2 の解答</a></li><li class="h3"><a href="#9-3-の解答">9-3 の解答</a></li><li class="h3"><a href="#9-4-の解答">9-4 の解答</a></li><li class="h3"><a href="#9-5-の解答">9-5 の解答</a></li><li class="h3"><a href="#9-6-の解答">9-6 の解答</a></li><li class="h2"><a href="#第-10-章">第 10 章</a></li><li class="h3"><a href="#10-1-の解答">10-1 の解答</a></li><li class="h3"><a href="#10-2-の解答">10-2 の解答</a></li><li class="h3"><a href="#10-3-の解答">10-3 の解答</a></li><li class="h3"><a href="#10-4-の解答">10-4 の解答</a></li><li class="h3"><a href="#10-5-の解答">10-5 の解答</a></li><li class="h3"><a href="#10-6-の解答">10-6 の解答</a></li><li class="h2"><a href="#第-11-章">第 11 章</a></li><li class="h3"><a href="#11-1-の解答">11-1 の解答</a></li><li class="h3"><a href="#11-2-の解答">11-2 の解答</a></li><li class="h3"><a href="#11-3-の解答">11-3 の解答</a></li><li class="h3"><a href="#11-4-の解答">11-4 の解答</a></li><li class="h3"><a href="#11-5-の解答">11-5 の解答</a></li><li class="h3"><a href="#11-6-の解答">11-6 の解答</a></li><li class="h2"><a href="#第-12-章">第 12 章</a></li><li class="h3"><a href="#12-1-の解答">12-1 の解答</a></li><li class="h3"><a href="#12-2-の解答">12-2 の解答</a></li><li class="h3"><a href="#12-3-の解答">12-3 の解答</a></li><li class="h3"><a href="#12-4-の解答">12-4 の解答</a></li><li class="h3"><a href="#12-5-の解答">12-5 の解答</a></li><li class="h3"><a href="#12-6-の解答">12-6 の解答</a></li><li class="h2"><a href="#第-13-章">第 13 章</a></li><li class="h3"><a href="#13-1-の解答">13-1 の解答</a></li><li class="h3"><a href="#13-2-の解答">13-2 の解答</a></li><li class="h3"><a href="#13-3-の解答">13-3 の解答</a></li><li class="h3"><a href="#13-4-の解答">13-4 の解答</a></li><li class="h3"><a href="#13-5-の解答">13-5 の解答</a></li><li class="h3"><a href="#13-6-の解答">13-6 の解答</a></li><li class="h2"><a href="#総合演習">総合演習</a></li><li class="h3"><a href="#入口と部品のまとめ">入口と、部品のまとめ</a></li><li class="h3"><a href="#1-行を読み解く">1 行を読み解く</a></li><li class="h3"><a href="#壊れた行を数えながら読む">壊れた行を数えながら読む</a></li><li class="h3"><a href="#絞り込む">絞り込む</a></li><li class="h3"><a href="#集計する">集計する</a></li><li class="h3"><a href="#出力の形を決める">出力の形を決める</a></li><li class="h3"><a href="#オプションと終了コード">オプションと終了コード</a></li><li class="h3"><a href="#設計で見てほしいところ">設計で見てほしいところ</a></li></ul></details><div class="article"><p>先に自分の答えを書いてから読んでください。コードの解答は一例です。動きが仕様どおりなら、書き方が違っていても正解です。</p>
+<h2 id="第-8-章">第 8 章</h2>
+<h3 id="8-1-の解答">8-1 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch08-values.html#8-1--結果を予想する">8-1 結果を予想する</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>表示</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><code>[1, 2, 3]</code></td>
+<td><code>b</code> は 2 枚目の名札。<code>&lt;&lt;</code> は、指している配列そのものを書き換える</td>
+</tr>
+<tr>
+<td>②</td>
+<td><code>[1, 2]</code></td>
+<td><code>d += [3]</code> は新しい配列を作り、<code>d</code> を付け替える</td>
+</tr>
+<tr>
+<td>③</td>
+<td><code>{tags: [&quot;ios&quot;, &quot;ruby&quot;]}</code></td>
+<td><code>dup</code> の複製は 1 段だけ。<code>tags</code> の配列は共有したまま。<code>name</code> は複製した側にだけ入る</td>
+</tr>
+<tr>
+<td>④</td>
+<td><code>&quot;真&quot;</code></td>
+<td>偽になるのは <code>nil</code> と <code>false</code> だけ</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td><code>true</code></td>
+<td><code>||</code> は <code>false</code> も置き換える</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td><code>nil</code></td>
+<td>文字列の <code>&quot;limit&quot;</code> とシンボルの <code>:limit</code> は、別のキー</td>
+</tr>
+<tr>
+<td>⑦</td>
+<td><code>true</code></td>
+<td><code>^</code> と <code>$</code> は行ごとに調べるので、1 行目だけで合格する</td>
+</tr>
+<tr>
+<td>⑧</td>
+<td><code>true</code> と <code>false</code></td>
+<td>左がクラスなら「その種類か」を調べる。左が <code>5</code> なら「5 と等しいか」になる</td>
+</tr>
+</tbody>
+</table></div><h3 id="8-2-の解答">8-2 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch08-values.html#8-2--混ざるデータを直す">8-2 混ざるデータを直す</a></p>
+<p>実際の出力は、<code>[[&quot;会議&quot;], [&quot;会議&quot;], [&quot;会議&quot;]]</code> と <code>[[], [], []]</code> です。</p>
+<ul>
+<li><code>Array.new(3, [])</code> は、1 つの配列に名札を 3 枚付ける。どの要素に足しても、同じ配列が変わる</li>
+<li><code>settings = SETTINGS</code> は名札が増えただけ。A さんのために入れた <code>3</code> が、定数に残る</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch08/week_fixed.rb</span>
+<span class="hljs-variable constant_">SETTINGS</span> = { <span class="hljs-symbol">days:</span> <span class="hljs-number">5</span>, <span class="hljs-symbol">start:</span> <span class="hljs-string">&quot;月&quot;</span> }.freeze  <span class="hljs-comment"># 書き換えたら、その場で例外になる</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">new_schedule</span>(<span class="hljs-params">days</span>)
+  settings = <span class="hljs-variable constant_">SETTINGS</span>.merge({ <span class="hljs-symbol">days:</span> days }.compact)
+  <span class="hljs-title class_">Array</span>.new(settings[<span class="hljs-symbol">:days</span>]) { [] }         <span class="hljs-comment"># 要素ごとに、新しい配列を作る</span>
+<span class="hljs-keyword">end</span>
+
+alice = new_schedule(<span class="hljs-number">3</span>)
+alice[<span class="hljs-number">0</span>] &lt;&lt; <span class="hljs-string">&quot;会議&quot;</span>
+p alice
+p new_schedule(<span class="hljs-literal">nil</span>)
+</code></pre>
+<p><code>compact</code> は、値が <code>nil</code> のキーを取り除いた新しい Hash を返します。<code>days</code> が <code>nil</code> なら空の Hash になり、<code>merge</code> しても既定値のままです。</p>
+<h3 id="8-3-の解答">8-3 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch08-values.html#8-3--エラーから原因をたどる">8-3 エラーから原因をたどる</a></p>
+<ol>
+<li>3 行目です。<code>port</code> を <code>prot</code> と打ち間違えています。7 行目の <code>config[:port]</code> が <code>nil</code> で、<code>config</code> は 12 行目から渡されたものです。それは 11 行目の <code>load_config</code> が返した Hash なので、3 行目に行き着きます。</li>
+<li>7 行目を <code>config.fetch(:port) + 1</code> に変えます。似た名前のキーまで教えてくれます。</li>
+</ol>
+<pre><code class="language-text">ch08/broken.rb:7:in 'Hash#fetch': key not found: :port (KeyError)
+Did you mean?  :prot
+</code></pre>
+<h3 id="8-4-の解答">8-4 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch08-values.html#8-4--ログの-1-行を読み解く">8-4 ログの 1 行を読み解く</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch08/log_line.rb</span>
+<span class="hljs-variable constant_">LOG_LINE</span> = <span class="hljs-regexp">/\A(?&lt;time&gt;\S+) (?:(?&lt;verb&gt;[A-Z]+) (?&lt;target&gt;\S+)|-) (?&lt;status&gt;\d{3}) (?&lt;bytes&gt;\d+) (?&lt;ms&gt;\d+(?:\.\d+)?)ms\z/</span>
+
+<span class="hljs-comment"># アクセスログの 1 行を Hash にする。形が違えば nil</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_line</span>(<span class="hljs-params">line</span>)
+  match = <span class="hljs-variable constant_">LOG_LINE</span>.match(line.chomp)
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> match.<span class="hljs-literal">nil</span>?
+
+  path, query = match[<span class="hljs-symbol">:target</span>]&amp;.split(<span class="hljs-string">&quot;?&quot;</span>, <span class="hljs-number">2</span>)
+  {
+    <span class="hljs-symbol">time:</span> match[<span class="hljs-symbol">:time</span>],
+    <span class="hljs-symbol">verb:</span> match[<span class="hljs-symbol">:verb</span>],
+    <span class="hljs-symbol">path:</span> path,
+    <span class="hljs-symbol">query:</span> query,
+    <span class="hljs-symbol">status:</span> <span class="hljs-title class_">Integer</span>(match[<span class="hljs-symbol">:status</span>], <span class="hljs-number">10</span>),
+    <span class="hljs-symbol">bytes:</span> <span class="hljs-title class_">Integer</span>(match[<span class="hljs-symbol">:bytes</span>], <span class="hljs-number">10</span>),
+    <span class="hljs-symbol">ms:</span> <span class="hljs-title class_">Float</span>(match[<span class="hljs-symbol">:ms</span>])
+  }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><code>(?:メソッドとパス|-)</code> の部分で、2 通りの形を 1 つの正規表現にまとめている。<code>?:</code> は「名前や番号を付けずに囲む」という意味</li>
+<li><code>-</code> の行では <code>match[:target]</code> が <code>nil</code> になる。<code>&amp;.</code> のおかげで、<code>path</code> と <code>query</code> の両方が <code>nil</code> になる</li>
+<li><code>&quot;x\n#{LINE}&quot;</code> は、2 行目だけ形の合う文字列。<code>\A</code> の代わりに <code>^</code> を使うと通ってしまう</li>
+</ul>
+<h3 id="8-5-の解答">8-5 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch08-values.html#8-5--時間の表記を読み書きする">8-5 時間の表記を読み書きする</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch08/duration.rb</span>
+<span class="hljs-variable constant_">UNITS</span> = { <span class="hljs-string">&quot;d&quot;</span> =&gt; <span class="hljs-number">86_400</span>, <span class="hljs-string">&quot;h&quot;</span> =&gt; <span class="hljs-number">3_600</span>, <span class="hljs-string">&quot;m&quot;</span> =&gt; <span class="hljs-number">60</span>, <span class="hljs-string">&quot;s&quot;</span> =&gt; <span class="hljs-number">1</span> }.freeze
+
+<span class="hljs-comment"># &quot;1h30m&quot; → 5400</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_duration</span>(<span class="hljs-params">text</span>)
+  <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;時間の表記ではありません: <span class="hljs-subst">#{text}</span>&quot;</span> <span class="hljs-keyword">unless</span> text.match?(<span class="hljs-regexp">/\A(?:\d+[dhms])+\z/</span>)
+
+  text.scan(<span class="hljs-regexp">/(\d+)([dhms])/</span>).sum { |<span class="hljs-params">number, unit</span>| <span class="hljs-title class_">Integer</span>(number, <span class="hljs-number">10</span>) * <span class="hljs-variable constant_">UNITS</span>.fetch(unit) }
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment"># 5400 → &quot;1h30m&quot;</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">format_duration</span>(<span class="hljs-params">seconds</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;0s&quot;</span> <span class="hljs-keyword">if</span> seconds.zero?
+
+  parts = <span class="hljs-variable constant_">UNITS</span>.map <span class="hljs-keyword">do</span> |<span class="hljs-params">unit, size</span>|
+    count, seconds = seconds.divmod(size)      <span class="hljs-comment"># 商と余りを同時に受け取る</span>
+    count.zero? ? <span class="hljs-string">&quot;&quot;</span> : <span class="hljs-string">&quot;<span class="hljs-subst">#{count}</span><span class="hljs-subst">#{unit}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+  parts.join
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><code>scan</code> は、当てはまる部分をすべて取り出す。<code>&quot;1h30m&quot;</code> なら <code>[[&quot;1&quot;, &quot;h&quot;], [&quot;30&quot;, &quot;m&quot;]]</code></li>
+<li>Hash は書いた順に並ぶ。大きい単位から書いておけば、その順で割っていける</li>
+<li>先に全体の形を検査するので、<code>&quot;1h 30m&quot;</code> や <code>&quot;5m\n&quot;</code> は入口で止まる</li>
+</ul>
+<h3 id="8-6-の解答">8-6 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch08-values.html#8-6--電卓を作る">8-6 電卓を作る</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch08/calculator.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Calculator</span>
+  <span class="hljs-variable constant_">TOKEN</span> = <span class="hljs-regexp">/\d+(?:\.\d+)?|\S/</span>                    <span class="hljs-comment"># 数、またはそれ以外の 1 文字</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">text</span>)
+    <span class="hljs-variable">@tokens</span> = text.scan(<span class="hljs-variable constant_">TOKEN</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>
+    value = expression
+    fail_at(<span class="hljs-variable">@tokens</span>.first) <span class="hljs-keyword">unless</span> <span class="hljs-variable">@tokens</span>.empty?  <span class="hljs-comment"># 読み残しは、式の間違い</span>
+    value.denominator == <span class="hljs-number">1</span> ? value.to_i : value.to_f
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-comment"># 足し算と引き算。掛け算よりあとに計算する</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">expression</span>
+    value = term
+    <span class="hljs-keyword">while</span> [<span class="hljs-string">&quot;+&quot;</span>, <span class="hljs-string">&quot;-&quot;</span>].<span class="hljs-keyword">include</span>?(<span class="hljs-variable">@tokens</span>.first)
+      value = <span class="hljs-variable">@tokens</span>.shift == <span class="hljs-string">&quot;+&quot;</span> ? value + term : value - term
+    <span class="hljs-keyword">end</span>
+    value
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 掛け算と割り算</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">term</span>
+    value = factor
+    <span class="hljs-keyword">while</span> [<span class="hljs-string">&quot;*&quot;</span>, <span class="hljs-string">&quot;/&quot;</span>].<span class="hljs-keyword">include</span>?(<span class="hljs-variable">@tokens</span>.first)
+      value = <span class="hljs-variable">@tokens</span>.shift == <span class="hljs-string">&quot;*&quot;</span> ? value * factor : value / factor
+    <span class="hljs-keyword">end</span>
+    value
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 数、符号、かっこ</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">factor</span>
+    token = <span class="hljs-variable">@tokens</span>.shift
+    <span class="hljs-keyword">case</span> token
+    <span class="hljs-keyword">when</span> /\A\d/ <span class="hljs-keyword">then</span> <span class="hljs-title class_">Rational</span>(token)              <span class="hljs-comment"># 分数で持つと、誤差が出ない</span>
+    <span class="hljs-keyword">when</span> <span class="hljs-string">&quot;-&quot;</span>    <span class="hljs-keyword">then</span> -factor
+    <span class="hljs-keyword">when</span> <span class="hljs-string">&quot;(&quot;</span>
+      value = expression
+      closing = <span class="hljs-variable">@tokens</span>.shift
+      closing == <span class="hljs-string">&quot;)&quot;</span> ? value : fail_at(closing)
+    <span class="hljs-keyword">else</span> fail_at(token)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">fail_at</span>(<span class="hljs-params">token</span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, token ? <span class="hljs-string">&quot;ここが読めません: <span class="hljs-subst">#{token}</span>&quot;</span> : <span class="hljs-string">&quot;式が途中で終わっています&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-variable constant_">__FILE__</span> == <span class="hljs-variable">$PROGRAM_NAME</span>
+  puts <span class="hljs-title class_">Calculator</span>.new(<span class="hljs-variable constant_">ARGV</span>.join(<span class="hljs-string">&quot; &quot;</span>)).run
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>expression</code> が <code>term</code> を、<code>term</code> が <code>factor</code> を呼びます。深いところから計算が終わるので、掛け算が足し算より先になります。かっこの中では <code>expression</code> に戻ります。文法の段ごとにメソッドを作るこの書き方を、再帰下降構文解析と呼びます。</p>
+<p><code>&quot;system('ls')&quot;</code> を渡しても、<code>s</code> が読めずに止まります。<code>eval</code> なら、本当にコマンドが実行されます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch08/calculator_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;calculator&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CalculatorTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">calc</span>(<span class="hljs-params">text</span>) = <span class="hljs-title class_">Calculator</span>.new(text).run
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>四則演算と優先順位
+    assert_equal <span class="hljs-number">7</span>, calc(<span class="hljs-string">&quot;1 + 2 * 3&quot;</span>)
+    assert_equal <span class="hljs-number">9</span>, calc(<span class="hljs-string">&quot;(1 + 2) * 3&quot;</span>)
+    assert_equal <span class="hljs-number">2</span>, calc(<span class="hljs-string">&quot;10 - 5 - 3&quot;</span>)
+    assert_equal <span class="hljs-number">2</span>, calc(<span class="hljs-string">&quot;16 / 4 / 2&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>符号と小数
+    assert_equal(-<span class="hljs-number">1</span>, calc(<span class="hljs-string">&quot;-3 + 2&quot;</span>))
+    assert_equal <span class="hljs-number">0.3</span>, calc(<span class="hljs-string">&quot;0.1 + 0.2&quot;</span>)
+    assert_equal <span class="hljs-number">0.5</span>, calc(<span class="hljs-string">&quot;1 / 2&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>読めない式は例外にする
+    [<span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;1 +&quot;</span>, <span class="hljs-string">&quot;(1 + 2&quot;</span>, <span class="hljs-string">&quot;1 2&quot;</span>, <span class="hljs-string">&quot;1 + a&quot;</span>, <span class="hljs-string">&quot;system(&#x27;ls&#x27;)&quot;</span>].each <span class="hljs-keyword">do</span> |<span class="hljs-params">text</span>|
+      assert_raises(<span class="hljs-title class_">ArgumentError</span>, text) { calc(text) }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>ゼロで割る
+    assert_raises(<span class="hljs-title class_">ZeroDivisionError</span>) { calc(<span class="hljs-string">&quot;1 / 0&quot;</span>) }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="第-9-章">第 9 章</h2>
+<h3 id="9-1-の解答">9-1 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch09-methods-blocks.html#9-1--rails-のコードをかっこ付きで読む">9-1 Rails のコードを、かっこ付きで読む</a></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Todo</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  belongs_to(<span class="hljs-symbol">:user</span>)
+  validates(<span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">100</span> })
+  scope(<span class="hljs-symbol">:recent</span>, -&gt; { order(<span class="hljs-symbol">created_at:</span> <span class="hljs-symbol">:desc</span>) })
+  before_save(<span class="hljs-symbol">:strip_title</span>, <span class="hljs-symbol">if:</span> <span class="hljs-symbol">:title_changed?</span>)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>メソッド</th>
+<th>位置引数</th>
+<th>キーワード引数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>belongs_to</code></td>
+<td><code>:user</code></td>
+<td>なし</td>
+</tr>
+<tr>
+<td><code>validates</code></td>
+<td><code>:title</code></td>
+<td><code>presence:</code>、<code>length:</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td><code>:recent</code> と lambda</td>
+<td>なし</td>
+</tr>
+<tr>
+<td><code>before_save</code></td>
+<td><code>:strip_title</code></td>
+<td><code>if:</code></td>
+</tr>
+</tbody>
+</table></div><p><code>scope</code> に <code>order(…)</code> をそのまま渡すと、クラスを読み込んだときに 1 回だけ実行されます。条件に今の時刻を使っていたら、サーバーを起動した時刻のまま固まります。Rails は、呼び出せないものを <code>scope</code> に渡すと例外を投げて、この間違いを防いでいます。</p>
+<h3 id="9-2-の解答">9-2 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch09-methods-blocks.html#9-2--どこへ戻るか">9-2 どこへ戻るか</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>メソッド</th>
+<th>戻り値</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td><code>2</code></td>
+<td><code>return</code> は、ブロックを書いたメソッド <code>a</code> ごと終える</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td><code>:end</code></td>
+<td><code>next</code> は、今の 1 回だけを終える</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td><code>[200, :end]</code></td>
+<td><code>break</code> は <code>each</code> を終える。渡した値が <code>each</code> の戻り値になる</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td><code>:end</code></td>
+<td>lambda の <code>return</code> は、lambda だけを終える</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><code>20</code></td>
+<td>proc の <code>return</code> は、書かれたメソッド <code>e</code> ごと終える</td>
+</tr>
+</tbody>
+</table></div><h3 id="9-3-の解答">9-3 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch09-methods-blocks.html#9-3--やり直すメソッド">9-3 やり直すメソッド</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch09/with_retry.rb</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">with_retry</span>(<span class="hljs-params"><span class="hljs-symbol">attempts:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">on:</span> [<span class="hljs-title class_">IOError</span>, <span class="hljs-title class_">SystemCallError</span>], <span class="hljs-symbol">base:</span> <span class="hljs-number">0.5</span>, <span class="hljs-symbol">sleeper:</span> -&gt;(seconds</span>) { sleep(seconds) })
+  attempt = <span class="hljs-number">1</span>
+  <span class="hljs-keyword">begin</span>
+    <span class="hljs-keyword">yield</span> attempt
+  <span class="hljs-keyword">rescue</span> *on
+    <span class="hljs-keyword">raise</span> <span class="hljs-keyword">if</span> attempt == attempts    <span class="hljs-comment"># 最後の失敗は、そのまま呼び出し側へ</span>
+
+    sleeper.call(rand * base * <span class="hljs-number">2</span>**(attempt - <span class="hljs-number">1</span>))
+    attempt += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">retry</span>                           <span class="hljs-comment"># begin の先頭からやり直す</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>引数なしの <code>raise</code> は、いま捕まえている例外を、そのまま投げ直す</li>
+<li><code>SystemCallError</code> は、<code>Errno::ECONNREFUSED</code> など <code>Errno</code> の仲間たちの親にあたる。親を書けば、まとめて捕まえられる</li>
+<li>待ち時間を乱数にするのは、全員が同じ瞬間にやり直すのを避けるため（第 7 章）</li>
+<li>決済のように、2 回実行されると困る処理をそのまま囲んではいけない。冪等にしてから使う</li>
+</ul>
+<h3 id="9-4-の解答">9-4 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch09-methods-blocks.html#9-4--期限つきのキャッシュ">9-4 期限つきのキャッシュ</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch09/ttl_cache.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TtlCache</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params"><span class="hljs-symbol">clock:</span> -&gt; { <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span></span>) })
+    <span class="hljs-variable">@clock</span> = clock
+    <span class="hljs-variable">@entries</span> = {}
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 覚えている値を返す。なければブロックで計算し、ttl 秒のあいだ覚える</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-params">key, <span class="hljs-symbol">ttl:</span></span>)
+    value, expires_at = <span class="hljs-variable">@entries</span>[key]
+    <span class="hljs-keyword">return</span> value <span class="hljs-keyword">if</span> expires_at &amp;&amp; <span class="hljs-variable">@clock</span>.call &lt; expires_at
+
+    value = <span class="hljs-keyword">yield</span>
+    <span class="hljs-variable">@entries</span>[key] = [value, <span class="hljs-variable">@clock</span>.call + ttl]
+    value
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">delete</span>(<span class="hljs-params">key</span>)
+    <span class="hljs-variable">@entries</span>.delete(key)
+    <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>覚えているかどうかは、値ではなく期限の有無で判断する。<code>@entries[key] ||= yield</code> と書くと、<code>nil</code> になる計算を毎回やり直してしまう</li>
+<li>存在しない ID を何度も調べられると、そのたびにデータベースへ問い合わせが走る。<code>nil</code> を覚えるのは、それを防ぐため</li>
+<li><code>yield</code> が例外を投げると次の行に進まない。だから、失敗は覚えない</li>
+</ul>
+<h3 id="9-5-の解答">9-5 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch09-methods-blocks.html#9-5--map-と-reduce-を自分で書く">9-5 map と reduce を自分で書く</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch09/my_enum.rb</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">my_map</span>(<span class="hljs-params">items</span>)
+  result = []
+  items.each { |<span class="hljs-params">item</span>| result &lt;&lt; <span class="hljs-keyword">yield</span>(item) }
+  result
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">my_select</span>(<span class="hljs-params">items</span>)
+  result = []
+  items.each { |<span class="hljs-params">item</span>| result &lt;&lt; item <span class="hljs-keyword">if</span> <span class="hljs-keyword">yield</span>(item) }
+  result
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">my_reduce</span>(<span class="hljs-params">items, initial</span>)
+  value = initial
+  items.each { |<span class="hljs-params">item</span>| value = <span class="hljs-keyword">yield</span>(value, item) }
+  value
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">my_group_by</span>(<span class="hljs-params">items</span>)
+  my_reduce(items, {}) <span class="hljs-keyword">do</span> |<span class="hljs-params">groups, item</span>|
+    (groups[<span class="hljs-keyword">yield</span>(item)] |<span class="hljs-params"></span>|= []) &lt;&lt; item
+    groups
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>my_group_by</code> は、<code>my_reduce</code> の上に作れました。「1 件ずつ見ながら、結果を育てる」処理は、どれも <code>reduce</code> で書けます。ただし読みやすさでは、専用のメソッドが勝ります。</p>
+<h3 id="9-6-の解答">9-6 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch09-methods-blocks.html#9-6--html-を組み立てる-dsl">9-6 HTML を組み立てる DSL</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch09/html.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;cgi/escape&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Html</span>
+  <span class="hljs-variable constant_">TAGS</span> = %i[div h1 p ul li a].freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.build(&amp;block)
+    builder = new
+    builder.instance_exec(&amp;block)
+    builder.to_s
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>
+    <span class="hljs-variable">@output</span> = <span class="hljs-string">&quot;&quot;</span>.dup
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># div や h1 など、タグの名前ごとに同じ形のメソッドを作る</span>
+  <span class="hljs-variable constant_">TAGS</span>.each <span class="hljs-keyword">do</span> |<span class="hljs-params">tag</span>|
+    <span class="hljs-built_in">define_method</span>(tag) <span class="hljs-keyword">do</span> |<span class="hljs-params">text = <span class="hljs-literal">nil</span>, **attributes, &amp;block</span>|
+      list = attributes.map { |<span class="hljs-params">name, value</span>| <span class="hljs-string">%( <span class="hljs-subst">#{name}</span>=&quot;<span class="hljs-subst">#{escape(value)}</span>&quot;)</span> }
+      <span class="hljs-variable">@output</span> &lt;&lt; <span class="hljs-string">&quot;&lt;<span class="hljs-subst">#{tag}</span><span class="hljs-subst">#{list.join}</span>&gt;&quot;</span>
+      <span class="hljs-variable">@output</span> &lt;&lt; escape(text) <span class="hljs-keyword">if</span> text
+      instance_exec(&amp;block) <span class="hljs-keyword">if</span> block
+      <span class="hljs-variable">@output</span> &lt;&lt; <span class="hljs-string">&quot;&lt;/<span class="hljs-subst">#{tag}</span>&gt;&quot;</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span> = <span class="hljs-variable">@output</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">escape</span>(<span class="hljs-params">value</span>) = <span class="hljs-variable constant_">CGI</span>.escapeHTML(value.to_s)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>define_method</code> は、名前を値で渡してメソッドを作ります。本体はブロックなので、外の <code>tag</code> を捕まえています。<code>%i[…]</code> はシンボルの配列、<code>%(…)</code> は中に <code>&quot;</code> を書ける文字列です。</p>
+<p>エスケープで防げるのは、HTML の形を壊されることだけです。<code>href</code> に <code>javascript:</code> で始まる値を渡されると、エスケープしても危険なままです。URL の検査は、第 8 部で扱います。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch09/html_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;html&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">HtmlTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>タグを入れ子にできる
+    html = <span class="hljs-title class_">Html</span>.build <span class="hljs-keyword">do</span>
+      div(<span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;card&quot;</span>) <span class="hljs-keyword">do</span>
+        h1 <span class="hljs-string">&quot;買い物&quot;</span>
+        ul { <span class="hljs-string">%w[牛乳 卵]</span>.each { |<span class="hljs-params">name</span>| li name } }
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-string">&#x27;&lt;div class=&quot;card&quot;&gt;&lt;h1&gt;買い物&lt;/h1&gt;&lt;ul&gt;&lt;li&gt;牛乳&lt;/li&gt;&lt;li&gt;卵&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&#x27;</span>, html
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>中身と属性をエスケープする
+    assert_equal <span class="hljs-string">&quot;&lt;p&gt;&amp;lt;script&amp;gt;&lt;/p&gt;&quot;</span>, <span class="hljs-title class_">Html</span>.build { p <span class="hljs-string">&quot;&lt;script&gt;&quot;</span> }
+    assert_equal <span class="hljs-string">&#x27;&lt;a href=&quot;&amp;quot; onclick=&amp;quot;&quot;&gt;x&lt;/a&gt;&#x27;</span>, <span class="hljs-title class_">Html</span>.build { a <span class="hljs-string">&quot;x&quot;</span>, <span class="hljs-symbol">href:</span> <span class="hljs-string">&#x27;&quot; onclick=&quot;&#x27;</span> }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>知らないタグはエラーになる
+    assert_raises(<span class="hljs-title class_">NoMethodError</span>) { <span class="hljs-title class_">Html</span>.build { marquee <span class="hljs-string">&quot;x&quot;</span> } }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="第-10-章">第 10 章</h2>
+<h3 id="10-1-の解答">10-1 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch10-classes-modules.html#10-1--呼ばれる順番">10-1 呼ばれる順番</a></p>
+<pre><code class="language-text">Child &gt; Cached &gt; Logged &gt; Base
+</code></pre>
+<p><code>include</code> したモジュールは、自分のクラスのすぐ次に入ります。あとから書いた <code>Cached</code> が、先に書いた <code>Logged</code> より手前に来ます。</p>
+<p><code>Cached</code> を <code>prepend</code> に変えると、自分のクラスより手前に入ります。</p>
+<pre><code class="language-text">Cached &gt; Child &gt; Logged &gt; Base
+</code></pre>
+<h3 id="10-2-の解答">10-2 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch10-classes-modules.html#10-2--private-はどこまで呼べるか">10-2 private はどこまで呼べるか</a></p>
+<p>例外になるのは (c) と (d) です。</p>
+<div class="table"><table><thead>
+<tr>
+<th>場所</th>
+<th>結果</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>呼べる</td>
+<td>子クラスの中から、相手を書かずに呼んでいる</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>呼べる</td>
+<td><code>self.</code> を付けても、自分自身への呼び出し</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>例外</td>
+<td>同じクラスでも、相手は別のインスタンス</td>
+</tr>
+<tr>
+<td>(d)</td>
+<td>例外</td>
+<td>クラスの外からの呼び出し</td>
+</tr>
+<tr>
+<td>(e)</td>
+<td>呼べる</td>
+<td><code>send</code> は <code>private</code> を無視する</td>
+</tr>
+</tbody>
+</table></div><p>公開しているメソッドだけを名前で呼びたいときは、<code>public_send</code> を使います。</p>
+<h3 id="10-3-の解答">10-3 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch10-classes-modules.html#10-3--アプリのバージョンを比べる">10-3 アプリのバージョンを比べる</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch10/app_version.rb</span>
+<span class="hljs-title class_">AppVersion</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:major</span>, <span class="hljs-symbol">:minor</span>, <span class="hljs-symbol">:patch</span>) <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Comparable</span>    <span class="hljs-comment"># &lt;=&gt; があれば、&lt; や between? が使える</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.parse(text)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;バージョンとして読めません: <span class="hljs-subst">#{text}</span>&quot;</span> <span class="hljs-keyword">unless</span> text.match?(<span class="hljs-regexp">/\A\d+(?:\.\d+){0,2}\z/</span>)
+
+    major, minor, patch = text.split(<span class="hljs-string">&quot;.&quot;</span>).map { |<span class="hljs-params">part</span>| <span class="hljs-title class_">Integer</span>(part, <span class="hljs-number">10</span>) }
+    new(<span class="hljs-symbol">major:</span> major, <span class="hljs-symbol">minor:</span> minor |<span class="hljs-params"></span>| <span class="hljs-number">0</span>, <span class="hljs-symbol">patch:</span> patch |<span class="hljs-params"></span>| <span class="hljs-number">0</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">&lt;=&gt;</span>(<span class="hljs-params">other</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">unless</span> other.is_a?(<span class="hljs-title class_">AppVersion</span>)  <span class="hljs-comment"># 比べられない相手には nil を返す</span>
+
+    [major, minor, patch] &lt;=&gt; [other.major, other.minor, other.patch]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span> = <span class="hljs-string">&quot;<span class="hljs-subst">#{major}</span>.<span class="hljs-subst">#{minor}</span>.<span class="hljs-subst">#{patch}</span>&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>配列どうしの <code>&lt;=&gt;</code> は、先頭から順に比べる。バージョンの比べ方と同じになる</li>
+<li><code>Data</code> は、中身が同じなら Hash のキーとしても同じものとみなされる</li>
+<li><code>&lt;=&gt;</code> が <code>nil</code> を返すと、<code>Comparable</code> の <code>&lt;</code> が <code>ArgumentError</code> にしてくれる</li>
+</ul>
+<h3 id="10-4-の解答">10-4 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch10-classes-modules.html#10-4--ログを-enumerable-にする">10-4 ログを Enumerable にする</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch10/access_log.rb</span>
+require_relative <span class="hljs-string">&quot;../ch08/log_line&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AccessLog</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Enumerable</span>
+
+  <span class="hljs-title class_">Entry</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:time</span>, <span class="hljs-symbol">:verb</span>, <span class="hljs-symbol">:path</span>, <span class="hljs-symbol">:query</span>, <span class="hljs-symbol">:status</span>, <span class="hljs-symbol">:bytes</span>, <span class="hljs-symbol">:ms</span>) <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">error?</span> = status &gt;= <span class="hljs-number">500</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># source は each_line を持っていれば、何でもよい</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">source</span>)
+    <span class="hljs-variable">@source</span> = source
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">each</span>
+    <span class="hljs-variable">@source</span>.rewind <span class="hljs-keyword">if</span> <span class="hljs-variable">@source</span>.respond_to?(<span class="hljs-symbol">:rewind</span>)  <span class="hljs-comment"># 2 回目も先頭から読み直す</span>
+    <span class="hljs-variable">@source</span>.each_line <span class="hljs-keyword">do</span> |<span class="hljs-params">line</span>|
+      attributes = parse_line(line)
+      <span class="hljs-keyword">yield</span> <span class="hljs-title class_">Entry</span>.new(**attributes) <span class="hljs-keyword">if</span> attributes
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-variable language_">self</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>文字列には <code>rewind</code> がないので、<code>respond_to?</code> で確かめてから呼んでいます。<code>is_a?(File)</code> で調べると、<code>StringIO</code> を渡したテストが失敗します。</p>
+<h3 id="10-5-の解答">10-5 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch10-classes-modules.html#10-5--出力の形式を差し替える">10-5 出力の形式を差し替える</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch10/reports.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;json&quot;</span>
+
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Reports</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Text</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">render</span>(<span class="hljs-params">rows</span>)
+      rows.map { |<span class="hljs-params">row</span>| format(<span class="hljs-string">&quot;%6d  %8.1fms  %s&quot;</span>, row[<span class="hljs-symbol">:count</span>], row[<span class="hljs-symbol">:p95</span>], row[<span class="hljs-symbol">:path</span>]) }.join(<span class="hljs-string">&quot;\n&quot;</span>) + <span class="hljs-string">&quot;\n&quot;</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Json</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">render</span>(<span class="hljs-params">rows</span>) = <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable constant_">JSON</span>.pretty_generate(rows)}</span>\n&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Ltsv</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">render</span>(<span class="hljs-params">rows</span>)
+      rows.map { |<span class="hljs-params">row</span>| row.map { |<span class="hljs-params">key, value</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{key}</span>:<span class="hljs-subst">#{value}</span>&quot;</span> }.join(<span class="hljs-string">&quot;\t&quot;</span>) + <span class="hljs-string">&quot;\n&quot;</span> }.join
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">FORMATS</span> = { <span class="hljs-string">&quot;text&quot;</span> =&gt; <span class="hljs-title class_">Text</span>, <span class="hljs-string">&quot;json&quot;</span> =&gt; <span class="hljs-title class_">Json</span>, <span class="hljs-string">&quot;ltsv&quot;</span> =&gt; <span class="hljs-title class_">Ltsv</span> }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.build(name)
+    <span class="hljs-variable constant_">FORMATS</span>.fetch(name) { <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;使える形式は <span class="hljs-subst">#{<span class="hljs-variable constant_">FORMATS</span>.keys.join(<span class="hljs-string">&quot;、&quot;</span>)}</span> です&quot;</span> }.new
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>新しい形式は、クラスを 1 つ書いて <code>FORMATS</code> に足すだけです。使う側のコードは変わりません。</p>
+<p><code>Object.const_get(name)</code> を使うと、利用者の入力で、プログラムの中にある好きなクラスを作れてしまいます。使ってよいものを表にして、その中からだけ選びます。</p>
+<h3 id="10-6-の解答">10-6 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch10-classes-modules.html#10-6--キャッシュに上限を付ける">10-6 キャッシュに上限を付ける</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch10/ttl_cache.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TtlCache</span>
+  <span class="hljs-title class_">Entry</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:value</span>, <span class="hljs-symbol">:expires_at</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params"><span class="hljs-symbol">max_size:</span> <span class="hljs-number">1000</span>, <span class="hljs-symbol">clock:</span> -&gt; { <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span></span>) })
+    <span class="hljs-variable">@max_size</span> = max_size
+    <span class="hljs-variable">@clock</span> = clock
+    <span class="hljs-variable">@entries</span> = {}
+    <span class="hljs-variable">@lock</span> = <span class="hljs-title class_">Mutex</span>.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-params">key, <span class="hljs-symbol">ttl:</span></span>)
+    entry = read(key)
+    <span class="hljs-keyword">return</span> entry.value <span class="hljs-keyword">if</span> entry
+
+    value = <span class="hljs-keyword">yield</span>                     <span class="hljs-comment"># 計算はロックの外で行う</span>
+    write(key, <span class="hljs-title class_">Entry</span>.new(<span class="hljs-symbol">value:</span> value, <span class="hljs-symbol">expires_at:</span> <span class="hljs-variable">@clock</span>.call + ttl))
+    value
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">delete</span>(<span class="hljs-params">key</span>)
+    <span class="hljs-variable">@lock</span>.synchronize { <span class="hljs-variable">@entries</span>.delete(key) }
+    <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">size</span> = <span class="hljs-variable">@lock</span>.synchronize { <span class="hljs-variable">@entries</span>.size }
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">read</span>(<span class="hljs-params">key</span>)
+    <span class="hljs-variable">@lock</span>.synchronize <span class="hljs-keyword">do</span>
+      entry = <span class="hljs-variable">@entries</span>.delete(key)    <span class="hljs-comment"># いったん外し、</span>
+      <span class="hljs-keyword">next</span> <span class="hljs-keyword">if</span> entry.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| <span class="hljs-variable">@clock</span>.call &gt;= entry.expires_at
+
+      <span class="hljs-variable">@entries</span>[key] = entry           <span class="hljs-comment"># 最後に入れ直すと「最近使った」になる</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">write</span>(<span class="hljs-params">key, entry</span>)
+    <span class="hljs-variable">@lock</span>.synchronize <span class="hljs-keyword">do</span>
+      <span class="hljs-variable">@entries</span>.delete(key)
+      <span class="hljs-variable">@entries</span>[key] = entry
+      <span class="hljs-variable">@entries</span>.shift <span class="hljs-keyword">while</span> <span class="hljs-variable">@entries</span>.size &gt; <span class="hljs-variable">@max_size</span>  <span class="hljs-comment"># 先頭が、いちばん古い</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>計算をロックの中で行うと、1 つの遅い計算が、全員の読み書きを止める</li>
+<li>計算を外に出すと、同じキーを 2 つのスレッドが同時に計算することがある。結果が同じなら困らないので、ここでは許している</li>
+<li>同じ計算の重複も防ぎたければ、キーごとにロックを分ける</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch10/ttl_cache_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;ttl_cache&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TtlCacheTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@now</span> = <span class="hljs-number">0</span>
+    <span class="hljs-variable">@cache</span> = <span class="hljs-title class_">TtlCache</span>.new(<span class="hljs-symbol">max_size:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">clock:</span> -&gt; { <span class="hljs-variable">@now</span> })
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># まだ覚えていれば nil、計算し直したら :computed</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">touch</span>(<span class="hljs-params">key</span>)
+    result = <span class="hljs-literal">nil</span>
+    <span class="hljs-variable">@cache</span>.fetch(key, <span class="hljs-symbol">ttl:</span> <span class="hljs-number">60</span>) { result = <span class="hljs-symbol">:computed</span> }
+    result
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>上限を超えたら最も長く使っていないものを捨てる
+    touch(<span class="hljs-symbol">:a</span>)
+    touch(<span class="hljs-symbol">:b</span>)
+    touch(<span class="hljs-symbol">:a</span>)                       <span class="hljs-comment"># a を使ったので、いちばん古いのは b</span>
+    touch(<span class="hljs-symbol">:c</span>)                       <span class="hljs-comment"># 3 つ目を入れると、b が押し出される</span>
+    assert_equal <span class="hljs-number">2</span>, <span class="hljs-variable">@cache</span>.size
+    assert_nil touch(<span class="hljs-symbol">:a</span>)
+    assert_equal <span class="hljs-symbol">:computed</span>, touch(<span class="hljs-symbol">:b</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>期限が切れたものは数に残らない
+    touch(<span class="hljs-symbol">:a</span>)
+    <span class="hljs-variable">@now</span> = <span class="hljs-number">60</span>
+    assert_equal <span class="hljs-symbol">:computed</span>, touch(<span class="hljs-symbol">:a</span>)
+    assert_equal <span class="hljs-number">1</span>, <span class="hljs-variable">@cache</span>.size
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_nil</span>も覚える
+    calls = <span class="hljs-number">0</span>
+    <span class="hljs-number">2</span>.times { <span class="hljs-variable">@cache</span>.fetch(<span class="hljs-symbol">:none</span>, <span class="hljs-symbol">ttl:</span> <span class="hljs-number">60</span>) { calls += <span class="hljs-number">1</span>; <span class="hljs-literal">nil</span> } }
+    assert_equal <span class="hljs-number">1</span>, calls
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>遅い計算がほかのキーを止めない
+    started = <span class="hljs-title class_">Queue</span>.new
+    finish = <span class="hljs-title class_">Queue</span>.new
+    slow = <span class="hljs-title class_">Thread</span>.new { <span class="hljs-variable">@cache</span>.fetch(<span class="hljs-symbol">:slow</span>, <span class="hljs-symbol">ttl:</span> <span class="hljs-number">60</span>) { started &lt;&lt; <span class="hljs-literal">true</span>; finish.pop } }
+    started.pop                     <span class="hljs-comment"># slow の計算が始まるまで待つ</span>
+    assert_equal <span class="hljs-symbol">:computed</span>, touch(<span class="hljs-symbol">:fast</span>)
+    finish &lt;&lt; <span class="hljs-string">&quot;終わり&quot;</span>
+    assert_equal <span class="hljs-string">&quot;終わり&quot;</span>, slow.value
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>同時に使っても壊れない
+    threads = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">8</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">n</span>|
+      <span class="hljs-title class_">Thread</span>.new { <span class="hljs-number">500</span>.times { |<span class="hljs-params">i</span>| <span class="hljs-variable">@cache</span>.fetch([n, i % <span class="hljs-number">5</span>], <span class="hljs-symbol">ttl:</span> <span class="hljs-number">60</span>) { i } } }
+    <span class="hljs-keyword">end</span>
+    threads.each(&amp;<span class="hljs-symbol">:join</span>)
+    assert_operator <span class="hljs-variable">@cache</span>.size, <span class="hljs-symbol">:&lt;=</span>, <span class="hljs-number">2</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="第-11-章">第 11 章</h2>
+<h3 id="11-1-の解答">11-1 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch11-collections.html#11-1--swift-から書き換える">11-1 Swift から書き換える</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/swift_port.rb</span>
+<span class="hljs-title class_">Todo</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:id</span>, <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:tags</span>, <span class="hljs-symbol">:minutes</span>, <span class="hljs-symbol">:done</span>)
+
+<span class="hljs-variable constant_">TODOS</span> = [
+  <span class="hljs-title class_">Todo</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">1</span>, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;牛乳を買う&quot;</span>, <span class="hljs-symbol">tags:</span> [<span class="hljs-string">&quot;買い物&quot;</span>], <span class="hljs-symbol">minutes:</span> <span class="hljs-number">20</span>, <span class="hljs-symbol">done:</span> <span class="hljs-literal">false</span>),
+  <span class="hljs-title class_">Todo</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;請求書を送る&quot;</span>, <span class="hljs-symbol">tags:</span> [<span class="hljs-string">&quot;仕事&quot;</span>, <span class="hljs-string">&quot;急ぎ&quot;</span>], <span class="hljs-symbol">minutes:</span> <span class="hljs-number">15</span>, <span class="hljs-symbol">done:</span> <span class="hljs-literal">false</span>),
+  <span class="hljs-title class_">Todo</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>, <span class="hljs-symbol">tags:</span> [<span class="hljs-string">&quot;買い物&quot;</span>], <span class="hljs-symbol">minutes:</span> <span class="hljs-number">30</span>, <span class="hljs-symbol">done:</span> <span class="hljs-literal">true</span>),
+  <span class="hljs-title class_">Todo</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">4</span>, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;議事録を書く&quot;</span>, <span class="hljs-symbol">tags:</span> [<span class="hljs-string">&quot;仕事&quot;</span>], <span class="hljs-symbol">minutes:</span> <span class="hljs-number">45</span>, <span class="hljs-symbol">done:</span> <span class="hljs-literal">false</span>)
+].freeze
+
+p <span class="hljs-variable constant_">TODOS</span>.reject(&amp;<span class="hljs-symbol">:done</span>).map(&amp;<span class="hljs-symbol">:title</span>)                               <span class="hljs-comment"># ①</span>
+p <span class="hljs-variable constant_">TODOS</span>.sum(&amp;<span class="hljs-symbol">:minutes</span>)                                            <span class="hljs-comment"># ②</span>
+p <span class="hljs-variable constant_">TODOS</span>.flat_map(&amp;<span class="hljs-symbol">:tags</span>).uniq.sort                                <span class="hljs-comment"># ③</span>
+p <span class="hljs-variable constant_">TODOS</span>.to_h { |<span class="hljs-params">todo</span>| [todo.id, todo.title] }                     <span class="hljs-comment"># ④</span>
+p <span class="hljs-variable constant_">TODOS</span>.group_by { |<span class="hljs-params">todo</span>| todo.tags.first }.transform_values(&amp;<span class="hljs-symbol">:size</span>)  <span class="hljs-comment"># ⑤</span>
+p <span class="hljs-variable constant_">TODOS</span>.reject(&amp;<span class="hljs-symbol">:done</span>).max_by(&amp;<span class="hljs-symbol">:minutes</span>)&amp;.title                   <span class="hljs-comment"># ⑥</span>
+</code></pre>
+<pre><code class="language-text">[&quot;牛乳を買う&quot;, &quot;請求書を送る&quot;, &quot;議事録を書く&quot;]
+110
+[&quot;仕事&quot;, &quot;急ぎ&quot;, &quot;買い物&quot;]
+{1 =&gt; &quot;牛乳を買う&quot;, 2 =&gt; &quot;請求書を送る&quot;, 3 =&gt; &quot;本を返す&quot;, 4 =&gt; &quot;議事録を書く&quot;}
+{&quot;買い物&quot; =&gt; 2, &quot;仕事&quot; =&gt; 2}
+&quot;議事録を書く&quot;
+</code></pre>
+<p>⑤は、数えるだけなら <code>TODOS.map { |todo| todo.tags.first }.tally</code> でも同じ結果になります。</p>
+<h3 id="11-2-の解答">11-2 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch11-collections.html#11-2--罠を見つける">11-2 罠を見つける</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><code>Hash.new([])</code> の配列を、すべてのキーが共有している。<code>&lt;&lt;</code> は共有の配列に足すだけで、Hash には何も入らない</td>
+</tr>
+<tr>
+<td>②</td>
+<td>消すと後ろが前に詰まり、次の要素を飛ばす。結果は <code>[4, 5, 8]</code> になる</td>
+</tr>
+<tr>
+<td>③</td>
+<td><code>sort!</code> と <code>reverse!</code> は、<code>scores</code> そのものを書き換える</td>
+</tr>
+<tr>
+<td>④</td>
+<td>空の配列の <code>last</code> は <code>nil</code>。<code>nil[:amount]</code> が <code>NoMethodError</code> になる</td>
+</tr>
+</tbody>
+</table></div><pre><code class="language-ruby"><span class="hljs-comment"># ch11/traps_fixed.rb</span>
+<span class="hljs-comment"># ① キーごとに新しい配列を作って、Hash に入れる</span>
+index = <span class="hljs-title class_">Hash</span>.new { |<span class="hljs-params">hash, tag</span>| hash[tag] = [] }
+{ <span class="hljs-number">1</span> =&gt; [<span class="hljs-string">&quot;ruby&quot;</span>, <span class="hljs-string">&quot;rails&quot;</span>], <span class="hljs-number">2</span> =&gt; [<span class="hljs-string">&quot;ruby&quot;</span>] }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">id, tags</span>|
+  tags.each { |<span class="hljs-params">tag</span>| index[tag] &lt;&lt; id }
+<span class="hljs-keyword">end</span>
+p index
+
+<span class="hljs-comment"># ② 消しながら回らず、残すものを集める</span>
+numbers = [<span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">8</span>].reject(&amp;<span class="hljs-symbol">:even?</span>)
+p numbers
+
+<span class="hljs-comment"># ③ ! のないメソッドは、もとの配列を変えない</span>
+scores = [<span class="hljs-number">70</span>, <span class="hljs-number">95</span>, <span class="hljs-number">80</span>]
+ranking = scores.sort.reverse
+p ranking
+p scores
+
+<span class="hljs-comment"># ④ 空の配列の last は nil</span>
+orders = []
+latest = orders.last
+puts latest ? <span class="hljs-string">&quot;最新: <span class="hljs-subst">#{latest[<span class="hljs-symbol">:amount</span>]}</span> 円&quot;</span> : <span class="hljs-string">&quot;注文はありません&quot;</span>
+</code></pre>
+<h3 id="11-3-の解答">11-3 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch11-collections.html#11-3--パスごとに集計する">11-3 パスごとに集計する</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/path_stats.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">PathStats</span>
+  <span class="hljs-title class_">Row</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:path</span>, <span class="hljs-symbol">:count</span>, <span class="hljs-symbol">:errors</span>, <span class="hljs-symbol">:average</span>, <span class="hljs-symbol">:p95</span>) <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">error_rate</span> = errors.fdiv(count)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">ID</span> = <span class="hljs-regexp">/\A(?:\d+|\h{8}-\h{4}-\h{4}-\h{4}-\h{12})\z/</span>      <span class="hljs-comment"># 数字、または UUID</span>
+
+  <span class="hljs-comment"># &quot;/todos/12/comments&quot; → &quot;/todos/:id/comments&quot;</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.normalize(path)
+    path.split(<span class="hljs-string">&quot;/&quot;</span>, -<span class="hljs-number">1</span>).map { |<span class="hljs-params">part</span>| part.match?(<span class="hljs-variable constant_">ID</span>) ? <span class="hljs-string">&quot;:id&quot;</span> : part }.join(<span class="hljs-string">&quot;/&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 小さい順に並べて、95% 目にある値</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.percentile(values, percent)
+    sorted = values.sort
+    sorted[(sorted.size * percent / <span class="hljs-number">100.0</span>).ceil - <span class="hljs-number">1</span>]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># entries の要素は、path・status・ms に答えられれば何でもよい</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.build(entries)
+    rows = entries.group_by { |<span class="hljs-params">entry</span>| normalize(entry.path) }.map <span class="hljs-keyword">do</span> |<span class="hljs-params">path, list</span>|
+      times = list.map(&amp;<span class="hljs-symbol">:ms</span>)
+      <span class="hljs-title class_">Row</span>.new(
+        <span class="hljs-symbol">path:</span> path, <span class="hljs-symbol">count:</span> list.size, <span class="hljs-symbol">errors:</span> list.count { |<span class="hljs-params">entry</span>| entry.status &gt;= <span class="hljs-number">500</span> },
+        <span class="hljs-symbol">average:</span> times.sum / times.size, <span class="hljs-symbol">p95:</span> percentile(times, <span class="hljs-number">95</span>)
+      )
+    <span class="hljs-keyword">end</span>
+    rows.sort_by { |<span class="hljs-params">row</span>| [-row.count, row.path] }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>正規表現の <code>\h</code> は、16 進数の 1 文字を表す</li>
+<li><code>split(&quot;/&quot;, -1)</code> の <code>-1</code> は、末尾の空文字列を残す指定。ないと <code>/v2/todos/</code> の最後の <code>/</code> が消える</li>
+<li>求めているのは path・status・ms だけなので、演習 10-4 の <code>AccessLog</code> をそのまま渡せる</li>
+</ul>
+<h3 id="11-4-の解答">11-4 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch11-collections.html#11-4--100-万行を少ないメモリで読む">11-4 100 万行を少ないメモリで読む</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/memory.rb</span>
+<span class="hljs-comment"># 使い方: ruby ch11/memory.rb all big.log   または   ruby ch11/memory.rb stream big.log</span>
+mode, path = <span class="hljs-variable constant_">ARGV</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">memory_mb</span> = <span class="hljs-string">`ps -o rss= -p <span class="hljs-subst">#{<span class="hljs-title class_">Process</span>.pid}</span>`</span>.to_i / <span class="hljs-number">1024</span>
+
+before = memory_mb
+lines = mode == <span class="hljs-string">&quot;all&quot;</span> ? <span class="hljs-title class_">File</span>.readlines(path) : <span class="hljs-title class_">File</span>.foreach(path)
+errors = lines.count { |<span class="hljs-params">line</span>| line.<span class="hljs-keyword">include</span>?(<span class="hljs-string">&quot; 500 &quot;</span>) }
+puts <span class="hljs-string">&quot;500 は <span class="hljs-subst">#{errors}</span> 件。増えたメモリ: <span class="hljs-subst">#{memory_mb - before}</span> MB&quot;</span>
+</code></pre>
+<p>次は、100 万行のログで実行した結果の例です。</p>
+<pre><code class="language-text">$ ruby ch11/memory.rb all big.log
+500 は 10114 件。増えたメモリ: 143 MB
+$ ruby ch11/memory.rb stream big.log
+500 は 10114 件。増えたメモリ: 1 MB
+</code></pre>
+<p>56 MB のファイルでも、行ごとの文字列にするとメモリは 2 倍以上使います。<code>foreach</code> は、1 行読んでは捨てるので、ファイルが 10 倍になってもほとんど増えません。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/slowest.rb</span>
+require_relative <span class="hljs-string">&quot;../ch08/log_line&quot;</span>
+
+entries = <span class="hljs-title class_">File</span>.foreach(<span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">0</span>)).lazy.filter_map { |<span class="hljs-params">line</span>| parse_line(line) }
+entries.max_by(<span class="hljs-number">5</span>) { |<span class="hljs-params">entry</span>| entry[<span class="hljs-symbol">:ms</span>] }.each <span class="hljs-keyword">do</span> |<span class="hljs-params">entry</span>|
+  puts format(<span class="hljs-string">&quot;%8.1fms  %s %s&quot;</span>, entry[<span class="hljs-symbol">:ms</span>], entry[<span class="hljs-symbol">:verb</span>], entry[<span class="hljs-symbol">:path</span>])
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>max_by(5)</code> が覚えておくのは、いまの上位の候補だけです。<code>sort_by</code> は全件を並べるので、<code>lazy</code> を付けても全部がメモリに載ります。</p>
+<h3 id="11-5-の解答">11-5 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch11-collections.html#11-5--webhook-を振り分ける">11-5 Webhook を振り分ける</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/webhook.rb</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">route</span>(<span class="hljs-params">payload</span>)
+  <span class="hljs-keyword">case</span> payload
+  <span class="hljs-keyword">in</span> { <span class="hljs-symbol">type:</span> <span class="hljs-string">&quot;message&quot;</span>, <span class="hljs-symbol">text:</span> /\A!\w+<span class="hljs-regexp">/ =&gt; text, user: { id: Integer =&gt; user_id } }
+    { action: :command, user_id: user_id, name: text[/\w+/] }
+  in { type: &quot;message&quot;, text: String =&gt; text, user: { id: Integer =&gt; user_id } } unless text.strip.empty?
+    { action: :reply, user_id: user_id, text: text.strip }
+  in { type: &quot;join&quot;, users: [] }
+    { action: :ignore }
+  in { type: &quot;join&quot;, users: [{ name: String =&gt; first }, *others] }
+    { action: :welcome, first: first, others: others.size }
+  in { type: &quot;ping&quot; | &quot;heartbeat&quot; }
+    { action: :ignore }
+  else
+    { action: :unknown }
+  end
+end
+</span></code></pre>
+<ul>
+<li>上から順に調べるので、<code>!</code> で始まる命令を、普通の発言より先に書く</li>
+<li>正規表現も、そのままパターンに使える</li>
+<li><code>unless</code> や <code>if</code> を後ろに付けると、値についての条件を足せる</li>
+<li><code>else</code> は、知らない種類が増えても止まらないための枝</li>
+</ul>
+<h3 id="11-6-の解答">11-6 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch11-collections.html#11-6--複数のサーバーのログを-1-本にする">11-6 複数のサーバーのログを 1 本にする</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/merge_logs.rb</span>
+<span class="hljs-comment"># 時刻順に並んだ複数の流れを、時刻順の 1 本にまとめる</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_logs</span>(<span class="hljs-params">*sources, &amp;key</span>)
+  <span class="hljs-title class_">Enumerator</span>.new <span class="hljs-keyword">do</span> |<span class="hljs-params">output</span>|
+    streams = sources.map(&amp;<span class="hljs-symbol">:each_entry</span>)           <span class="hljs-comment"># 1 件ずつ取り出す Enumerator</span>
+    loop <span class="hljs-keyword">do</span>
+      streams.select! { |<span class="hljs-params">stream</span>| peek?(stream) }  <span class="hljs-comment"># 読み終わった流れを外す</span>
+      <span class="hljs-keyword">break</span> <span class="hljs-keyword">if</span> streams.empty?
+
+      output &lt;&lt; streams.min_by { |<span class="hljs-params">stream</span>| key.call(stream.peek) }.<span class="hljs-keyword">next</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">peek?</span>(<span class="hljs-params">stream</span>)
+  stream.peek
+  <span class="hljs-literal">true</span>
+<span class="hljs-keyword">rescue</span> <span class="hljs-title class_">StopIteration</span>
+  <span class="hljs-literal">false</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>各ログの先頭だけを見比べて、いちばん古いものを出します。メモリに乗るのは、台数分の行だけです。それぞれの列が並べ替え済みであることを使う、マージという手法です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch11/merge_logs_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+require_relative <span class="hljs-string">&quot;merge_logs&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MergeLogsTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>時刻順に<span class="hljs-number">1</span>本へまとめる
+    merged = merge_logs([<span class="hljs-string">&quot;09:00 a&quot;</span>, <span class="hljs-string">&quot;09:03 b&quot;</span>], [<span class="hljs-string">&quot;09:01 c&quot;</span>, <span class="hljs-string">&quot;09:02 d&quot;</span>, <span class="hljs-string">&quot;09:04 e&quot;</span>]) { |<span class="hljs-params">line</span>| line[<span class="hljs-number">0</span>, <span class="hljs-number">5</span>] }
+    assert_equal [<span class="hljs-string">&quot;09:00 a&quot;</span>, <span class="hljs-string">&quot;09:01 c&quot;</span>, <span class="hljs-string">&quot;09:02 d&quot;</span>, <span class="hljs-string">&quot;09:03 b&quot;</span>, <span class="hljs-string">&quot;09:04 e&quot;</span>], merged.to_a
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>空の流れがあってもよい
+    assert_equal [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], merge_logs([], [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], []) { |<span class="hljs-params">n</span>| n }.to_a
+    assert_empty merge_logs { |<span class="hljs-params">n</span>| n }.to_a
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>同じ時刻なら先に渡したほうが先
+    assert_equal [[<span class="hljs-number">1</span>, <span class="hljs-symbol">:a</span>], [<span class="hljs-number">1</span>, <span class="hljs-symbol">:b</span>]], merge_logs([[<span class="hljs-number">1</span>, <span class="hljs-symbol">:a</span>]], [[<span class="hljs-number">1</span>, <span class="hljs-symbol">:b</span>]]) { |<span class="hljs-params">time, _name</span>| time }.to_a
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>必要な分だけ読む
+    read = <span class="hljs-number">0</span>
+    endless = <span class="hljs-title class_">Enumerator</span>.new { |<span class="hljs-params">y</span>| loop { y &lt;&lt; (read += <span class="hljs-number">1</span>) } }
+    assert_equal [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>], merge_logs(endless) { |<span class="hljs-params">n</span>| n }.first(<span class="hljs-number">3</span>)
+    assert_operator read, <span class="hljs-symbol">:&lt;=</span>, <span class="hljs-number">4</span>  <span class="hljs-comment"># 終わりのない流れでも止まる</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="第-12-章">第 12 章</h2>
+<h3 id="12-1-の解答">12-1 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch12-exceptions-io.html#12-1--通る道を予想する">12-1 通る道を予想する</a></p>
+<pre><code class="language-text">A B D E :else
+A C E :rescued
+A E Interrupt
+</code></pre>
+<ul>
+<li>例外が起きなければ <code>else</code> を通る。戻り値も、本体の <code>:done</code> ではなく <code>else</code> の値になる</li>
+<li><code>ensure</code> は必ず通るが、最後の値は戻り値にならない。ただし <code>ensure</code> の中で <code>return</code> と書くと、戻り値も例外も上書きしてしまう。書かないこと</li>
+<li><code>Interrupt</code> は <code>IOError</code> の子孫ではないので、<code>rescue IOError</code> を素通りする。それでも <code>ensure</code> は通る</li>
+</ul>
+<h3 id="12-2-の解答">12-2 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch12-exceptions-io.html#12-2--文字数を数える">12-2 文字数を数える</a></p>
+<pre><code class="language-text">山田太郎: 4 / 4 / 12
+👩‍💻太郎: 5 / 3 / 17
+ガク: 3 / 2 / 9
+José: 4 / 4 / 5
+</code></pre>
+<p>人物とパソコンの絵文字は、2 つの絵文字を見えない文字でつないだものです。見た目は 1 文字でも、<code>length</code> は 3 になります。</p>
+<p>アプリでは合格してサーバーで弾かれる名前は、たとえば家族の絵文字を 3 つ並べたものです。<code>count</code> は 3、<code>length</code> は 15 になります。両方の数え方をそろえるか、サーバーの制限をゆるめにします。</p>
+<h3 id="12-3-の解答">12-3 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch12-exceptions-io.html#12-3--壊れたログに強い読み手">12-3 壊れたログに強い読み手</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch12/log_reader.rb</span>
+require_relative <span class="hljs-string">&quot;../ch08/log_line&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LogReader</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Enumerable</span>
+
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Error</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">InvalidLine</span> &lt; <span class="hljs-title class_ inherited__">Error</span>
+    <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:number</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">number, line</span>)
+      <span class="hljs-variable">@number</span> = number
+      <span class="hljs-comment"># 長い行は、頭だけを載せる</span>
+      <span class="hljs-variable language_">super</span>(<span class="hljs-string">&quot;<span class="hljs-subst">#{number}</span> 行目を読めません: <span class="hljs-subst">#{line[<span class="hljs-number">0</span>, <span class="hljs-number">40</span>].inspect}</span>&quot;</span>)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:skipped</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">source, <span class="hljs-symbol">strict:</span> <span class="hljs-literal">false</span></span>)
+    <span class="hljs-variable">@source</span> = source
+    <span class="hljs-variable">@strict</span> = strict
+    <span class="hljs-variable">@skipped</span> = <span class="hljs-number">0</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">each</span>
+    <span class="hljs-variable">@skipped</span> = <span class="hljs-number">0</span>
+    <span class="hljs-variable">@source</span>.rewind <span class="hljs-keyword">if</span> <span class="hljs-variable">@source</span>.respond_to?(<span class="hljs-symbol">:rewind</span>)
+    <span class="hljs-variable">@source</span>.each_line.with_index(<span class="hljs-number">1</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">raw, number</span>|
+      line = raw.dup.force_encoding(<span class="hljs-string">&quot;UTF-8&quot;</span>).scrub  <span class="hljs-comment"># 読めない部分を置き換える</span>
+      <span class="hljs-keyword">next</span> <span class="hljs-keyword">if</span> line.strip.empty?
+
+      entry = parse_line(line)
+      <span class="hljs-keyword">if</span> entry
+        <span class="hljs-keyword">yield</span> entry
+      <span class="hljs-keyword">elsif</span> <span class="hljs-variable">@strict</span>
+        <span class="hljs-keyword">raise</span> <span class="hljs-title class_">InvalidLine</span>.new(number, line.chomp)
+      <span class="hljs-keyword">else</span>
+        <span class="hljs-variable">@skipped</span> += <span class="hljs-number">1</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-variable language_">self</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>例外に行番号を持たせると、使う側が <code>error.number</code> で取り出せる。文章を解析する必要がない</li>
+<li>壊れた行を丸ごと例外に載せないのは、巨大な行や、混ざった秘密の値がログに残るのを抑えるため</li>
+</ul>
+<h3 id="12-4-の解答">12-4 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch12-exceptions-io.html#12-4--excel-の-csv-を-json-にする">12-4 Excel の CSV を JSON にする</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch12/csv_to_json.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;csv&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;json&quot;</span>
+
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">CsvToJson</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Error</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">HEADERS</span> = <span class="hljs-string">%w[商品 単価 数量]</span>.freeze
+  <span class="hljs-variable constant_">BOM</span> = <span class="hljs-string">&quot;\uFEFF&quot;</span>
+
+  <span class="hljs-comment"># Excel が書き出した CSV のバイト列を、商品ごとの Hash の配列にする</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.convert(bytes)
+    table = <span class="hljs-variable constant_">CSV</span>.parse(to_utf8(bytes), <span class="hljs-symbol">headers:</span> <span class="hljs-literal">true</span>)
+    missing = <span class="hljs-variable constant_">HEADERS</span> - table.headers
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;列がありません: <span class="hljs-subst">#{missing.join(<span class="hljs-string">&quot;、&quot;</span>)}</span>&quot;</span> <span class="hljs-keyword">unless</span> missing.empty?
+
+    table.each.with_index(<span class="hljs-number">2</span>).map <span class="hljs-keyword">do</span> |<span class="hljs-params">row, number</span>|
+      { <span class="hljs-symbol">name:</span> row[<span class="hljs-string">&quot;商品&quot;</span>], <span class="hljs-symbol">price:</span> integer(row[<span class="hljs-string">&quot;単価&quot;</span>], number), <span class="hljs-symbol">count:</span> integer(row[<span class="hljs-string">&quot;数量&quot;</span>], number) }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">rescue</span> <span class="hljs-variable constant_">CSV</span>::<span class="hljs-title class_">MalformedCSVError</span> =&gt; error
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;CSV として読めません: <span class="hljs-subst">#{error.message}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># UTF-8 として正しければそのまま、そうでなければ CP932 とみなして変換する</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.to_utf8(bytes)
+    text = bytes.dup.force_encoding(<span class="hljs-string">&quot;UTF-8&quot;</span>)
+    text = bytes.dup.force_encoding(<span class="hljs-string">&quot;CP932&quot;</span>).encode(<span class="hljs-string">&quot;UTF-8&quot;</span>) <span class="hljs-keyword">unless</span> text.valid_encoding?
+    text.delete_prefix(<span class="hljs-variable constant_">BOM</span>)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">EncodingError</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;文字コードが分かりません&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># &quot;1,200&quot; のような桁区切りも読む</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.integer(text, number)
+    <span class="hljs-title class_">Integer</span>(text.to_s.delete(<span class="hljs-string">&quot;,&quot;</span>), <span class="hljs-number">10</span>)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">ArgumentError</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Error</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{number}</span> 行目の数を読めません: <span class="hljs-subst">#{text.inspect}</span>&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-variable constant_">__FILE__</span> == <span class="hljs-variable">$PROGRAM_NAME</span>
+  puts <span class="hljs-variable constant_">JSON</span>.pretty_generate(<span class="hljs-title class_">CsvToJson</span>.convert(<span class="hljs-title class_">File</span>.binread(<span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">0</span>))))
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>CP932 の日本語が、偶然 UTF-8 としても正しい並びになることは、ほとんどありません。だから、先に UTF-8 として調べます。行番号を 2 から数えるのは、1 行目が見出しだからです。</p>
+<h3 id="12-5-の解答">12-5 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch12-exceptions-io.html#12-5--日ごとに数える">12-5 日ごとに数える</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch12/daily.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;date&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;time&quot;</span>
+
+<span class="hljs-comment"># ISO 8601 の時刻の並びを、zone の日付ごとに数える。0 件の日も含める</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_by_day</span>(<span class="hljs-params">timestamps, <span class="hljs-symbol">zone:</span> <span class="hljs-string">&quot;+09:00&quot;</span></span>)
+  counts = timestamps.map { |<span class="hljs-params">text</span>| parse_time(text).getlocal(zone).to_date }.tally
+  <span class="hljs-keyword">return</span> {} <span class="hljs-keyword">if</span> counts.empty?
+
+  first, last = counts.keys.minmax
+  (first..last).to_h { |<span class="hljs-params">date</span>| [date.iso8601, counts.fetch(date, <span class="hljs-number">0</span>)] }
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_time</span>(<span class="hljs-params">text</span>)
+  <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;時差が書かれていません: <span class="hljs-subst">#{text}</span>&quot;</span> <span class="hljs-keyword">unless</span> text.match?(<span class="hljs-regexp">/(?:Z|[+-]\d{2}:\d{2})\z/</span>)
+
+  <span class="hljs-title class_">Time</span>.iso8601(text)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>Date</code> の範囲は、1 日ずつ進みます。集計結果にない日を、<code>fetch(date, 0)</code> で埋めています。</p>
+<p><code>Time.iso8601</code> は、時差のない文字列も読めてしまいます。その場合は実行したマシンの設定で解釈するので、手元とサーバーで日付がずれます。ここでは入口で断っています。</p>
+<h3 id="12-6-の解答">12-6 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch12-exceptions-io.html#12-6--途中で落ちても壊れない保存">12-6 途中で落ちても壊れない保存</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch12/atomic_file.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">AtomicFile</span>
+  <span class="hljs-comment"># いまの中身をブロックに渡し、返ってきた文字列で置き換える</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.update(path)
+    <span class="hljs-title class_">File</span>.open(<span class="hljs-string">&quot;<span class="hljs-subst">#{path}</span>.lock&quot;</span>, <span class="hljs-title class_">File</span>::<span class="hljs-variable constant_">RDWR</span> |<span class="hljs-params"> File::CREAT, 0o600) <span class="hljs-keyword">do</span> </span>|lock|<span class="hljs-params">
+      lock.flock(File::LOCK_EX)   # ほかのプロセスが終わるまで待つ
+      replace(path, <span class="hljs-keyword">yield</span>(File.exist?(path) ? File.read(path) : &quot;&quot;))
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  # 別の名前で書き終えてから、名前を付け替える
+  def <span class="hljs-variable language_">self</span>.replace(path, content)
+    temporary = &quot;#{path}.#{Process.pid}.tmp&quot;
+    File.open(temporary, &quot;w&quot;, 0o600) <span class="hljs-keyword">do</span> </span>|file|<span class="hljs-params">
+      file.write(content)
+      file.fsync                  # ディスクに届くまで待つ
+    <span class="hljs-keyword">end</span>
+    File.rename(temporary, path)  # 同じディスクの中なら、一瞬で入れ替わる
+  <span class="hljs-keyword">ensure</span>
+    File.delete(temporary) <span class="hljs-keyword">if</span> temporary &amp;&amp; File.exist?(temporary)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</span></code></pre>
+<ul>
+<li>読む側からは、古い中身か新しい中身のどちらかしか見えない。書きかけは見えない</li>
+<li>ロックは、中身のファイルではなく別のファイルにかける。中身のファイルは、入れ替わるたびに別物になるため</li>
+<li>中身を読むのは、ロックを取ったあと。先に読むと、待っている間に古くなる</li>
+<li><code>0o600</code> は、自分だけが読み書きできるという権限</li>
+</ul>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch12/atomic_file_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;tmpdir&quot;</span>
+require_relative <span class="hljs-string">&quot;atomic_file&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AtomicFileTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@dir</span> = <span class="hljs-title class_">Dir</span>.mktmpdir
+    <span class="hljs-variable">@path</span> = <span class="hljs-title class_">File</span>.join(<span class="hljs-variable">@dir</span>, <span class="hljs-string">&quot;count.txt&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">teardown</span> = <span class="hljs-title class_">FileUtils</span>.remove_entry(<span class="hljs-variable">@dir</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">increment</span> = <span class="hljs-title class_">AtomicFile</span>.update(<span class="hljs-variable">@path</span>) { |<span class="hljs-params">text</span>| (text.to_i + <span class="hljs-number">1</span>).to_s }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>なければ空の文字列から始める
+    <span class="hljs-title class_">AtomicFile</span>.update(<span class="hljs-variable">@path</span>) { |<span class="hljs-params">text</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{text}</span>はじめて&quot;</span> }
+    assert_equal <span class="hljs-string">&quot;はじめて&quot;</span>, <span class="hljs-title class_">File</span>.read(<span class="hljs-variable">@path</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>途中で失敗したらもとのまま
+    <span class="hljs-title class_">File</span>.write(<span class="hljs-variable">@path</span>, <span class="hljs-string">&quot;大切なデータ&quot;</span>)
+    assert_raises(<span class="hljs-title class_">RuntimeError</span>) { <span class="hljs-title class_">AtomicFile</span>.update(<span class="hljs-variable">@path</span>) { <span class="hljs-keyword">raise</span> <span class="hljs-string">&quot;計算に失敗&quot;</span> } }
+    assert_equal <span class="hljs-string">&quot;大切なデータ&quot;</span>, <span class="hljs-title class_">File</span>.read(<span class="hljs-variable">@path</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>書きかけのファイルを残さない
+    increment
+    assert_empty <span class="hljs-title class_">Dir</span>.glob(<span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">@dir</span>}</span>/*.tmp&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_4</span>つのプロセスで足しても数え漏れない
+    pids = <span class="hljs-title class_">Array</span>.new(<span class="hljs-number">4</span>) { fork { <span class="hljs-number">50</span>.times { increment }; exit!(<span class="hljs-number">0</span>) } }
+    pids.each { |<span class="hljs-params">pid</span>| <span class="hljs-title class_">Process</span>.wait(pid) }
+    assert_equal <span class="hljs-string">&quot;200&quot;</span>, <span class="hljs-title class_">File</span>.read(<span class="hljs-variable">@path</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h2 id="第-13-章">第 13 章</h2>
+<h3 id="13-1-の解答">13-1 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch13-gems-quality.html#13-1--gemfilelock-を読む">13-1 Gemfile.lock を読む</a></p>
+<ol>
+<li><code>csv</code> と <code>minitest</code> です。<code>DEPENDENCIES</code> に並ぶのが、<code>Gemfile</code> に書かれた gem です。</li>
+<li><code>minitest</code> が必要としているからです。<code>minitest</code> の下に字下げされた 2 行が、それを表します。</li>
+<li><code>prism</code> は、C 言語で書かれた部分を含みます。1 行目は、入れるときにビルドするソースコードです。2 行目は、Apple シリコンの Mac 向けにビルド済みのものです。</li>
+<li>同じ版番号のまま、中身がすり替えられることです。ダウンロードしたファイルのハッシュが一致しなければ、インストールが止まります。</li>
+<li><code>drb</code> と <code>prism</code> です。<code>Gemfile</code> に書いた 2 つは、版が固定されています。間接に入る gem は、範囲の中で新しい版に変わることがあります。lock をコミットする理由が、ここにあります。</li>
+</ol>
+<h3 id="13-2-の解答">13-2 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch13-gems-quality.html#13-2--bundle-exec-の有無を比べる">13-2 bundle exec の有無を比べる</a></p>
+<p><code>ruby</code> だけで動かすと、Ruby に同梱された csv が読み込まれ、テストは通ります。<code>bundle exec</code> を付けると、警告のあとに <code>cannot load such file -- csv (LoadError)</code> で止まります。</p>
+<p><code>bundle exec</code> は、<code>Gemfile.lock</code> にある gem だけを使える状態にするからです。本番も同じ条件で動かすので、書き忘れに手元で気づけます。</p>
+<h3 id="13-3-の解答">13-3 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch13-gems-quality.html#13-3--キャッシュを-gem-にする">13-3 キャッシュを gem にする</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ttl_cache/lib/ttl_cache/version.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TtlCache</span>
+  <span class="hljs-variable constant_">VERSION</span> = <span class="hljs-string">&quot;0.1.0&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>lib/ttl_cache.rb</code> は、先頭に <code>require_relative &quot;ttl_cache/version&quot;</code> を足し、残りは演習 10-6 の解答と同じです。テストは、<code>require_relative &quot;ttl_cache&quot;</code> を <code>require &quot;ttl_cache&quot;</code> に変えます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ttl_cache/Gemfile</span>
+source <span class="hljs-string">&quot;https://rubygems.org&quot;</span>, <span class="hljs-symbol">cooldown:</span> <span class="hljs-number">14</span>
+
+gemspec
+
+gem <span class="hljs-string">&quot;minitest&quot;</span>, <span class="hljs-string">&quot;6.1.0&quot;</span>
+gem <span class="hljs-string">&quot;rake&quot;</span>, <span class="hljs-string">&quot;13.4.2&quot;</span>
+</code></pre>
+<p>型定義は、本文に載せたものを <code>sig/ttl_cache.rbs</code> に置きます。gem の中身は、次のコマンドで確かめられます。</p>
+<pre><code class="language-text">$ tar xOf ttl_cache-0.1.0.gem data.tar.gz | tar tz
+README.md
+lib/ttl_cache.rb
+lib/ttl_cache/version.rb
+sig/ttl_cache.rbs
+</code></pre>
+<p>使う側の例です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch13/use_cache.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;ttl_cache&quot;</span>
+
+cache = <span class="hljs-title class_">TtlCache</span>.new(<span class="hljs-symbol">max_size:</span> <span class="hljs-number">100</span>)
+<span class="hljs-number">2</span>.times <span class="hljs-keyword">do</span>
+  puts cache.fetch(<span class="hljs-string">&quot;東京&quot;</span>, <span class="hljs-symbol">ttl:</span> <span class="hljs-number">60</span>) { puts <span class="hljs-string">&quot;（計算中）&quot;</span>; <span class="hljs-string">&quot;晴れ&quot;</span> }
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-text">$ bundle exec ruby ch13/use_cache.rb
+（計算中）
+晴れ
+晴れ
+</code></pre>
+<p>できた <code>.gem</code> ファイルはコミットしません。<code>.gitignore</code> に <code>*.gem</code> を足してください。</p>
+<h3 id="13-4-の解答">13-4 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch13-gems-quality.html#13-4--rubocop-を通す">13-4 RuboCop を通す</a></p>
+<p>正解は 1 つではありません。この教材のコードで出やすい指摘と、判断の例です。</p>
+<div class="table"><table><thead>
+<tr>
+<th>指摘</th>
+<th>判断の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Lint/RescueException</code></td>
+<td><code>ch12/order.rb</code> では演習のためにわざと書いた。理由を書いて外す</td>
+</tr>
+<tr>
+<td><code>Lint/AmbiguousOperatorPrecedence</code></td>
+<td><code>start + 24 * 60 * 60</code> にかっこを付ける。動きは変わらない</td>
+</tr>
+<tr>
+<td><code>Lint/AmbiguousBlockAssociation</code></td>
+<td><code>assert_equal x, list.map { … }</code> にかっこを付ける。ブロックがどちらへ渡るかが、読めば分かる形になる</td>
+</tr>
+<tr>
+<td><code>Metrics/MethodLength</code></td>
+<td>役割で分けられるなら分ける。数字を満たすためだけに分けると、かえって読みにくくなる</td>
+</tr>
+<tr>
+<td><code>Style/Semicolon</code></td>
+<td>1 行に 2 つの処理を書いた場所。改行する</td>
+</tr>
+</tbody>
+</table></div><h3 id="13-5-の解答">13-5 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch13-gems-quality.html#13-5--validates-を自作する">13-5 validates を自作する</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch13/validations.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Validations</span>
+  <span class="hljs-comment"># include された瞬間に呼ばれる。相手のクラスにも、クラスメソッドを足す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.included(base)
+    base.<span class="hljs-keyword">extend</span>(<span class="hljs-title class_">ClassMethods</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">module</span> <span class="hljs-title class_">ClassMethods</span>
+    <span class="hljs-comment"># 子クラスは、親の決まりも引き継ぐ</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">validation_rules</span>
+      inherited = superclass.respond_to?(<span class="hljs-symbol">:validation_rules</span>) ? superclass.validation_rules : []
+      inherited + (<span class="hljs-variable">@validation_rules</span> |<span class="hljs-params"></span>| [])
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">validates</span>(<span class="hljs-params">*attributes, **checks</span>)
+      checks.each <span class="hljs-keyword">do</span> |<span class="hljs-params">name, option</span>|
+        checker = <span class="hljs-variable constant_">CHECKS</span>.fetch(name) { <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;知らない検査です: <span class="hljs-subst">#{name}</span>&quot;</span> }
+        attributes.each { |<span class="hljs-params">attribute</span>| (<span class="hljs-variable">@validation_rules</span> |<span class="hljs-params"></span>|= []) &lt;&lt; [attribute, checker, option] }
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 値とオプションを受け取り、問題があれば説明を、なければ nil を返す</span>
+  <span class="hljs-variable constant_">CHECKS</span> = {
+    <span class="hljs-symbol">presence:</span> -&gt;(value, _option) { <span class="hljs-string">&quot;を入力してください&quot;</span> <span class="hljs-keyword">if</span> value.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| value.to_s.strip.empty? },
+    <span class="hljs-symbol">length:</span> -&gt;(value, option) { <span class="hljs-string">&quot;は <span class="hljs-subst">#{option[<span class="hljs-symbol">:maximum</span>]}</span> 文字までです&quot;</span> <span class="hljs-keyword">if</span> value.to_s.length &gt; option[<span class="hljs-symbol">:maximum</span>] },
+    <span class="hljs-symbol">inclusion:</span> -&gt;(value, option) { <span class="hljs-string">&quot;は選べない値です&quot;</span> <span class="hljs-keyword">unless</span> option[<span class="hljs-symbol">:in</span>].<span class="hljs-keyword">include</span>?(value) }
+  }.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">errors</span>
+    <span class="hljs-variable language_">self</span>.<span class="hljs-keyword">class</span>.validation_rules.filter_map <span class="hljs-keyword">do</span> |<span class="hljs-params">attribute, checker, option</span>|
+      problem = checker.call(public_send(attribute), option)
+      <span class="hljs-string">&quot;<span class="hljs-subst">#{attribute}</span> <span class="hljs-subst">#{problem}</span>&quot;</span> <span class="hljs-keyword">if</span> problem
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">valid?</span> = errors.empty?
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><code>include</code> が足すのは、インスタンスのメソッドだけ。<code>included</code> の中で <code>extend</code> して、クラスのメソッドも足している。Rails の <code>ActiveSupport::Concern</code> は、この決まり文句をまとめたもの</li>
+<li><code>@validation_rules</code> は、クラスが持つインスタンス変数。子クラスとは共有されないので、親の分は <code>superclass</code> から集める</li>
+<li><code>public_send</code> に渡す名前は、開発者が <code>validates</code> に書いたものだけ。利用者の入力は入らない</li>
+</ul>
+<h3 id="13-6-の解答">13-6 の解答</h3>
+<p class="to-question">問題：<a href="../part02/ch13-gems-quality.html#13-6--テストの枠組みを自作する">13-6 テストの枠組みを自作する</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch13/tiny_test.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TinyTest</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Failed</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable">@suites</span> = []
+
+  <span class="hljs-keyword">class</span> &lt;&lt; <span class="hljs-variable language_">self</span>
+    <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:suites</span>
+
+    <span class="hljs-comment"># 継承されるたびに呼ばれる。テストのクラスを、ここで集める</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">inherited</span>(<span class="hljs-params">suite</span>)
+      <span class="hljs-variable language_">super</span>
+      <span class="hljs-title class_">TinyTest</span>.suites &lt;&lt; suite
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">run_all</span>(<span class="hljs-params"><span class="hljs-symbol">output:</span> <span class="hljs-variable">$stdout</span></span>)
+      problems = []
+      tests = suites.flat_map { |<span class="hljs-params">suite</span>| suite.test_names.map { |<span class="hljs-params">name</span>| [suite, name] } }.shuffle
+      tests.each <span class="hljs-keyword">do</span> |<span class="hljs-params">suite, name</span>|
+        problem = suite.new.run(name)
+        output.print problem ? <span class="hljs-string">&quot;F&quot;</span> : <span class="hljs-string">&quot;.&quot;</span>
+        problems &lt;&lt; <span class="hljs-string">&quot;<span class="hljs-subst">#{suite}</span>#<span class="hljs-subst">#{name}</span>\n  <span class="hljs-subst">#{problem.message}</span>（<span class="hljs-subst">#{problem.<span class="hljs-keyword">class</span>}</span>）&quot;</span> <span class="hljs-keyword">if</span> problem
+      <span class="hljs-keyword">end</span>
+      output.puts <span class="hljs-string">&quot;\n\n<span class="hljs-subst">#{problems.join(<span class="hljs-string">&quot;\n\n&quot;</span>)}</span>&quot;</span> <span class="hljs-keyword">unless</span> problems.empty?
+      output.puts <span class="hljs-string">&quot;\n<span class="hljs-subst">#{tests.size}</span> 件中 <span class="hljs-subst">#{problems.size}</span> 件失敗&quot;</span>
+      problems.empty?
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_names</span> = public_instance_methods.grep(<span class="hljs-regexp">/\Atest_/</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># テスト 1 件を動かし、失敗すれば例外を、成功なら nil を返す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params">name</span>)
+    setup
+    public_send(name)
+    <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">StandardError</span> =&gt; error
+    error
+  <span class="hljs-keyword">ensure</span>
+    teardown
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>; <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">teardown</span>; <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">assert</span>(<span class="hljs-params">condition, message = <span class="hljs-string">&quot;真になりませんでした&quot;</span></span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Failed</span>, message <span class="hljs-keyword">unless</span> condition
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">assert_equal</span>(<span class="hljs-params">expected, actual</span>)
+    assert(expected == actual, <span class="hljs-string">&quot;期待: <span class="hljs-subst">#{expected.inspect}</span> / 実際: <span class="hljs-subst">#{actual.inspect}</span>&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">assert_raises</span>(<span class="hljs-params">type</span>)
+    <span class="hljs-keyword">yield</span>
+  <span class="hljs-keyword">rescue</span> type =&gt; error
+    error
+  <span class="hljs-keyword">else</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">Failed</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{type}</span> が起きませんでした&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>class &lt;&lt; self</code> の中に書いたメソッドは、クラスのメソッドになります。<code>def self.</code> を何度も書く代わりに使います。</p>
+<p>実物の Minitest も、考え方は同じです。<code>require &quot;minitest/autorun&quot;</code> は、プログラムが終わるときに全テストを動かすように、<code>at_exit</code> という仕組みで予約しています。</p>
+<h2 id="総合演習">総合演習</h2>
+<p>受け入れテスト 14 件に合格する、参考実装です。全部で 240 行ほどあります。自分のコードと、分け方を比べてみてください。</p>
+<h3 id="入口と部品のまとめ">入口と、部品のまとめ</h3>
+<pre><code class="language-ruby"><span class="hljs-meta">#!/usr/bin/env ruby</span>
+<span class="hljs-comment"># logstat/exe/logstat</span>
+require_relative <span class="hljs-string">&quot;../lib/logstat&quot;</span>
+
+exit <span class="hljs-title class_">Logstat::CLI</span>.new(<span class="hljs-variable constant_">ARGV</span>).run
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">UsageError</span> &lt; <span class="hljs-title class_ inherited__">StandardError</span>; <span class="hljs-keyword">end</span>              <span class="hljs-comment"># オプションの間違い</span>
+<span class="hljs-keyword">end</span>
+
+require_relative <span class="hljs-string">&quot;logstat/entry&quot;</span>
+require_relative <span class="hljs-string">&quot;logstat/reader&quot;</span>
+require_relative <span class="hljs-string">&quot;logstat/filter&quot;</span>
+require_relative <span class="hljs-string">&quot;logstat/stats&quot;</span>
+require_relative <span class="hljs-string">&quot;logstat/formatters&quot;</span>
+require_relative <span class="hljs-string">&quot;logstat/cli&quot;</span>
+</code></pre>
+<h3 id="1-行を読み解く">1 行を読み解く</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat/entry.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;time&quot;</span>
+
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-variable constant_">LINE</span> = <span class="hljs-regexp">/\A(?&lt;time&gt;\S+) (?:(?&lt;verb&gt;[A-Z]+) (?&lt;target&gt;\S+)|-) (?&lt;status&gt;\d{3}) \d+ (?&lt;ms&gt;\d+(?:\.\d+)?)ms\z/</span>
+  <span class="hljs-variable constant_">ID</span> = <span class="hljs-regexp">/\A(?:\d+|\h{8}-\h{4}-\h{4}-\h{4}-\h{12})\z/</span>
+
+  <span class="hljs-title class_">Entry</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:time</span>, <span class="hljs-symbol">:verb</span>, <span class="hljs-symbol">:path</span>, <span class="hljs-symbol">:status</span>, <span class="hljs-symbol">:ms</span>) <span class="hljs-keyword">do</span>
+    <span class="hljs-comment"># 1 行を読み解く。形が違えば nil</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.parse(line)
+      match = <span class="hljs-variable constant_">LINE</span>.match(line)
+      <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> match.<span class="hljs-literal">nil</span>?
+
+      new(
+        <span class="hljs-symbol">time:</span> <span class="hljs-title class_">Time</span>.iso8601(match[<span class="hljs-symbol">:time</span>]), <span class="hljs-symbol">verb:</span> match[<span class="hljs-symbol">:verb</span>], <span class="hljs-symbol">path:</span> match[<span class="hljs-symbol">:target</span>]&amp;.split(<span class="hljs-string">&quot;?&quot;</span>, <span class="hljs-number">2</span>)&amp;.first,
+        <span class="hljs-symbol">status:</span> <span class="hljs-title class_">Integer</span>(match[<span class="hljs-symbol">:status</span>], <span class="hljs-number">10</span>), <span class="hljs-symbol">ms:</span> <span class="hljs-title class_">Float</span>(match[<span class="hljs-symbol">:ms</span>])
+      )
+    <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">ArgumentError</span>                              <span class="hljs-comment"># 時刻として読めない</span>
+      <span class="hljs-literal">nil</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">error?</span> = status &gt;= <span class="hljs-number">500</span>
+
+    <span class="hljs-comment"># &quot;GET /todos/:id&quot; のように、番号の違いをまとめた名前</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">route</span>
+      <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;-&quot;</span> <span class="hljs-keyword">if</span> path.<span class="hljs-literal">nil</span>?
+
+      <span class="hljs-string">&quot;<span class="hljs-subst">#{verb}</span> <span class="hljs-subst">#{path.split(<span class="hljs-string">&quot;/&quot;</span>, -<span class="hljs-number">1</span>).map { |<span class="hljs-params">part</span>| part.match?(<span class="hljs-variable constant_">ID</span>) ? <span class="hljs-string">&quot;:id&quot;</span> : part }</span>.join(&quot;</span>/<span class="hljs-string">&quot;)}&quot;</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="壊れた行を数えながら読む">壊れた行を数えながら読む</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat/reader.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-comment"># 行を 1 つずつ受け取り、Entry にして渡す。壊れた行は、数えて飛ばす</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Reader</span>
+    <span class="hljs-keyword">include</span> <span class="hljs-title class_">Enumerable</span>
+
+    <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:skipped</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">lines</span>)
+      <span class="hljs-variable">@lines</span> = lines
+      <span class="hljs-variable">@skipped</span> = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">each</span>
+      <span class="hljs-variable">@lines</span>.each <span class="hljs-keyword">do</span> |<span class="hljs-params">raw</span>|
+        line = raw.dup.force_encoding(<span class="hljs-string">&quot;UTF-8&quot;</span>).scrub.strip
+        <span class="hljs-keyword">next</span> <span class="hljs-keyword">if</span> line.empty?
+
+        entry = <span class="hljs-title class_">Entry</span>.parse(line)
+        entry ? <span class="hljs-keyword">yield</span>(entry) : <span class="hljs-variable">@skipped</span> += <span class="hljs-number">1</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="絞り込む">絞り込む</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat/filter.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-comment"># 指定のない条件は nil。nil の条件は、いつも合格にする</span>
+  <span class="hljs-title class_">Filter</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:statuses</span>, <span class="hljs-symbol">:since</span>, <span class="hljs-symbol">:before</span>, <span class="hljs-symbol">:prefix</span>) <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.parse_status(text)
+      <span class="hljs-keyword">raise</span> <span class="hljs-title class_">UsageError</span>, <span class="hljs-string">&quot;ステータスは 404 や 5xx の形で書いてください: <span class="hljs-subst">#{text}</span>&quot;</span> <span class="hljs-keyword">unless</span> text.match?(<span class="hljs-regexp">/\A[1-5](?:\d\d|xx)\z/</span>)
+
+      <span class="hljs-comment"># 5xx なら 500..599</span>
+      <span class="hljs-title class_">Integer</span>(text.tr(<span class="hljs-string">&quot;x&quot;</span>, <span class="hljs-string">&quot;0&quot;</span>), <span class="hljs-number">10</span>)..<span class="hljs-title class_">Integer</span>(text.tr(<span class="hljs-string">&quot;x&quot;</span>, <span class="hljs-string">&quot;9&quot;</span>), <span class="hljs-number">10</span>)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">match?</span>(<span class="hljs-params">entry</span>)
+      (statuses.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| statuses.cover?(entry.status)) &amp;&amp;
+        (since.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| entry.time &gt;= since) &amp;&amp;
+        (before.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| entry.time &lt; before) &amp;&amp;
+        (prefix.<span class="hljs-literal">nil</span>? |<span class="hljs-params"></span>| entry.path&amp;.start_with?(prefix))
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="集計する">集計する</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat/stats.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Stats</span>
+    <span class="hljs-title class_">Row</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:key</span>, <span class="hljs-symbol">:count</span>, <span class="hljs-symbol">:errors</span>, <span class="hljs-symbol">:average</span>, <span class="hljs-symbol">:p95</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-keyword">def</span> <span class="hljs-title function_">error_rate</span> = errors.fdiv(count)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-variable constant_">KEYS</span> = {
+      <span class="hljs-string">&quot;path&quot;</span> =&gt; -&gt;(entry, _zone) { entry.route },
+      <span class="hljs-string">&quot;day&quot;</span> =&gt; -&gt;(entry, zone) { entry.time.getlocal(zone).strftime(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>) }
+    }.freeze
+    <span class="hljs-variable constant_">ORDERS</span> = { <span class="hljs-string">&quot;count&quot;</span> =&gt; <span class="hljs-symbol">:count</span>, <span class="hljs-string">&quot;errors&quot;</span> =&gt; <span class="hljs-symbol">:errors</span>, <span class="hljs-string">&quot;p95&quot;</span> =&gt; <span class="hljs-symbol">:p95</span> }.freeze
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">entries, <span class="hljs-symbol">by:</span>, <span class="hljs-symbol">zone:</span></span>)
+      <span class="hljs-variable">@by</span> = by
+      <span class="hljs-variable">@times</span> = <span class="hljs-title class_">Hash</span>.new { |<span class="hljs-params">hash, key</span>| hash[key] = [] }
+      <span class="hljs-variable">@errors</span> = <span class="hljs-title class_">Hash</span>.new(<span class="hljs-number">0</span>)
+      entries.each <span class="hljs-keyword">do</span> |<span class="hljs-params">entry</span>|
+        key = <span class="hljs-variable constant_">KEYS</span>.fetch(by).call(entry, zone)
+        <span class="hljs-variable">@times</span>[key] &lt;&lt; entry.ms  <span class="hljs-comment"># 行そのものは捨て、時間だけを覚える</span>
+        <span class="hljs-variable">@errors</span>[key] += <span class="hljs-number">1</span> <span class="hljs-keyword">if</span> entry.error?
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-comment"># 日ごとの集計は日付順。それ以外は、指定された値の大きい順</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">rows</span>(<span class="hljs-params"><span class="hljs-symbol">sort:</span>, <span class="hljs-symbol">limit:</span></span>)
+      rows = <span class="hljs-variable">@times</span>.map { |<span class="hljs-params">key, times</span>| build(key, times.sort) }
+      <span class="hljs-keyword">return</span> rows.sort_by(&amp;<span class="hljs-symbol">:key</span>).last(limit) <span class="hljs-keyword">if</span> <span class="hljs-variable">@by</span> == <span class="hljs-string">&quot;day&quot;</span>
+
+      order = <span class="hljs-variable constant_">ORDERS</span>.fetch(sort)
+      rows.sort_by { |<span class="hljs-params">row</span>| [-row.public_send(order), row.key] }.first(limit)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">private</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>(<span class="hljs-params">key, times</span>)
+      <span class="hljs-title class_">Row</span>.new(
+        <span class="hljs-symbol">key:</span> key, <span class="hljs-symbol">count:</span> times.size, <span class="hljs-symbol">errors:</span> <span class="hljs-variable">@errors</span>[key],
+        <span class="hljs-symbol">average:</span> times.sum / times.size, <span class="hljs-symbol">p95:</span> times[(times.size * <span class="hljs-number">95</span> / <span class="hljs-number">100.0</span>).ceil - <span class="hljs-number">1</span>]
+      )
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="出力の形を決める">出力の形を決める</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat/formatters.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;json&quot;</span>
+
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-keyword">module</span> <span class="hljs-title class_">Formatters</span>
+    <span class="hljs-variable constant_">TEXT</span> = <span class="hljs-built_in">lambda</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">rows</span>|
+      lines = rows.map <span class="hljs-keyword">do</span> |<span class="hljs-params">row</span>|
+        format(<span class="hljs-string">&quot;%8d %6.1f%% %9.1fms %9.1fms  %s&quot;</span>, row.count, row.error_rate * <span class="hljs-number">100</span>, row.average, row.p95, row.key)
+      <span class="hljs-keyword">end</span>
+      [<span class="hljs-string">&quot;   COUNT  ERROR     AVERAGE         P95  KEY&quot;</span>, *lines].join(<span class="hljs-string">&quot;\n&quot;</span>)
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-variable constant_">JSON_LIST</span> = <span class="hljs-built_in">lambda</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">rows</span>|
+      <span class="hljs-variable constant_">JSON</span>.pretty_generate(
+        rows.map <span class="hljs-keyword">do</span> |<span class="hljs-params">row</span>|
+          row.to_h.merge(<span class="hljs-symbol">average:</span> row.average.round(<span class="hljs-number">1</span>), <span class="hljs-symbol">error_rate:</span> row.error_rate.round(<span class="hljs-number">4</span>))
+        <span class="hljs-keyword">end</span>
+      )
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-variable constant_">ALL</span> = { <span class="hljs-string">&quot;text&quot;</span> =&gt; <span class="hljs-variable constant_">TEXT</span>, <span class="hljs-string">&quot;json&quot;</span> =&gt; <span class="hljs-variable constant_">JSON_LIST</span> }.freeze
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="オプションと終了コード">オプションと終了コード</h3>
+<pre><code class="language-ruby"><span class="hljs-comment"># logstat/lib/logstat/cli.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;optparse&quot;</span>
+
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Logstat</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-variable constant_">CLI</span>
+    <span class="hljs-variable constant_">DEFAULTS</span> = { <span class="hljs-symbol">by:</span> <span class="hljs-string">&quot;path&quot;</span>, <span class="hljs-symbol">sort:</span> <span class="hljs-string">&quot;count&quot;</span>, <span class="hljs-symbol">limit:</span> <span class="hljs-number">10</span>, <span class="hljs-symbol">format:</span> <span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-symbol">zone:</span> <span class="hljs-string">&quot;+09:00&quot;</span> }.freeze
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">argv, <span class="hljs-symbol">stdin:</span> <span class="hljs-variable">$stdin</span>, <span class="hljs-symbol">stdout:</span> <span class="hljs-variable">$stdout</span>, <span class="hljs-symbol">stderr:</span> <span class="hljs-variable">$stderr</span></span>)
+      <span class="hljs-variable">@argv</span> = argv.dup
+      <span class="hljs-variable">@stdin</span> = stdin
+      <span class="hljs-variable">@stdout</span> = stdout
+      <span class="hljs-variable">@stderr</span> = stderr
+      <span class="hljs-variable">@options</span> = <span class="hljs-variable constant_">DEFAULTS</span>.dup
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-comment"># 終了コードを返す。0 は成功、1 は入力を読めない、2 は使い方の間違い</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>
+      files = parser.parse(<span class="hljs-variable">@argv</span>)
+      <span class="hljs-keyword">return</span> show_help <span class="hljs-keyword">if</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:help</span>]
+
+      reader = <span class="hljs-title class_">Reader</span>.new(to_enum(<span class="hljs-symbol">:each_line</span>, files))
+      entries = reader.lazy.select { |<span class="hljs-params">entry</span>| filter.match?(entry) }
+      stats = <span class="hljs-title class_">Stats</span>.new(entries, <span class="hljs-symbol">by:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:by</span>], <span class="hljs-symbol">zone:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:zone</span>])
+      rows = stats.rows(<span class="hljs-symbol">sort:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:sort</span>], <span class="hljs-symbol">limit:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:limit</span>])
+
+      <span class="hljs-variable">@stdout</span>.puts <span class="hljs-title class_">Formatters</span>::<span class="hljs-variable constant_">ALL</span>.fetch(<span class="hljs-variable">@options</span>[<span class="hljs-symbol">:format</span>]).call(rows)
+      <span class="hljs-variable">@stderr</span>.puts <span class="hljs-string">&quot;<span class="hljs-subst">#{reader.skipped}</span> 行を読めませんでした&quot;</span> <span class="hljs-keyword">if</span> reader.skipped.positive?
+      <span class="hljs-number">0</span>
+    <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">UsageError</span>, <span class="hljs-title class_">OptionParser</span>::<span class="hljs-title class_">ParseError</span> =&gt; error
+      <span class="hljs-variable">@stderr</span>.puts error.message, <span class="hljs-string">&quot;使い方は --help で確かめられます&quot;</span>
+      <span class="hljs-number">2</span>
+    <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">SystemCallError</span> =&gt; error
+      <span class="hljs-variable">@stderr</span>.puts <span class="hljs-string">&quot;入力を読めません: <span class="hljs-subst">#{error.message}</span>&quot;</span>
+      <span class="hljs-number">1</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">private</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">each_line</span>(<span class="hljs-params">files, &amp;block</span>)
+      <span class="hljs-keyword">return</span> <span class="hljs-variable">@stdin</span>.each_line(&amp;block) <span class="hljs-keyword">if</span> files.empty?
+
+      files.each { |<span class="hljs-params">path</span>| <span class="hljs-title class_">File</span>.foreach(path, &amp;block) }
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">filter</span>
+      <span class="hljs-variable">@filter</span> |<span class="hljs-params"></span>|= <span class="hljs-title class_">Filter</span>.new(
+        <span class="hljs-symbol">statuses:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:statuses</span>], <span class="hljs-symbol">since:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:since</span>], <span class="hljs-symbol">before:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:until</span>], <span class="hljs-symbol">prefix:</span> <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:path</span>]
+      )
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">show_help</span>
+      <span class="hljs-variable">@stdout</span>.puts parser.help
+      <span class="hljs-number">0</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">parser</span>
+      <span class="hljs-variable">@parser</span> |<span class="hljs-params"></span>|= <span class="hljs-title class_">OptionParser</span>.new(<span class="hljs-string">&quot;使い方: logstat [オプション] [ファイル...]&quot;</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">on</span>|
+        on.on(<span class="hljs-string">&quot;--by KEY&quot;</span>, <span class="hljs-title class_">Stats</span>::<span class="hljs-variable constant_">KEYS</span>.keys, <span class="hljs-string">&quot;まとめる単位（path、day）&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:by</span>] = v }
+        on.on(<span class="hljs-string">&quot;--status CODE&quot;</span>, <span class="hljs-string">&quot;ステータスで絞り込む（404、5xx）&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:statuses</span>] = <span class="hljs-title class_">Filter</span>.parse_status(v) }
+        on.on(<span class="hljs-string">&quot;--since TIME&quot;</span>, <span class="hljs-string">&quot;この時刻から&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:since</span>] = parse_time(v) }
+        on.on(<span class="hljs-string">&quot;--until TIME&quot;</span>, <span class="hljs-string">&quot;この時刻の手前まで&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:until</span>] = parse_time(v) }
+        on.on(<span class="hljs-string">&quot;--path PREFIX&quot;</span>, <span class="hljs-string">&quot;パスの先頭で絞り込む&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:path</span>] = v }
+        on.on(<span class="hljs-string">&quot;--sort KEY&quot;</span>, <span class="hljs-title class_">Stats</span>::<span class="hljs-variable constant_">ORDERS</span>.keys, <span class="hljs-string">&quot;並べ替え（count、errors、p95）&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:sort</span>] = v }
+        on.on(<span class="hljs-string">&quot;--limit N&quot;</span>, <span class="hljs-title class_">Integer</span>, <span class="hljs-string">&quot;表示する件数&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:limit</span>] = positive(v) }
+        on.on(<span class="hljs-string">&quot;--format NAME&quot;</span>, <span class="hljs-title class_">Formatters</span>::<span class="hljs-variable constant_">ALL</span>.keys, <span class="hljs-string">&quot;出力の形式（text、json）&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:format</span>] = v }
+        on.on(<span class="hljs-string">&quot;--zone OFFSET&quot;</span>, <span class="hljs-regexp">/\A[+-]\d\d:\d\d\z/</span>, <span class="hljs-string">&quot;日付を求める時差（+09:00）&quot;</span>) { |<span class="hljs-params">v</span>| <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:zone</span>] = v }
+        on.on(<span class="hljs-string">&quot;-h&quot;</span>, <span class="hljs-string">&quot;--help&quot;</span>, <span class="hljs-string">&quot;使い方を表示する&quot;</span>) { <span class="hljs-variable">@options</span>[<span class="hljs-symbol">:help</span>] = <span class="hljs-literal">true</span> }
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">parse_time</span>(<span class="hljs-params">text</span>)
+      <span class="hljs-keyword">raise</span> <span class="hljs-title class_">UsageError</span>, <span class="hljs-string">&quot;時刻には時差も書いてください: <span class="hljs-subst">#{text}</span>&quot;</span> <span class="hljs-keyword">unless</span> text.match?(<span class="hljs-regexp">/(?:Z|[+-]\d\d:\d\d)\z/</span>)
+
+      <span class="hljs-title class_">Time</span>.iso8601(text)
+    <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">ArgumentError</span>
+      <span class="hljs-keyword">raise</span> <span class="hljs-title class_">UsageError</span>, <span class="hljs-string">&quot;時刻として読めません: <span class="hljs-subst">#{text}</span>&quot;</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">positive</span>(<span class="hljs-params">number</span>)
+      <span class="hljs-keyword">raise</span> <span class="hljs-title class_">UsageError</span>, <span class="hljs-string">&quot;件数は 1 以上にしてください: <span class="hljs-subst">#{number}</span>&quot;</span> <span class="hljs-keyword">unless</span> number.positive?
+
+      number
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="設計で見てほしいところ">設計で見てほしいところ</h3>
+<ul>
+<li><strong>例外を捕まえるのは 1 か所だけ。</strong> 奥の部品は投げるだけで、終了コードに変えるのは <code>CLI#run</code> の役割です。</li>
+<li><strong>選べるものは表にした。</strong> <code>KEYS</code>、<code>ORDERS</code>、<code>ALL</code> から選ぶので、利用者の入力が <code>public_send</code> に直接届くことはありません。項目を増やすのも、1 行足すだけです。</li>
+<li><strong>入出力を外から渡せる。</strong> <code>StringIO</code> を渡せば、別のプロセスを起動せずに <code>CLI</code> をテストできます。</li>
+<li><strong>ファイルの数を、奥に伝えない。</strong> <code>to_enum(:each_line, files)</code> のおかげで、<code>Reader</code> からは 1 本の流れに見えます。</li>
+</ul>
+<p>100 万行の <code>big.log</code> を解析したとき、メモリの使用量は最大で 33 MB でした。覚えているのは時間の数値だけですが、行数に比例して増えます。十億行を扱うなら、「10 ミリ秒以上 20 ミリ秒未満が何件」のように区間ごとに数える方法へ変えます。p95 は、その区間の精度までしか分からなくなります。</p>
+</div><footer class="ending"><a class="next" href="../part03/index.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="part">3</span><b>第 3 部 Web サーバーと Rack</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#第-8-章">第 8 章</a></li><li class="h3"><a href="#8-1-の解答">8-1 の解答</a></li><li class="h3"><a href="#8-2-の解答">8-2 の解答</a></li><li class="h3"><a href="#8-3-の解答">8-3 の解答</a></li><li class="h3"><a href="#8-4-の解答">8-4 の解答</a></li><li class="h3"><a href="#8-5-の解答">8-5 の解答</a></li><li class="h3"><a href="#8-6-の解答">8-6 の解答</a></li><li class="h2"><a href="#第-9-章">第 9 章</a></li><li class="h3"><a href="#9-1-の解答">9-1 の解答</a></li><li class="h3"><a href="#9-2-の解答">9-2 の解答</a></li><li class="h3"><a href="#9-3-の解答">9-3 の解答</a></li><li class="h3"><a href="#9-4-の解答">9-4 の解答</a></li><li class="h3"><a href="#9-5-の解答">9-5 の解答</a></li><li class="h3"><a href="#9-6-の解答">9-6 の解答</a></li><li class="h2"><a href="#第-10-章">第 10 章</a></li><li class="h3"><a href="#10-1-の解答">10-1 の解答</a></li><li class="h3"><a href="#10-2-の解答">10-2 の解答</a></li><li class="h3"><a href="#10-3-の解答">10-3 の解答</a></li><li class="h3"><a href="#10-4-の解答">10-4 の解答</a></li><li class="h3"><a href="#10-5-の解答">10-5 の解答</a></li><li class="h3"><a href="#10-6-の解答">10-6 の解答</a></li><li class="h2"><a href="#第-11-章">第 11 章</a></li><li class="h3"><a href="#11-1-の解答">11-1 の解答</a></li><li class="h3"><a href="#11-2-の解答">11-2 の解答</a></li><li class="h3"><a href="#11-3-の解答">11-3 の解答</a></li><li class="h3"><a href="#11-4-の解答">11-4 の解答</a></li><li class="h3"><a href="#11-5-の解答">11-5 の解答</a></li><li class="h3"><a href="#11-6-の解答">11-6 の解答</a></li><li class="h2"><a href="#第-12-章">第 12 章</a></li><li class="h3"><a href="#12-1-の解答">12-1 の解答</a></li><li class="h3"><a href="#12-2-の解答">12-2 の解答</a></li><li class="h3"><a href="#12-3-の解答">12-3 の解答</a></li><li class="h3"><a href="#12-4-の解答">12-4 の解答</a></li><li class="h3"><a href="#12-5-の解答">12-5 の解答</a></li><li class="h3"><a href="#12-6-の解答">12-6 の解答</a></li><li class="h2"><a href="#第-13-章">第 13 章</a></li><li class="h3"><a href="#13-1-の解答">13-1 の解答</a></li><li class="h3"><a href="#13-2-の解答">13-2 の解答</a></li><li class="h3"><a href="#13-3-の解答">13-3 の解答</a></li><li class="h3"><a href="#13-4-の解答">13-4 の解答</a></li><li class="h3"><a href="#13-5-の解答">13-5 の解答</a></li><li class="h3"><a href="#13-6-の解答">13-6 の解答</a></li><li class="h2"><a href="#総合演習">総合演習</a></li><li class="h3"><a href="#入口と部品のまとめ">入口と、部品のまとめ</a></li><li class="h3"><a href="#1-行を読み解く">1 行を読み解く</a></li><li class="h3"><a href="#壊れた行を数えながら読む">壊れた行を数えながら読む</a></li><li class="h3"><a href="#絞り込む">絞り込む</a></li><li class="h3"><a href="#集計する">集計する</a></li><li class="h3"><a href="#出力の形を決める">出力の形を決める</a></li><li class="h3"><a href="#オプションと終了コード">オプションと終了コード</a></li><li class="h3"><a href="#設計で見てほしいところ">設計で見てほしいところ</a></li></ul></nav></div></body></html>

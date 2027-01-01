@@ -1,0 +1,7 @@
+# 公開から 14 日たっていない版を、候補から外す（分で書く）
+minimumReleaseAge: 20160
+# ^ や ~ を付けず、版を 1 つに固定する
+savePrefix: ""
+# esbuild は、入れるときのスクリプトを動かさなくても使える
+ignoredBuiltDependencies:
+  - esbuild

@@ -136,7 +136,7 @@ p posts.select { |id| id < after }.take(3)
 
 2 ページ目に、また 4 が出てきました。無限スクロールで同じ行が 2 つ並ぶのは、これが原因です。3 行目のように「4 の続き」と頼めば、ずれません。
 
-**動かせる図**：[一覧の続き](https://kimiaki704.github.io/ruby-learning/figures/#ch35-paging)
+**動かせる図**：[一覧の続き](https://kimiaki704.github.io/ruby-learning/part07/ch35-api-design.html#ch35-paging)
 
 そこで、続きの印を渡します。**カーソル**と呼びます。
 

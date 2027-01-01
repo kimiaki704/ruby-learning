@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 5 部　解答と解説｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="先に自分の答えを書いてから読んでください。コードの解答は一例です。動きが仕様どおりなら、書き方が違っていても正解です。"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html" aria-current="page"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="5" data-path="part05/answers.html" data-name="第 5 部 解答"><header class="sign" data-part="5"><p>第 5 部</p><h1>解答と<wbr/>解説</h1><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a><span class="ring" data-part="5" data-kind="answers">答</span><a rel="next" href="../part06/index.html"><span class="ring" data-part="6" data-kind="part">6</span><span class="station">フロントエンド</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#第-24-章">第 24 章</a></li><li class="h3"><a href="#24-1-の解答">24-1 の解答</a></li><li class="h3"><a href="#24-2-の解答">24-2 の解答</a></li><li class="h3"><a href="#24-3-の解答">24-3 の解答</a></li><li class="h3"><a href="#24-4-の解答">24-4 の解答</a></li><li class="h3"><a href="#24-5-の解答">24-5 の解答</a></li><li class="h3"><a href="#24-6-の解答">24-6 の解答</a></li><li class="h2"><a href="#第-25-章">第 25 章</a></li><li class="h3"><a href="#25-1-の解答">25-1 の解答</a></li><li class="h3"><a href="#25-2-の解答">25-2 の解答</a></li><li class="h3"><a href="#25-3-の解答">25-3 の解答</a></li><li class="h3"><a href="#25-4-の解答">25-4 の解答</a></li><li class="h3"><a href="#25-5-の解答">25-5 の解答</a></li><li class="h3"><a href="#25-6-の解答">25-6 の解答</a></li><li class="h2"><a href="#第-26-章">第 26 章</a></li><li class="h3"><a href="#26-1-の解答">26-1 の解答</a></li><li class="h3"><a href="#26-2-の解答">26-2 の解答</a></li><li class="h3"><a href="#26-3-の解答">26-3 の解答</a></li><li class="h3"><a href="#26-4-の解答">26-4 の解答</a></li><li class="h3"><a href="#26-5-の解答">26-5 の解答</a></li><li class="h3"><a href="#26-6-の解答">26-6 の解答</a></li><li class="h2"><a href="#第-27-章">第 27 章</a></li><li class="h3"><a href="#27-1-の解答">27-1 の解答</a></li><li class="h3"><a href="#27-2-の解答">27-2 の解答</a></li><li class="h3"><a href="#27-3-の解答">27-3 の解答</a></li><li class="h3"><a href="#27-4-の解答">27-4 の解答</a></li><li class="h3"><a href="#27-5-の解答">27-5 の解答</a></li><li class="h3"><a href="#27-6-の解答">27-6 の解答</a></li><li class="h2"><a href="#第-28-章">第 28 章</a></li><li class="h3"><a href="#28-1-の解答">28-1 の解答</a></li><li class="h3"><a href="#28-2-の解答">28-2 の解答</a></li><li class="h3"><a href="#28-3-の解答">28-3 の解答</a></li><li class="h3"><a href="#28-4-の解答">28-4 の解答</a></li><li class="h3"><a href="#28-5-の解答">28-5 の解答</a></li><li class="h3"><a href="#28-6-の解答">28-6 の解答</a></li><li class="h2"><a href="#第-29-章">第 29 章</a></li><li class="h3"><a href="#29-1-の解答">29-1 の解答</a></li><li class="h3"><a href="#29-2-の解答">29-2 の解答</a></li><li class="h3"><a href="#29-3-の解答">29-3 の解答</a></li><li class="h3"><a href="#29-4-の解答">29-4 の解答</a></li><li class="h3"><a href="#29-5-の解答">29-5 の解答</a></li><li class="h3"><a href="#29-6-の解答">29-6 の解答</a></li><li class="h2"><a href="#第-30-章">第 30 章</a></li><li class="h3"><a href="#30-1-の解答">30-1 の解答</a></li><li class="h3"><a href="#30-2-の解答">30-2 の解答</a></li><li class="h3"><a href="#30-3-の解答">30-3 の解答</a></li><li class="h3"><a href="#30-4-の解答">30-4 の解答</a></li><li class="h3"><a href="#30-5-の解答">30-5 の解答</a></li><li class="h3"><a href="#30-6-の解答">30-6 の解答</a></li><li class="h2"><a href="#総合演習">総合演習</a></li><li class="h3"><a href="#参考実装">参考実装</a></li></ul></details><div class="article"><p>先に自分の答えを書いてから読んでください。コードの解答は一例です。動きが仕様どおりなら、書き方が違っていても正解です。</p>
+<h2 id="第-24-章">第 24 章</h2>
+<h3 id="24-1-の解答">24-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch24-rails-overview.html#24-1--どこに書くか">24-1 どこに書くか</a></p>
+<ol>
+<li><code>config/routes.rb</code>、<code>app/controllers/pages_controller.rb</code>、<code>app/views/pages/about.html.erb</code></li>
+<li><code>app/models/task.rb</code></li>
+<li><code>app/views/layouts/application.html.erb</code></li>
+<li><code>config/environments/production.rb</code></li>
+<li><code>db/migrate/</code> に、新しいマイグレーションを足す</li>
+<li><code>app/jobs/</code> と <code>app/mailers/</code>。時刻の設定は <code>config/recurring.yml</code>（第 45 章）</li>
+</ol>
+<h3 id="24-2-の解答">24-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch24-rails-overview.html#24-2--ログを読む">24-2 ログを読む</a></p>
+<ol>
+<li>タスクを作るフォームで、タイトルを空のまま送りました。</li>
+<li>保存されていません。状態コードが 422 で、SQL の回数も 0 です。検証で止まり、データベースまで届いていません。</li>
+<li>合い言葉がログに残り、ログを見た人に使われるのを防ぐためです。<code>config/initializers/filter_parameter_logging.rb</code> で決めています。</li>
+<li>開発環境では、初めて使うクラスやビューの読み込みに時間がかかります。もう一度送り、速くなるかを見ます。それでも遅ければ、<code>Rails.logger</code> で区切って測ります（第 47 章）。</li>
+</ol>
+<h3 id="24-3-の解答">24-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch24-rails-overview.html#24-3--動いているかを答える">24-3 動いているかを答える</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/statuses_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">StatusesController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  <span class="hljs-comment"># GET /status</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    version = <span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">Base</span>.connection.select_value(<span class="hljs-string">&quot;SHOW server_version&quot;</span>)
+    render <span class="hljs-symbol">json:</span> { <span class="hljs-symbol">ok:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">rails:</span> <span class="hljs-title class_">Rails</span>.version, <span class="hljs-symbol">database:</span> version }
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">ActiveRecordError</span>
+    render <span class="hljs-symbol">json:</span> { <span class="hljs-symbol">ok:</span> <span class="hljs-literal">false</span> }, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:service_unavailable</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>config/routes.rb</code> には <code>resource :status, only: :show</code> を足します。</p>
+<p>公開したままにするのは、勧めません。使っている版が分かると、その版の弱点を狙いやすくなります。見張りの仕組みから呼ぶだけなら、最初からある <code>/up</code> で足ります。版まで見せるなら、社内からだけ見えるようにします。</p>
+<h3 id="24-4-の解答">24-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch24-rails-overview.html#24-4--ミドルウェアを持ち込む">24-4 ミドルウェアを持ち込む</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># lib/middleware/slow_request.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Middleware</span>
+  <span class="hljs-comment"># 決めた時間より長くかかったリクエストを、ログに残す</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">SlowRequest</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">app, <span class="hljs-symbol">limit_ms:</span> <span class="hljs-number">500</span>, <span class="hljs-symbol">logger:</span> <span class="hljs-title class_">Rails</span>.logger</span>)
+      <span class="hljs-variable">@app</span> = app
+      <span class="hljs-variable">@limit_ms</span> = limit_ms
+      <span class="hljs-variable">@logger</span> = logger
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>(<span class="hljs-params">env</span>)
+      started = now
+      <span class="hljs-variable">@app</span>.call(env)
+    <span class="hljs-keyword">ensure</span>
+      elapsed = ((now - started) * <span class="hljs-number">1000</span>).round
+      <span class="hljs-variable">@logger</span>.warn(<span class="hljs-string">&quot;遅いリクエスト <span class="hljs-subst">#{env[<span class="hljs-string">&quot;REQUEST_METHOD&quot;</span>]}</span> <span class="hljs-subst">#{env[<span class="hljs-string">&quot;PATH_INFO&quot;</span>]}</span> <span class="hljs-subst">#{elapsed}</span>ms&quot;</span>) <span class="hljs-keyword">if</span> elapsed &gt; <span class="hljs-variable">@limit_ms</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">private</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">now</span> = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>config/application.rb</code> には、次のように書きます。</p>
+<pre><code class="language-ruby">require_relative <span class="hljs-string">&quot;../lib/middleware/slow_request&quot;</span>
+
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Taskapp</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Application</span> &lt; <span class="hljs-title class_ inherited__">Rails::Application</span>
+    config.autoload_lib(<span class="hljs-symbol">ignore:</span> <span class="hljs-string">%w[assets tasks middleware]</span>)
+    config.middleware.use <span class="hljs-title class_">Middleware</span>::<span class="hljs-title class_">SlowRequest</span>, <span class="hljs-symbol">limit_ms:</span> <span class="hljs-number">500</span>
+</code></pre>
+<p>ミドルウェアは、起動するときに 1 回だけ組み立てられます。自動の読み直しとは相性が悪いので、<code>autoload_lib</code> から外し、自分で読み込みます。</p>
+<p><code>?token=abc</code> のようなクエリには、合い言葉や個人情報が入ることがあります。ログには、パスだけを残します。</p>
+<h3 id="24-5-の解答">24-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch24-rails-overview.html#24-5--名前をそろえる">24-5 名前をそろえる</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>ファイル</th>
+<th>直し方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_list.rb</code></td>
+<td>クラスを <code>TaskList</code> にする</td>
+</tr>
+<tr>
+<td><code>report/monthly.rb</code></td>
+<td><code>class Report::Monthly</code> にするか、ファイルを <code>monthly_report.rb</code> に移す</td>
+</tr>
+<tr>
+<td><code>api/tasks_controller.rb</code></td>
+<td><code>class Api::TasksController</code> にする</td>
+</tr>
+<tr>
+<td><code>html_parser.rb</code></td>
+<td><code>HtmlParser</code> にするか、<code>inflect.acronym &quot;HTML&quot;</code> と書く</td>
+</tr>
+</tbody>
+</table></div><p><code>acronym</code> を足すと、ほかのファイルの読まれ方も変わります。足したら、<code>bin/rails zeitwerk:check</code> を実行してください。</p>
+<h3 id="24-6-の解答">24-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch24-rails-overview.html#24-6--1-ファイルの-rails">24-6 1 ファイルの Rails</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch24/tiny_rails.ru</span>
+<span class="hljs-comment"># 使い方: bundle exec puma ch24/tiny_rails.ru</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;action_controller/railtie&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TinyRails</span> &lt; <span class="hljs-title class_ inherited__">Rails::Application</span>
+  config.load_defaults <span class="hljs-title class_">Rails</span>::<span class="hljs-variable constant_">VERSION</span>::<span class="hljs-variable constant_">STRING</span>.to_f
+  config.eager_load = <span class="hljs-literal">false</span>
+  config.secret_key_base = <span class="hljs-title class_">SecureRandom</span>.hex(<span class="hljs-number">64</span>)  <span class="hljs-comment"># 練習用。起動のたびに変わる</span>
+  config.logger = <span class="hljs-title class_">ActiveSupport::Logger</span>.new(<span class="hljs-variable">$stdout</span>)
+
+  routes.append <span class="hljs-keyword">do</span>
+    get <span class="hljs-string">&quot;/hello/:name&quot;</span>, <span class="hljs-symbol">to:</span> <span class="hljs-string">&quot;hello#show&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">HelloController</span> &lt; <span class="hljs-title class_ inherited__">ActionController::Base</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    render <span class="hljs-symbol">plain:</span> <span class="hljs-string">&quot;こんにちは、<span class="hljs-subst">#{params[<span class="hljs-symbol">:name</span>]}</span>さん\n&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-title class_">TinyRails</span>.initialize!
+run <span class="hljs-title class_">TinyRails</span>
+</code></pre>
+<p><code>secret_key_base</code> がないと、起動できません。クッキーの暗号化に使う大もとの鍵だからです。本物のアプリでは、<code>credentials</code> に入っています。</p>
+<h2 id="第-25-章">第 25 章</h2>
+<h3 id="25-1-の解答">25-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch25-routing-controllers.html#25-1--道順を読む">25-1 道順を読む</a></p>
+<ol>
+<li><code>tasks#new</code></li>
+<li><code>tasks#update</code></li>
+<li>404。<code>completion</code> には <code>show</code> がない</li>
+<li><code>completions#create</code></li>
+<li>404。一覧をまとめて消す道はない</li>
+<li><code>tasks#show</code>。呼ばれたあと、<code>Task.find(&quot;abc&quot;)</code> が見つからず 404 になる</li>
+</ol>
+<h3 id="25-2-の解答">25-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch25-routing-controllers.html#25-2--名詞を探す">25-2 名詞を探す</a></p>
+<pre><code class="language-ruby">resources <span class="hljs-symbol">:articles</span> <span class="hljs-keyword">do</span>
+  resource <span class="hljs-symbol">:publication</span>, <span class="hljs-symbol">only:</span> %i[create destroy]    <span class="hljs-comment"># 1</span>
+<span class="hljs-keyword">end</span>
+resource <span class="hljs-symbol">:password</span>, <span class="hljs-symbol">only:</span> %i[edit update]            <span class="hljs-comment"># 2</span>
+resource <span class="hljs-symbol">:session</span>, <span class="hljs-symbol">only:</span> %i[new create destroy]      <span class="hljs-comment"># 3</span>
+resource <span class="hljs-symbol">:cart</span>, <span class="hljs-symbol">only:</span> %i[show destroy]               <span class="hljs-comment"># 4</span>
+resources <span class="hljs-symbol">:users</span> <span class="hljs-keyword">do</span>
+  resource <span class="hljs-symbol">:department</span>, <span class="hljs-symbol">only:</span> <span class="hljs-symbol">:update</span>                <span class="hljs-comment"># 5</span>
+<span class="hljs-keyword">end</span>
+resources <span class="hljs-symbol">:tasks</span> <span class="hljs-keyword">do</span>
+  resource <span class="hljs-symbol">:position</span>, <span class="hljs-symbol">only:</span> <span class="hljs-symbol">:update</span>                  <span class="hljs-comment"># 6</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>3 のログインは、「セッションを作る」と考えます。4 は「カートを消す」です。中身だけを消したいなら、<code>resource :cart_items, only: :destroy</code> でも構いません。</p>
+<h3 id="25-3-の解答">25-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch25-routing-controllers.html#25-3--コピーを作る">25-3 コピーを作る</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/copies_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CopiesController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  <span class="hljs-comment"># POST /tasks/:task_id/copy</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    original = <span class="hljs-title class_">Task</span>.find(params.expect(<span class="hljs-symbol">:task_id</span>))
+    copy = <span class="hljs-title class_">Task</span>.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{original.title}</span>のコピー&quot;</span>.truncate(<span class="hljs-number">100</span>))
+    redirect_to edit_task_url(copy), <span class="hljs-symbol">notice:</span> <span class="hljs-string">&quot;コピーしました&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>「のコピー」を足すと 100 文字を超えることがあるので、<code>truncate</code> で切っています。<code>create!</code> を使ったのは、ここで検証に失敗するなら、それは自分のコードの誤りだからです。</p>
+<h3 id="25-4-の解答">25-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch25-routing-controllers.html#25-4--探す">25-4 探す</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/tasks_controller.rb（一部）</span>
+<span class="hljs-comment"># GET /tasks?q=牛乳&amp;state=open</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">index</span>
+  <span class="hljs-variable">@tasks</span> = <span class="hljs-title class_">Task</span>.order(<span class="hljs-symbol">:done</span>, <span class="hljs-symbol">:id</span>)
+  <span class="hljs-variable">@tasks</span> = <span class="hljs-variable">@tasks</span>.where(<span class="hljs-string">&quot;title LIKE ?&quot;</span>, <span class="hljs-string">&quot;%<span class="hljs-subst">#{<span class="hljs-title class_">Task</span>.sanitize_sql_like(keyword)}</span>%&quot;</span>) <span class="hljs-keyword">if</span> keyword.present?
+  <span class="hljs-variable">@tasks</span> = <span class="hljs-variable">@tasks</span>.where(<span class="hljs-symbol">done:</span> params[<span class="hljs-symbol">:state</span>] == <span class="hljs-string">&quot;done&quot;</span>) <span class="hljs-keyword">if</span> <span class="hljs-string">%w[open done]</span>.<span class="hljs-keyword">include</span>?(params[<span class="hljs-symbol">:state</span>])
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment"># 文字列でなければ、なかったことにする（?q[a]=1 のような形で来ることもある）</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">keyword</span>
+  params[<span class="hljs-symbol">:q</span>] <span class="hljs-keyword">if</span> params[<span class="hljs-symbol">:q</span>].is_a?(<span class="hljs-title class_">String</span>)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>絞り込みは、書かれていないのが普通です。<code>expect</code> は、ないと 400 にするので向きません。画面の条件は、おかしければ無視するほうが親切です。</p>
+<p><code>sanitize_sql_like</code> は、<code>%</code> と <code>_</code> の前に <code>\</code> を付けます（第 23 章）。</p>
+<h3 id="25-5-の解答">25-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch25-routing-controllers.html#25-5--見つからないときの画面">25-5 見つからないときの画面</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/application_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ApplicationController</span> &lt; <span class="hljs-title class_ inherited__">ActionController::Base</span>
+  allow_browser <span class="hljs-symbol">versions:</span> <span class="hljs-symbol">:modern</span>
+
+  rescue_from <span class="hljs-title class_">ActiveRecord</span>::<span class="hljs-title class_">RecordNotFound</span>, <span class="hljs-symbol">with:</span> <span class="hljs-symbol">:not_found</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">not_found</span>
+    respond_to <span class="hljs-keyword">do</span> |<span class="hljs-params">format</span>|
+      format.html { render <span class="hljs-string">&quot;errors/not_found&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:not_found</span> }
+      format.json { render <span class="hljs-symbol">json:</span> { <span class="hljs-symbol">error:</span> { <span class="hljs-symbol">code:</span> <span class="hljs-string">&quot;not_found&quot;</span> } }, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:not_found</span> }
+      format.any { head <span class="hljs-symbol">:not_found</span> }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/errors/not_found.html.erb %&gt;</span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>見つかりません<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>消されたか、アドレスが違うようです。<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;一覧へ戻る&quot;</span>, tasks_path </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span></code></pre>
+<p><code>StandardError</code> を受け止めると、自分のコードの間違いまで「見つかりません」になります。500 も記録されず、壊れていることに誰も気づけません。受け止めるのは、意味の分かっている例外だけです。</p>
+<h3 id="25-6-の解答">25-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch25-routing-controllers.html#25-6--まとめて終わらせる">25-6 まとめて終わらせる</a></p>
+<p>「まとめて終わらせること」を 1 つのリソースとみなし、<code>resource :bulk_completion, only: :create</code> とします。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/bulk_completions_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BulkCompletionsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  <span class="hljs-variable constant_">MAX</span> = <span class="hljs-number">100</span>
+
+  <span class="hljs-comment"># POST /bulk_completion  task_ids[]=1&amp;task_ids[]=2</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-comment"># 画面のチェックボックスは、空の文字列も一緒に送ってくる</span>
+    ids = params.expect(<span class="hljs-symbol">task_ids:</span> []).compact_blank.uniq
+    <span class="hljs-keyword">return</span> head <span class="hljs-symbol">:bad_request</span> <span class="hljs-keyword">if</span> ids.empty?
+    <span class="hljs-keyword">return</span> head <span class="hljs-symbol">:content_too_large</span> <span class="hljs-keyword">if</span> ids.size &gt; <span class="hljs-variable constant_">MAX</span>
+
+    <span class="hljs-comment"># find に配列を渡すと、1 つでも見つからなければ RecordNotFound になる</span>
+    tasks = <span class="hljs-title class_">Task</span>.find(ids)
+    <span class="hljs-title class_">Task</span>.transaction { tasks.each { |<span class="hljs-params">task</span>| task.update!(<span class="hljs-symbol">done:</span> <span class="hljs-literal">true</span>) } }
+    redirect_to tasks_url, <span class="hljs-symbol">notice:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{tasks.size}</span> 件を終わらせました&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>上限を決める。数万件の番号を送られても、データベースを止めない</li>
+<li><code>Task.find(ids)</code> は、1 つでもなければ例外。<code>where</code> だと、足りないことに気づかない</li>
+<li>途中で失敗しても一部だけ終わることのないように、トランザクションで囲む</li>
+</ul>
+<h2 id="第-26-章">第 26 章</h2>
+<h3 id="26-1-の解答">26-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch26-models-migrations.html#26-1--どこに書くか">26-1 どこに書くか</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>番号</th>
+<th>置き場所</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>検証。必要なら両方</td>
+<td>画面の都合で変わりやすい</td>
+</tr>
+<tr>
+<td>2</td>
+<td>両方</td>
+<td>同時に来ると、検証はすり抜ける</td>
+</tr>
+<tr>
+<td>3</td>
+<td>両方</td>
+<td><code>update_all</code> で減らすこともある。最後は制約が守る</td>
+</tr>
+<tr>
+<td>4</td>
+<td>両方</td>
+<td>2 つの列の関係も <code>CHECK</code> で書ける</td>
+</tr>
+<tr>
+<td>5</td>
+<td>検証だけ</td>
+<td>データの形ではなく、手続きの決まり</td>
+</tr>
+<tr>
+<td>6</td>
+<td>検証と、ロック</td>
+<td>数えないと分からない。同時に作られると超える（第 22 章）</td>
+</tr>
+</tbody>
+</table></div><h3 id="26-2-の解答">26-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch26-models-migrations.html#26-2--コールバックにするか">26-2 コールバックにするか</a></p>
+<ol>
+<li>向いている。同じ行の中で完結する。<code>before_validation</code> で行う</li>
+<li>向かない。登録の処理の中で、保存できたあとに送る</li>
+<li>向かない。注文を作る処理の中で、トランザクションに入れる</li>
+<li>向いている。いまなら <code>normalizes</code> が最適</li>
+<li><code>after_commit</code> なら許せる。ただし、直接呼ばずにジョブに任せる（第 45 章）</li>
+<li>向かない。退会という作業を、1 つのクラスにする（第 29 章）</li>
+</ol>
+<h3 id="26-3-の解答">26-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch26-models-migrations.html#26-3--締め切りの検証">26-3 締め切りの検証</a></p>
+<pre><code class="language-ruby">validates <span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">comparison:</span> { <span class="hljs-symbol">greater_than_or_equal_to:</span> -&gt; { <span class="hljs-title class_">Date</span>.current } },
+                   <span class="hljs-symbol">allow_nil:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">if:</span> <span class="hljs-symbol">:due_on_changed?</span>
+</code></pre>
+<p><code>if: :due_on_changed?</code> がないと、締め切りを過ぎたタスクは、名前も直せなくなります。検証は「保存するたびに、全部」動くことを忘れないでください。</p>
+<p><code>-&gt; { }</code> で包まないと、サーバーを起動した日の日付で固定されます。</p>
+<h3 id="26-4-の解答">26-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch26-models-migrations.html#26-4--検証をすり抜ける">26-4 検証をすり抜ける</a></p>
+<div class="table"><table><thead>
+<tr>
+<th>書き方</th>
+<th>検証</th>
+<th><code>updated_at</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>update</code></td>
+<td>動く</td>
+<td>保存できれば変わる</td>
+</tr>
+<tr>
+<td><code>update_attribute</code></td>
+<td>動かない</td>
+<td>変わる</td>
+</tr>
+<tr>
+<td><code>update_columns</code></td>
+<td>動かない</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><code>update_all</code></td>
+<td>動かない</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td><code>insert_all</code></td>
+<td>動かない</td>
+<td>入る</td>
+</tr>
+<tr>
+<td><code>save(validate: false)</code></td>
+<td>動かない</td>
+<td>変わる</td>
+</tr>
+</tbody>
+</table></div><p><code>update_attribute</code> は、名前から想像しにくいので注意してください。タイトルが空の行を防ぐ制約は、データベースにはありません。だから、どれも成功してしまいます。</p>
+<h3 id="26-5-の解答">26-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch26-models-migrations.html#26-5--止めずに-not-null">26-5 止めずに NOT NULL</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261203110000_add_position_to_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AddPositionToTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-comment"># 1. 空を許して足す。表の書き直しは起きない</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    add_column <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:position</span>, <span class="hljs-symbol">:integer</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261203120000_backfill_position_of_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BackfillPositionOfTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  disable_ddl_transaction!
+
+  <span class="hljs-comment"># 2. 少しずつ埋める。途中で止まっても、もう一度実行すれば続きから進む</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">up</span>
+    loop <span class="hljs-keyword">do</span>
+      count = exec_update(<span class="hljs-string">&lt;&lt;~SQL)
+        UPDATE tasks SET position = id
+        WHERE id IN (SELECT id FROM tasks WHERE position IS NULL ORDER BY id LIMIT 1000)
+      SQL</span>
+      <span class="hljs-keyword">break</span> <span class="hljs-keyword">if</span> count.zero?
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">down</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261203130000_require_position_of_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RequirePositionOfTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  disable_ddl_transaction!
+
+  <span class="hljs-comment"># 3. いきなり NOT NULL にすると、確かめ終わるまで表が止まる。</span>
+  <span class="hljs-comment">#    検査しない制約を足し、止めずに確かめてから、NOT NULL に替える</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">up</span>
+    add_check_constraint <span class="hljs-symbol">:tasks</span>, <span class="hljs-string">&quot;position IS NOT NULL&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;tasks_position_null&quot;</span>, <span class="hljs-symbol">validate:</span> <span class="hljs-literal">false</span>
+    validate_check_constraint <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;tasks_position_null&quot;</span>
+    change_column_null <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:position</span>, <span class="hljs-literal">false</span>
+    remove_check_constraint <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;tasks_position_null&quot;</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">down</span>
+    change_column_null <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:position</span>, <span class="hljs-literal">true</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<div class="table"><table><thead>
+<tr>
+<th>版</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>列を足す。<code>NULL</code> を許す</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新しいタスクに <code>position</code> を入れるコードを配る</td>
+</tr>
+<tr>
+<td>3</td>
+<td>古い行を埋める</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>NOT NULL</code> にする</td>
+</tr>
+</tbody>
+</table></div><p>2 が抜けると、3 と 4 の間に作られた行が空のまま残り、4 が失敗します。いきなり <code>NOT NULL</code> にすると、まだ動いている古いコードが、<code>position</code> を入れずに <code>INSERT</code> して失敗します。</p>
+<pre><code class="language-ruby">before_create { <span class="hljs-variable language_">self</span>.position |<span class="hljs-params"></span>|= <span class="hljs-title class_">Task</span>.maximum(<span class="hljs-symbol">:position</span>).to_i + <span class="hljs-number">1</span> }
+</code></pre>
+<h3 id="26-6-の解答">26-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch26-models-migrations.html#26-6--状態の移り変わり">26-6 状態の移り変わり</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task.rb（一部）</span>
+<span class="hljs-comment"># 状態を変え、いつ変わったかを残す。2 人が同時に押しても、記録は実際の移り変わりと一致する</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">transition_to!</span>(<span class="hljs-params">status</span>)
+  status = status.to_s
+  with_lock <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">InvalidTransition</span>, <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable language_">self</span>.status}</span> から <span class="hljs-subst">#{status}</span> へは変えられません&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-variable constant_">TRANSITIONS</span>.fetch(<span class="hljs-variable language_">self</span>.status).<span class="hljs-keyword">include</span>?(status)
+
+    events.create!(<span class="hljs-symbol">from_status:</span> <span class="hljs-variable language_">self</span>.status, <span class="hljs-symbol">to_status:</span> status)
+    update!(<span class="hljs-symbol">status:</span> status)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task_event.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TaskEvent</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  belongs_to <span class="hljs-symbol">:task</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>TRANSITIONS</code> は、<code>{ &quot;todo&quot; =&gt; %w[doing done], &quot;doing&quot; =&gt; %w[todo done], &quot;done&quot; =&gt; %w[todo] }</code> です。</p>
+<p><code>with_lock</code> は、トランザクションを始め、行を押さえ、<strong>読み直して</strong>から、ブロックを実行します。読み直すので、先の人が変えたあとの状態で判断できます。</p>
+<p><code>use_transactional_tests</code> を止めないと、テストのデータはまだ確定していません。ほかの接続からは見えず、<code>RecordNotFound</code> になります。止めた場合は、作ったデータを自分で片づけます。</p>
+<h2 id="第-27-章">第 27 章</h2>
+<h3 id="27-1-の解答">27-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch27-associations-queries.html#27-1--何回問い合わせるか">27-1 何回問い合わせるか</a></p>
+<p>① 1 回　② 11 回　③ 2 回　④ 12 回　⑤ 12 回</p>
+<ul>
+<li>③ と ④ の違いは、<code>size</code> と <code>count</code> だけ。<code>count</code> は、読み込み済みでも必ず数えに行く</li>
+<li>⑤ は、<code>not_done</code> で新しい条件が付いたので、読み込み済みのデータを使えない。<code>project.tasks.reject(&amp;:done?)</code> と Ruby で絞れば、2 回で済む</li>
+</ul>
+<h3 id="27-2-の解答">27-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch27-associations-queries.html#27-2--関係を書く">27-2 関係を書く</a></p>
+<ol>
+<li>間に <code>authorships</code>（<code>book_id</code>、<code>author_id</code>）を置き、両側に <code>has_many … through:</code> を書く</li>
+<li><code>settings</code> に <code>user_id</code> を持たせ、一意インデックスを付ける。<code>User</code> に <code>has_one :setting</code></li>
+<li><code>follows</code>（<code>follower_id</code>、<code>followed_id</code>）を作り、どちらも <code>class_name: &quot;User&quot;</code> の <code>belongs_to</code> にする</li>
+<li><code>employees</code> に <code>manager_id</code> を足し、<code>belongs_to :manager, class_name: &quot;Employee&quot;, optional: true</code> と書く</li>
+<li><code>comments</code> に <code>commentable_type</code> と <code>commentable_id</code> を持たせ、<code>belongs_to :commentable, polymorphic: true</code> とする。ただし、外部キーの制約は付けられない。種類が少なければ、<code>photo_id</code> と <code>article_id</code> を両方持ち、<code>CHECK</code> でどちらか一方だけと決める手もある</li>
+</ol>
+<h3 id="27-3-の解答">27-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch27-associations-queries.html#27-3--絞り込み">27-3 絞り込み</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task/filterable.rb（一部）</span>
+<span class="hljs-comment"># scope は、中で nil を返すと「絞り込まない」という意味になる</span>
+scope <span class="hljs-symbol">:with_status</span>, -&gt;(status) { where(<span class="hljs-symbol">status:</span> status) <span class="hljs-keyword">if</span> statuses.key?(status) }
+
+scope <span class="hljs-symbol">:assigned_to</span>, -&gt;(id) { where(<span class="hljs-symbol">assignee_id:</span> id) <span class="hljs-keyword">if</span> id.present? }
+
+scope <span class="hljs-symbol">:labeled</span>, -&gt;(name) { where(<span class="hljs-symbol">id:</span> <span class="hljs-title class_">TaskLabel</span>.joins(<span class="hljs-symbol">:label</span>).where(<span class="hljs-symbol">label:</span> { <span class="hljs-symbol">name:</span> name }).select(<span class="hljs-symbol">:task_id</span>)) <span class="hljs-keyword">if</span> name.present? }
+
+scope <span class="hljs-symbol">:matching</span>, -&gt;(word) { titled(word) <span class="hljs-keyword">if</span> word.present? }
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">filter_by</span>(<span class="hljs-params"><span class="hljs-symbol">status:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">assignee_id:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">label:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">q:</span> <span class="hljs-literal">nil</span></span>)
+  with_status(status).assigned_to(assignee_id).labeled(label).matching(q)
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>ラベルは、<code>joins</code> ではなく <code>id IN (…)</code> で絞りました。<code>joins</code> だと、ラベルが 2 つ付いたタスクが 2 行になることがあるからです。</p>
+<h3 id="27-4-の解答">27-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch27-associations-queries.html#27-4--全部のラベルを持つ">27-4 全部のラベルを持つ</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task/filterable.rb（一部）</span>
+<span class="hljs-comment"># 渡した名前のラベルを、全部持っているもの</span>
+scope <span class="hljs-symbol">:labeled_all</span>, -&gt;(*names) {
+  ids = <span class="hljs-title class_">TaskLabel</span>.joins(<span class="hljs-symbol">:label</span>).where(<span class="hljs-symbol">label:</span> { <span class="hljs-symbol">name:</span> names })
+                 .group(<span class="hljs-symbol">:task_id</span>).having(<span class="hljs-string">&quot;count(DISTINCT label_id) = ?&quot;</span>, names.uniq.size).select(<span class="hljs-symbol">:task_id</span>)
+  where(<span class="hljs-symbol">id:</span> ids)
+}
+
+scope <span class="hljs-symbol">:unlabeled</span>, -&gt; { where.missing(<span class="hljs-symbol">:task_labels</span>) }
+</code></pre>
+<p><code>IN</code> は「どれか 1 つを持っていれば」の意味です。両方を持つかは、数えないと分かりません。</p>
+<h3 id="27-5-の解答">27-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch27-associations-queries.html#27-5--忙しさを調べる">27-5 忙しさを調べる</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/user.rb（一部）</span>
+<span class="hljs-comment"># 終わっていないタスクの数と、そのうち締め切りを過ぎた数。担当のない人は 0</span>
+scope <span class="hljs-symbol">:with_workload</span>, -&gt; {
+  joins(<span class="hljs-string">&quot;LEFT JOIN tasks ON tasks.assignee_id = users.id AND tasks.status &lt;&gt; &#x27;done&#x27;&quot;</span>).group(<span class="hljs-symbol">:id</span>).select(
+    <span class="hljs-string">&quot;users.*&quot;</span>,
+    <span class="hljs-string">&quot;count(tasks.id) AS open_count&quot;</span>,
+    sanitize_sql([<span class="hljs-string">&quot;count(tasks.id) FILTER (WHERE tasks.due_on &lt; ?) AS overdue_count&quot;</span>, <span class="hljs-title class_">Date</span>.current])
+  )
+}
+</code></pre>
+<p><code>status &lt;&gt; 'done'</code> を <code>WHERE</code> に書くと、タスクのない人が消えます。<code>LEFT JOIN</code> の <code>ON</code> に書いてください（第 19 章）。</p>
+<h3 id="27-6-の解答">27-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch27-associations-queries.html#27-6--親子のタスク">27-6 親子のタスク</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/migrate/20261205100000_add_parent_to_tasks.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AddParentToTasks</span> &lt; <span class="hljs-title class_ inherited__">ActiveRecord::Migration</span>[<span class="hljs-number">8.1</span>]
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">change</span>
+    add_reference <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:parent</span>, <span class="hljs-symbol">foreign_key:</span> { <span class="hljs-symbol">to_table:</span> <span class="hljs-symbol">:tasks</span> }
+    add_check_constraint <span class="hljs-symbol">:tasks</span>, <span class="hljs-string">&quot;parent_id &lt;&gt; id&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;tasks_parent_check&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task/tree.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Task::Tree</span>
+  <span class="hljs-keyword">extend</span> <span class="hljs-title class_">ActiveSupport::Concern</span>
+
+  included <span class="hljs-keyword">do</span>
+    belongs_to <span class="hljs-symbol">:parent</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;Task&quot;</span>, <span class="hljs-symbol">optional:</span> <span class="hljs-literal">true</span>
+    has_many <span class="hljs-symbol">:children</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;Task&quot;</span>, <span class="hljs-symbol">foreign_key:</span> <span class="hljs-symbol">:parent_id</span>, <span class="hljs-symbol">inverse_of:</span> <span class="hljs-symbol">:parent</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:destroy</span>
+
+    validate <span class="hljs-symbol">:parent_is_not_below_me</span>, <span class="hljs-symbol">if:</span> -&gt; { parent_id_changed? &amp;&amp; persisted? }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 自分の下にぶら下がるタスクを、何段でも 1 回の問い合わせで取り出す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">descendants</span>
+    <span class="hljs-title class_">Task</span>.with_recursive(<span class="hljs-symbol">tree:</span> [
+      <span class="hljs-title class_">Task</span>.where(<span class="hljs-symbol">parent_id:</span> id),
+      <span class="hljs-title class_">Task</span>.joins(<span class="hljs-string">&quot;JOIN tree ON tasks.parent_id = tree.id&quot;</span>)
+    ]).where(<span class="hljs-string">&quot;tasks.id IN (SELECT id FROM tree)&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">parent_is_not_below_me</span>
+    errors.add(<span class="hljs-symbol">:parent</span>, <span class="hljs-symbol">:invalid</span>) <span class="hljs-keyword">if</span> parent_id == id |<span class="hljs-params"></span>| descendants.exists?(parent_id)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>輪ができると、<code>WITH RECURSIVE</code> は終わらなくなります。検証で防ぎ、万が一のときは <code>statement_timeout</code> が止めます（第 23 章）。</p>
+<h2 id="第-28-章">第 28 章</h2>
+<h3 id="28-1-の解答">28-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch28-views-forms.html#28-1--安全な行を選ぶ">28-1 安全な行を選ぶ</a></p>
+<p>危ないのは ②、③、⑤ です。</p>
+<ul>
+<li>② は <code>raw</code> をやめる</li>
+<li>③ は <code>tag.h1 task.title</code> にする</li>
+<li>⑤ は、<code>javascript:</code> で始まる URL を入れられると、押した人のブラウザでコードが動く。<code>http</code> か <code>https</code> で始まるかを、保存するときに検証する（第 40 章）</li>
+<li>⑥ は安全。属性の中も、引用符まで正しくエスケープされる。引用符を付け忘れると危ない</li>
+</ul>
+<h3 id="28-2-の解答">28-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch28-views-forms.html#28-2--どこに置くか">28-2 どこに置くか</a></p>
+<ol>
+<li>モデル</li>
+<li>ヘルパー</li>
+<li>モデルの <code>scope</code> にし、コントローラから呼ぶ</li>
+<li>ビューかヘルパー（<code>overdue?</code> はモデル）</li>
+<li><code>ja.yml</code></li>
+</ol>
+<h3 id="28-3-の解答">28-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch28-views-forms.html#28-3--日付を言葉にする">28-3 日付を言葉にする</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/helpers/tasks_helper.rb（一部）</span>
+<span class="hljs-comment"># 締め切りを、いまの日付から見た言葉にする</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">due_on_text</span>(<span class="hljs-params">date, <span class="hljs-symbol">today:</span> <span class="hljs-title class_">Date</span>.current</span>)
+  days = (date - today).to_i
+  text = <span class="hljs-keyword">case</span> days
+         <span class="hljs-keyword">when</span> ..-<span class="hljs-number">1</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{-days}</span> 日前に過ぎました&quot;</span>
+         <span class="hljs-keyword">when</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;今日&quot;</span>
+         <span class="hljs-keyword">when</span> <span class="hljs-number">1</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;明日&quot;</span>
+         <span class="hljs-keyword">when</span> <span class="hljs-number">2</span>..<span class="hljs-number">6</span> <span class="hljs-keyword">then</span> <span class="hljs-string">&quot;あと <span class="hljs-subst">#{days}</span> 日（<span class="hljs-subst">#{l(date, <span class="hljs-symbol">format:</span> <span class="hljs-string">&quot;%a&quot;</span>)}</span>）&quot;</span>
+         <span class="hljs-keyword">else</span> date.year == today.year ? l(date, <span class="hljs-symbol">format:</span> <span class="hljs-string">&quot;%-m 月 %-d 日&quot;</span>) : l(date, <span class="hljs-symbol">format:</span> <span class="hljs-string">&quot;%Y 年 %-m 月 %-d 日&quot;</span>)
+         <span class="hljs-keyword">end</span>
+  tag.time(text, <span class="hljs-symbol">datetime:</span> date.iso8601, <span class="hljs-symbol">class:</span> { <span class="hljs-symbol">overdue:</span> days.negative? })
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>「今日」を引数で渡せると、時計を止めなくてもテストできます。関数の結果が、渡した値だけで決まるからです。</p>
+<h3 id="28-4-の解答">28-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch28-views-forms.html#28-4--入力欄をひとまとめに">28-4 入力欄をひとまとめに</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/form_builders/field_builder.rb</span>
+<span class="hljs-comment"># ラベル・入力欄・エラーを、ひとまとまりで出す</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">FieldBuilder</span> &lt; <span class="hljs-title class_ inherited__">ActionView::Helpers::FormBuilder</span>
+  <span class="hljs-comment"># form.field :title             =&gt; text_field</span>
+  <span class="hljs-comment"># form.field :due_on, as: :date =&gt; date_field</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">field</span>(<span class="hljs-params">name, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:text</span>, <span class="hljs-symbol">hint:</span> <span class="hljs-literal">nil</span>, **options</span>)
+    messages = object.errors.full_messages_for(name)
+    notes = { <span class="hljs-symbol">hint:</span> hint, <span class="hljs-symbol">error:</span> messages.join(<span class="hljs-string">&quot;。&quot;</span>).presence }.compact
+    ids = notes.keys.map { |<span class="hljs-params">kind</span>| field_id(name, kind) }
+
+    options[<span class="hljs-symbol">:aria</span>] = { <span class="hljs-symbol">invalid:</span> messages.any? |<span class="hljs-params"></span>| <span class="hljs-literal">nil</span>, <span class="hljs-symbol">describedby:</span> ids.join(<span class="hljs-string">&quot; &quot;</span>).presence }.compact
+    input = public_send(as == <span class="hljs-symbol">:textarea</span> ? <span class="hljs-symbol">:text_area</span> : <span class="hljs-symbol">:<span class="hljs-string">&quot;<span class="hljs-subst">#{as}</span>_field&quot;</span></span>, name, **options)
+
+    <span class="hljs-variable">@template</span>.tag.div(<span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;field&quot;</span>) <span class="hljs-keyword">do</span>
+      <span class="hljs-variable">@template</span>.safe_join([label(name), input, *notes.map { |<span class="hljs-params">kind, text</span>| <span class="hljs-variable">@template</span>.tag.p(text, <span class="hljs-symbol">id:</span> field_id(name, kind), <span class="hljs-symbol">class:</span> kind) }])
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>使うときは、<code>form_with model: @task, builder: FieldBuilder do |form|</code> とし、<code>form.field :title</code> と書きます。</p>
+<p>画面を読み上げる道具を使う人は、離れた場所のエラーに気づけません。<code>aria-describedby</code> でつなぐと、入力欄に移ったときに、説明とエラーも読み上げられます。</p>
+<h3 id="28-5-の解答">28-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch28-views-forms.html#28-5--残りの画面を作る">28-5 残りの画面を作る</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/routes.rb</span>
+<span class="hljs-title class_">Rails</span>.application.routes.draw <span class="hljs-keyword">do</span>
+  get <span class="hljs-string">&quot;up&quot;</span> =&gt; <span class="hljs-string">&quot;rails/health#show&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:rails_health_check</span>
+
+  resources <span class="hljs-symbol">:projects</span> <span class="hljs-keyword">do</span>
+    resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">only:</span> %i[new create]
+  <span class="hljs-keyword">end</span>
+
+  resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">only:</span> %i[show edit update destroy] <span class="hljs-keyword">do</span>
+    resource <span class="hljs-symbol">:completion</span>, <span class="hljs-symbol">only:</span> %i[create destroy]
+    resources <span class="hljs-symbol">:comments</span>, <span class="hljs-symbol">only:</span> %i[create destroy]
+  <span class="hljs-keyword">end</span>
+
+  resources <span class="hljs-symbol">:users</span>, <span class="hljs-symbol">only:</span> %i[index new create]
+
+  root <span class="hljs-string">&quot;projects#index&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/projects_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ProjectsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_project</span>, <span class="hljs-symbol">only:</span> %i[show edit update destroy]
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">index</span>
+    <span class="hljs-variable">@projects</span> = <span class="hljs-title class_">Project</span>.active.with_progress.order(<span class="hljs-symbol">:id</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    <span class="hljs-variable">@tasks</span> = <span class="hljs-variable">@project</span>.tasks.includes(<span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">:labels</span>).for_list
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">new</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.new(project_params)
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@project</span>.save
+      redirect_to <span class="hljs-variable">@project</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.created&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name)
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:new</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">edit</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@project</span>.update(project_params)
+      redirect_to <span class="hljs-variable">@project</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.updated&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:edit</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@project</span>.destroy!
+    redirect_to projects_url, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.destroyed&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_project</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.find(params.expect(<span class="hljs-symbol">:id</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">project_params</span>
+    params.expect(<span class="hljs-symbol">project:</span> [<span class="hljs-symbol">:name</span>])
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/tasks_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TasksController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_task</span>, <span class="hljs-symbol">only:</span> %i[show edit update destroy]
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    <span class="hljs-variable">@comments</span> = <span class="hljs-variable">@task</span>.comments.includes(<span class="hljs-symbol">:author</span>).order(<span class="hljs-symbol">:id</span>)
+    <span class="hljs-variable">@comment</span> = <span class="hljs-title class_">Comment</span>.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># GET /projects/:project_id/tasks/new</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">new</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Project</span>.find(params.expect(<span class="hljs-symbol">:project_id</span>)).tasks.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># POST /projects/:project_id/tasks</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Project</span>.find(params.expect(<span class="hljs-symbol">:project_id</span>)).tasks.new(task_params)
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@task</span>.save
+      redirect_to <span class="hljs-variable">@task</span>.project, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.created&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@task</span>.title)
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:new</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">edit</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@task</span>.update(task_params)
+      redirect_to <span class="hljs-variable">@task</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.updated&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@task</span>.title), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:edit</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@task</span>.destroy!
+    redirect_to <span class="hljs-variable">@task</span>.project, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.destroyed&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@task</span>.title), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_task</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.find(params.expect(<span class="hljs-symbol">:id</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">task_params</span>
+    params.expect(<span class="hljs-symbol">task:</span> [<span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">:status</span>, <span class="hljs-symbol">:assignee_id</span>, { <span class="hljs-symbol">label_ids:</span> [] }])
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/comments_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CommentsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_task</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@comment</span> = <span class="hljs-variable">@task</span>.comments.new(comment_params)
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@comment</span>.save
+      redirect_to <span class="hljs-variable">@task</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.commented&quot;</span>)
+    <span class="hljs-keyword">else</span>
+      <span class="hljs-variable">@comments</span> = <span class="hljs-variable">@task</span>.comments.includes(<span class="hljs-symbol">:author</span>).where.<span class="hljs-keyword">not</span>(<span class="hljs-symbol">id:</span> <span class="hljs-literal">nil</span>).order(<span class="hljs-symbol">:id</span>)
+      render <span class="hljs-string">&quot;tasks/show&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@task</span>.comments.find(params.expect(<span class="hljs-symbol">:id</span>)).destroy!
+    redirect_to <span class="hljs-variable">@task</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_task</span>
+    <span class="hljs-variable">@task</span> = <span class="hljs-title class_">Task</span>.find(params.expect(<span class="hljs-symbol">:task_id</span>))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ログインができるまでは、書いた人を選んでもらう（第 37 章で直す）</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">comment_params</span>
+    params.expect(<span class="hljs-symbol">comment:</span> [<span class="hljs-symbol">:author_id</span>, <span class="hljs-symbol">:body</span>])
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/projects/index.html.erb %&gt;</span><span class="language-xml">
+&lt;%</span><span class="language-ruby"> content_for <span class="hljs-symbol">:title</span>, <span class="hljs-string">&quot;プロジェクト&quot;</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>プロジェクト<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;新しいプロジェクト&quot;</span>, new_project_path </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> <span class="hljs-variable">@projects</span>.empty? </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>まだプロジェクトがありません。<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">else</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;projects&quot;</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> render <span class="hljs-symbol">partial:</span> <span class="hljs-string">&quot;project&quot;</span>, <span class="hljs-symbol">collection:</span> <span class="hljs-variable">@projects</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/projects/_project.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (project:) %&gt;</span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> link_to project.name, project </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">progress</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;&lt;%=</span></span></span><span class="language-ruby"> project.done_count </span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">%&gt;&quot;</span> <span class="hljs-attr">max</span>=<span class="hljs-string">&quot;&lt;%=</span></span></span><span class="language-ruby"> [project.tasks_count, <span class="hljs-number">1</span>].max </span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">%&gt;&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">progress</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>&lt;%=</span><span class="language-ruby"> project.tasks_count </span><span class="language-xml">%&gt; 件中 &lt;%=</span><span class="language-ruby"> project.done_count </span><span class="language-xml">%&gt; 件<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/tasks/show.html.erb %&gt;</span><span class="language-xml">
+&lt;%</span><span class="language-ruby"> content_for <span class="hljs-symbol">:title</span>, <span class="hljs-variable">@task</span>.title </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%=</span><span class="language-ruby"> link_to <span class="hljs-variable">@task</span>.project.name, <span class="hljs-variable">@task</span>.project </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-variable">@task</span>.title </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">dl</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:status</span>) </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-string">&quot;status.<span class="hljs-subst">#{<span class="hljs-variable">@task</span>.status}</span>&quot;</span>) </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:due_on</span>) </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-variable">@task</span>.due_on ? l(<span class="hljs-variable">@task</span>.due_on, <span class="hljs-symbol">format:</span> <span class="hljs-symbol">:long</span>) : <span class="hljs-string">&quot;なし&quot;</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dt</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:assignee</span>) </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-variable">@task</span>.assignee&amp;.name |<span class="hljs-params"></span>| <span class="hljs-string">&quot;なし&quot;</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dl</span>&gt;</span>
+&lt;%=</span><span class="language-ruby"> simple_format h(<span class="hljs-variable">@task</span>.notes) </span><span class="language-xml">%&gt;
+
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;変更する&quot;</span>, edit_task_path(<span class="hljs-variable">@task</span>) </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+&lt;%=</span><span class="language-ruby"> completion_button(<span class="hljs-variable">@task</span>) </span><span class="language-xml">%&gt;
+&lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;消す&quot;</span>, <span class="hljs-variable">@task</span>, <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span> </span><span class="language-xml">%&gt;
+
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>コメント<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+&lt;%=</span><span class="language-ruby"> render <span class="hljs-variable">@comments</span> </span><span class="language-xml">%&gt;
+&lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;comments/form&quot;</span>, <span class="hljs-symbol">task:</span> <span class="hljs-variable">@task</span>, <span class="hljs-symbol">comment:</span> <span class="hljs-variable">@comment</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/comments/_comment.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (comment:) %&gt;</span><span class="language-xml">
+<span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;&lt;%=</span></span></span><span class="language-ruby"> dom_id(comment) </span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">%&gt;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;comment&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>&lt;%=</span><span class="language-ruby"> comment.author.name </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> &lt;%=</span><span class="language-ruby"> l comment.created_at, <span class="hljs-symbol">format:</span> <span class="hljs-symbol">:short</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> simple_format h(comment.body) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;消す&quot;</span>, task_comment_path(comment.task_id, comment), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/comments/_form.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (task:, comment:) %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">model:</span> comment, <span class="hljs-symbol">url:</span> task_comments_path(task) <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;shared/errors&quot;</span>, <span class="hljs-symbol">record:</span> comment </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:author_id</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.collection_select <span class="hljs-symbol">:author_id</span>, <span class="hljs-title class_">User</span>.order(<span class="hljs-symbol">:name</span>), <span class="hljs-symbol">:id</span>, <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">prompt:</span> <span class="hljs-string">&quot;選んでください&quot;</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:body</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.text_area <span class="hljs-symbol">:body</span>, <span class="hljs-symbol">rows:</span> <span class="hljs-number">3</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> form.submit </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<p>コメントの保存に失敗したときは、<code>tasks/show</code> を描き直します。そのときに <code>@comments</code> を用意し忘れると、<code>nil</code> でエラーになります。<code>where.not(id: nil)</code> は、保存できなかった 1 件を一覧から除くためです。</p>
+<h3 id="28-6-の解答">28-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch28-views-forms.html#28-6--カレンダー">28-6 カレンダー</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/month_calendar.rb</span>
+<span class="hljs-comment"># 1 か月ぶんのカレンダー。日曜始まりで、前後の月の日も含む</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MonthCalendar</span>
+  <span class="hljs-built_in">attr_reader</span> <span class="hljs-symbol">:first_day</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">first_day, tasks</span>)
+    <span class="hljs-variable">@first_day</span> = first_day.beginning_of_month
+    <span class="hljs-variable">@tasks</span> = tasks.where(<span class="hljs-symbol">due_on:</span> days).order(<span class="hljs-symbol">:id</span>).group_by(&amp;<span class="hljs-symbol">:due_on</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">days</span> = first_day.beginning_of_week(<span class="hljs-symbol">:sunday</span>)..first_day.end_of_month.end_of_week(<span class="hljs-symbol">:sunday</span>)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">weeks</span> = days.each_slice(<span class="hljs-number">7</span>)
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">tasks_on</span>(<span class="hljs-params">date</span>) = <span class="hljs-variable">@tasks</span>.fetch(date, [])
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">outside?</span>(<span class="hljs-params">date</span>) = date.month != first_day.month
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">previous</span> = first_day.prev_month
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">next</span> = first_day.next_month
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/calendars_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CalendarsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  <span class="hljs-comment"># GET /calendar?month=2026-12</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    <span class="hljs-variable">@calendar</span> = <span class="hljs-title class_">MonthCalendar</span>.new(month, <span class="hljs-title class_">Task</span>.all)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-comment"># 読めない値なら、今月にする</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">month</span>
+    <span class="hljs-title class_">Date</span>.strptime(params[<span class="hljs-symbol">:month</span>].to_s, <span class="hljs-string">&quot;%Y-%m&quot;</span>)
+  <span class="hljs-keyword">rescue</span> <span class="hljs-title class_">Date</span>::<span class="hljs-title class_">Error</span>
+    <span class="hljs-title class_">Date</span>.current
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/calendars/show.html.erb %&gt;</span><span class="language-xml">
+&lt;%</span><span class="language-ruby"> content_for <span class="hljs-symbol">:title</span>, <span class="hljs-string">&quot;カレンダー&quot;</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>&lt;%=</span><span class="language-ruby"> l <span class="hljs-variable">@calendar</span>.first_day, <span class="hljs-symbol">format:</span> <span class="hljs-string">&quot;%Y 年 %-m 月&quot;</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;前の月&quot;</span>, calendar_path(<span class="hljs-symbol">month:</span> <span class="hljs-variable">@calendar</span>.previous.strftime(<span class="hljs-string">&quot;%Y-%m&quot;</span>)) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;次の月&quot;</span>, calendar_path(<span class="hljs-symbol">month:</span> <span class="hljs-variable">@calendar</span>.<span class="hljs-keyword">next</span>.strftime(<span class="hljs-string">&quot;%Y-%m&quot;</span>)) </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;calendar&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">thead</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>&lt;%</span><span class="language-ruby"> <span class="hljs-title class_">I18n</span>.t(<span class="hljs-string">&quot;date.abbr_day_names&quot;</span>).each <span class="hljs-keyword">do</span> |<span class="hljs-params">name</span>| </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">scope</span>=<span class="hljs-string">&quot;col&quot;</span>&gt;</span>&lt;%=</span><span class="language-ruby"> name </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+    &lt;%</span><span class="language-ruby"> <span class="hljs-variable">@calendar</span>.weeks.each <span class="hljs-keyword">do</span> |<span class="hljs-params">week</span>| </span><span class="language-xml">%&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+        &lt;%</span><span class="language-ruby"> week.each <span class="hljs-keyword">do</span> |<span class="hljs-params">date</span>| </span><span class="language-xml">%&gt;
+          &lt;%=</span><span class="language-ruby"> tag.td <span class="hljs-symbol">class:</span> { <span class="hljs-symbol">outside:</span> <span class="hljs-variable">@calendar</span>.outside?(date), <span class="hljs-symbol">today:</span> date.today? }, <span class="hljs-symbol">data:</span> { <span class="hljs-symbol">date:</span> date.iso8601 } <span class="hljs-keyword">do</span> </span><span class="language-xml">%&gt;
+            &lt;%=</span><span class="language-ruby"> date.day </span><span class="language-xml">%&gt;
+            &lt;%</span><span class="language-ruby"> <span class="hljs-variable">@calendar</span>.tasks_on(date).each <span class="hljs-keyword">do</span> |<span class="hljs-params">task</span>| </span><span class="language-xml">%&gt;
+              &lt;%=</span><span class="language-ruby"> link_to task.title, task </span><span class="language-xml">%&gt;
+            &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+          &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+        &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+      <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    &lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+</span></code></pre>
+<p><code>MonthCalendar</code> は表を持ちませんが、業務を表すクラスなので <code>app/models</code> に置きました。期間のタスクを 1 回で読み、日付ごとの Hash にしておくのは、第 11 章からくり返している形です。</p>
+<h2 id="第-29-章">第 29 章</h2>
+<h3 id="29-1-の解答">29-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch29-design.html#29-1--置き場所を選ぶ">29-1 置き場所を選ぶ</a></p>
+<ol>
+<li>フォームオブジェクト。画面が 1 つで、モデルが 2 つ</li>
+<li><code>Likeable</code> という concern。共通の性質</li>
+<li><code>Address</code> という値のクラス。どの画面でも同じ形になる</li>
+<li>サービス。外部と複数のモデルにまたがり、順番が大切</li>
+<li>期間を表す値のクラス。<code>Range#overlap?</code> で足りるなら、それを使う</li>
+<li>何も作らない。<code>@project.update(…)</code> で十分</li>
+</ol>
+<h3 id="29-2-の解答">29-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch29-design.html#29-2--太ったコントローラ">29-2 太ったコントローラ</a></p>
+<ul>
+<li><code>params[:items]</code> の形を確かめていない。文字列が来ると 500 になる</li>
+<li><code>quantity</code> に負の数を入れると、合計が減り、在庫が増える</li>
+<li>商品を 1 件ずつ、2 回も探している（N+1）</li>
+<li><code>0.9</code> をかけて <code>to_i</code> で切っている。小数の誤差で 1 円ずれる</li>
+<li>値段を明細に残していない。あとで商品の値段が変わると、注文の内容が分からなくなる</li>
+<li>全体がトランザクションに入っていない。途中で失敗すると、在庫だけが減る</li>
+<li>在庫が足りるかを見ていない。0 より小さくなる</li>
+<li><code>create</code> の戻り値を見ていない。注文が作れなくても先へ進む</li>
+<li><code>deliver_now</code> で、メールを送り終わるまで利用者を待たせる。メールの失敗が、注文の失敗に見える</li>
+<li>ボタンを 2 回押すと、2 回注文される</li>
+<li>割引の決まりと、3 桁区切りの正規表現が、コントローラにある</li>
+</ul>
+<p>分け方の例です。</p>
+<div class="table"><table><thead>
+<tr>
+<th>クラス</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cart</code></td>
+<td>商品と個数を受け取り、形と数を検証する。まとめて商品を引く</td>
+</tr>
+<tr>
+<td><code>Discount</code></td>
+<td>割引の決まり。合計を受け取り、割り引いた額を返す</td>
+</tr>
+<tr>
+<td><code>Checkout</code></td>
+<td>トランザクションの中で、注文と明細を作り、在庫を減らす。結果を返す</td>
+</tr>
+<tr>
+<td><code>OrdersController</code></td>
+<td><code>Checkout</code> を呼び、結果を見て画面を返す</td>
+</tr>
+<tr>
+<td>ビューのヘルパー</td>
+<td><code>number_with_delimiter</code> で 3 桁に区切る</td>
+</tr>
+</tbody>
+</table></div><h3 id="29-3-の解答">29-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch29-design.html#29-3--csv-の取り込み">29-3 CSV の取り込み</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task_csv_import.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;csv&quot;</span>
+
+<span class="hljs-comment"># CSV を読んで、プロジェクトにタスクを足す。1 行でもおかしければ、1 件も足さない</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TaskCsvImport</span>
+  <span class="hljs-title class_">Result</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">:errors</span>) <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">success?</span> = errors.empty?
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">MAX_ROWS</span> = <span class="hljs-number">1_000</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">project, text</span>)
+    <span class="hljs-variable">@project</span> = project
+    <span class="hljs-variable">@text</span> = text
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>
+    rows = parse
+    <span class="hljs-keyword">return</span> failure(<span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable constant_">MAX_ROWS</span>}</span> 行までです&quot;</span>) <span class="hljs-keyword">if</span> rows.size &gt; <span class="hljs-variable constant_">MAX_ROWS</span>
+    <span class="hljs-keyword">return</span> failure(<span class="hljs-string">&quot;「タイトル」の列がありません&quot;</span>) <span class="hljs-keyword">unless</span> rows.headers.<span class="hljs-keyword">include</span>?(<span class="hljs-string">&quot;タイトル&quot;</span>)
+
+    members = <span class="hljs-title class_">User</span>.where(<span class="hljs-symbol">name:</span> rows[<span class="hljs-string">&quot;担当&quot;</span>].compact).index_by(&amp;<span class="hljs-symbol">:name</span>)
+    tasks = rows.map { |<span class="hljs-params">row</span>| build(row, members) }
+    <span class="hljs-comment"># 見出しが 1 行目なので、データは 2 行目から</span>
+    errors = tasks.flat_map.with_index(<span class="hljs-number">2</span>) { |<span class="hljs-params">task, line</span>| messages(task).map { |<span class="hljs-params">message</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{line}</span> 行目: <span class="hljs-subst">#{message}</span>&quot;</span> } }
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Result</span>.new(<span class="hljs-symbol">tasks:</span> [], <span class="hljs-symbol">errors:</span> errors) <span class="hljs-keyword">if</span> errors.any?
+
+    <span class="hljs-title class_">Task</span>.transaction { tasks.each(&amp;<span class="hljs-symbol">:save!</span>) }
+    <span class="hljs-title class_">Result</span>.new(<span class="hljs-symbol">tasks:</span> tasks, <span class="hljs-symbol">errors:</span> [])
+  <span class="hljs-keyword">rescue</span> <span class="hljs-variable constant_">CSV</span>::<span class="hljs-title class_">MalformedCSVError</span>, <span class="hljs-title class_">EncodingError</span> =&gt; error
+    failure(<span class="hljs-string">&quot;CSV として読めません（<span class="hljs-subst">#{error.<span class="hljs-keyword">class</span>.name.demodulize}</span>）&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">failure</span>(<span class="hljs-params">message</span>) = <span class="hljs-title class_">Result</span>.new(<span class="hljs-symbol">tasks:</span> [], <span class="hljs-symbol">errors:</span> [message])
+
+  <span class="hljs-comment"># 表計算ソフトが先頭に付ける印（BOM）を外してから読む</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">parse</span>
+    text = <span class="hljs-variable">@text</span>.dup.force_encoding(<span class="hljs-title class_">Encoding</span>::<span class="hljs-variable constant_">UTF_8</span>).delete_prefix(<span class="hljs-string">&quot;\uFEFF&quot;</span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">EncodingError</span>, <span class="hljs-string">&quot;UTF-8 ではありません&quot;</span> <span class="hljs-keyword">unless</span> text.valid_encoding?
+
+    <span class="hljs-variable constant_">CSV</span>.parse(text, <span class="hljs-symbol">headers:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">skip_blanks:</span> <span class="hljs-literal">true</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>(<span class="hljs-params">row, members</span>)
+    <span class="hljs-title class_">Task</span>.new(<span class="hljs-symbol">project:</span> <span class="hljs-variable">@project</span>, <span class="hljs-symbol">title:</span> row[<span class="hljs-string">&quot;タイトル&quot;</span>], <span class="hljs-symbol">due_on:</span> row[<span class="hljs-string">&quot;締め切り&quot;</span>], <span class="hljs-symbol">assignee:</span> members[row[<span class="hljs-string">&quot;担当&quot;</span>]]).tap <span class="hljs-keyword">do</span> |<span class="hljs-params">task</span>|
+      task.validate
+      <span class="hljs-comment"># 読めない日付や、いない人は、黙って空にせずに知らせる</span>
+      task.errors.add(<span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">:invalid</span>) <span class="hljs-keyword">if</span> row[<span class="hljs-string">&quot;締め切り&quot;</span>].present? &amp;&amp; task.due_on.<span class="hljs-literal">nil</span>?
+      task.errors.add(<span class="hljs-symbol">:assignee</span>, <span class="hljs-string">&quot;「<span class="hljs-subst">#{row[<span class="hljs-string">&quot;担当&quot;</span>]}</span>」はメンバーにいません&quot;</span>) <span class="hljs-keyword">if</span> row[<span class="hljs-string">&quot;担当&quot;</span>].present? &amp;&amp; task.assignee.<span class="hljs-literal">nil</span>?
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">messages</span>(<span class="hljs-params">task</span>) = task.errors.full_messages
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>先に全部の行を調べ、1 つでもおかしければ何も入れない。エラーは、まとめて全部知らせる。1 つずつ直させない</li>
+<li>担当者は、先に名前の一覧で引いて Hash にする。行が増えても、問い合わせは 1 回</li>
+<li>「来週」のような読めない日付を、Rails は黙って <code>nil</code> にする。そのままだと、締め切りのないタスクができてしまう</li>
+</ul>
+<h3 id="29-4-の解答">29-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch29-design.html#29-4--ラベルを文字列で">29-4 ラベルを文字列で</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/concerns/labelable.rb</span>
+<span class="hljs-comment"># ラベルを「買い物, 急ぎ」のような 1 つの文字列で読み書きできるようにする</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Labelable</span>
+  <span class="hljs-keyword">extend</span> <span class="hljs-title class_">ActiveSupport::Concern</span>
+
+  included <span class="hljs-keyword">do</span>
+    before_save <span class="hljs-symbol">:apply_label_names</span>
+    validate <span class="hljs-symbol">:label_names_are_valid</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">label_names</span> = <span class="hljs-variable">@label_names</span>&amp;.join(<span class="hljs-string">&quot;, &quot;</span>) |<span class="hljs-params"></span>| labels.map(&amp;<span class="hljs-symbol">:name</span>).sort.join(<span class="hljs-string">&quot;, &quot;</span>)
+
+  <span class="hljs-comment"># 入れただけでは、まだ何も作らない。検証に通ってから、保存のときに作る</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">label_names=</span>(<span class="hljs-params">text</span>)
+    <span class="hljs-variable">@label_names</span> = text.to_s.split(<span class="hljs-regexp">/[,、]/</span>).map(&amp;<span class="hljs-symbol">:squish</span>).compact_blank.uniq
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">label_names_are_valid</span>
+    errors.add(<span class="hljs-symbol">:label_names</span>, <span class="hljs-symbol">:too_long</span>, <span class="hljs-symbol">count:</span> <span class="hljs-number">20</span>) <span class="hljs-keyword">if</span> <span class="hljs-variable">@label_names</span>&amp;.any? { |<span class="hljs-params">name</span>| name.size &gt; <span class="hljs-number">20</span> }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">apply_label_names</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">@label_names</span>.<span class="hljs-literal">nil</span>?
+
+    <span class="hljs-variable language_">self</span>.labels = <span class="hljs-variable">@label_names</span>.map { |<span class="hljs-params">name</span>| <span class="hljs-title class_">Label</span>.find_or_create_by!(<span class="hljs-symbol">name:</span> name) }
+    <span class="hljs-variable">@label_names</span> = <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>label_names=</code> の中で作ると、タイトルが空で保存に失敗したときにも、ラベルだけが残ります。代入は「覚えるだけ」にして、<code>before_save</code> で作ります。</p>
+<h3 id="29-5-の解答">29-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch29-design.html#29-5--くり返しの決まり">29-5 くり返しの決まり</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/repeat_rule.rb</span>
+<span class="hljs-comment"># くり返しの決まり。&quot;daily&quot;、&quot;weekly&quot;、&quot;monthly:31&quot; の形で保存する</span>
+<span class="hljs-title class_">RepeatRule</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:unit</span>, <span class="hljs-symbol">:day</span>) <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.parse(text)
+    unit, day = text.split(<span class="hljs-string">&quot;:&quot;</span>)
+    <span class="hljs-keyword">raise</span> <span class="hljs-title class_">ArgumentError</span>, <span class="hljs-string">&quot;知らない決まりです: <span class="hljs-subst">#{text}</span>&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-string">%w[daily weekly monthly]</span>.<span class="hljs-keyword">include</span>?(unit)
+
+    new(<span class="hljs-symbol">unit:</span> unit, <span class="hljs-symbol">day:</span> day&amp;.to_i)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">next_after</span>(<span class="hljs-params">date</span>)
+    <span class="hljs-keyword">case</span> unit
+    <span class="hljs-keyword">when</span> <span class="hljs-string">&quot;daily&quot;</span> <span class="hljs-keyword">then</span> date + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">when</span> <span class="hljs-string">&quot;weekly&quot;</span> <span class="hljs-keyword">then</span> date + <span class="hljs-number">7</span>
+    <span class="hljs-keyword">when</span> <span class="hljs-string">&quot;monthly&quot;</span>
+      month = date.next_month.beginning_of_month
+      <span class="hljs-comment"># 31 日がない月は、その月の最後の日にする。31 という希望は忘れない</span>
+      month + [day, month.end_of_month.day].min - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>利用者が望んだのは「月末」なので、31 日に戻すのが自然です。前回の日付だけから次を計算すると、一度 28 日になったあと、ずっと 28 日になります。だから、希望の日を決まりの中に覚えておきます。</p>
+<h3 id="29-6-の解答">29-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch29-design.html#29-6--終わったら次を作る">29-6 終わったら、次を作る</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task_completion.rb</span>
+<span class="hljs-comment"># タスクを終わらせる。くり返すタスクなら、次の 1 件を作る</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TaskCompletion</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">task</span>)
+    <span class="hljs-variable">@task</span> = task
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 次のタスクを返す。くり返さないとき、もう終わっているときは nil</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>
+    <span class="hljs-variable">@task</span>.with_lock <span class="hljs-keyword">do</span>
+      <span class="hljs-keyword">next</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">@task</span>.done?
+
+      <span class="hljs-variable">@task</span>.done!
+      create_next <span class="hljs-keyword">if</span> <span class="hljs-variable">@task</span>.repeat_rule.present?
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create_next</span>
+    due_on = <span class="hljs-title class_">RepeatRule</span>.parse(<span class="hljs-variable">@task</span>.repeat_rule).next_after(<span class="hljs-variable">@task</span>.due_on |<span class="hljs-params"></span>| <span class="hljs-title class_">Date</span>.current)
+    copied = <span class="hljs-variable">@task</span>.slice(<span class="hljs-symbol">:project</span>, <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">:repeat_rule</span>, <span class="hljs-symbol">:labels</span>)
+    <span class="hljs-title class_">Task</span>.create!(**copied.symbolize_keys, <span class="hljs-symbol">due_on:</span> due_on)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>with_lock</code> で押さえてから、もう終わっていないかを確かめます。二度押しても、次は 1 件しかできません。</p>
+<p>コールバックに書くと、データの修正で <code>status</code> を直しただけでも、次のタスクが生まれます。「終わらせる」という作業と、「状態の列を変える」ことは、別のことです。</p>
+<h2 id="第-30-章">第 30 章</h2>
+<h3 id="30-1-の解答">30-1 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch30-debugging.html#30-1--見当を付ける">30-1 見当を付ける</a></p>
+<ol>
+<li>日付が空のデータがあるページです。<code>l(task.due_on)</code> のように、<code>nil</code> を考えずに使っている場所を探します。</li>
+<li><code>save</code> の戻り値を見ていないことを疑います。ログの <code>Parameters</code> と、<code>INSERT</code> や <code>UPDATE</code> が出ているか、<code>ROLLBACK</code> になっていないかを見ます。</li>
+<li>ファイルの名前と大文字・小文字の違いです。macOS は区別しないことが多く、Linux は区別します。<code>bin/rails zeitwerk:check</code> で分かります。</li>
+<li>順番か時刻に頼っているテストです。失敗したときの <code>--seed</code> を付けて再現します。並び順を決めていない <code>first</code> や、日付の境目を疑います。</li>
+<li>SQL は 302 回ですが、合わせて 0.2 秒です。残りは、ビューの中で大量のオブジェクトや HTML を作る時間です。まず N+1 を直し、件数を区切ります。</li>
+</ol>
+<h3 id="30-2-の解答">30-2 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch30-debugging.html#30-2--直す">30-2 直す</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/weekly_report.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">WeeklyReport</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">project</span>)
+    <span class="hljs-variable">@project</span> = project
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span>
+    <span class="hljs-variable">@project</span>.tasks.done.includes(<span class="hljs-symbol">:assignee</span>).order(<span class="hljs-symbol">:completed_at</span>, <span class="hljs-symbol">:id</span>).map { |<span class="hljs-params">task</span>| line(task) }.join(<span class="hljs-string">&quot;\n&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">line</span>(<span class="hljs-params">task</span>)
+    <span class="hljs-string">&quot;<span class="hljs-subst">#{task.title}</span>（<span class="hljs-subst">#{task.assignee&amp;.name |<span class="hljs-params"></span>| <span class="hljs-string">&quot;担当なし&quot;</span>}</span>）&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<h3 id="30-3-の解答">30-3 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch30-debugging.html#30-3--デバッガーで追う">30-3 デバッガーで追う</a></p>
+<ol>
+<li><code>ActionController::Parameters</code> です。Hash に似ていますが、許していないと、モデルに渡せません。</li>
+<li>前は、どちらも元のタイトルです。後は、<code>title</code> が空、<code>title_was</code> は元のままです。保存に失敗しても、入力した値はモデルに残っています。だから、フォームに出し直せます。</li>
+<li>数は版や設定で変わりますが、<code>Rack::ETag</code>、<code>Rack::Head</code>、<code>ActionDispatch::Cookies</code>、<code>ActionDispatch::Session</code> など、20 個ほどが見つかります。</li>
+</ol>
+<h3 id="30-4-の解答">30-4 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch30-debugging.html#30-4--5-つの不具合">30-4 5 つの不具合</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/bug_hunt.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">BugHunt</span>
+  <span class="hljs-comment"># ① order の逆の端を取っていた。first なら、締め切りのないものは最後に回る</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.next_task(project)
+    project.tasks.not_done.order(<span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">:id</span>).first
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ② 担当者がいないと nil.name になる。担当者も、先にまとめて読む</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.count_by_assignee(tasks)
+    tasks.includes(<span class="hljs-symbol">:assignee</span>).group_by(&amp;<span class="hljs-symbol">:assignee</span>).to_h { |<span class="hljs-params">user, list</span>| [user&amp;.name |<span class="hljs-params"></span>| <span class="hljs-string">&quot;担当なし&quot;</span>, list.size] }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ③ 全部のタスクが対象になり、失敗しても気づかなかった。SQL 1 回で済ませ、件数をそのまま返す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.postpone(project, days)
+    project.tasks.not_done.where.<span class="hljs-keyword">not</span>(<span class="hljs-symbol">due_on:</span> <span class="hljs-literal">nil</span>).update_all([<span class="hljs-string">&quot;due_on = due_on + ?&quot;</span>, days])
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ④ 文字列への埋め込みをやめ、値は分けて渡す。% や _ も、ただの文字として探す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.search(project, word)
+    pattern = <span class="hljs-string">&quot;%<span class="hljs-subst">#{<span class="hljs-title class_">Task</span>.sanitize_sql_like(word)}</span>%&quot;</span>
+    project.tasks.where(<span class="hljs-string">&quot;title LIKE :word OR notes LIKE :word&quot;</span>, <span class="hljs-symbol">word:</span> pattern)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># ⑤ 整数どうしの割り算は、小数を捨てる。0 件のときは割らない</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">self</span>.done_rate(project)
+    total = project.tasks.count
+    total.zero? ? <span class="hljs-number">0.0</span> : (project.tasks.done.count * <span class="hljs-number">100.0</span> / total).round(<span class="hljs-number">1</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>④ は、動いてしまう誤りの怖い例です。ふつうに使っている間は正しい結果が出ますが、値を文字列に埋め込んでいるので、第 23 章の穴が開いています。テストで変な入力を試して、初めて分かりました。</p>
+<h3 id="30-5-の解答">30-5 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch30-debugging.html#30-5--ログをまとめる">30-5 ログをまとめる</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># lib/log_report.rb</span>
+<span class="hljs-comment"># 開発用のログから、アクションごとの回数・時間・SQL の数をまとめる</span>
+<span class="hljs-comment"># 使い方: bin/rails runner &#x27;puts LogReport.new(File.foreach(&quot;log/development.log&quot;))&#x27;</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LogReport</span>
+  <span class="hljs-variable constant_">PROCESSING</span> = <span class="hljs-regexp">/Processing by (\S+#\w+)/</span>
+  <span class="hljs-variable constant_">COMPLETED</span> = <span class="hljs-regexp">/Completed (\d{3}) .*? in (\d+)ms(?:.*?\((\d+) quer(?:y|ies))?/</span>
+
+  <span class="hljs-title class_">Row</span> = <span class="hljs-title class_">Data</span>.define(<span class="hljs-symbol">:action</span>, <span class="hljs-symbol">:count</span>, <span class="hljs-symbol">:average_ms</span>, <span class="hljs-symbol">:max_queries</span>, <span class="hljs-symbol">:errors</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">lines</span>)
+    <span class="hljs-variable">@requests</span> = <span class="hljs-title class_">Hash</span>.new { |<span class="hljs-params">hash, action</span>| hash[action] = [] }
+    action = <span class="hljs-literal">nil</span>
+    lines.each <span class="hljs-keyword">do</span> |<span class="hljs-params">line</span>|
+      <span class="hljs-keyword">if</span> (found = line.match(<span class="hljs-variable constant_">PROCESSING</span>))
+        action = found[<span class="hljs-number">1</span>]
+      <span class="hljs-keyword">elsif</span> action &amp;&amp; (found = line.match(<span class="hljs-variable constant_">COMPLETED</span>))
+        <span class="hljs-variable">@requests</span>[action] &lt;&lt; found.captures.map(&amp;<span class="hljs-symbol">:to_i</span>)
+        action = <span class="hljs-literal">nil</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 平均が遅い順</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">rows</span>
+    <span class="hljs-variable">@requests</span>.map { |<span class="hljs-params">action, list</span>|
+      statuses, times, queries = list.transpose
+      <span class="hljs-title class_">Row</span>.new(<span class="hljs-symbol">action:</span> action, <span class="hljs-symbol">count:</span> list.size, <span class="hljs-symbol">average_ms:</span> times.sum / times.size,
+              <span class="hljs-symbol">max_queries:</span> queries.max, <span class="hljs-symbol">errors:</span> statuses.count { |<span class="hljs-params">status</span>| status &gt;= <span class="hljs-number">500</span> })
+    }.sort_by { |<span class="hljs-params">row</span>| -row.average_ms }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span>
+    rows.map { |<span class="hljs-params">row</span>| format(<span class="hljs-string">&quot;%-28s %4d 回 %6d ms %4d SQL %3d エラー&quot;</span>, *row.to_h.values) }.join(<span class="hljs-string">&quot;\n&quot;</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>開発用のログは、1 つずつ順番に処理されるので、前から読むだけで組になります。本番では何件も同時に進むため、行の頭に付くリクエストの番号で組にします（第 51 章）。</p>
+<h3 id="30-6-の解答">30-6 の解答</h3>
+<p class="to-question">問題：<a href="../part05/ch30-debugging.html#30-6--朝だけ合わない">30-6 朝だけ合わない</a></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># test/models/today_summary_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;test_helper&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TodaySummaryTest</span> &lt; <span class="hljs-title class_ inherited__">ActiveSupport::TestCase</span>
+  setup <span class="hljs-keyword">do</span>
+    <span class="hljs-title class_">Project</span>.destroy_all  <span class="hljs-comment"># フィクスチャのタスクを数えないように</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.create!(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;家のこと&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  test <span class="hljs-string">&quot;朝 8 時でも、日付の変わり目でも、日本の今日を数える&quot;</span> <span class="hljs-keyword">do</span>
+    travel_to(<span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">25</span>, <span class="hljs-number">23</span>, <span class="hljs-number">59</span>)) { <span class="hljs-variable">@project</span>.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;きのう&quot;</span>) }
+    travel_to(<span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>, <span class="hljs-number">8</span>, <span class="hljs-number">0</span>)) <span class="hljs-keyword">do</span>
+      <span class="hljs-variable">@project</span>.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;けさ&quot;</span>)
+      assert_equal <span class="hljs-number">1</span>, <span class="hljs-title class_">TodaySummary</span>.new.created_count
+    <span class="hljs-keyword">end</span>
+    travel_to(<span class="hljs-title class_">Time</span>.zone.local(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>, <span class="hljs-number">23</span>, <span class="hljs-number">59</span>)) { assert_equal <span class="hljs-number">1</span>, <span class="hljs-title class_">TodaySummary</span>.new.created_count }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/today_summary.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TodaySummary</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">message</span> = <span class="hljs-string">&quot;今日は <span class="hljs-subst">#{created_count}</span> 件のタスクが増えました&quot;</span>
+
+  <span class="hljs-comment"># データベースの中の時刻は、協定世界時。日本の「今日」の始まりと終わりを、Rails に計算させて渡す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">created_count</span>
+    <span class="hljs-title class_">Task</span>.where(<span class="hljs-symbol">created_at:</span> <span class="hljs-title class_">Time</span>.current.all_day).count
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>created_at</code> は、協定世界時で保存されています。<code>created_at::date</code> も、協定世界時の日付です。日本の朝 8 時は、協定世界時では前の日の 23 時なので、「今日」に入りません。9 時を過ぎると、日付がそろって直ります。</p>
+<p>手元で再現しなかったのは、試したのが昼だったからです。<code>travel_to</code> で朝に行けば、すぐに再現します。</p>
+<p><code>where(created_at: Time.current.all_day)</code> は、日本の 0 時から翌 0 時の直前までを、協定世界時に直して渡します。列を加工しないので、索引も使えます（第 21 章）。</p>
+<h2 id="総合演習">総合演習</h2>
+<h3 id="参考実装">参考実装</h3>
+<p>第 24〜29 章で作ったものに、次を足します。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># config/routes.rb</span>
+<span class="hljs-title class_">Rails</span>.application.routes.draw <span class="hljs-keyword">do</span>
+  get <span class="hljs-string">&quot;up&quot;</span> =&gt; <span class="hljs-string">&quot;rails/health#show&quot;</span>, <span class="hljs-symbol">as:</span> <span class="hljs-symbol">:rails_health_check</span>
+
+  resources <span class="hljs-symbol">:projects</span> <span class="hljs-keyword">do</span>
+    resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">only:</span> %i[new create]
+    resource <span class="hljs-symbol">:archive</span>, <span class="hljs-symbol">only:</span> %i[create destroy]
+    resource <span class="hljs-symbol">:import</span>, <span class="hljs-symbol">only:</span> %i[new create]
+  <span class="hljs-keyword">end</span>
+
+  resources <span class="hljs-symbol">:tasks</span>, <span class="hljs-symbol">only:</span> %i[show edit update destroy] <span class="hljs-keyword">do</span>
+    resource <span class="hljs-symbol">:completion</span>, <span class="hljs-symbol">only:</span> %i[create destroy]
+    resources <span class="hljs-symbol">:comments</span>, <span class="hljs-symbol">only:</span> %i[create destroy]
+  <span class="hljs-keyword">end</span>
+
+  resources <span class="hljs-symbol">:users</span>, <span class="hljs-symbol">only:</span> %i[index new create]
+
+  root <span class="hljs-string">&quot;projects#index&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/projects_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ProjectsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_project</span>, <span class="hljs-symbol">only:</span> %i[show edit update destroy]
+
+  <span class="hljs-comment"># GET /projects?archived=1</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">index</span>
+    <span class="hljs-variable">@archived</span> = params[<span class="hljs-symbol">:archived</span>] == <span class="hljs-string">&quot;1&quot;</span>
+    <span class="hljs-variable">@projects</span> = (<span class="hljs-variable">@archived</span> ? <span class="hljs-title class_">Project</span>.archived : <span class="hljs-title class_">Project</span>.active).with_progress.order(<span class="hljs-symbol">:id</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># GET /projects/1?status=todo&amp;q=牛乳　　GET /projects/1.csv</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>
+    <span class="hljs-variable">@filter</span> = filter_params
+    <span class="hljs-variable">@tasks</span> = <span class="hljs-variable">@project</span>.tasks.filter_by(**<span class="hljs-variable">@filter</span>).includes(<span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">:labels</span>).for_list
+    respond_to <span class="hljs-keyword">do</span> |<span class="hljs-params">format</span>|
+      format.html
+      format.csv { send_data <span class="hljs-title class_">TaskCsvExport</span>.new(<span class="hljs-variable">@tasks</span>).to_s, <span class="hljs-symbol">filename:</span> <span class="hljs-string">&quot;tasks-<span class="hljs-subst">#{<span class="hljs-variable">@project</span>.id}</span>.csv&quot;</span> }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">new</span>
+    <span class="hljs-variable">@draft</span> = <span class="hljs-title class_">ProjectDraft</span>.new
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@draft</span> = <span class="hljs-title class_">ProjectDraft</span>.new(params.expect(<span class="hljs-symbol">project_draft:</span> [<span class="hljs-symbol">:name</span>, <span class="hljs-symbol">:task_titles</span>]))
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@draft</span>.save
+      redirect_to <span class="hljs-variable">@draft</span>.project, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.created&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@draft</span>.project.name)
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:new</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">edit</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-variable">@project</span>.update(params.expect(<span class="hljs-symbol">project:</span> [<span class="hljs-symbol">:name</span>]))
+      redirect_to <span class="hljs-variable">@project</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.updated&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+    <span class="hljs-keyword">else</span>
+      render <span class="hljs-symbol">:edit</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@project</span>.destroy!
+    redirect_to projects_url, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.destroyed&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-comment"># 文字列だけを受け取る。形の違うものは、なかったことにする</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">filter_params</span>
+    params.permit(<span class="hljs-symbol">:status</span>, <span class="hljs-symbol">:assignee_id</span>, <span class="hljs-symbol">:label</span>, <span class="hljs-symbol">:q</span>).to_h.symbolize_keys
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_project</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.find(params.expect(<span class="hljs-symbol">:id</span>))
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/archives_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ArchivesController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  before_action <span class="hljs-symbol">:set_project</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    <span class="hljs-variable">@project</span>.archive!
+    redirect_to projects_url, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.archived&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">destroy</span>
+    <span class="hljs-variable">@project</span>.unarchive!
+    redirect_to <span class="hljs-variable">@project</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.unarchived&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-variable">@project</span>.name), <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:see_other</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_project</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.find(params.expect(<span class="hljs-symbol">:project_id</span>))
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/controllers/imports_controller.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ImportsController</span> &lt; <span class="hljs-title class_ inherited__">ApplicationController</span>
+  <span class="hljs-variable constant_">MAX_BYTES</span> = <span class="hljs-number">1</span>.megabyte
+
+  before_action <span class="hljs-symbol">:set_project</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">new</span>
+    <span class="hljs-variable">@errors</span> = []
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># multipart/form-data で、CSV のファイルを受け取る</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">create</span>
+    file = params.expect(<span class="hljs-symbol">:file</span>)
+    <span class="hljs-keyword">return</span> head <span class="hljs-symbol">:bad_request</span> <span class="hljs-keyword">unless</span> file.respond_to?(<span class="hljs-symbol">:read</span>)
+    <span class="hljs-keyword">return</span> head <span class="hljs-symbol">:content_too_large</span> <span class="hljs-keyword">if</span> file.size &gt; <span class="hljs-variable constant_">MAX_BYTES</span>
+
+    result = <span class="hljs-title class_">TaskCsvImport</span>.new(<span class="hljs-variable">@project</span>, file.read).call
+    <span class="hljs-keyword">if</span> result.success?
+      redirect_to <span class="hljs-variable">@project</span>, <span class="hljs-symbol">notice:</span> t(<span class="hljs-string">&quot;notices.imported&quot;</span>, <span class="hljs-symbol">count:</span> result.tasks.size)
+    <span class="hljs-keyword">else</span>
+      <span class="hljs-variable">@errors</span> = result.errors
+      render <span class="hljs-symbol">:new</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:unprocessable_content</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_project</span>
+    <span class="hljs-variable">@project</span> = <span class="hljs-title class_">Project</span>.find(params.expect(<span class="hljs-symbol">:project_id</span>))
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task.rb</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Task</span> &lt; <span class="hljs-title class_ inherited__">ApplicationRecord</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Filterable</span>
+  <span class="hljs-keyword">include</span> <span class="hljs-title class_">Labelable</span>
+
+  belongs_to <span class="hljs-symbol">:project</span>
+  belongs_to <span class="hljs-symbol">:assignee</span>, <span class="hljs-symbol">class_name:</span> <span class="hljs-string">&quot;User&quot;</span>, <span class="hljs-symbol">optional:</span> <span class="hljs-literal">true</span>
+  has_many <span class="hljs-symbol">:comments</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:destroy</span>
+  has_many <span class="hljs-symbol">:task_labels</span>, <span class="hljs-symbol">dependent:</span> <span class="hljs-symbol">:destroy</span>
+  has_many <span class="hljs-symbol">:labels</span>, <span class="hljs-symbol">through:</span> <span class="hljs-symbol">:task_labels</span>
+
+  enum <span class="hljs-symbol">:status</span>, { <span class="hljs-symbol">todo:</span> <span class="hljs-string">&quot;todo&quot;</span>, <span class="hljs-symbol">doing:</span> <span class="hljs-string">&quot;doing&quot;</span>, <span class="hljs-symbol">done:</span> <span class="hljs-string">&quot;done&quot;</span> }, <span class="hljs-symbol">validate:</span> <span class="hljs-literal">true</span>
+
+  normalizes <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">with:</span> -&gt;(title) { title.squish }
+
+  validates <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">presence:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">100</span> }
+  validates <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">length:</span> { <span class="hljs-symbol">maximum:</span> <span class="hljs-number">5_000</span> }
+
+  before_save <span class="hljs-symbol">:set_completed_at</span>, <span class="hljs-symbol">if:</span> <span class="hljs-symbol">:status_changed?</span>
+
+  scope <span class="hljs-symbol">:overdue</span>, -&gt; { not_done.where(<span class="hljs-symbol">due_on:</span> ...<span class="hljs-title class_">Date</span>.current) }
+  scope <span class="hljs-symbol">:due_soon</span>, -&gt;(days = <span class="hljs-number">3</span>) { not_done.where(<span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current..days.days.from_now.to_date) }
+  scope <span class="hljs-symbol">:by_due</span>, -&gt; { order(<span class="hljs-symbol">:due_on</span>, <span class="hljs-symbol">:id</span>) }
+  <span class="hljs-comment"># 終わっていないものを先に、締め切りの近い順。終わったものは、新しい順</span>
+  scope <span class="hljs-symbol">:for_list</span>, -&gt; { order(<span class="hljs-symbol">completed_at:</span> <span class="hljs-symbol">:desc</span>).by_due }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">overdue?</span>
+    due_on.present? &amp;&amp; due_on &lt; <span class="hljs-title class_">Date</span>.current &amp;&amp; !done?
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_completed_at</span>
+    <span class="hljs-variable language_">self</span>.completed_at = done? ? <span class="hljs-title class_">Time</span>.current : <span class="hljs-literal">nil</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task/filterable.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">Task::Filterable</span>
+  <span class="hljs-keyword">extend</span> <span class="hljs-title class_">ActiveSupport::Concern</span>
+
+  included <span class="hljs-keyword">do</span>
+    <span class="hljs-comment"># scope は、中で nil を返すと「絞り込まない」という意味になる</span>
+    scope <span class="hljs-symbol">:with_status</span>, -&gt;(status) { where(<span class="hljs-symbol">status:</span> status) <span class="hljs-keyword">if</span> statuses.key?(status) }
+    scope <span class="hljs-symbol">:assigned_to</span>, -&gt;(id) { where(<span class="hljs-symbol">assignee_id:</span> id) <span class="hljs-keyword">if</span> id.present? }
+    scope <span class="hljs-symbol">:labeled</span>, -&gt;(name) { where(<span class="hljs-symbol">id:</span> <span class="hljs-title class_">TaskLabel</span>.joins(<span class="hljs-symbol">:label</span>).where(<span class="hljs-symbol">label:</span> { <span class="hljs-symbol">name:</span> name }).select(<span class="hljs-symbol">:task_id</span>)) <span class="hljs-keyword">if</span> name.present? }
+    scope <span class="hljs-symbol">:titled</span>, -&gt;(word) { where(<span class="hljs-string">&quot;tasks.title LIKE ?&quot;</span>, <span class="hljs-string">&quot;%<span class="hljs-subst">#{sanitize_sql_like(word)}</span>%&quot;</span>) <span class="hljs-keyword">if</span> word.present? }
+  <span class="hljs-keyword">end</span>
+
+  class_methods <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">filter_by</span>(<span class="hljs-params"><span class="hljs-symbol">status:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">assignee_id:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">label:</span> <span class="hljs-literal">nil</span>, <span class="hljs-symbol">q:</span> <span class="hljs-literal">nil</span></span>)
+      with_status(status).assigned_to(assignee_id).labeled(label).titled(q)
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/models/task_csv_export.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;csv&quot;</span>
+
+<span class="hljs-comment"># タスクの一覧を、表計算ソフトで開ける CSV にする</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TaskCsvExport</span>
+  <span class="hljs-variable constant_">HEADERS</span> = <span class="hljs-string">%w[タイトル 締め切り 担当 状態 ラベル]</span>.freeze
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">tasks</span>)
+    <span class="hljs-variable">@tasks</span> = tasks
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 先頭の印（BOM）がないと、表計算ソフトで文字化けすることがある</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_s</span>
+    <span class="hljs-string">&quot;\uFEFF&quot;</span> + <span class="hljs-variable constant_">CSV</span>.generate { |<span class="hljs-params">csv</span>| [<span class="hljs-variable constant_">HEADERS</span>, *rows].each { |<span class="hljs-params">row</span>| csv &lt;&lt; row.map { |<span class="hljs-params">cell</span>| plain(cell) } } }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">rows</span>
+    <span class="hljs-variable">@tasks</span>.map <span class="hljs-keyword">do</span> |<span class="hljs-params">task</span>|
+      [task.title, task.due_on&amp;.iso8601, task.assignee&amp;.name, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-string">&quot;status.<span class="hljs-subst">#{task.status}</span>&quot;</span>), task.label_names.presence]
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># = などで始まる文字は、開いたときに式として実行される。頭に &#x27; を付けて、ただの文字にする</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">plain</span>(<span class="hljs-params">cell</span>) = cell.to_s.match?(<span class="hljs-regexp">/\A[=+\-@\t\r]/</span>) ? <span class="hljs-string">&quot;&#x27;<span class="hljs-subst">#{cell}</span>&quot;</span> : cell
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/projects/show.html.erb %&gt;</span><span class="language-xml">
+&lt;%</span><span class="language-ruby"> content_for <span class="hljs-symbol">:title</span>, <span class="hljs-variable">@project</span>.name </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>&lt;%=</span><span class="language-ruby"> <span class="hljs-variable">@project</span>.name </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;新しいタスク&quot;</span>, new_project_task_path(<span class="hljs-variable">@project</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;名前を変える&quot;</span>, edit_project_path(<span class="hljs-variable">@project</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;取り込む&quot;</span>, new_project_import_path(<span class="hljs-variable">@project</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> link_to <span class="hljs-string">&quot;書き出す&quot;</span>, project_path(<span class="hljs-variable">@project</span>, <span class="hljs-symbol">format:</span> <span class="hljs-symbol">:csv</span>, **<span class="hljs-variable">@filter</span>) </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+&lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;filter&quot;</span>, <span class="hljs-symbol">project:</span> <span class="hljs-variable">@project</span>, <span class="hljs-symbol">filter:</span> <span class="hljs-variable">@filter</span> </span><span class="language-xml">%&gt;
+
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tasks&quot;</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> render <span class="hljs-variable">@tasks</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> <span class="hljs-variable">@tasks</span>.empty? </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>タスクはありません。<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> <span class="hljs-variable">@project</span>.archived? </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;使うものに戻す&quot;</span>, project_archive_path(<span class="hljs-variable">@project</span>), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">else</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> button_to <span class="hljs-string">&quot;しまう&quot;</span>, project_archive_path(<span class="hljs-variable">@project</span>) </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/projects/_filter.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (project:, filter:) %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">url:</span> project_path(project), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:get</span>, <span class="hljs-symbol">class:</span> <span class="hljs-string">&quot;filter&quot;</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:q</span>, <span class="hljs-string">&quot;ことば&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.search_field <span class="hljs-symbol">:q</span>, <span class="hljs-symbol">value:</span> filter[<span class="hljs-symbol">:q</span>] </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:status</span>, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:status</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:status</span>, options_for_select(status_options, filter[<span class="hljs-symbol">:status</span>]), <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;すべて&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:assignee_id</span>, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:assignee</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:assignee_id</span>, options_from_collection_for_select(<span class="hljs-title class_">User</span>.order(<span class="hljs-symbol">:name</span>), <span class="hljs-symbol">:id</span>, <span class="hljs-symbol">:name</span>, filter[<span class="hljs-symbol">:assignee_id</span>].to_i), <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;すべて&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:label</span>, <span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-symbol">:labels</span>) </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:label</span>, options_for_select(<span class="hljs-title class_">Label</span>.order(<span class="hljs-symbol">:name</span>).pluck(<span class="hljs-symbol">:name</span>), filter[<span class="hljs-symbol">:label</span>]), <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;すべて&quot;</span> </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> form.submit <span class="hljs-string">&quot;絞り込む&quot;</span>, <span class="hljs-symbol">name:</span> <span class="hljs-literal">nil</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/imports/new.html.erb %&gt;</span><span class="language-xml">
+&lt;%</span><span class="language-ruby"> content_for <span class="hljs-symbol">:title</span>, <span class="hljs-string">&quot;CSV の取り込み&quot;</span> </span><span class="language-xml">%&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>CSV の取り込み<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>1 行目に「タイトル」「締め切り」「担当」の見出しを書いてください。<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">if</span> <span class="hljs-variable">@errors</span>.any? </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;errors&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>
+    &lt;%</span><span class="language-ruby"> <span class="hljs-variable">@errors</span>.each <span class="hljs-keyword">do</span> |<span class="hljs-params">message</span>| </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>&lt;%=</span><span class="language-ruby"> message </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">url:</span> project_import_path(<span class="hljs-variable">@project</span>), <span class="hljs-symbol">multipart:</span> <span class="hljs-literal">true</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:file</span>, <span class="hljs-string">&quot;ファイル&quot;</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.file_field <span class="hljs-symbol">:file</span>, <span class="hljs-symbol">accept:</span> <span class="hljs-string">&quot;.csv,text/csv&quot;</span>, <span class="hljs-symbol">required:</span> <span class="hljs-literal">true</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> form.submit <span class="hljs-string">&quot;取り込む&quot;</span> </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<pre><code class="language-erb"><span class="hljs-comment">&lt;%# app/views/tasks/_form.html.erb %&gt;</span><span class="language-xml">
+</span><span class="hljs-comment">&lt;%# locals: (task:, url:) %&gt;</span><span class="language-xml">
+&lt;%=</span><span class="language-ruby"> form_with <span class="hljs-symbol">model:</span> task, <span class="hljs-symbol">url:</span> url <span class="hljs-keyword">do</span> |<span class="hljs-params">form</span>| </span><span class="language-xml">%&gt;
+  &lt;%=</span><span class="language-ruby"> render <span class="hljs-string">&quot;shared/errors&quot;</span>, <span class="hljs-symbol">record:</span> task </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:title</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.text_field <span class="hljs-symbol">:title</span>, <span class="hljs-symbol">required:</span> <span class="hljs-literal">true</span>, <span class="hljs-symbol">maxlength:</span> <span class="hljs-number">100</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:notes</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.text_area <span class="hljs-symbol">:notes</span>, <span class="hljs-symbol">rows:</span> <span class="hljs-number">5</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:due_on</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.date_field <span class="hljs-symbol">:due_on</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:status</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.select <span class="hljs-symbol">:status</span>, status_options </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:assignee_id</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.collection_select <span class="hljs-symbol">:assignee_id</span>, <span class="hljs-title class_">User</span>.order(<span class="hljs-symbol">:name</span>), <span class="hljs-symbol">:id</span>, <span class="hljs-symbol">:name</span>, <span class="hljs-symbol">include_blank:</span> <span class="hljs-string">&quot;なし&quot;</span> </span><span class="language-xml">%&gt;
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    &lt;%=</span><span class="language-ruby"> form.label <span class="hljs-symbol">:label_names</span> </span><span class="language-xml">%&gt;
+    &lt;%=</span><span class="language-ruby"> form.text_field <span class="hljs-symbol">:label_names</span>, <span class="hljs-symbol">list:</span> <span class="hljs-string">&quot;labels&quot;</span>, <span class="hljs-symbol">placeholder:</span> <span class="hljs-string">&quot;買い物, 急ぎ&quot;</span> </span><span class="language-xml">%&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">datalist</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;labels&quot;</span>&gt;</span>&lt;%=</span><span class="language-ruby"> options_for_select <span class="hljs-title class_">Label</span>.order(<span class="hljs-symbol">:name</span>).pluck(<span class="hljs-symbol">:name</span>) </span><span class="language-xml">%&gt;<span class="hljs-tag">&lt;/<span class="hljs-name">datalist</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  &lt;%=</span><span class="language-ruby"> form.submit </span><span class="language-xml">%&gt;
+&lt;%</span><span class="language-ruby"> <span class="hljs-keyword">end</span> </span><span class="language-xml">%&gt;
+</span></code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># app/helpers/tasks_helper.rb</span>
+<span class="hljs-keyword">module</span> <span class="hljs-title class_">TasksHelper</span>
+  <span class="hljs-comment"># [[&quot;これから&quot;, &quot;todo&quot;], …]</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">status_options</span> = <span class="hljs-title class_">Task</span>.statuses.keys.map { |<span class="hljs-params">status</span>| [<span class="hljs-title class_">Task</span>.human_attribute_name(<span class="hljs-string">&quot;status.<span class="hljs-subst">#{status}</span>&quot;</span>), status] }
+
+  <span class="hljs-comment"># 終わったかどうかで、押したときの動きが変わるボタン</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">completion_button</span>(<span class="hljs-params">task</span>)
+    <span class="hljs-keyword">if</span> task.done?
+      button_to <span class="hljs-string">&quot;戻す&quot;</span>, task_completion_path(task), <span class="hljs-symbol">method:</span> <span class="hljs-symbol">:delete</span>, <span class="hljs-symbol">aria:</span> { <span class="hljs-symbol">label:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{task.title}</span>を、終わっていない状態に戻す&quot;</span> }
+    <span class="hljs-keyword">else</span>
+      button_to <span class="hljs-string">&quot;終わった&quot;</span>, task_completion_path(task), <span class="hljs-symbol">aria:</span> { <span class="hljs-symbol">label:</span> <span class="hljs-string">&quot;<span class="hljs-subst">#{task.title}</span>を終わらせる&quot;</span> }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-ruby"><span class="hljs-comment"># db/seeds.rb</span>
+<span class="hljs-comment"># 何度実行しても同じ結果になるように、探してから作る</span>
+yamada = <span class="hljs-title class_">User</span>.find_or_create_by!(<span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;yamada@example.com&quot;</span>) { |<span class="hljs-params">user</span>| user.name = <span class="hljs-string">&quot;山田&quot;</span> }
+sato = <span class="hljs-title class_">User</span>.find_or_create_by!(<span class="hljs-symbol">email:</span> <span class="hljs-string">&quot;sato@example.com&quot;</span>) { |<span class="hljs-params">user</span>| user.name = <span class="hljs-string">&quot;佐藤&quot;</span> }
+shopping, urgent = <span class="hljs-string">%w[買い物 急ぎ]</span>.map { |<span class="hljs-params">name</span>| <span class="hljs-title class_">Label</span>.find_or_create_by!(<span class="hljs-symbol">name:</span> name) }
+
+home = <span class="hljs-title class_">Project</span>.find_or_create_by!(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;家のこと&quot;</span>)
+<span class="hljs-keyword">if</span> home.tasks.none?
+  home.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;牛乳を買う&quot;</span>, <span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current, <span class="hljs-symbol">assignee:</span> yamada, <span class="hljs-symbol">labels:</span> [shopping])
+  home.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;電気代を払う&quot;</span>, <span class="hljs-symbol">due_on:</span> <span class="hljs-title class_">Date</span>.current.yesterday, <span class="hljs-symbol">assignee:</span> sato, <span class="hljs-symbol">labels:</span> [urgent])
+  home.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;本を返す&quot;</span>, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:done</span>)
+<span class="hljs-keyword">end</span>
+
+work = <span class="hljs-title class_">Project</span>.find_or_create_by!(<span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;仕事&quot;</span>)
+work.tasks.create!(<span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;週報を書く&quot;</span>, <span class="hljs-symbol">assignee:</span> yamada, <span class="hljs-symbol">status:</span> <span class="hljs-symbol">:doing</span>) <span class="hljs-keyword">if</span> work.tasks.none?
+</code></pre>
+<ul>
+<li><code>ActiveSupport::Concern</code> に絞り込みを分けたので、<code>Task</code> は 1 画面に収まる</li>
+<li>取り込みと書き出しは、画面を知らないクラス。テストも、コマンドからの実行も簡単</li>
+<li>書き出しで <code>=</code> の前に <code>'</code> を付けるのは、CSV を開いた表計算ソフトが、利用者の書いた文字を式として実行するのを防ぐため</li>
+</ul>
+</div><footer class="ending"><a class="next" href="../part06/index.html" data-part="6"><span>次は</span><span class="ring" data-part="6" data-kind="part">6</span><b>第 6 部 フロントエンド</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#第-24-章">第 24 章</a></li><li class="h3"><a href="#24-1-の解答">24-1 の解答</a></li><li class="h3"><a href="#24-2-の解答">24-2 の解答</a></li><li class="h3"><a href="#24-3-の解答">24-3 の解答</a></li><li class="h3"><a href="#24-4-の解答">24-4 の解答</a></li><li class="h3"><a href="#24-5-の解答">24-5 の解答</a></li><li class="h3"><a href="#24-6-の解答">24-6 の解答</a></li><li class="h2"><a href="#第-25-章">第 25 章</a></li><li class="h3"><a href="#25-1-の解答">25-1 の解答</a></li><li class="h3"><a href="#25-2-の解答">25-2 の解答</a></li><li class="h3"><a href="#25-3-の解答">25-3 の解答</a></li><li class="h3"><a href="#25-4-の解答">25-4 の解答</a></li><li class="h3"><a href="#25-5-の解答">25-5 の解答</a></li><li class="h3"><a href="#25-6-の解答">25-6 の解答</a></li><li class="h2"><a href="#第-26-章">第 26 章</a></li><li class="h3"><a href="#26-1-の解答">26-1 の解答</a></li><li class="h3"><a href="#26-2-の解答">26-2 の解答</a></li><li class="h3"><a href="#26-3-の解答">26-3 の解答</a></li><li class="h3"><a href="#26-4-の解答">26-4 の解答</a></li><li class="h3"><a href="#26-5-の解答">26-5 の解答</a></li><li class="h3"><a href="#26-6-の解答">26-6 の解答</a></li><li class="h2"><a href="#第-27-章">第 27 章</a></li><li class="h3"><a href="#27-1-の解答">27-1 の解答</a></li><li class="h3"><a href="#27-2-の解答">27-2 の解答</a></li><li class="h3"><a href="#27-3-の解答">27-3 の解答</a></li><li class="h3"><a href="#27-4-の解答">27-4 の解答</a></li><li class="h3"><a href="#27-5-の解答">27-5 の解答</a></li><li class="h3"><a href="#27-6-の解答">27-6 の解答</a></li><li class="h2"><a href="#第-28-章">第 28 章</a></li><li class="h3"><a href="#28-1-の解答">28-1 の解答</a></li><li class="h3"><a href="#28-2-の解答">28-2 の解答</a></li><li class="h3"><a href="#28-3-の解答">28-3 の解答</a></li><li class="h3"><a href="#28-4-の解答">28-4 の解答</a></li><li class="h3"><a href="#28-5-の解答">28-5 の解答</a></li><li class="h3"><a href="#28-6-の解答">28-6 の解答</a></li><li class="h2"><a href="#第-29-章">第 29 章</a></li><li class="h3"><a href="#29-1-の解答">29-1 の解答</a></li><li class="h3"><a href="#29-2-の解答">29-2 の解答</a></li><li class="h3"><a href="#29-3-の解答">29-3 の解答</a></li><li class="h3"><a href="#29-4-の解答">29-4 の解答</a></li><li class="h3"><a href="#29-5-の解答">29-5 の解答</a></li><li class="h3"><a href="#29-6-の解答">29-6 の解答</a></li><li class="h2"><a href="#第-30-章">第 30 章</a></li><li class="h3"><a href="#30-1-の解答">30-1 の解答</a></li><li class="h3"><a href="#30-2-の解答">30-2 の解答</a></li><li class="h3"><a href="#30-3-の解答">30-3 の解答</a></li><li class="h3"><a href="#30-4-の解答">30-4 の解答</a></li><li class="h3"><a href="#30-5-の解答">30-5 の解答</a></li><li class="h3"><a href="#30-6-の解答">30-6 の解答</a></li><li class="h2"><a href="#総合演習">総合演習</a></li><li class="h3"><a href="#参考実装">参考実装</a></li></ul></nav></div></body></html>

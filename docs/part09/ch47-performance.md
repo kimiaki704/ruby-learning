@@ -26,7 +26,7 @@ Instruments の Time Profiler を開き、いちばん重い関数から順に�
 | p95 | 20 回のうち 19 回は、これより速い。目標に使う |
 | p99 | 100 回に 1 回の、ひどいとき。よく使う人ほど当たる |
 
-**動かせる図**：[平均と p95](https://kimiaki704.github.io/ruby-learning/figures/#ch47-pct)
+**動かせる図**：[平均と p95](https://kimiaki704.github.io/ruby-learning/part09/ch47-performance.html#ch47-pct)
 
 目標は、先に決めます。「一覧の画面は、p95 で 300 ミリ秒以下」のように、**画面・割合・数字**の 3 つをそろえます。決めておかないと、いつまでも直し続けてしまいます。
 

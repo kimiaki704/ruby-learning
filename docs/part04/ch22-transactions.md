@@ -93,7 +93,7 @@ psql tx_lab -c "SELECT stock, (SELECT count(*) FROM sales) AS sold FROM tickets"
 
 ![2 人が同じ在庫 20 を読み、それぞれ 19 と書くので、2 枚売れたのに 1 枚しか減らない](../images/ch22-1.png)
 
-**動かせる図**：[同時の更新](https://kimiaki704.github.io/ruby-learning/figures/#ch22-lost)
+**動かせる図**：[同時の更新](https://kimiaki704.github.io/ruby-learning/part04/ch22-transactions.html#ch22-lost)
 
 2 人とも 20 を読み、2 人とも 19 と書いた。1 人分の書き込みが、消えたことになります。
 

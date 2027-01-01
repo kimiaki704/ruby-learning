@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>第 15 章　Rack｜ゼロから学ぶバックエンド・Web 開発</title><meta name="description" content="Rack アプリの 3 つの約束を説明し、最小のアプリを書ける。HTTP のリクエストが、env のどこに入るかを言える。自作のサーバーで、Rack アプリを動かせる。ミドルウェアを書き、use の順番の意味を説明できる。サーバーを起動せず"/><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="../assets/book.css?013dfa47"/><script defer="" src="../assets/book.js?013dfa47"></script></head><body data-root="../"><a class="skip" href="#main">本文へ</a><header class="bar"><a class="menu" href="#contents">目次</a><a class="title" href="../index.html">ゼロから学ぶバックエンド・Web 開発</a><div id="search"></div></header><div class="page"><nav id="contents" class="sidebar" aria-label="目次"><a class="sidebar-close" href="#top">閉じる</a><p><a href="../index.html">表紙</a><a href="../intro.html">はじめに</a><a href="../figures/index.html">動かせる図の一覧</a></p><details><summary><span class="part-mark" data-part="0">0</span>準備</summary><ol class="line" data-part="0"><li><a href="../part00/ch00-setup.html" data-page="part00/ch00-setup.html"><span class="ring" data-part="0" data-kind="chapter">0</span><span class="station">開発<wbr/>環境と<wbr/>観察<wbr/>ツール</span></a></li></ol></details><details><summary><span class="part-mark" data-part="1">1</span>ネットワークと HTTP</summary><a class="part-top" href="../part01/index.html">この部で学ぶこと</a><ol class="line" data-part="1"><li><a href="../part01/ch01-overview.html" data-page="part01/ch01-overview.html"><span class="ring" data-part="1" data-kind="chapter">1</span><span class="station">全体像</span></a></li><li><a href="../part01/ch02-ip.html" data-page="part01/ch02-ip.html"><span class="ring" data-part="1" data-kind="chapter">2</span><span class="station">IP</span></a></li><li><a href="../part01/ch03-tcp-udp.html" data-page="part01/ch03-tcp-udp.html"><span class="ring" data-part="1" data-kind="chapter">3</span><span class="station">TCP と <wbr/>UDP</span></a></li><li><a href="../part01/ch04-dns.html" data-page="part01/ch04-dns.html"><span class="ring" data-part="1" data-kind="chapter">4</span><span class="station">DNS</span></a></li><li><a href="../part01/ch05-http.html" data-page="part01/ch05-http.html"><span class="ring" data-part="1" data-kind="chapter">5</span><span class="station">HTTP</span></a></li><li><a href="../part01/ch06-tls.html" data-page="part01/ch06-tls.html"><span class="ring" data-part="1" data-kind="chapter">6</span><span class="station">TLS と <wbr/>HTTPS</span></a></li><li><a href="../part01/ch07-production-path.html" data-page="part01/ch07-production-path.html"><span class="ring" data-part="1" data-kind="chapter">7</span><span class="station">本番の<wbr/>経路</span></a></li><li><a href="../part01/capstone.html" data-page="part01/capstone.html"><span class="ring" data-part="1" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part01/answers.html" data-page="part01/answers.html"><span class="ring" data-part="1" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="2">2</span>Ruby</summary><a class="part-top" href="../part02/index.html">この部で学ぶこと</a><ol class="line" data-part="2"><li><a href="../part02/ch08-values.html" data-page="part02/ch08-values.html"><span class="ring" data-part="2" data-kind="chapter">8</span><span class="station">値と<wbr/>変数</span></a></li><li><a href="../part02/ch09-methods-blocks.html" data-page="part02/ch09-methods-blocks.html"><span class="ring" data-part="2" data-kind="chapter">9</span><span class="station">メソッドと<wbr/>ブロック</span></a></li><li><a href="../part02/ch10-classes-modules.html" data-page="part02/ch10-classes-modules.html"><span class="ring" data-part="2" data-kind="chapter">10</span><span class="station">クラスと<wbr/>モジュール</span></a></li><li><a href="../part02/ch11-collections.html" data-page="part02/ch11-collections.html"><span class="ring" data-part="2" data-kind="chapter">11</span><span class="station">コレクション</span></a></li><li><a href="../part02/ch12-exceptions-io.html" data-page="part02/ch12-exceptions-io.html"><span class="ring" data-part="2" data-kind="chapter">12</span><span class="station">例外と<wbr/>入出力</span></a></li><li><a href="../part02/ch13-gems-quality.html" data-page="part02/ch13-gems-quality.html"><span class="ring" data-part="2" data-kind="chapter">13</span><span class="station">gem と<wbr/>品質<wbr/>ツール</span></a></li><li><a href="../part02/capstone.html" data-page="part02/capstone.html"><span class="ring" data-part="2" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part02/answers.html" data-page="part02/answers.html"><span class="ring" data-part="2" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details open=""><summary><span class="part-mark" data-part="3">3</span>Web サーバーと Rack</summary><a class="part-top" href="../part03/index.html">この部で学ぶこと</a><ol class="line" data-part="3"><li><a href="../part03/ch14-concurrency.html" data-page="part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a></li><li><a href="../part03/ch15-rack.html" data-page="part03/ch15-rack.html" aria-current="page"><span class="ring" data-part="3" data-kind="chapter">15</span><span class="station">Rack</span></a></li><li><a href="../part03/ch16-routing-views.html" data-page="part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></li><li><a href="../part03/ch17-mini-framework.html" data-page="part03/ch17-mini-framework.html"><span class="ring" data-part="3" data-kind="chapter">17</span><span class="station">ミニ<wbr/>フレーム<wbr/>ワーク</span></a></li><li><a href="../part03/capstone.html" data-page="part03/capstone.html"><span class="ring" data-part="3" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part03/answers.html" data-page="part03/answers.html"><span class="ring" data-part="3" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="4">4</span>データベース</summary><a class="part-top" href="../part04/index.html">この部で学ぶこと</a><ol class="line" data-part="4"><li><a href="../part04/ch18-relational-sql.html" data-page="part04/ch18-relational-sql.html"><span class="ring" data-part="4" data-kind="chapter">18</span><span class="station">リレーショナル<wbr/>モデルと <wbr/>SQL</span></a></li><li><a href="../part04/ch19-joins-aggregation.html" data-page="part04/ch19-joins-aggregation.html"><span class="ring" data-part="4" data-kind="chapter">19</span><span class="station">結合と<wbr/>集計</span></a></li><li><a href="../part04/ch20-table-design.html" data-page="part04/ch20-table-design.html"><span class="ring" data-part="4" data-kind="chapter">20</span><span class="station">テーブル<wbr/>設計</span></a></li><li><a href="../part04/ch21-indexes.html" data-page="part04/ch21-indexes.html"><span class="ring" data-part="4" data-kind="chapter">21</span><span class="station">インデックスと<wbr/>実行<wbr/>計画</span></a></li><li><a href="../part04/ch22-transactions.html" data-page="part04/ch22-transactions.html"><span class="ring" data-part="4" data-kind="chapter">22</span><span class="station">トランザクション</span></a></li><li><a href="../part04/ch23-from-ruby.html" data-page="part04/ch23-from-ruby.html"><span class="ring" data-part="4" data-kind="chapter">23</span><span class="station">Ruby から<wbr/>使う</span></a></li><li><a href="../part04/capstone.html" data-page="part04/capstone.html"><span class="ring" data-part="4" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part04/answers.html" data-page="part04/answers.html"><span class="ring" data-part="4" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="5">5</span>Rails</summary><a class="part-top" href="../part05/index.html">この部で学ぶこと</a><ol class="line" data-part="5"><li><a href="../part05/ch24-rails-overview.html" data-page="part05/ch24-rails-overview.html"><span class="ring" data-part="5" data-kind="chapter">24</span><span class="station">Rails の<wbr/>全体像</span></a></li><li><a href="../part05/ch25-routing-controllers.html" data-page="part05/ch25-routing-controllers.html"><span class="ring" data-part="5" data-kind="chapter">25</span><span class="station">ルーティングと<wbr/>コントローラ</span></a></li><li><a href="../part05/ch26-models-migrations.html" data-page="part05/ch26-models-migrations.html"><span class="ring" data-part="5" data-kind="chapter">26</span><span class="station">モデルと<wbr/>マイグレーション</span></a></li><li><a href="../part05/ch27-associations-queries.html" data-page="part05/ch27-associations-queries.html"><span class="ring" data-part="5" data-kind="chapter">27</span><span class="station">関連と<wbr/>クエリ</span></a></li><li><a href="../part05/ch28-views-forms.html" data-page="part05/ch28-views-forms.html"><span class="ring" data-part="5" data-kind="chapter">28</span><span class="station">ビューと<wbr/>フォーム</span></a></li><li><a href="../part05/ch29-design.html" data-page="part05/ch29-design.html"><span class="ring" data-part="5" data-kind="chapter">29</span><span class="station">設計</span></a></li><li><a href="../part05/ch30-debugging.html" data-page="part05/ch30-debugging.html"><span class="ring" data-part="5" data-kind="chapter">30</span><span class="station">デバッグ</span></a></li><li><a href="../part05/capstone.html" data-page="part05/capstone.html"><span class="ring" data-part="5" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part05/answers.html" data-page="part05/answers.html"><span class="ring" data-part="5" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="6">6</span>フロントエンド</summary><a class="part-top" href="../part06/index.html">この部で学ぶこと</a><ol class="line" data-part="6"><li><a href="../part06/ch31-html.html" data-page="part06/ch31-html.html"><span class="ring" data-part="6" data-kind="chapter">31</span><span class="station">HTML</span></a></li><li><a href="../part06/ch32-css.html" data-page="part06/ch32-css.html"><span class="ring" data-part="6" data-kind="chapter">32</span><span class="station">CSS</span></a></li><li><a href="../part06/ch33-javascript.html" data-page="part06/ch33-javascript.html"><span class="ring" data-part="6" data-kind="chapter">33</span><span class="station">JavaScript</span></a></li><li><a href="../part06/ch34-hotwire.html" data-page="part06/ch34-hotwire.html"><span class="ring" data-part="6" data-kind="chapter">34</span><span class="station">Hotwire</span></a></li><li><a href="../part06/capstone.html" data-page="part06/capstone.html"><span class="ring" data-part="6" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part06/answers.html" data-page="part06/answers.html"><span class="ring" data-part="6" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="7">7</span>API と認証・認可</summary><a class="part-top" href="../part07/index.html">この部で学ぶこと</a><ol class="line" data-part="7"><li><a href="../part07/ch35-api-design.html" data-page="part07/ch35-api-design.html"><span class="ring" data-part="7" data-kind="chapter">35</span><span class="station">API <wbr/>設計</span></a></li><li><a href="../part07/ch36-api-implementation.html" data-page="part07/ch36-api-implementation.html"><span class="ring" data-part="7" data-kind="chapter">36</span><span class="station">API の<wbr/>実装と<wbr/>スキーマ</span></a></li><li><a href="../part07/ch37-authentication.html" data-page="part07/ch37-authentication.html"><span class="ring" data-part="7" data-kind="chapter">37</span><span class="station">認証</span></a></li><li><a href="../part07/ch38-oauth-oidc.html" data-page="part07/ch38-oauth-oidc.html"><span class="ring" data-part="7" data-kind="chapter">38</span><span class="station">OAuth と <wbr/>OpenID <wbr/>Connect</span></a></li><li><a href="../part07/ch39-authorization.html" data-page="part07/ch39-authorization.html"><span class="ring" data-part="7" data-kind="chapter">39</span><span class="station">認可と<wbr/>アプリ<wbr/>連携</span></a></li><li><a href="../part07/capstone.html" data-page="part07/capstone.html"><span class="ring" data-part="7" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part07/answers.html" data-page="part07/answers.html"><span class="ring" data-part="7" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="8">8</span>セキュリティ</summary><a class="part-top" href="../part08/index.html">この部で学ぶこと</a><ol class="line" data-part="8"><li><a href="../part08/ch40-vulnerabilities.html" data-page="part08/ch40-vulnerabilities.html"><span class="ring" data-part="8" data-kind="chapter">40</span><span class="station">代表的な<wbr/>脆弱性</span></a></li><li><a href="../part08/ch41-defenses.html" data-page="part08/ch41-defenses.html"><span class="ring" data-part="8" data-kind="chapter">41</span><span class="station">守りの<wbr/>仕組み</span></a></li><li><a href="../part08/ch42-dependencies.html" data-page="part08/ch42-dependencies.html"><span class="ring" data-part="8" data-kind="chapter">42</span><span class="station">依存<wbr/>パッケージと<wbr/>診断</span></a></li><li><a href="../part08/capstone.html" data-page="part08/capstone.html"><span class="ring" data-part="8" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part08/answers.html" data-page="part08/answers.html"><span class="ring" data-part="8" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="9">9</span>品質と性能</summary><a class="part-top" href="../part09/index.html">この部で学ぶこと</a><ol class="line" data-part="9"><li><a href="../part09/ch43-test-strategy.html" data-page="part09/ch43-test-strategy.html"><span class="ring" data-part="9" data-kind="chapter">43</span><span class="station">テスト<wbr/>戦略</span></a></li><li><a href="../part09/ch44-rails-testing.html" data-page="part09/ch44-rails-testing.html"><span class="ring" data-part="9" data-kind="chapter">44</span><span class="station">Rails の<wbr/>テスト</span></a></li><li><a href="../part09/ch45-async-jobs.html" data-page="part09/ch45-async-jobs.html"><span class="ring" data-part="9" data-kind="chapter">45</span><span class="station">非同期<wbr/>処理</span></a></li><li><a href="../part09/ch46-caching.html" data-page="part09/ch46-caching.html"><span class="ring" data-part="9" data-kind="chapter">46</span><span class="station">キャッシュ</span></a></li><li><a href="../part09/ch47-performance.html" data-page="part09/ch47-performance.html"><span class="ring" data-part="9" data-kind="chapter">47</span><span class="station">性能<wbr/>計測</span></a></li><li><a href="../part09/capstone.html" data-page="part09/capstone.html"><span class="ring" data-part="9" data-kind="capstone">演</span><span class="station">総合<wbr/>演習</span></a></li><li><a href="../part09/answers.html" data-page="part09/answers.html"><span class="ring" data-part="9" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details><details><summary><span class="part-mark" data-part="10">10</span>本番運用と卒業制作</summary><a class="part-top" href="../part10/index.html">この部で学ぶこと</a><ol class="line" data-part="10"><li><a href="../part10/ch48-linux.html" data-page="part10/ch48-linux.html"><span class="ring" data-part="10" data-kind="chapter">48</span><span class="station">Linux と<wbr/>プロセス</span></a></li><li><a href="../part10/ch49-containers.html" data-page="part10/ch49-containers.html"><span class="ring" data-part="10" data-kind="chapter">49</span><span class="station">コンテナ</span></a></li><li><a href="../part10/ch50-cicd-deploy.html" data-page="part10/ch50-cicd-deploy.html"><span class="ring" data-part="10" data-kind="chapter">50</span><span class="station">CI/<wbr/>CD と<wbr/>デプロイ</span></a></li><li><a href="../part10/ch51-monitoring.html" data-page="part10/ch51-monitoring.html"><span class="ring" data-part="10" data-kind="chapter">51</span><span class="station">監視と<wbr/>障害<wbr/>対応</span></a></li><li><a href="../part10/extra-photos.html" data-page="part10/extra-photos.html"><span class="ring" data-part="10" data-kind="extra">補</span><span class="station">写真を<wbr/>預かる</span></a></li><li><a href="../part10/ch52-graduation.html" data-page="part10/ch52-graduation.html"><span class="ring" data-part="10" data-kind="chapter">52</span><span class="station">卒業<wbr/>制作</span></a></li><li><a href="../part10/answers.html" data-page="part10/answers.html"><span class="ring" data-part="10" data-kind="answers">答</span><span class="station">解答</span></a></li></ol></details></nav><main id="main" data-part="3" data-path="part03/ch15-rack.html" data-name="第 15 章 Rack"><header class="sign" data-part="3"><p>第 15 章</p><h1>Rack</h1><p class="sub">サーバーとアプリの約束</p><nav class="neighbors" aria-label="前後のページ"><a rel="prev" href="../part03/ch14-concurrency.html"><span class="ring" data-part="3" data-kind="chapter">14</span><span class="station">並行<wbr/>処理</span></a><span class="ring" data-part="3" data-kind="chapter">15</span><a rel="next" href="../part03/ch16-routing-views.html"><span class="ring" data-part="3" data-kind="chapter">16</span><span class="station">ルーティングと<wbr/>ビュー</span></a></nav></header><details class="sections"><summary>このページの中身</summary><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜ約束が必要か">なぜ約束が必要か</a></li><li class="h2"><a href="#3-つの約束">3 つの約束</a></li><li class="h3"><a href="#やってみようpuma-で動かす">やってみよう：Puma で動かす</a></li><li class="h2"><a href="#env-を見る">env を見る</a></li><li class="h2"><a href="#自作のサーバーで-rack-を話す">自作のサーバーで Rack を話す</a></li><li class="h2"><a href="#ミドルウェア">ミドルウェア</a></li><li class="h3"><a href="#順番には意味がある">順番には意味がある</a></li><li class="h2"><a href="#用意されているミドルウェア">用意されているミドルウェア</a></li><li class="h2"><a href="#サーバーなしでテストする">サーバーなしでテストする</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#15-1--env-を予想する">15-1 ★ env を予想する</a></li><li class="h3"><a href="#15-2--順番を入れ替える">15-2 ★ 順番を入れ替える</a></li><li class="h3"><a href="#15-3--メンテナンス中の画面">15-3 ★★ メンテナンス中の画面</a></li><li class="h3"><a href="#15-4--回数を制限する">15-4 ★★ 回数を制限する</a></li><li class="h3"><a href="#15-5--etag-を自作する">15-5 ★★ ETag を自作する</a></li><li class="h3"><a href="#15-6--use-と-run-と-map-を自作する">15-6 ★★★ use と run と map を自作する</a></li></ul></details><div class="article"><h2 id="この章のゴール">この章のゴール</h2>
+<ul>
+<li>Rack アプリの 3 つの約束を説明し、最小のアプリを書ける</li>
+<li>HTTP のリクエストが、<code>env</code> のどこに入るかを言える</li>
+<li>自作のサーバーで、Rack アプリを動かせる</li>
+<li>ミドルウェアを書き、<code>use</code> の順番の意味を説明できる</li>
+<li>サーバーを起動せずに、アプリをテストできる</li>
+</ul>
+<h2 id="ios-の視点">iOS の視点</h2>
+<p>API クライアントを作るとき、共通の処理を一か所にまとめたことがあるはずです。</p>
+<ul>
+<li>認証トークンを付ける</li>
+<li>401 が返ったら、更新してやり直す</li>
+<li>通信のログを残す</li>
+</ul>
+<p>Alamofire の <code>RequestInterceptor</code> や、Dio の <code>Interceptor</code> がその場所です。サーバー側にも同じものがあり、ミドルウェアと呼びます。違うのは向きだけです。クライアントは送る前に手を加え、サーバーは受け取ったあとに手を加えます。</p>
+<h2 id="なぜ約束が必要か">なぜ約束が必要か</h2>
+<p>Web サーバーの仕事は、HTTP を読み書きすることです。フレームワークの仕事は、返す中身を決めることです。間の約束がばらばらだと、サーバーが 3 つ、フレームワークが 3 つあれば、9 通りのつなぎ方が要ります。</p>
+<p>Rack は、その間を 1 つに決めた約束です。</p>
+<figure class="still"><img src="../images/ch15-1.png" alt="" width="760" height="236" loading="lazy"><figcaption>Puma・Falcon・自作サーバーと、Rails・Sinatra・自作フレームワークが、Rack という 1 つの約束でつながる</figcaption></figure>
+<h2 id="3-つの約束">3 つの約束</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/hello.ru</span>
+run -&gt;(env) { [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;Hello, <span class="hljs-subst">#{env[<span class="hljs-string">&quot;PATH_INFO&quot;</span>]}</span>\n&quot;</span>]] }
+</code></pre>
+<p>これで完全な Web アプリです。約束は 3 つしかありません。</p>
+<ol>
+<li>アプリは、<code>call</code> に答えるもの。lambda でも、クラスのインスタンスでもよい</li>
+<li><code>call</code> は、リクエストを表す <code>env</code> という Hash を 1 つ受け取る</li>
+<li><code>call</code> は、<code>[ステータス, ヘッダー, 本文]</code> の 3 つを配列で返す</li>
+</ol>
+<p>細かい決まりもあります。</p>
+<ul>
+<li>ステータスは整数。ヘッダーは Hash で、名前は<strong>小文字</strong>で書く（Rack 3 から）</li>
+<li>本文は <code>each</code> に答えるもの。配列なら、要素が順番に送られる</li>
+<li>本文が <code>close</code> に答えるなら、サーバーは送り終えたあとに必ず呼ぶ</li>
+</ul>
+<h3 id="やってみようpuma-で動かす"><span class="hands">やってみよう</span>Puma で動かす</h3>
+<p>拡張子の <code>.ru</code> は、rackup の略です。中身は Ruby のコードで、<code>run</code> に最後のアプリを渡します。</p>
+<pre><code class="language-bash">bundle <span class="hljs-built_in">exec</span> puma ch15/hello.ru <span class="hljs-attr">-b</span> tcp://127.0.0.1:9292
+curl http://127.0.0.1:9292/world
+</code></pre>
+<pre><code class="language-text">Hello, /world
+</code></pre>
+<p><code>-b</code> を省くと、同じネットワークのほかの端末からも接続できる設定になることがあります（第 2 章の <code>0.0.0.0</code>）。手元で試すときは、<code>127.0.0.1</code> を必ず書いてください。</p>
+<h2 id="env-を見る">env を見る</h2>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/env.ru</span>
+run(<span class="hljs-built_in">lambda</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">env</span>|
+  lines = env.reject { |<span class="hljs-params">key, _</span>| key.start_with?(<span class="hljs-string">&quot;rack.&quot;</span>, <span class="hljs-string">&quot;puma.&quot;</span>) }
+             .sort.map { |<span class="hljs-params">key, value</span>| <span class="hljs-string">&quot;<span class="hljs-subst">#{key}</span> = <span class="hljs-subst">#{value.inspect}</span>\n&quot;</span> }
+  lines &lt;&lt; <span class="hljs-string">&quot;本文 = <span class="hljs-subst">#{env[<span class="hljs-string">&quot;rack.input&quot;</span>]&amp;.read.inspect}</span>\n&quot;</span>
+  [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain; charset=utf-8&quot;</span> }, lines]
+<span class="hljs-keyword">end</span>)
+</code></pre>
+<p><code>puma</code> に <code>ch15/env.ru</code> を渡して起動し、アプリらしいリクエストを送ります。</p>
+<pre><code class="language-bash">curl <span class="hljs-attr">-H</span> <span class="hljs-string">&#x27;X-App-Version: 3.2.0&#x27;</span> <span class="hljs-attr">-H</span> <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  <span class="hljs-attr">-d</span> <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;牛乳&quot;}&#x27;</span> <span class="hljs-string">&#x27;http://127.0.0.1:9292/todos?draft=1&#x27;</span>
+</code></pre>
+<pre><code class="language-text">CONTENT_LENGTH = &quot;18&quot;
+CONTENT_TYPE = &quot;application/json&quot;
+GATEWAY_INTERFACE = &quot;CGI/1.2&quot;
+HTTP_ACCEPT = &quot;*/*&quot;
+HTTP_HOST = &quot;127.0.0.1:9292&quot;
+HTTP_USER_AGENT = &quot;curl/8.5.0&quot;
+HTTP_X_APP_VERSION = &quot;3.2.0&quot;
+PATH_INFO = &quot;/todos&quot;
+QUERY_STRING = &quot;draft=1&quot;
+REMOTE_ADDR = &quot;127.0.0.1&quot;
+REQUEST_METHOD = &quot;POST&quot;
+REQUEST_PATH = &quot;/todos&quot;
+REQUEST_URI = &quot;/todos?draft=1&quot;
+SCRIPT_NAME = &quot;&quot;
+SERVER_NAME = &quot;127.0.0.1&quot;
+SERVER_PORT = &quot;9292&quot;
+SERVER_PROTOCOL = &quot;HTTP/1.1&quot;
+SERVER_SOFTWARE = &quot;puma 8.0.2 Into the Arena&quot;
+本文 = &quot;{\&quot;title\&quot;:\&quot;\xE7\x89\x9B\xE4\xB9\xB3\&quot;}&quot;
+</code></pre>
+<p>第 5 章で読んだ HTTP のメッセージが、Hash に並び替えられただけです。</p>
+<div class="table"><table><thead>
+<tr>
+<th>HTTP</th>
+<th>env のキー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>REQUEST_METHOD</code></td>
+</tr>
+<tr>
+<td><code>/todos</code></td>
+<td><code>PATH_INFO</code></td>
+</tr>
+<tr>
+<td><code>draft=1</code></td>
+<td><code>QUERY_STRING</code></td>
+</tr>
+<tr>
+<td><code>Host: …</code></td>
+<td><code>HTTP_HOST</code></td>
+</tr>
+<tr>
+<td><code>X-App-Version: 3.2.0</code></td>
+<td><code>HTTP_X_APP_VERSION</code>（大文字にし、<code>-</code> を <code>_</code> に変え、<code>HTTP_</code> を付ける）</td>
+</tr>
+<tr>
+<td><code>Content-Type</code>、<code>Content-Length</code></td>
+<td><code>CONTENT_TYPE</code>、<code>CONTENT_LENGTH</code>（この 2 つだけ <code>HTTP_</code> が付かない）</td>
+</tr>
+<tr>
+<td>本文</td>
+<td><code>rack.input</code>（読み出すもの）。文字コードの名札はない</td>
+</tr>
+</tbody>
+</table></div><p><code>env</code> を直接読むのは手間なので、<code>Rack::Request</code> で包むのがふつうです。</p>
+<pre><code class="language-ruby">request = <span class="hljs-title class_">Rack::Request</span>.new(env)
+request.get?                  <span class="hljs-comment"># GET かどうか</span>
+request.path                  <span class="hljs-comment"># &quot;/todos&quot;</span>
+request.params[<span class="hljs-string">&quot;draft&quot;</span>]       <span class="hljs-comment"># &quot;1&quot;。クエリとフォームの両方を読む</span>
+request.cookies[<span class="hljs-string">&quot;theme&quot;</span>]
+</code></pre>
+<h2 id="自作のサーバーで-rack-を話す">自作のサーバーで Rack を話す</h2>
+<p>第 1 部で書いたサーバーは、返す中身もサーバーの中に書いていました。Rack を話せるようにすると、どのアプリでも動かせるようになります。必要なのは 2 つの変換だけです。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/tiny_server.rb</span>
+<span class="hljs-comment"># 使い方: bundle exec ruby ch15/tiny_server.rb ch15/hello.ru</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;socket&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;stringio&quot;</span>
+require_relative <span class="hljs-string">&quot;../ch14/pool&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TinyServer</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">app, <span class="hljs-symbol">port:</span> <span class="hljs-number">8080</span></span>)
+    <span class="hljs-variable">@app</span> = app
+    <span class="hljs-variable">@server</span> = <span class="hljs-title class_">TCPServer</span>.new(<span class="hljs-string">&quot;127.0.0.1&quot;</span>, port)
+    <span class="hljs-variable">@pool</span> = <span class="hljs-title class_">ThreadPool</span>.new(<span class="hljs-symbol">size:</span> <span class="hljs-number">5</span>, <span class="hljs-symbol">queue_size:</span> <span class="hljs-number">50</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>
+    loop <span class="hljs-keyword">do</span>
+      socket = <span class="hljs-variable">@server</span>.accept
+      <span class="hljs-variable">@pool</span>.submit { serve(socket) }
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">serve</span>(<span class="hljs-params">socket</span>)
+    socket.timeout = <span class="hljs-number">5</span>
+    env = read_request(socket)
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> env.<span class="hljs-literal">nil</span>?
+
+    status, headers, body = <span class="hljs-variable">@app</span>.call(env)
+    write_response(socket, status, headers, body)
+  <span class="hljs-keyword">ensure</span>
+    body.close <span class="hljs-keyword">if</span> body.respond_to?(<span class="hljs-symbol">:close</span>)     <span class="hljs-comment"># 閉じるのも約束の 1 つ</span>
+    socket.close
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># HTTP の文字列を、env という Hash に変える</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">read_request</span>(<span class="hljs-params">socket</span>)
+    verb, target, version = socket.gets(<span class="hljs-string">&quot;\r\n&quot;</span>, <span class="hljs-number">8192</span>)&amp;.split
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">if</span> version.<span class="hljs-literal">nil</span>?
+
+    path, query = target.split(<span class="hljs-string">&quot;?&quot;</span>, <span class="hljs-number">2</span>)
+    env = {
+      <span class="hljs-string">&quot;REQUEST_METHOD&quot;</span> =&gt; verb, <span class="hljs-string">&quot;SCRIPT_NAME&quot;</span> =&gt; <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;PATH_INFO&quot;</span> =&gt; path, <span class="hljs-string">&quot;QUERY_STRING&quot;</span> =&gt; query.to_s,
+      <span class="hljs-string">&quot;SERVER_NAME&quot;</span> =&gt; <span class="hljs-string">&quot;localhost&quot;</span>, <span class="hljs-string">&quot;SERVER_PORT&quot;</span> =&gt; <span class="hljs-variable">@server</span>.local_address.ip_port.to_s,
+      <span class="hljs-string">&quot;SERVER_PROTOCOL&quot;</span> =&gt; version, <span class="hljs-string">&quot;REMOTE_ADDR&quot;</span> =&gt; socket.remote_address.ip_address,
+      <span class="hljs-string">&quot;rack.url_scheme&quot;</span> =&gt; <span class="hljs-string">&quot;http&quot;</span>, <span class="hljs-string">&quot;rack.errors&quot;</span> =&gt; <span class="hljs-variable">$stderr</span>
+    }
+    read_headers(socket, env)
+    env[<span class="hljs-string">&quot;rack.input&quot;</span>] = <span class="hljs-title class_">StringIO</span>.new(socket.read(env[<span class="hljs-string">&quot;CONTENT_LENGTH&quot;</span>].to_i).b)
+    env
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">read_headers</span>(<span class="hljs-params">socket, env</span>)
+    <span class="hljs-keyword">while</span> (line = socket.gets(<span class="hljs-string">&quot;\r\n&quot;</span>, <span class="hljs-number">8192</span>)&amp;.chomp) &amp;&amp; !line.empty?
+      name, value = line.split(<span class="hljs-string">&quot;:&quot;</span>, <span class="hljs-number">2</span>)
+      key = name.upcase.tr(<span class="hljs-string">&quot;-&quot;</span>, <span class="hljs-string">&quot;_&quot;</span>)
+      key = <span class="hljs-string">&quot;HTTP_<span class="hljs-subst">#{key}</span>&quot;</span> <span class="hljs-keyword">unless</span> <span class="hljs-string">%w[CONTENT_TYPE CONTENT_LENGTH]</span>.<span class="hljs-keyword">include</span>?(key)
+      env[key] = value.to_s.strip
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># 3 つ組を、HTTP の文字列に戻す</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">write_response</span>(<span class="hljs-params">socket, status, headers, body</span>)
+    socket.write <span class="hljs-string">&quot;HTTP/1.1 <span class="hljs-subst">#{status}</span> <span class="hljs-subst">#{<span class="hljs-title class_">Rack</span>::<span class="hljs-title class_">Utils</span>::<span class="hljs-variable constant_">HTTP_STATUS_CODES</span>[status]}</span>\r\n&quot;</span>
+    headers.each { |<span class="hljs-params">name, value</span>| <span class="hljs-title class_">Array</span>(value).each { |<span class="hljs-params">one</span>| socket.write <span class="hljs-string">&quot;<span class="hljs-subst">#{name}</span>: <span class="hljs-subst">#{one}</span>\r\n&quot;</span> } }
+    socket.write <span class="hljs-string">&quot;connection: close\r\n\r\n&quot;</span>
+    body.each { |<span class="hljs-params">chunk</span>| socket.write chunk }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-keyword">if</span> <span class="hljs-variable constant_">__FILE__</span> == <span class="hljs-variable">$PROGRAM_NAME</span>
+  app = <span class="hljs-title class_">Rack</span>::<span class="hljs-title class_">Builder</span>.parse_file(<span class="hljs-variable constant_">ARGV</span>.fetch(<span class="hljs-number">0</span>))
+  <span class="hljs-title class_">TinyServer</span>.new(<span class="hljs-title class_">Rack::Lint</span>.new(app)).run      <span class="hljs-comment"># Lint が、約束破りを見つける</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<pre><code class="language-bash">bundle <span class="hljs-built_in">exec</span> ruby ch15/tiny_server.rb ch15/hello.ru
+curl http://127.0.0.1:8080/world
+</code></pre>
+<p><code>hello.ru</code> は 1 文字も変えていません。Puma で動いたものが、自分で書いたサーバーでも動きます。</p>
+<p><code>Rack::Lint</code> は、約束が守られているかを両側から調べる見張り役です。開発中に挟んでおくと、ヘッダー名の大文字のような間違いを、その場で教えてくれます。</p>
+<p>このサーバーは学習用です。大きすぎる本文や、少しずつ送ってくる相手への備えがありません。本番では Puma を使います。</p>
+<h2 id="ミドルウェア">ミドルウェア</h2>
+<p>ミドルウェアは、アプリを 1 つ受け取り、包んだものを返す Rack アプリです。自分も <code>call</code> に答えるので、何枚でも重ねられます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/request_id.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;securerandom&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RequestId</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">app</span>)
+    <span class="hljs-variable">@app</span> = app                                    <span class="hljs-comment"># 内側のアプリ</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>(<span class="hljs-params">env</span>)
+    id = env[<span class="hljs-string">&quot;lab.request_id&quot;</span>] = <span class="hljs-title class_">SecureRandom</span>.uuid        <span class="hljs-comment"># 行き：env に足す</span>
+    status, headers, body = <span class="hljs-variable">@app</span>.call(env)
+    headers[<span class="hljs-string">&quot;x-request-id&quot;</span>] = id                          <span class="hljs-comment"># 帰り：ヘッダーに足す</span>
+    [status, headers, body]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>@app.call(env)</code> の前に書いたことは行きに、後に書いたことは帰りに動きます。</p>
+<p>ログを書くミドルウェアは、もう少し工夫が要ります。本文は <code>call</code> が戻ったあとに送られるので、送り終わるのを待ってから書きます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/access_log.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;time&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AccessLog</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">app, <span class="hljs-symbol">output:</span> <span class="hljs-variable">$stdout</span></span>)
+    <span class="hljs-variable">@app</span> = app
+    <span class="hljs-variable">@output</span> = output
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>(<span class="hljs-params">env</span>)
+    started = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
+    status, headers, body = <span class="hljs-variable">@app</span>.call(env)
+    <span class="hljs-comment"># 本文を送り終えて close されたときに、1 行書く</span>
+    [status, headers, <span class="hljs-title class_">Rack::BodyProxy</span>.new(body) { write(env, status, headers, started) }]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">private</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">write</span>(<span class="hljs-params">env, status, headers, started</span>)
+    ms = (<span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>) - started) * <span class="hljs-number">1000</span>
+    target = <span class="hljs-title class_">Rack::Request</span>.new(env).fullpath
+    bytes = headers[<span class="hljs-string">&quot;content-length&quot;</span>] |<span class="hljs-params"></span>| <span class="hljs-number">0</span>
+    <span class="hljs-variable">@output</span>.puts <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-title class_">Time</span>.now.iso8601}</span> <span class="hljs-subst">#{env[<span class="hljs-string">&quot;REQUEST_METHOD&quot;</span>]}</span> <span class="hljs-subst">#{target}</span> <span class="hljs-subst">#{status}</span> <span class="hljs-subst">#{bytes}</span> <span class="hljs-subst">#{ms.round(<span class="hljs-number">1</span>)}</span>ms&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>重ねるには、<code>use</code> を並べます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/app.ru</span>
+require_relative <span class="hljs-string">&quot;access_log&quot;</span>
+require_relative <span class="hljs-string">&quot;request_id&quot;</span>
+
+<span class="hljs-variable">$stdout</span>.sync = <span class="hljs-literal">true</span>              <span class="hljs-comment"># ファイルに流しても、すぐ書き出す</span>
+
+use <span class="hljs-title class_">AccessLog</span>                    <span class="hljs-comment"># いちばん外側。全部終わってから記録する</span>
+use <span class="hljs-title class_">Rack</span>::<span class="hljs-title class_">ContentLength</span>
+use <span class="hljs-title class_">RequestId</span>                    <span class="hljs-comment"># いちばん内側</span>
+
+run(<span class="hljs-built_in">lambda</span> <span class="hljs-keyword">do</span> |<span class="hljs-params">env</span>|
+  <span class="hljs-keyword">case</span> env[<span class="hljs-string">&quot;PATH_INFO&quot;</span>]
+  <span class="hljs-keyword">when</span> <span class="hljs-string">&quot;/&quot;</span> <span class="hljs-keyword">then</span> [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;hello\n&quot;</span>]]
+  <span class="hljs-keyword">else</span> [<span class="hljs-number">404</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;not found\n&quot;</span>]]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>)
+</code></pre>
+<figure class="play" id="ch15-onion"><figcaption><span class="hands">動かせる図</span>ミドルウェア</figcaption><div data-figure="ch15-onion"><div style="display:grid;grid-template-columns:minmax(0, 1fr);gap:12px;color:var(--ink);font-size:14px;line-height:1.6"><b style="font-size:15px">ミドルウェアは、玉ねぎのようにアプリを包む</b><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="true" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 16%, transparent)">AccessLog がいちばん外</button><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">ContentLength と入れ替える</button></div><svg viewBox="0 0 680 214" role="img" aria-label="ミドルウェアは、玉ねぎのようにアプリを包む" style="display:block;width:100%"><g><rect x="60" y="4" width="560" height="206" rx="10" fill="var(--card)"></rect><rect x="60" y="4" width="560" height="206" rx="10" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2.5"></rect><text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">AccessLog</text></g><g><rect x="140" y="38" width="400" height="146" rx="10" fill="var(--card)"></rect><rect x="140" y="38" width="400" height="146" rx="10" fill="var(--accent)" fill-opacity="0.03" stroke="var(--line)" stroke-width="1.25"></rect><text x="340" y="60" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">ContentLength</text></g><g><rect x="220" y="72" width="240" height="86" rx="10" fill="var(--card)"></rect><rect x="220" y="72" width="240" height="86" rx="10" fill="var(--accent)" fill-opacity="0.03" stroke="var(--line)" stroke-width="1.25"></rect><text x="340" y="94" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">RequestId</text></g><rect x="290" y="102" width="100" height="44" rx="8" fill="var(--card)"></rect><rect x="290" y="102" width="100" height="44" rx="8" fill="var(--good)" fill-opacity="0.05" stroke="var(--line)" stroke-width="1.25"></rect><text x="340" y="130" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">アプリ</text><line x1="6" x2="290" y1="116" y2="116" stroke="var(--line)" stroke-dasharray="3 4"></line><line x1="6" x2="290" y1="142" y2="142" stroke="var(--line)" stroke-dasharray="3 4"></line><text x="8" y="108" font-size="12.5" fill="var(--quiet)">行き</text><text x="8" y="160" font-size="12.5" fill="var(--quiet)">帰り</text><g style="transition:transform .45s;transform:translate(100px, 116px)"><circle r="9" fill="var(--accent)"></circle><path d="M-4 -4l6 4l-6 4z" fill="var(--card)"></path></g></svg><div style="display:flex;flex-wrap:wrap;gap:12px"><div style="flex:1 1 300px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);min-height:110px"><div style="font-size:12.5px;color:var(--quiet)">いまの応答</div><span style="color:var(--quiet)">まだありません</span></div><div style="flex:1 1 260px;padding:8px 14px;border-radius:8px;border:1px solid var(--line)"><div style="font-size:12.5px;color:var(--quiet)">アクセスログ</div><span style="color:var(--quiet)">まだ書かれていません</span></div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><button type="button" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">再生</button><button type="button" disabled="" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:0.4;border:1px solid var(--line);background:transparent">前へ</button><button type="button" style="font:inherit;font-size:14px;font-weight:400;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink);opacity:1;border:1px solid var(--line);background:transparent">次へ</button><span style="color:var(--quiet)">1 / 7</span></div><div aria-live="polite" style="min-height:46px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb, var(--accent) 9%, transparent);line-height:23px">行き。始まった時刻だけ覚えて、中に渡します。</div></div></div></figure>
+<h3 id="順番には意味がある">順番には意味がある</h3>
+<p><code>use</code> は、上に書いたものほど外側です。<code>AccessLog</code> は <code>content-length</code> をログに書くので、それを付ける <code>ContentLength</code> より外側に置く必要があります。逆にすると、バイト数がいつも 0 になります。</p>
+<p>迷ったら、次の順に考えてください。</p>
+<ol>
+<li>記録するもの（すべてを見たいので、いちばん外）</li>
+<li>断るもの（メンテナンス、回数制限。早く断るほど安い）</li>
+<li>手助けするもの（セッション、メソッドの読み替え）</li>
+<li>アプリ</li>
+</ol>
+<h2 id="用意されているミドルウェア">用意されているミドルウェア</h2>
+<div class="table"><table><thead>
+<tr>
+<th>名前</th>
+<th>役目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rack::ETag</code>、<code>Rack::ConditionalGet</code></td>
+<td>中身が同じなら 304 を返す（第 5 章）</td>
+</tr>
+<tr>
+<td><code>Rack::Deflater</code></td>
+<td>本文を圧縮する</td>
+</tr>
+<tr>
+<td><code>Rack::Static</code></td>
+<td>画像や CSS をそのまま返す</td>
+</tr>
+<tr>
+<td><code>Rack::MethodOverride</code></td>
+<td>フォームの <code>_method=DELETE</code> を DELETE として扱う（第 16 章）</td>
+</tr>
+<tr>
+<td><code>Rack::Session::Cookie</code></td>
+<td>セッション。<code>rack-session</code> という別の gem に入っている（第 17 章）</td>
+</tr>
+</tbody>
+</table></div><p>Rails アプリの正体も、20 枚ほどのミドルウェアを重ねた Rack アプリです。<code>bin/rails middleware</code> と打つと、一覧が見られます。</p>
+<h2 id="サーバーなしでテストする">サーバーなしでテストする</h2>
+<p>アプリは <code>call</code> を持つだけのものなので、テストから直接呼べます。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/app_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AppTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-comment"># サーバーを起動せずに、アプリを直接呼ぶ</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">path</span>)
+    response = <span class="hljs-literal">nil</span>
+    log, = capture_io <span class="hljs-keyword">do</span>
+      app = <span class="hljs-title class_">Rack</span>::<span class="hljs-title class_">Builder</span>.parse_file(<span class="hljs-string">&quot;<span class="hljs-subst">#{__dir__}</span>/app.ru&quot;</span>)
+      response = <span class="hljs-title class_">Rack::MockRequest</span>.new(<span class="hljs-title class_">Rack::Lint</span>.new(app)).get(path)
+    <span class="hljs-keyword">end</span>
+    [response, log]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>トップページ
+    response, log = get(<span class="hljs-string">&quot;/?from=test&quot;</span>)
+    assert_equal [<span class="hljs-number">200</span>, <span class="hljs-string">&quot;hello\n&quot;</span>], [response.status, response.body]
+    assert_match(<span class="hljs-regexp">/\A\h{8}-/</span>, response[<span class="hljs-string">&quot;x-request-id&quot;</span>])
+    assert_match(<span class="hljs-regexp">%r{ GET /\?from=test 200 6 \d+\.\d+ms$}</span>, log)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>知らないパス
+    response, = get(<span class="hljs-string">&quot;/nothing&quot;</span>)
+    assert_equal <span class="hljs-number">404</span>, response.status
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>ポートも、通信も、起動を待つ時間も要りません。Rails のテストが速いのも、同じ仕組みを使っているからです。</p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>Rack アプリは、<code>env</code> を受け取り、<code>[ステータス, ヘッダー, 本文]</code> を返すもの</li>
+<li><code>env</code> は、HTTP のメッセージを Hash に並び替えたもの</li>
+<li>ミドルウェアは、アプリを包むアプリ。上に書いた <code>use</code> が外側</li>
+<li><code>Rack::Lint</code> で約束破りを見つけ、<code>Rack::MockRequest</code> でサーバーなしにテストする</li>
+</ul>
+<h2 id="演習課題">演習課題</h2>
+<h3 id="15-1--env-を予想する"><span class="hands">15-1 ★</span>env を予想する</h3>
+<p>次のコマンドを送ったとき、<code>env</code> の 6 つの値はどうなりますか。予想してから、<code>ch15/env.ru</code> で確かめてください。</p>
+<pre><code class="language-bash">curl <span class="hljs-attr">-X</span> PUT <span class="hljs-attr">-H</span> <span class="hljs-string">&#x27;Authorization: Bearer abc&#x27;</span> <span class="hljs-attr">-d</span> <span class="hljs-string">&#x27;done=1&#x27;</span> <span class="hljs-string">&#x27;http://127.0.0.1:9292/todos/12?from=app&amp;from=web&#x27;</span>
+</code></pre>
+<p><code>REQUEST_METHOD</code>、<code>PATH_INFO</code>、<code>QUERY_STRING</code>、<code>HTTP_AUTHORIZATION</code>、<code>CONTENT_TYPE</code>、<code>CONTENT_LENGTH</code></p>
+<p class="to-answer"><a href="../part03/answers.html#15-1-の解答">15-1 の解答を見る</a></p>
+<h3 id="15-2--順番を入れ替える"><span class="hands">15-2 ★</span>順番を入れ替える</h3>
+<p><code>Slow</code> は 1 秒眠ってから内側を呼ぶミドルウェアです。<code>AccessLog</code> に記録される時間は、2 つでどう違いますか。</p>
+<pre><code class="language-ruby">use <span class="hljs-title class_">AccessLog</span>                          use <span class="hljs-title class_">Slow</span>
+use <span class="hljs-title class_">Slow</span>                               use <span class="hljs-title class_">AccessLog</span>
+run app                                run app
+</code></pre>
+<p>「ログでは速いのに、利用者は遅いと言う」とき、何を疑いますか。</p>
+<p class="to-answer"><a href="../part03/answers.html#15-2-の解答">15-2 の解答を見る</a></p>
+<h3 id="15-3--メンテナンス中の画面"><span class="hands">15-3 ★★</span>メンテナンス中の画面</h3>
+<p>ファイルが 1 つ置かれている間だけ、503 を返すミドルウェアを書いてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/maintenance_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;tmpdir&quot;</span>
+require_relative <span class="hljs-string">&quot;maintenance&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MaintenanceTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@dir</span> = <span class="hljs-title class_">Dir</span>.mktmpdir
+    <span class="hljs-variable">@flag</span> = <span class="hljs-title class_">File</span>.join(<span class="hljs-variable">@dir</span>, <span class="hljs-string">&quot;maintenance.txt&quot;</span>)
+    inner = -&gt;(_env) { [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;ふだん&quot;</span>]] }
+    <span class="hljs-variable">@client</span> = <span class="hljs-title class_">Rack::MockRequest</span>.new(<span class="hljs-title class_">Rack::Lint</span>.new(<span class="hljs-title class_">Maintenance</span>.new(inner, <span class="hljs-symbol">flag:</span> <span class="hljs-variable">@flag</span>)))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">teardown</span> = <span class="hljs-title class_">FileUtils</span>.remove_entry(<span class="hljs-variable">@dir</span>)
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>ファイルがなければ通す
+    assert_equal <span class="hljs-number">200</span>, <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>).status
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>ファイルがあれば<span class="hljs-number">503</span>
+    <span class="hljs-title class_">File</span>.write(<span class="hljs-variable">@flag</span>, <span class="hljs-string">&quot;&quot;</span>)
+    response = <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/todos&quot;</span>)
+    assert_equal <span class="hljs-number">503</span>, response.status
+    assert_equal <span class="hljs-string">&quot;300&quot;</span>, response[<span class="hljs-string">&quot;retry-after&quot;</span>]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>監視用のパスは通す
+    <span class="hljs-title class_">File</span>.write(<span class="hljs-variable">@flag</span>, <span class="hljs-string">&quot;&quot;</span>)
+    assert_equal <span class="hljs-number">200</span>, <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/healthz&quot;</span>).status
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p class="to-answer"><a href="../part03/answers.html#15-3-の解答">15-3 の解答を見る</a></p>
+<h3 id="15-4--回数を制限する"><span class="hands">15-4 ★★</span>回数を制限する</h3>
+<p>同じ相手から短い時間に何度も来たら、断るミドルウェアを書いてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/rate_limit_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+require_relative <span class="hljs-string">&quot;rate_limit&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RateLimitTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@now</span> = <span class="hljs-number">0</span>
+    inner = -&gt;(_env) { [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;ok&quot;</span>]] }
+    app = <span class="hljs-title class_">RateLimit</span>.new(inner, <span class="hljs-symbol">limit:</span> <span class="hljs-number">3</span>, <span class="hljs-symbol">period:</span> <span class="hljs-number">60</span>, <span class="hljs-symbol">clock:</span> -&gt; { <span class="hljs-variable">@now</span> })
+    <span class="hljs-variable">@client</span> = <span class="hljs-title class_">Rack::MockRequest</span>.new(<span class="hljs-title class_">Rack::Lint</span>.new(app))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">statuses</span>(<span class="hljs-params">count, <span class="hljs-symbol">ip:</span> <span class="hljs-string">&quot;192.0.2.1&quot;</span></span>)
+    <span class="hljs-title class_">Array</span>.new(count) { <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-string">&quot;REMOTE_ADDR&quot;</span> =&gt; ip).status }
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>上限を超えたら<span class="hljs-number">429</span>
+    assert_equal [<span class="hljs-number">200</span>, <span class="hljs-number">200</span>, <span class="hljs-number">200</span>, <span class="hljs-number">429</span>], statuses(<span class="hljs-number">4</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>待つ秒数を伝える
+    <span class="hljs-variable">@now</span> = <span class="hljs-number">45</span>
+    statuses(<span class="hljs-number">3</span>)
+    assert_equal <span class="hljs-string">&quot;15&quot;</span>, <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-string">&quot;REMOTE_ADDR&quot;</span> =&gt; <span class="hljs-string">&quot;192.0.2.1&quot;</span>)[<span class="hljs-string">&quot;retry-after&quot;</span>]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>相手ごとに数える
+    statuses(<span class="hljs-number">3</span>)
+    assert_equal [<span class="hljs-number">200</span>], statuses(<span class="hljs-number">1</span>, <span class="hljs-symbol">ip:</span> <span class="hljs-string">&quot;192.0.2.2&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>次の期間になれば戻る
+    statuses(<span class="hljs-number">4</span>)
+    <span class="hljs-variable">@now</span> = <span class="hljs-number">60</span>
+    assert_equal [<span class="hljs-number">200</span>], statuses(<span class="hljs-number">1</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>@now</code> から時計を渡しているのは、第 10 章と同じ工夫です。スレッドが同時に来ることも忘れないでください。</p>
+<p class="to-answer"><a href="../part03/answers.html#15-4-の解答">15-4 の解答を見る</a></p>
+<h3 id="15-5--etag-を自作する"><span class="hands">15-5 ★★</span>ETag を自作する</h3>
+<p><code>Rack::ETag</code> を使わずに、同じ働きをするミドルウェアを書いてください。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/etag_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+require_relative <span class="hljs-string">&quot;etag&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">EtagTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">setup</span>
+    <span class="hljs-variable">@body</span> = <span class="hljs-string">&quot;牛乳&quot;</span>
+    <span class="hljs-variable">@status</span> = <span class="hljs-number">200</span>
+    inner = -&gt;(_env) { [<span class="hljs-variable">@status</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-variable">@body</span>]] }
+    <span class="hljs-variable">@client</span> = <span class="hljs-title class_">Rack::MockRequest</span>.new(<span class="hljs-title class_">Rack::Lint</span>.new(<span class="hljs-title class_">Etag</span>.new(inner)))
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>中身が同じなら<span class="hljs-number">304</span>
+    tag = <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>)[<span class="hljs-string">&quot;etag&quot;</span>]
+    response = <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-string">&quot;HTTP_IF_NONE_MATCH&quot;</span> =&gt; tag)
+    assert_equal [<span class="hljs-number">304</span>, <span class="hljs-string">&quot;&quot;</span>, tag], [response.status, response.body, response[<span class="hljs-string">&quot;etag&quot;</span>]]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>中身が変われば<span class="hljs-number">200</span>
+    tag = <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>)[<span class="hljs-string">&quot;etag&quot;</span>]
+    <span class="hljs-variable">@body</span> = <span class="hljs-string">&quot;卵&quot;</span>
+    response = <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-string">&quot;HTTP_IF_NONE_MATCH&quot;</span> =&gt; tag)
+    assert_equal <span class="hljs-number">200</span>, response.status
+    refute_equal tag, response[<span class="hljs-string">&quot;etag&quot;</span>]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>失敗や<span class="hljs-variable constant_">POST</span>には付けない
+    assert_nil <span class="hljs-variable">@client</span>.post(<span class="hljs-string">&quot;/&quot;</span>)[<span class="hljs-string">&quot;etag&quot;</span>]
+    <span class="hljs-variable">@status</span> = <span class="hljs-number">500</span>
+    assert_nil <span class="hljs-variable">@client</span>.get(<span class="hljs-string">&quot;/&quot;</span>)[<span class="hljs-string">&quot;etag&quot;</span>]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>304 で減らせるのは、何の時間でしょうか。減らせないものも考えてください。</p>
+<p class="to-answer"><a href="../part03/answers.html#15-5-の解答">15-5 の解答を見る</a></p>
+<h3 id="15-6--use-と-run-と-map-を自作する"><span class="hands">15-6 ★★★</span>use と run と map を自作する</h3>
+<p><code>config.ru</code> を読む側を作ります。<code>map</code> は、パスの先頭で別のアプリに振り分ける命令です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># ch15/mini_builder_test.rb</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;minitest/autorun&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rack&quot;</span>
+require_relative <span class="hljs-string">&quot;mini_builder&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MiniBuilderTest</span> &lt; <span class="hljs-title class_ inherited__">Minitest::Test</span>
+  <span class="hljs-comment"># 本文の前後に印を付ける</span>
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Tag</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">initialize</span>(<span class="hljs-params">app, <span class="hljs-symbol">name:</span></span>)
+      <span class="hljs-variable">@app</span> = app
+      <span class="hljs-variable">@name</span> = name
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">call</span>(<span class="hljs-params">env</span>)
+      status, headers, body = <span class="hljs-variable">@app</span>.call(env)
+      [status, headers, [<span class="hljs-string">&quot;&lt;<span class="hljs-subst">#{<span class="hljs-variable">@name</span>}</span>&gt;&quot;</span>, *body, <span class="hljs-string">&quot;&lt;/<span class="hljs-subst">#{<span class="hljs-variable">@name</span>}</span>&gt;&quot;</span>]]
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-variable constant_">SHOW</span> = -&gt;(env) { [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [env[<span class="hljs-string">&quot;SCRIPT_NAME&quot;</span>], <span class="hljs-string">&quot;|&quot;</span>, env[<span class="hljs-string">&quot;PATH_INFO&quot;</span>]]] }
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">app, path</span>) = <span class="hljs-title class_">Rack::MockRequest</span>.new(<span class="hljs-title class_">Rack::Lint</span>.new(app)).get(path).body
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_</span>先に書いたuseが外側になる
+    app = <span class="hljs-title class_">MiniBuilder</span>.build <span class="hljs-keyword">do</span>
+      use <span class="hljs-title class_">Tag</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;a&quot;</span>
+      use <span class="hljs-title class_">Tag</span>, <span class="hljs-symbol">name:</span> <span class="hljs-string">&quot;b&quot;</span>
+      run <span class="hljs-variable constant_">SHOW</span>
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-string">&quot;&lt;a&gt;&lt;b&gt;|/x&lt;/b&gt;&lt;/a&gt;&quot;</span>, get(app, <span class="hljs-string">&quot;/x&quot;</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">test_map</span>で振り分ける
+    app = <span class="hljs-title class_">MiniBuilder</span>.build <span class="hljs-keyword">do</span>
+      map(<span class="hljs-string">&quot;/api&quot;</span>) { run <span class="hljs-variable constant_">SHOW</span> }
+      run -&gt;(_env) { [<span class="hljs-number">200</span>, { <span class="hljs-string">&quot;content-type&quot;</span> =&gt; <span class="hljs-string">&quot;text/plain&quot;</span> }, [<span class="hljs-string">&quot;それ以外&quot;</span>]] }
+    <span class="hljs-keyword">end</span>
+    assert_equal <span class="hljs-string">&quot;/api|/todos&quot;</span>, get(app, <span class="hljs-string">&quot;/api/todos&quot;</span>)
+    assert_equal <span class="hljs-string">&quot;/api|&quot;</span>, get(app, <span class="hljs-string">&quot;/api&quot;</span>)
+    assert_equal <span class="hljs-string">&quot;それ以外&quot;</span>, get(app, <span class="hljs-string">&quot;/apiary&quot;</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p>ヒント：<code>use</code> の時点では、内側のアプリがまだ決まっていません。「内側を受け取ったら包む処理」を lambda で覚えておきます。</p>
+<p class="to-answer"><a href="../part03/answers.html#15-6-の解答">15-6 の解答を見る</a></p>
+</div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part03/ch15-rack.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part03/ch16-routing-views.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="chapter">16</span><b>第 16 章 ルーティングとビュー</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜ約束が必要か">なぜ約束が必要か</a></li><li class="h2"><a href="#3-つの約束">3 つの約束</a></li><li class="h3"><a href="#やってみようpuma-で動かす">やってみよう：Puma で動かす</a></li><li class="h2"><a href="#env-を見る">env を見る</a></li><li class="h2"><a href="#自作のサーバーで-rack-を話す">自作のサーバーで Rack を話す</a></li><li class="h2"><a href="#ミドルウェア">ミドルウェア</a></li><li class="h3"><a href="#順番には意味がある">順番には意味がある</a></li><li class="h2"><a href="#用意されているミドルウェア">用意されているミドルウェア</a></li><li class="h2"><a href="#サーバーなしでテストする">サーバーなしでテストする</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#15-1--env-を予想する">15-1 ★ env を予想する</a></li><li class="h3"><a href="#15-2--順番を入れ替える">15-2 ★ 順番を入れ替える</a></li><li class="h3"><a href="#15-3--メンテナンス中の画面">15-3 ★★ メンテナンス中の画面</a></li><li class="h3"><a href="#15-4--回数を制限する">15-4 ★★ 回数を制限する</a></li><li class="h3"><a href="#15-5--etag-を自作する">15-5 ★★ ETag を自作する</a></li><li class="h3"><a href="#15-6--use-と-run-と-map-を自作する">15-6 ★★★ use と run と map を自作する</a></li></ul></nav></div></body></html>

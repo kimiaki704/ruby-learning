@@ -100,7 +100,7 @@ end
 
 ![TERM なら、窓口を閉め、いまの客に答えてから終わる。KILL だと、途中で切れる](../images/ch48-1.png)
 
-**動かせる図**：[TERM と KILL](https://kimiaki704.github.io/ruby-learning/figures/#ch48-term)
+**動かせる図**：[TERM と KILL](https://kimiaki704.github.io/ruby-learning/part10/ch48-linux.html#ch48-term)
 
 Puma は、`TERM` を受けると、まず窓口を閉めます。新しい接続は断り、いまの客に答えてから終わります。自分で書く常駐のプログラムも、同じにします。
 

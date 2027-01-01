@@ -75,7 +75,7 @@ def visible_tasks = Task.where(project_id: memberships.select(:project_id))
 
 ![見てよいものから探し、見つからなければ 404。役割が足りなければ 403](../images/ch39-1.png)
 
-**動かせる図**：[2 つの関門](https://kimiaki704.github.io/ruby-learning/figures/#ch39-gates)
+**動かせる図**：[2 つの関門](https://kimiaki704.github.io/ruby-learning/part07/ch39-authorization.html#ch39-gates)
 
 ```ruby
 # app/controllers/concerns/authorization.rb
