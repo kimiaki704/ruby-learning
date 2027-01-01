@@ -37,8 +37,8 @@ echo 'eval "$(mise activate zsh)"' >> "${ZDOTDIR:-$HOME}/.zshrc"
 ### 2. 学習用リポジトリを作り、Ruby を固定する
 
 ```bash
-mkdir -p ~/src/backend-lab
-cd ~/src/backend-lab
+mkdir -p ~/src/ruby-learning
+cd ~/src/ruby-learning
 git init
 
 mise use ruby@4.0.10
@@ -62,7 +62,7 @@ git commit -m "学習環境を用意する"
 ### ディレクトリの決まり
 
 ```text
-backend-lab/
+ruby-learning/
 ├── mise.toml
 ├── mise.lock
 ├── .gitignore
@@ -74,7 +74,7 @@ backend-lab/
 └── final/           ← 総合演習
 ```
 
-この教材のコマンドは、すべて `backend-lab` の直下で実行します。たとえば `ruby ch03/echo_server.rb` のように書きます。
+この教材のコマンドは、すべて `ruby-learning` の直下で実行します。たとえば `ruby ch03/echo_server.rb` のように書きます。
 
 ## 通信を観察する道具
 
@@ -163,7 +163,7 @@ puts greeter.greet(times: 2)
 
 ### 0-1 ★ バージョンが切り替わることを確かめる
 
-`backend-lab` の中と、ホームディレクトリの両方で `which ruby` と `ruby -v` を実行してください。結果が違う理由を、`ch00/notes.md` に 1〜2 文で書きます。
+`ruby-learning` の中と、ホームディレクトリの両方で `which ruby` と `ruby -v` を実行してください。結果が違う理由を、`ch00/notes.md` に 1〜2 文で書きます。
 
 ### 0-2 ★ irb で「真」と「数値」を調べる
 

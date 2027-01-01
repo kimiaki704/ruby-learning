@@ -1,5 +1,5 @@
 // 読み終えた章と、付けた印を、このブラウザの中に覚える。使えないブラウザでは、覚えないだけ
-const KEY = 'backend-lab';
+const KEY = 'backend-lab'; // 変えると、これまでに付けた印が消える
 
 const load = () => {
   try {

@@ -45,7 +45,7 @@
 </table></div><h2 id="bundler使う-gem-を固定する">Bundler：使う gem を固定する</h2>
 <p>gem は、Ruby のライブラリを配るときの単位です。Bundler は、プロジェクトで使う gem と版を決め、どの環境でも同じ組み合わせを用意します。</p>
 <h3 id="やってみようgemfile-を作る"><span class="hands">やってみよう</span>Gemfile を作る</h3>
-<p>backend-lab の直下に <code>Gemfile</code> を作ります。</p>
+<p>ruby-learning の直下に <code>Gemfile</code> を作ります。</p>
 <pre><code class="language-ruby"><span class="hljs-comment"># Gemfile</span>
 source <span class="hljs-string">&quot;https://rubygems.org&quot;</span>, <span class="hljs-symbol">cooldown:</span> <span class="hljs-number">14</span>
 
@@ -538,7 +538,7 @@ require_relative <span class="hljs-string">&quot;lib/ttl_cache/version&quot;</sp
 <span class="hljs-title class_">Gem::Specification</span>.new <span class="hljs-keyword">do</span> |<span class="hljs-params">spec</span>|
   spec.name = <span class="hljs-string">&quot;ttl_cache&quot;</span>
   spec.version = <span class="hljs-title class_">TtlCache</span>::<span class="hljs-variable constant_">VERSION</span>
-  spec.authors = [<span class="hljs-string">&quot;backend-lab&quot;</span>]
+  spec.authors = [<span class="hljs-string">&quot;ruby-learning&quot;</span>]
   spec.summary = <span class="hljs-string">&quot;期限と上限のある、スレッドから安全に使えるキャッシュ&quot;</span>
   spec.required_ruby_version = <span class="hljs-string">&quot;&gt;= 4.0&quot;</span>
   spec.files = <span class="hljs-title class_">Dir</span>.glob(<span class="hljs-string">%w[lib/**/*.rb sig/**/*.rbs README.md]</span>, <span class="hljs-symbol">base:</span> __dir__)
@@ -562,7 +562,7 @@ task <span class="hljs-symbol">default:</span> <span class="hljs-symbol">:test</
 <li><code>ttl_cache/</code> で <code>bundle exec rake</code> を実行すると、すべてのテストが通る。</li>
 <li><code>gem build ttl_cache.gemspec</code> で <code>ttl_cache-0.1.0.gem</code> ができる。中にテストが入っていない。</li>
 <li><code>rbs -I sig validate</code> がエラーにならない。</li>
-<li>backend-lab の <code>Gemfile</code> に <code>gem &quot;ttl_cache&quot;, path: &quot;ttl_cache&quot;</code> を足すと、<code>require &quot;ttl_cache&quot;</code> で使える。</li>
+<li>ruby-learning の <code>Gemfile</code> に <code>gem &quot;ttl_cache&quot;, path: &quot;ttl_cache&quot;</code> を足すと、<code>require &quot;ttl_cache&quot;</code> で使える。</li>
 </ol>
 <p class="to-answer"><a href="../part02/answers.html#13-3-の解答">13-3 の解答を見る</a></p>
 <h3 id="13-4--rubocop-を通す"><span class="hands">13-4 ★★</span>RuboCop を通す</h3>

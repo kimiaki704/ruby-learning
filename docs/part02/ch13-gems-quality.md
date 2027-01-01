@@ -28,7 +28,7 @@ gem は、Ruby のライブラリを配るときの単位です。Bundler は、
 
 ### やってみよう：Gemfile を作る
 
-backend-lab の直下に `Gemfile` を作ります。
+ruby-learning の直下に `Gemfile` を作ります。
 
 ```ruby
 # Gemfile
@@ -509,7 +509,7 @@ require_relative "lib/ttl_cache/version"
 Gem::Specification.new do |spec|
   spec.name = "ttl_cache"
   spec.version = TtlCache::VERSION
-  spec.authors = ["backend-lab"]
+  spec.authors = ["ruby-learning"]
   spec.summary = "期限と上限のある、スレッドから安全に使えるキャッシュ"
   spec.required_ruby_version = ">= 4.0"
   spec.files = Dir.glob(%w[lib/**/*.rb sig/**/*.rbs README.md], base: __dir__)
@@ -538,7 +538,7 @@ task default: :test
 1. `ttl_cache/` で `bundle exec rake` を実行すると、すべてのテストが通る。
 2. `gem build ttl_cache.gemspec` で `ttl_cache-0.1.0.gem` ができる。中にテストが入っていない。
 3. `rbs -I sig validate` がエラーにならない。
-4. backend-lab の `Gemfile` に `gem "ttl_cache", path: "ttl_cache"` を足すと、`require "ttl_cache"` で使える。
+4. ruby-learning の `Gemfile` に `gem "ttl_cache", path: "ttl_cache"` を足すと、`require "ttl_cache"` で使える。
 
 ### 13-4 ★★ RuboCop を通す
 

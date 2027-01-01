@@ -183,7 +183,7 @@ export function render(page, { docs, link, figure, pathOf, questions, answers })
       for (const child of token.children) {
         if (child.type !== 'link_open') continue;
         const href = child.attrGet('href');
-        const id = href.match(/^https:\/\/[\w-]+\.github\.io\/backend-lab\/.*#(ch\d+-[a-z]+)$/)?.[1];
+        const id = href.match(/^https:\/\/[\w-]+\.github\.io\/[\w.-]+\/.*#(ch\d+-[a-z]+)$/)?.[1];
         const local = !/^[a-z]+:|^#/i.test(href) && path.join(path.dirname(page.file), href);
         if (id) child.attrSet('href', link(`${figure(id).page}#${id}`));
         else if (local && /\.md(#|$)/.test(local)) child.attrSet('href', link(pathOf(local)));

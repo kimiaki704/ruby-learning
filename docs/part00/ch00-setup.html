@@ -40,8 +40,8 @@
 </code></pre>
 <p>新しいターミナルを開き、<code>mise doctor</code> で問題が報告されないことを確かめます。</p>
 <h3 id="2-学習用リポジトリを作りruby-を固定する">2. 学習用リポジトリを作り、Ruby を固定する</h3>
-<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ~/src/backend-lab
-<span class="hljs-built_in">cd</span> ~/src/backend-lab
+<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ~/src/ruby-learning
+<span class="hljs-built_in">cd</span> ~/src/ruby-learning
 git init
 
 mise use ruby@4.0.10
@@ -57,7 +57,7 @@ git commit <span class="hljs-attr">-m</span> <span class="hljs-string">&quot;学
 </code></pre>
 <p><code>*.key.pem</code> は、第 6 章で作る秘密鍵のファイルです。後ろの 4 つも、あとの章でできます。順に、秘密の値、コンテナのイメージ、メモ帳に書いた中身、別のリポジトリに分ける Rails アプリです。どれもコミットしないので、先に除外しておきます。</p>
 <h3 id="ディレクトリの決まり">ディレクトリの決まり</h3>
-<pre><code class="language-text">backend-lab/
+<pre><code class="language-text">ruby-learning/
 ├── mise.toml
 ├── mise.lock
 ├── .gitignore
@@ -68,7 +68,7 @@ git commit <span class="hljs-attr">-m</span> <span class="hljs-string">&quot;学
 │   ⋮
 └── final/           ← 総合演習
 </code></pre>
-<p>この教材のコマンドは、すべて <code>backend-lab</code> の直下で実行します。たとえば <code>ruby ch03/echo_server.rb</code> のように書きます。</p>
+<p>この教材のコマンドは、すべて <code>ruby-learning</code> の直下で実行します。たとえば <code>ruby ch03/echo_server.rb</code> のように書きます。</p>
 <h2 id="通信を観察する道具">通信を観察する道具</h2>
 <p>仕組みの説明を読んだら、必ず実物を見て確かめます。次の 5 つは macOS に最初から入っています。</p>
 <div class="table"><table><thead>
@@ -215,7 +215,7 @@ puts greeter.greet(<span class="hljs-symbol">times:</span> <span class="hljs-num
 </ul>
 <h2 id="演習課題">演習課題</h2>
 <h3 id="0-1--バージョンが切り替わることを確かめる"><span class="hands">0-1 ★</span>バージョンが切り替わることを確かめる</h3>
-<p><code>backend-lab</code> の中と、ホームディレクトリの両方で <code>which ruby</code> と <code>ruby -v</code> を実行してください。結果が違う理由を、<code>ch00/notes.md</code> に 1〜2 文で書きます。</p>
+<p><code>ruby-learning</code> の中と、ホームディレクトリの両方で <code>which ruby</code> と <code>ruby -v</code> を実行してください。結果が違う理由を、<code>ch00/notes.md</code> に 1〜2 文で書きます。</p>
 <p class="to-answer"><a href="../part01/answers.html#0-1-の解答">0-1 の解答を見る</a></p>
 <h3 id="0-2--irb-で真と数値を調べる"><span class="hands">0-2 ★</span>irb で「真」と「数値」を調べる</h3>
 <p><code>irb</code> を起動し、次の式の結果を予想してから実行してください。予想が外れたものに印を付けます。</p>

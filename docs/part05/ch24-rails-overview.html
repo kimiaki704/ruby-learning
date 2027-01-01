@@ -27,7 +27,7 @@ bundle <span class="hljs-built_in">exec</span> rails new . <span class="hljs-att
 </code></pre>
 <p><code>rails new</code> は <code>Gemfile</code> を書き直し、中で <code>bundle install</code> も実行します。<code>bundle config</code> に <code>cooldown</code> を書いておくと、そのときにも「公開から 14 日たった版だけ」という決まりが効きます（第 13 章）。</p>
 <p><code>--skip-…</code> で外したのは、メールの受信、文章の編集、ファイルの保存、配備の道具などです。必要になったら、あとから足せます。ファイルの保存は、第 10 部の補講で足します。</p>
-<p><code>rails new</code> は、<code>taskapp</code> の中に新しい Git リポジトリも作ります。<code>backend-lab</code> には含めず、GitHub にも別のリポジトリとして上げます。第 50 章の CI が、リポジトリの直下に置いた設定を読むからです。<code>backend-lab</code> の <code>.gitignore</code> に <code>/taskapp/</code> がなければ、足しておいてください。</p>
+<p><code>rails new</code> は、<code>taskapp</code> の中に新しい Git リポジトリも作ります。<code>ruby-learning</code> には含めず、GitHub にも別のリポジトリとして上げます。第 50 章の CI が、リポジトリの直下に置いた設定を読むからです。<code>ruby-learning</code> の <code>.gitignore</code> に <code>/taskapp/</code> がなければ、足しておいてください。</p>
 <h3 id="版を固定する">版を固定する</h3>
 <p>作られた <code>Gemfile</code> には、版のないものや、範囲で書かれたものがあります。<code>Gemfile.lock</code> に入った版を見ながら、次のように固定します。</p>
 <pre><code class="language-ruby">source <span class="hljs-string">&quot;https://rubygems.org&quot;</span>, <span class="hljs-symbol">cooldown:</span> <span class="hljs-number">14</span>

@@ -8,7 +8,7 @@ Swift のコードは例です。実行して確かめたものではないの�
 
 ### 0-1 の解答
 
-`backend-lab` の中では、mise が `mise.toml` を読んで `PATH` を切り替えます。だから `which ruby` は、mise が入れた Ruby を指します。ホームディレクトリには `mise.toml` がないので、macOS に最初から入っている `/usr/bin/ruby` に戻ります。
+`ruby-learning` の中では、mise が `mise.toml` を読んで `PATH` を切り替えます。だから `which ruby` は、mise が入れた Ruby を指します。ホームディレクトリには `mise.toml` がないので、macOS に最初から入っている `/usr/bin/ruby` に戻ります。
 
 ### 0-2 の解答
 

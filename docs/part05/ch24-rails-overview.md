@@ -39,7 +39,7 @@ bundle exec rails new . --force --database=postgresql \
 
 `--skip-…` で外したのは、メールの受信、文章の編集、ファイルの保存、配備の道具などです。必要になったら、あとから足せます。ファイルの保存は、第 10 部の補講で足します。
 
-`rails new` は、`taskapp` の中に新しい Git リポジトリも作ります。`backend-lab` には含めず、GitHub にも別のリポジトリとして上げます。第 50 章の CI が、リポジトリの直下に置いた設定を読むからです。`backend-lab` の `.gitignore` に `/taskapp/` がなければ、足しておいてください。
+`rails new` は、`taskapp` の中に新しい Git リポジトリも作ります。`ruby-learning` には含めず、GitHub にも別のリポジトリとして上げます。第 50 章の CI が、リポジトリの直下に置いた設定を読むからです。`ruby-learning` の `.gitignore` に `/taskapp/` がなければ、足しておいてください。
 
 ### 版を固定する
 
