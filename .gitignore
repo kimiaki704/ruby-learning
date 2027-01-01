@@ -80,6 +80,7 @@ pgdata/
 
 # --- Claude Code（個人のローカル設定） ---------------------------
 **/.claude/settings.local.json
+/.claude/settings.local.json
 CLAUDE.local.md
 
 # --- 教科書リポジトリ用に追加 ---
