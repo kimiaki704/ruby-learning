@@ -1,0 +1,16 @@
+{
+  "name": "backend-lab-figures",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

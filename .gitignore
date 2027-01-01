@@ -81,3 +81,16 @@ pgdata/
 # --- Claude Code（個人のローカル設定） ---------------------------
 **/.claude/settings.local.json
 CLAUDE.local.md
+
+# --- 教科書リポジトリ用に追加 ---
+# 秘密の値と、秘密鍵
+*.key.pem
+# 第 3 部のメモ帳に書いた中身
+/memo/notes.json*
+# Rails アプリは、別のリポジトリで育てる
+/taskapp/
+# 演習の途中でできる、大きなファイル
+/big.log
+*.tar
+# 図を作る道具。pnpm install で入れ直せる
+/figures/node_modules/
