@@ -1,0 +1,83 @@
+# ruby-learning（「ゼロから学ぶバックエンド・Web開発 with Ruby」の演習置き場）
+#
+# 章ごとにディレクトリを切り、各章に Ruby / Rails アプリが置かれる想定。
+# どの階層でも効くよう、パターンの先頭は固定（/）しない。
+#
+# ★ コミットする（ignore しない）もの
+#   .ruby-version / mise.toml   Ruby のバージョン固定（第 0 章）
+#   Gemfile.lock                依存のバージョン固定。lockfile は必ずコミットする
+#   config/credentials/*.yml.enc  暗号化済み credentials（鍵の *.key は下で ignore）
+#   db/schema.rb, db/migrate/   スキーマとマイグレーション
+
+# --- 秘密情報（コミットしない） ----------------------------------
+.env
+.env.*
+!.env.example
+# Rails の master.key / credentials の鍵
+master.key
+**/config/credentials/*.key
+# 第 6 章（TLS）の演習で作る鍵・証明書。自己署名でも鍵は残さない
+*.key
+*.pem
+*.p12
+*.pfx
+
+# --- ネットワーク観察の成果物（第 1〜7 章） ------------------------
+# tcpdump / Wireshark / Charles / ブラウザの記録。Cookie やトークンを含みうる
+*.pcap
+*.pcapng
+*.cap
+*.har
+# TLS の復号用に SSLKEYLOGFILE へ出したもの
+*.keylog
+sslkeylog*
+
+# --- Ruby / Bundler ----------------------------------------------
+.bundle/
+**/vendor/bundle/
+.byebug_history
+.irb_history
+*.gem
+*.rbc
+.yardoc/
+# RBS（第 13 章）。rbs_collection.lock.yaml はコミットし、取得した実体は ignore
+.gem_rbs_collection/
+
+# --- Rails（第 5 部以降） ----------------------------------------
+**/log/*.log
+**/tmp/*
+!**/tmp/.keep
+**/storage/*
+!**/storage/.keep
+**/public/assets/
+**/public/packs*/
+**/app/assets/builds/*
+!**/app/assets/builds/.keep
+*.pid
+
+# --- フロントエンド（第 6 部） -----------------------------------
+node_modules/
+
+# --- テスト / 計測 ---------------------------------------------
+coverage/
+.rspec_status
+
+# --- データベースのローカル実体（第 4 部） -----------------------
+*.sqlite3
+*.sqlite3-*
+pgdata/
+
+# --- macOS / エディタ --------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Claude Code（個人のローカル設定） ---------------------------
+**/.claude/settings.local.json
+CLAUDE.local.md
