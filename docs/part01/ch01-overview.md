@@ -170,9 +170,34 @@ curl -s -o /dev/null -w '%{http_code}\n' https://www.ruby-lang.org/no-such-page
 
 `.invalid` は、存在しないことが決まっている名前です。[badssl.com](https://github.com/chromium/badssl.com) は、証明書の不具合を試すために公開されているサイトです。
 
-### 1-4 ★★ アプリで内訳を測る
+### 1-4 ★★ URLSession で内訳を測る
 
-`URLSessionTaskDelegate` の `urlSession(_:task:didFinishCollecting:)` を実装し、同じ URL を 2 回続けて呼んで内訳を表示してください。`isReusedConnection` と `networkProtocolName` も表示します。2 回目で省略された段階はどれですか。
+アプリと同じ `URLSession` で、同じ URL を 2 回続けて呼び、内訳を測ります。Playground や Xcode のプロジェクトは要りません。次の内容を `ch01/metrics.swift` に保存すると、ターミナルだけで動きます。
+
+```swift
+// ch01/metrics.swift
+import Foundation
+
+final class MetricsLogger: NSObject, URLSessionTaskDelegate {
+    // ここに urlSession(_:task:didFinishCollecting:) を書く
+}
+
+let url = URL(string: "https://example.com/")!
+// 手元のキャッシュから返ると通信が起きないので、使わないように指定する
+let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+let logger = MetricsLogger()
+
+for count in 1...2 {
+    print("--- \(count) 回目 ---")
+    _ = try await URLSession.shared.data(for: request, delegate: logger)
+}
+```
+
+```bash
+swift ch01/metrics.swift
+```
+
+`urlSession(_:task:didFinishCollecting:)` を実装し、本文の表の ① から ⑤ にかかった時間を表示してください。`isReusedConnection` と `networkProtocolName` も表示します。2 回目で省略された段階はどれですか。
 
 ### 1-5 ★★ 報告から、調べる場所を決める
 

@@ -647,6 +647,7 @@ config.debug_exception_response_format = <span class="hljs-symbol">:api</span>
 <p class="to-answer"><a href="../part07/answers.html#36-3-の解答">36-3 の解答を見る</a></p>
 <h3 id="36-4--無限スクロール"><span class="hands">36-4 ★★</span>無限スクロール</h3>
 <p>一覧の続きを読む <code>TaskFeed</code> を、Swift で書いてください（Dart でもかまいません）。画面からは、最後の行が見えるたびに <code>loadMore()</code> が呼ばれます。</p>
+<p>アプリは作らず、<code>ruby-learning</code> の <code>ch36/task_feed.swift</code> に書きます。本文の <code>TaskItem</code>、<code>TaskList</code>、<code>Problem</code> も、このファイルに写してください。いちばん下に次の確かめを置き、<code>swift ch36/task_feed.swift</code> を実行して「合格」と出れば成功です。</p>
 <pre><code class="language-swift"><span class="hljs-comment">// 偽物の通信で、TaskFeed の動きを確かめる</span>
 <span class="hljs-meta">@MainActor</span>
 <span class="hljs-keyword">func</span> <span class="hljs-title function_">checkFeed</span>() <span class="hljs-keyword">async</span> <span class="hljs-keyword">throws</span> {
@@ -679,6 +680,8 @@ config.debug_exception_response_format = <span class="hljs-symbol">:api</span>
     <span class="hljs-built_in">precondition</span>(requested.count <span class="hljs-operator">==</span> <span class="hljs-number">3</span>, <span class="hljs-string">&quot;最後まで読んだら、もう頼まない&quot;</span>)
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;合格&quot;</span>)
 }
+
+<span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-title function_ invoke__">checkFeed</span>()
 </code></pre>
 <p><code>TaskItem.sample(_:)</code> は、確かめるための値を作る関数です。自分で書いてください。</p>
 <p class="to-answer"><a href="../part07/answers.html#36-4-の解答">36-4 の解答を見る</a></p>

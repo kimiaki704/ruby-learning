@@ -712,6 +712,8 @@ end
 
 一覧の続きを読む `TaskFeed` を、Swift で書いてください（Dart でもかまいません）。画面からは、最後の行が見えるたびに `loadMore()` が呼ばれます。
 
+アプリは作らず、`ruby-learning` の `ch36/task_feed.swift` に書きます。本文の `TaskItem`、`TaskList`、`Problem` も、このファイルに写してください。いちばん下に次の確かめを置き、`swift ch36/task_feed.swift` を実行して「合格」と出れば成功です。
+
 ```swift
 // 偽物の通信で、TaskFeed の動きを確かめる
 @MainActor
@@ -745,6 +747,8 @@ func checkFeed() async throws {
     precondition(requested.count == 3, "最後まで読んだら、もう頼まない")
     print("合格")
 }
+
+try await checkFeed()
 ```
 
 `TaskItem.sample(_:)` は、確かめるための値を作る関数です。自分で書いてください。

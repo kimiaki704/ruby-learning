@@ -383,11 +383,30 @@ end
 
 ### 7-6 ★★★ WebSocket サーバーを自作する
 
-受け取った文字列に `echo: ` を付けて返す `ch07/websocket_server.rb` を書き、iOS アプリの `URLSessionWebSocketTask` から繋いでください。仕様は [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) の 4 章と 5 章です。
+受け取った文字列に `echo: ` を付けて返す `ch07/websocket_server.rb` を書いてください。仕様は [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) の 4 章と 5 章です。
 
 1. HTTP の GET として始まります。`Sec-WebSocket-Key` の値に `258EAFA5-E914-47DA-95CA-C5AB0DC85B11` をつなげ、SHA-1 を Base64 にした値を `Sec-WebSocket-Accept` に入れて、101 を返します。
 2. 計算の確認用：キーが `dGhlIHNhbXBsZSBub25jZQ==` なら、答えは `s3pPLMBiTxaQ9kYGzzhZRbK+xOo=` です。
 3. その後は、種類・長さ・本文からなるフレームでやり取りします。クライアントから届く本文は、4 バイトの値でマスクされています。
+
+繋ぐ側は、アプリでも使う `URLSessionWebSocketTask` です。次の内容を `ch07/echo_client.swift` に写し、サーバーを起動してから、別のターミナルで `swift ch07/echo_client.swift` を動かします。
+
+```swift
+// ch07/echo_client.swift
+import Foundation
+
+let task = URLSession.shared.webSocketTask(with: URL(string: "ws://localhost:8082")!)
+task.resume()
+for text in ["こんにちは", String(repeating: "長", count: 100)] {
+    try await task.send(.string(text))
+    if case .string(let reply) = try await task.receive() {
+        print(reply)
+    }
+}
+task.cancel(with: .normalClosure, reason: nil)
+```
+
+`echo: こんにちは` と、`echo: ` の後ろに「長」が 100 個並んだ行が出れば成功です。2 つ目は 300 バイトあり、長さの書き方が 1 つ目と変わります。
 
 ---
 

@@ -124,8 +124,9 @@ puts <span class="hljs-string">&quot;最も遅い: <span class="hljs-subst">#{sl
 </tbody>
 </table></div><p>4 つ目が落とし穴です。<code>curl</code> は、404 が返っても成功として終わります。スクリプトで失敗として扱いたいときは <code>--fail</code> を付けます。</p>
 <h3 id="1-4-の解答">1-4 の解答</h3>
-<p class="to-question">問題：<a href="../part01/ch01-overview.html#1-4--アプリで内訳を測る">1-4 アプリで内訳を測る</a></p>
-<pre><code class="language-swift"><span class="hljs-keyword">import</span> Foundation
+<p class="to-question">問題：<a href="../part01/ch01-overview.html#1-4--urlsession-で内訳を測る">1-4 URLSession で内訳を測る</a></p>
+<pre><code class="language-swift"><span class="hljs-comment">// ch01/metrics.swift</span>
+<span class="hljs-keyword">import</span> Foundation
 
 <span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">MetricsLogger</span>: <span class="hljs-title class_ inherited__">NSObject</span>, <span class="hljs-title class_ inherited__">URLSessionTaskDelegate</span> {
     <span class="hljs-keyword">func</span> <span class="hljs-title function_">urlSession</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">session</span>: <span class="hljs-type">URLSession</span>, <span class="hljs-params">task</span>: <span class="hljs-type">URLSessionTask</span>,
@@ -149,17 +150,20 @@ puts <span class="hljs-string">&quot;最も遅い: <span class="hljs-subst">#{sl
     }
 }
 
-<span class="hljs-keyword">func</span> <span class="hljs-title function_">measure</span>() <span class="hljs-keyword">async</span> <span class="hljs-keyword">throws</span> {
-    <span class="hljs-keyword">let</span> url <span class="hljs-operator">=</span> <span class="hljs-type">URL</span>(string: <span class="hljs-string">&quot;https://example.com/&quot;</span>)<span class="hljs-operator">!</span>
-    <span class="hljs-comment">// 手元のキャッシュから返ると通信が起きないので、使わないように指定する</span>
-    <span class="hljs-keyword">let</span> request <span class="hljs-operator">=</span> <span class="hljs-type">URLRequest</span>(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
-    <span class="hljs-keyword">let</span> logger <span class="hljs-operator">=</span> <span class="hljs-type">MetricsLogger</span>()
-    <span class="hljs-keyword">for</span> <span class="hljs-keyword">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">1</span><span class="hljs-operator">...</span><span class="hljs-number">2</span> {
-        <span class="hljs-keyword">_</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-type">URLSession</span>.<span class="hljs-property">shared</span>.<span class="hljs-title function_ invoke__">data</span>(for: request, delegate: logger)
-    }
+<span class="hljs-keyword">let</span> url <span class="hljs-operator">=</span> <span class="hljs-type">URL</span>(string: <span class="hljs-string">&quot;https://example.com/&quot;</span>)<span class="hljs-operator">!</span>
+<span class="hljs-comment">// 手元のキャッシュから返ると通信が起きないので、使わないように指定する</span>
+<span class="hljs-keyword">let</span> request <span class="hljs-operator">=</span> <span class="hljs-type">URLRequest</span>(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+<span class="hljs-keyword">let</span> logger <span class="hljs-operator">=</span> <span class="hljs-type">MetricsLogger</span>()
+
+<span class="hljs-keyword">for</span> count <span class="hljs-keyword">in</span> <span class="hljs-number">1</span><span class="hljs-operator">...</span><span class="hljs-number">2</span> {
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;--- <span class="hljs-subst">\(count)</span> 回目 ---&quot;</span>)
+    <span class="hljs-keyword">_</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-type">URLSession</span>.<span class="hljs-property">shared</span>.<span class="hljs-title function_ invoke__">data</span>(for: request, delegate: logger)
 }
 </code></pre>
 <p>2 回目は <code>isReusedConnection</code> が <code>true</code> になり、名前解決・TCP 接続・TLS が省略されます。<code>networkProtocolName</code> に出る <code>h2</code> や <code>h3</code> の意味は、第 7 章で学びます。</p>
+<p><code>curl</code> でも同じことを確かめられます。URL を 2 つ並べると、2 回目の TCP 接続と TLS 完了が 0 になります。</p>
+<pre><code class="language-bash">curl <span class="hljs-attr">-w</span> <span class="hljs-string">&quot;@ch01/timing.txt&quot;</span> <span class="hljs-attr">-o</span> /dev/null <span class="hljs-attr">-o</span> /dev/null <span class="hljs-attr">-s</span> https://example.com/ https://example.com/
+</code></pre>
 <h3 id="1-5-の解答">1-5 の解答</h3>
 <p class="to-question">問題：<a href="../part01/ch01-overview.html#1-5--報告から調べる場所を決める">1-5 報告から、調べる場所を決める</a></p>
 <ol>
@@ -433,20 +437,19 @@ nc    127.0.0.1:56120-&gt;127.0.0.1:4481 (ESTABLISHED)   2 人目のクライア
 <p>利用者の入力を命令の文字列に埋め込むと、別の命令を差し込まれます。SQL インジェクションも、まったく同じ構図です。</p>
 <p>日本語の値を比べるときは注意が要ります。ソケットから読んだ文字列は、文字コードの分からないバイト列として扱われます。<code>force_encoding(&quot;UTF-8&quot;)</code> を付けてから比べてください。</p>
 <h3 id="3-5-の解答">3-5 の解答</h3>
-<p class="to-question">問題：<a href="../part01/ch03-tcp-udp.html#3-5--ios-アプリから繋ぐ">3-5 iOS アプリから繋ぐ</a></p>
-<pre><code class="language-swift"><span class="hljs-keyword">import</span> Foundation
+<p class="to-question">問題：<a href="../part01/ch03-tcp-udp.html#3-5--nwconnection-で繋ぐ">3-5 NWConnection で繋ぐ</a></p>
+<pre><code class="language-swift"><span class="hljs-comment">// ch03/tap.swift</span>
+<span class="hljs-keyword">import</span> Foundation
 <span class="hljs-keyword">import</span> Network
-<span class="hljs-keyword">import</span> Observation
 
-<span class="hljs-meta">@MainActor</span>
-<span class="hljs-meta">@Observable</span>
-<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TapCounter</span> {
-    <span class="hljs-keyword">private(set)</span> <span class="hljs-keyword">var</span> text <span class="hljs-operator">=</span> <span class="hljs-string">&quot;接続中&quot;</span>
+<span class="hljs-comment">// buffer には queue の上でだけ触るので、ほかのスレッドとぶつからない</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TapCounter</span>: @unchecked <span class="hljs-title class_ inherited__">Sendable</span> {
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">let</span> queue <span class="hljs-operator">=</span> <span class="hljs-type">DispatchQueue</span>(label: <span class="hljs-string">&quot;mini-redis&quot;</span>)
     <span class="hljs-keyword">private</span> <span class="hljs-keyword">let</span> connection <span class="hljs-operator">=</span> <span class="hljs-type">NWConnection</span>(host: <span class="hljs-string">&quot;127.0.0.1&quot;</span>, port: <span class="hljs-number">4483</span>, using: .tcp)
     <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> buffer <span class="hljs-operator">=</span> <span class="hljs-type">Data</span>()
 
     <span class="hljs-keyword">func</span> <span class="hljs-title function_">start</span>() {
-        connection.<span class="hljs-title function_ invoke__">start</span>(queue: .main)
+        connection.<span class="hljs-title function_ invoke__">start</span>(queue: queue)
         <span class="hljs-title function_ invoke__">receive</span>()
     }
 
@@ -455,16 +458,13 @@ nc    127.0.0.1:56120-&gt;127.0.0.1:4481 (ESTABLISHED)   2 人目のクライア
     }
 
     <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">receive</span>() {
-        connection.<span class="hljs-title function_ invoke__">receive</span>(minimumIncompleteLength: <span class="hljs-number">1</span>, maximumLength: <span class="hljs-number">4096</span>) { [<span class="hljs-keyword">weak</span> <span class="hljs-keyword">self</span>] data, <span class="hljs-keyword">_</span>, isComplete, error <span class="hljs-keyword">in</span>
-            <span class="hljs-type">MainActor</span>.<span class="hljs-property">assumeIsolated</span> {
-                <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> <span class="hljs-keyword">self</span> <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> }
-                <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> data { <span class="hljs-keyword">self</span>.<span class="hljs-property">buffer</span>.<span class="hljs-title function_ invoke__">append</span>(data) }
-                <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">takeLines</span>()
-                <span class="hljs-keyword">if</span> isComplete <span class="hljs-operator">||</span> error <span class="hljs-operator">!=</span> <span class="hljs-literal">nil</span> {
-                    <span class="hljs-keyword">self</span>.<span class="hljs-property">text</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;切断されました&quot;</span>
-                } <span class="hljs-keyword">else</span> {
-                    <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">receive</span>()
-                }
+        connection.<span class="hljs-title function_ invoke__">receive</span>(minimumIncompleteLength: <span class="hljs-number">1</span>, maximumLength: <span class="hljs-number">4096</span>) { data, <span class="hljs-keyword">_</span>, isComplete, error <span class="hljs-keyword">in</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> data { <span class="hljs-keyword">self</span>.<span class="hljs-property">buffer</span>.<span class="hljs-title function_ invoke__">append</span>(data) }
+            <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">takeLines</span>()
+            <span class="hljs-keyword">if</span> isComplete <span class="hljs-operator">||</span> error <span class="hljs-operator">!=</span> <span class="hljs-literal">nil</span> {
+                <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;切断されました&quot;</span>)
+            } <span class="hljs-keyword">else</span> {
+                <span class="hljs-keyword">self</span>.<span class="hljs-title function_ invoke__">receive</span>()
             }
         }
     }
@@ -472,13 +472,21 @@ nc    127.0.0.1:56120-&gt;127.0.0.1:4481 (ESTABLISHED)   2 人目のクライア
     <span class="hljs-comment">// 改行が見つかるまで、届いた分をためておく</span>
     <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">takeLines</span>() {
         <span class="hljs-keyword">while</span> <span class="hljs-keyword">let</span> end <span class="hljs-operator">=</span> buffer.<span class="hljs-title function_ invoke__">firstIndex</span>(of: <span class="hljs-type">UInt8</span>(ascii: <span class="hljs-string">&quot;<span class="hljs-subst">\n</span>&quot;</span>)) {
-            text <span class="hljs-operator">=</span> <span class="hljs-type">String</span>(decoding: buffer[<span class="hljs-operator">..&lt;</span>end], as: <span class="hljs-type">UTF8</span>.<span class="hljs-keyword">self</span>)
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;返事:&quot;</span>, <span class="hljs-type">String</span>(decoding: buffer[<span class="hljs-operator">..&lt;</span>end], as: <span class="hljs-type">UTF8</span>.<span class="hljs-keyword">self</span>))
             buffer.<span class="hljs-title function_ invoke__">removeSubrange</span>(<span class="hljs-operator">...</span>end)
         }
     }
 }
+
+<span class="hljs-keyword">let</span> counter <span class="hljs-operator">=</span> <span class="hljs-type">TapCounter</span>()
+counter.<span class="hljs-title function_ invoke__">start</span>()
+<span class="hljs-keyword">while</span> <span class="hljs-built_in">readLine</span>() <span class="hljs-operator">!=</span> <span class="hljs-literal">nil</span> {                <span class="hljs-comment">// Enter を押すたびに 1 回</span>
+    counter.<span class="hljs-title function_ invoke__">tap</span>()
+}
+<span class="hljs-type">Thread</span>.<span class="hljs-title function_ invoke__">sleep</span>(forTimeInterval: <span class="hljs-number">1</span>)         <span class="hljs-comment">// 最後の返事が届くのを待つ</span>
 </code></pre>
-<p>要点は <code>buffer</code> です。<code>receive</code> が返すのは「1 行」ではなく「いま届いている分」です。半分だけのことも、2 行分のこともあります。<code>stream_demo.rb</code> で見たことが、アプリの側でも起きます。</p>
+<p>要点は <code>buffer</code> です。<code>receive</code> が返すのは「1 行」ではなく「いま届いている分」です。半分だけのことも、2 行分のこともあります。<code>stream_demo.rb</code> で見たことが、<code>NWConnection</code> でも起きます。</p>
+<p>アプリの画面に出すときは、<code>print</code> の代わりに、画面が見ている値を書きかえます。メインスレッドを止めないので、<code>start(queue: .main)</code> で動きます。</p>
 <h2 id="第-4-章">第 4 章</h2>
 <h3 id="4-1-の解答">4-1 の解答</h3>
 <p class="to-question">問題：<a href="../part01/ch04-dns.html#4-1--ドメインを調べる">4-1 ドメインを調べる</a></p>
@@ -1001,9 +1009,9 @@ curl <span class="hljs-attr">-s</span> <span class="hljs-attr">-o</span> /dev/nu
 </code></pre>
 <p><code>read_exactly</code> が、先に長さを伝える方式の利点です。届くはずの量が分かるので、途中で切れたことに気づけます。切断まで読む方式では、半分の本文を全部だと思い込んでしまいます。</p>
 <h3 id="5-6-の解答">5-6 の解答</h3>
-<p class="to-question">問題：<a href="../part01/ch05-http.html#5-6--自分のアプリから繋ぐ">5-6 自分のアプリから繋ぐ</a></p>
-<p>通信の部分だけを載せます。画面は、普段どおりに作ってください。</p>
-<pre><code class="language-swift"><span class="hljs-keyword">import</span> Foundation
+<p class="to-question">問題：<a href="../part01/ch05-http.html#5-6--urlsession-で繋ぐ">5-6 URLSession で繋ぐ</a></p>
+<pre><code class="language-swift"><span class="hljs-comment">// ch05/todo_client.swift</span>
+<span class="hljs-keyword">import</span> Foundation
 
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Todo</span>: <span class="hljs-title class_ inherited__">Codable</span>, <span class="hljs-title class_ inherited__">Identifiable</span> {
     <span class="hljs-keyword">let</span> id: <span class="hljs-type">Int</span>
@@ -1042,8 +1050,23 @@ curl <span class="hljs-attr">-s</span> <span class="hljs-attr">-o</span> /dev/nu
         <span class="hljs-keyword">return</span> <span class="hljs-keyword">try</span> <span class="hljs-type">JSONDecoder</span>().<span class="hljs-title function_ invoke__">decode</span>(<span class="hljs-type">T</span>.<span class="hljs-keyword">self</span>, from: data)
     }
 }
+
+<span class="hljs-keyword">let</span> api <span class="hljs-operator">=</span> <span class="hljs-type">TodoAPI</span>()
+<span class="hljs-keyword">do</span> {
+    <span class="hljs-comment">// 文字を渡したときは、それをタイトルにして追加する</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-type">CommandLine</span>.<span class="hljs-property">arguments</span>.<span class="hljs-property">count</span> <span class="hljs-operator">&gt;</span> <span class="hljs-number">1</span> {
+        <span class="hljs-keyword">let</span> todo <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> api.<span class="hljs-title function_ invoke__">create</span>(title: <span class="hljs-type">CommandLine</span>.arguments[<span class="hljs-number">1</span>])
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;追加:&quot;</span>, todo.title)
+    }
+    <span class="hljs-keyword">for</span> todo <span class="hljs-keyword">in</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> api.<span class="hljs-title function_ invoke__">list</span>() {
+        <span class="hljs-built_in">print</span>(todo.id, todo.done <span class="hljs-operator">?</span> <span class="hljs-string">&quot;済&quot;</span> : <span class="hljs-string">&quot;未&quot;</span>, todo.title)
+    }
+} <span class="hljs-keyword">catch</span> {
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;失敗:&quot;</span>, error.localizedDescription)
+}
 </code></pre>
-<p>タイトルを空にして送り、サーバーが返した理由が画面に出ることまで確かめてください。失敗の形をサーバー側でそろえておくと、アプリ側の処理が 1 か所で済みます。</p>
+<p><code>URLSession</code> は、404 や 422 が返っても失敗にしません。<code>send</code> でステータスを確かめ、サーバーが返した理由を <code>Failure</code> に入れています。失敗の形をサーバー側でそろえておくと、アプリ側の処理が 1 か所で済みます。</p>
+<p><code>TodoAPI</code> は、そのままアプリに入れて使えます。</p>
 <h3 id="5-7-の解答">5-7 の解答</h3>
 <p class="to-question">問題：<a href="../part01/ch05-http.html#5-7--接続を使い回す">5-7 接続を使い回す</a></p>
 <p><code>http_server.rb</code> から変えるのは 2 か所だけです。<code>write_response</code> に引数を増やし、<code>Connection</code> の値を切り替えます。</p>
@@ -1493,16 +1516,8 @@ loop <span class="hljs-keyword">do</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
-<p>アプリ側は次のように書けます。HTTP で繋ぐので、5-6 と同じ <code>NSAllowsLocalNetworking</code> の設定が要ります。</p>
-<pre><code class="language-swift"><span class="hljs-keyword">let</span> task <span class="hljs-operator">=</span> <span class="hljs-type">URLSession</span>.<span class="hljs-property">shared</span>.<span class="hljs-title function_ invoke__">webSocketTask</span>(with: <span class="hljs-type">URL</span>(string: <span class="hljs-string">&quot;ws://localhost:8082&quot;</span>)<span class="hljs-operator">!</span>)
-task.<span class="hljs-title function_ invoke__">resume</span>()
-<span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> task.<span class="hljs-title function_ invoke__">send</span>(.string(<span class="hljs-string">&quot;こんにちは&quot;</span>))
-<span class="hljs-keyword">if</span> <span class="hljs-keyword">case</span> .<span class="hljs-title function_ invoke__">string</span>(<span class="hljs-keyword">let</span> text) <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> task.<span class="hljs-title function_ invoke__">receive</span>() {
-    <span class="hljs-built_in">print</span>(text)                                 <span class="hljs-comment">// echo: こんにちは</span>
-}
-task.<span class="hljs-title function_ invoke__">cancel</span>(with: .normalClosure, reason: <span class="hljs-literal">nil</span>)
-</code></pre>
 <p>TCP には区切りがないので、WebSocket も自分で長さを伝えています。長さは、125 までなら 7 ビットに入ります。それより長ければ、続く 2 バイトか 8 バイトに書きます。この解答は、分割して送られたメッセージには対応していません。</p>
+<p><code>echo_client.swift</code> の中身は、そのままアプリでも使えます。暗号化していない <code>ws://</code> で繋ぐので、アプリでは 5-6 と同じ <code>NSAllowsLocalNetworking</code> の設定が要ります。</p>
 <h2 id="総合演習">総合演習</h2>
 <h3 id="参考実装">参考実装</h3>
 <p>受け入れテスト 12 件に合格する実装の一例です。</p>

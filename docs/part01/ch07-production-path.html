@@ -417,11 +417,26 @@ require_relative <span class="hljs-string">&quot;retry_client&quot;</span>
 </code></pre>
 <p class="to-answer"><a href="../part01/answers.html#7-5-の解答">7-5 の解答を見る</a></p>
 <h3 id="7-6--websocket-サーバーを自作する"><span class="hands">7-6 ★★★</span>WebSocket サーバーを自作する</h3>
-<p>受け取った文字列に <code>echo: </code> を付けて返す <code>ch07/websocket_server.rb</code> を書き、iOS アプリの <code>URLSessionWebSocketTask</code> から繋いでください。仕様は <a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455</a> の 4 章と 5 章です。</p>
+<p>受け取った文字列に <code>echo: </code> を付けて返す <code>ch07/websocket_server.rb</code> を書いてください。仕様は <a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455</a> の 4 章と 5 章です。</p>
 <ol>
 <li>HTTP の GET として始まります。<code>Sec-WebSocket-Key</code> の値に <code>258EAFA5-E914-47DA-95CA-C5AB0DC85B11</code> をつなげ、SHA-1 を Base64 にした値を <code>Sec-WebSocket-Accept</code> に入れて、101 を返します。</li>
 <li>計算の確認用：キーが <code>dGhlIHNhbXBsZSBub25jZQ==</code> なら、答えは <code>s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code> です。</li>
 <li>その後は、種類・長さ・本文からなるフレームでやり取りします。クライアントから届く本文は、4 バイトの値でマスクされています。</li>
 </ol>
+<p>繋ぐ側は、アプリでも使う <code>URLSessionWebSocketTask</code> です。次の内容を <code>ch07/echo_client.swift</code> に写し、サーバーを起動してから、別のターミナルで <code>swift ch07/echo_client.swift</code> を動かします。</p>
+<pre><code class="language-swift"><span class="hljs-comment">// ch07/echo_client.swift</span>
+<span class="hljs-keyword">import</span> Foundation
+
+<span class="hljs-keyword">let</span> task <span class="hljs-operator">=</span> <span class="hljs-type">URLSession</span>.<span class="hljs-property">shared</span>.<span class="hljs-title function_ invoke__">webSocketTask</span>(with: <span class="hljs-type">URL</span>(string: <span class="hljs-string">&quot;ws://localhost:8082&quot;</span>)<span class="hljs-operator">!</span>)
+task.<span class="hljs-title function_ invoke__">resume</span>()
+<span class="hljs-keyword">for</span> text <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;こんにちは&quot;</span>, <span class="hljs-type">String</span>(repeating: <span class="hljs-string">&quot;長&quot;</span>, count: <span class="hljs-number">100</span>)] {
+    <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> task.<span class="hljs-title function_ invoke__">send</span>(.string(text))
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">case</span> .<span class="hljs-title function_ invoke__">string</span>(<span class="hljs-keyword">let</span> reply) <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> task.<span class="hljs-title function_ invoke__">receive</span>() {
+        <span class="hljs-built_in">print</span>(reply)
+    }
+}
+task.<span class="hljs-title function_ invoke__">cancel</span>(with: .normalClosure, reason: <span class="hljs-literal">nil</span>)
+</code></pre>
+<p><code>echo: こんにちは</code> と、<code>echo: </code> の後ろに「長」が 100 個並んだ行が出れば成功です。2 つ目は 300 バイトあり、長さの書き方が 1 つ目と変わります。</p>
 <p class="to-answer"><a href="../part01/answers.html#7-6-の解答">7-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part01/ch07-production-path.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/capstone.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="capstone">演</span><b>第 1 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#http-の-3-つの版">HTTP の 3 つの版</a></li><li class="h3"><a href="#やってみようどの版で話しているか">やってみよう：どの版で話しているか</a></li><li class="h2"><a href="#本番の経路">本番の経路</a></li><li class="h2"><a href="#中継が付け加えるヘッダー">中継が付け加えるヘッダー</a></li><li class="h2"><a href="#502503504-の読み方">502・503・504 の読み方</a></li><li class="h2"><a href="#タイムアウトは外側ほど長く">タイムアウトは外側ほど長く</a></li><li class="h2"><a href="#安全なリトライ">安全なリトライ</a></li><li class="h2"><a href="#サーバーから知らせる方法">サーバーから知らせる方法</a></li><li class="h3"><a href="#やってみようsse-で少しずつ送る">やってみよう：SSE で少しずつ送る</a></li><li class="h2"><a href="#やってみようロードバランサーを書く">やってみよう：ロードバランサーを書く</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#7-1--手前に何がいるかを推測する">7-1 ★ 手前に何がいるかを推測する</a></li><li class="h3"><a href="#7-2--障害を切り分ける">7-2 ★ 障害を切り分ける</a></li><li class="h3"><a href="#7-3--リクエストに番号を付ける">7-3 ★★ リクエストに番号を付ける</a></li><li class="h3"><a href="#7-4--落ちた台を外す">7-4 ★★ 落ちた台を外す</a></li><li class="h3"><a href="#7-5--安全に送り直すクライアントを作る">7-5 ★★ 安全に送り直すクライアントを作る</a></li><li class="h3"><a href="#7-6--websocket-サーバーを自作する">7-6 ★★★ WebSocket サーバーを自作する</a></li></ul></nav></div></body></html>

@@ -81,6 +81,7 @@ puts "最も遅い: #{slowest.verb} #{slowest.path} #{slowest.ms}ms"
 ### 1-4 の解答
 
 ```swift
+// ch01/metrics.swift
 import Foundation
 
 final class MetricsLogger: NSObject, URLSessionTaskDelegate {
@@ -105,18 +106,24 @@ final class MetricsLogger: NSObject, URLSessionTaskDelegate {
     }
 }
 
-func measure() async throws {
-    let url = URL(string: "https://example.com/")!
-    // 手元のキャッシュから返ると通信が起きないので、使わないように指定する
-    let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
-    let logger = MetricsLogger()
-    for _ in 1...2 {
-        _ = try await URLSession.shared.data(for: request, delegate: logger)
-    }
+let url = URL(string: "https://example.com/")!
+// 手元のキャッシュから返ると通信が起きないので、使わないように指定する
+let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+let logger = MetricsLogger()
+
+for count in 1...2 {
+    print("--- \(count) 回目 ---")
+    _ = try await URLSession.shared.data(for: request, delegate: logger)
 }
 ```
 
 2 回目は `isReusedConnection` が `true` になり、名前解決・TCP 接続・TLS が省略されます。`networkProtocolName` に出る `h2` や `h3` の意味は、第 7 章で学びます。
+
+`curl` でも同じことを確かめられます。URL を 2 つ並べると、2 回目の TCP 接続と TLS 完了が 0 になります。
+
+```bash
+curl -w "@ch01/timing.txt" -o /dev/null -o /dev/null -s https://example.com/ https://example.com/
+```
 
 ### 1-5 の解答
 
@@ -384,19 +391,18 @@ end
 ### 3-5 の解答
 
 ```swift
+// ch03/tap.swift
 import Foundation
 import Network
-import Observation
 
-@MainActor
-@Observable
-final class TapCounter {
-    private(set) var text = "接続中"
+// buffer には queue の上でだけ触るので、ほかのスレッドとぶつからない
+final class TapCounter: @unchecked Sendable {
+    private let queue = DispatchQueue(label: "mini-redis")
     private let connection = NWConnection(host: "127.0.0.1", port: 4483, using: .tcp)
     private var buffer = Data()
 
     func start() {
-        connection.start(queue: .main)
+        connection.start(queue: queue)
         receive()
     }
 
@@ -405,16 +411,13 @@ final class TapCounter {
     }
 
     private func receive() {
-        connection.receive(minimumIncompleteLength: 1, maximumLength: 4096) { [weak self] data, _, isComplete, error in
-            MainActor.assumeIsolated {
-                guard let self else { return }
-                if let data { self.buffer.append(data) }
-                self.takeLines()
-                if isComplete || error != nil {
-                    self.text = "切断されました"
-                } else {
-                    self.receive()
-                }
+        connection.receive(minimumIncompleteLength: 1, maximumLength: 4096) { data, _, isComplete, error in
+            if let data { self.buffer.append(data) }
+            self.takeLines()
+            if isComplete || error != nil {
+                print("切断されました")
+            } else {
+                self.receive()
             }
         }
     }
@@ -422,14 +425,23 @@ final class TapCounter {
     // 改行が見つかるまで、届いた分をためておく
     private func takeLines() {
         while let end = buffer.firstIndex(of: UInt8(ascii: "\n")) {
-            text = String(decoding: buffer[..<end], as: UTF8.self)
+            print("返事:", String(decoding: buffer[..<end], as: UTF8.self))
             buffer.removeSubrange(...end)
         }
     }
 }
+
+let counter = TapCounter()
+counter.start()
+while readLine() != nil {                // Enter を押すたびに 1 回
+    counter.tap()
+}
+Thread.sleep(forTimeInterval: 1)         // 最後の返事が届くのを待つ
 ```
 
-要点は `buffer` です。`receive` が返すのは「1 行」ではなく「いま届いている分」です。半分だけのことも、2 行分のこともあります。`stream_demo.rb` で見たことが、アプリの側でも起きます。
+要点は `buffer` です。`receive` が返すのは「1 行」ではなく「いま届いている分」です。半分だけのことも、2 行分のこともあります。`stream_demo.rb` で見たことが、`NWConnection` でも起きます。
+
+アプリの画面に出すときは、`print` の代わりに、画面が見ている値を書きかえます。メインスレッドを止めないので、`start(queue: .main)` で動きます。
 
 ## 第 4 章
 
@@ -879,9 +891,8 @@ end
 
 ### 5-6 の解答
 
-通信の部分だけを載せます。画面は、普段どおりに作ってください。
-
 ```swift
+// ch05/todo_client.swift
 import Foundation
 
 struct Todo: Codable, Identifiable {
@@ -921,9 +932,25 @@ struct TodoAPI {
         return try JSONDecoder().decode(T.self, from: data)
     }
 }
+
+let api = TodoAPI()
+do {
+    // 文字を渡したときは、それをタイトルにして追加する
+    if CommandLine.arguments.count > 1 {
+        let todo = try await api.create(title: CommandLine.arguments[1])
+        print("追加:", todo.title)
+    }
+    for todo in try await api.list() {
+        print(todo.id, todo.done ? "済" : "未", todo.title)
+    }
+} catch {
+    print("失敗:", error.localizedDescription)
+}
 ```
 
-タイトルを空にして送り、サーバーが返した理由が画面に出ることまで確かめてください。失敗の形をサーバー側でそろえておくと、アプリ側の処理が 1 か所で済みます。
+`URLSession` は、404 や 422 が返っても失敗にしません。`send` でステータスを確かめ、サーバーが返した理由を `Failure` に入れています。失敗の形をサーバー側でそろえておくと、アプリ側の処理が 1 か所で済みます。
+
+`TodoAPI` は、そのままアプリに入れて使えます。
 
 ### 5-7 の解答
 
@@ -1372,19 +1399,9 @@ loop do
 end
 ```
 
-アプリ側は次のように書けます。HTTP で繋ぐので、5-6 と同じ `NSAllowsLocalNetworking` の設定が要ります。
-
-```swift
-let task = URLSession.shared.webSocketTask(with: URL(string: "ws://localhost:8082")!)
-task.resume()
-try await task.send(.string("こんにちは"))
-if case .string(let text) = try await task.receive() {
-    print(text)                                 // echo: こんにちは
-}
-task.cancel(with: .normalClosure, reason: nil)
-```
-
 TCP には区切りがないので、WebSocket も自分で長さを伝えています。長さは、125 までなら 7 ビットに入ります。それより長ければ、続く 2 バイトか 8 バイトに書きます。この解答は、分割して送られたメッセージには対応していません。
+
+`echo_client.swift` の中身は、そのままアプリでも使えます。暗号化していない `ws://` で繋ぐので、アプリでは 5-6 と同じ `NSAllowsLocalNetworking` の設定が要ります。
 
 ## 総合演習
 

@@ -390,9 +390,37 @@ end
 
 最後のテストは、なぜ必要なのでしょうか。`"1\nDEL b"` をそのまま送ると何が起きるか、考えてから試してください。
 
-### 3-5 ★★★ iOS アプリから繋ぐ
+### 3-5 ★★★ NWConnection で繋ぐ
 
-Network.framework の `NWConnection` を使い、シミュレータからミニ Redis に繋いでください。ボタンを押すたびに `INCR taps` を送り、返ってきた数を画面に出します。`receive` が返すデータが 1 行ちょうどとは限らないことに注意してください。
+iOS アプリでも使う Network.framework の `NWConnection` で、ミニ Redis に繋いでください。アプリは作らず、`ch03/tap.swift` に書いて、ターミナルで動かします。
+
+```swift
+// ch03/tap.swift
+import Foundation
+import Network
+
+final class TapCounter: @unchecked Sendable {
+    // ここに start() と tap() を書く
+}
+
+let counter = TapCounter()
+counter.start()
+while readLine() != nil {                // Enter を押すたびに 1 回
+    counter.tap()
+}
+Thread.sleep(forTimeInterval: 1)         // 最後の返事が届くのを待つ
+```
+
+`start()` で接続して受信を始め、`tap()` で `INCR taps` を送ります。返ってきた行は、`返事: VALUE 1` のように、1 行ずつ `返事:` を付けて表示してください。
+
+- `readLine()` で待っているあいだ、メインスレッドは止まっています。`connection.start(queue:)` には、`.main` ではなく、自分で作った `DispatchQueue` を渡します。
+- `receive` が返すデータは、1 行ちょうどとは限りません。
+
+ミニ Redis を `ruby ch03/kvs_server.rb` で起動し、別のターミナルで `swift ch03/tap.swift` を動かして、Enter を何度か押します。終えるときは Ctrl+D です。次のように 3 回分を続けて送り、3 行とも `返事:` で始まれば成功です。届き方は毎回変わるので、何度か試してください。
+
+```bash
+printf '\n\n\n' | swift ch03/tap.swift
+```
 
 ---
 

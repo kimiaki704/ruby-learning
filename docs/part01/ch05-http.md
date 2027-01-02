@@ -412,9 +412,42 @@ loop do
 end
 ```
 
-### 5-6 ★★ 自分のアプリから繋ぐ
+### 5-6 ★★ URLSession で繋ぐ
 
-5-4 のサーバーに、iOS シミュレータのアプリから `URLSession` で繋ぎ、一覧の表示と追加ができる画面を作ってください。HTTP で繋ぐので、`Info.plist` の `NSAppTransportSecurity` に `NSAllowsLocalNetworking` = `YES` が必要です。リリース用の設定には入れないでください。
+5-4 のサーバーに、アプリと同じ `URLSession` で繋いでください。アプリは作らず、`ch05/todo_client.swift` に書いて、ターミナルで動かします。
+
+```swift
+// ch05/todo_client.swift
+import Foundation
+
+struct TodoAPI {
+    // ここに list() と create(title:) を書く
+}
+
+let api = TodoAPI()
+do {
+    // 文字を渡したときは、それをタイトルにして追加する
+    if CommandLine.arguments.count > 1 {
+        let todo = try await api.create(title: CommandLine.arguments[1])
+        print("追加:", todo.title)
+    }
+    for todo in try await api.list() {
+        print(todo.id, todo.done ? "済" : "未", todo.title)
+    }
+} catch {
+    print("失敗:", error.localizedDescription)
+}
+```
+
+サーバーを `ruby ch05/todo_server.rb` で起動し、別のターミナルで 3 通りを試します。
+
+```bash
+swift ch05/todo_client.swift               # 一覧が出る
+swift ch05/todo_client.swift 牛乳を買う    # 足してから、一覧が出る
+swift ch05/todo_client.swift ""            # 断られた理由が出る
+```
+
+ATS は[アプリにだけかかる](https://developer.apple.com/forums/thread/734016)ので、ターミナルで動かすときの設定は要りません。同じコードをアプリに入れて HTTP で繋ぐときは、`Info.plist` の `NSAppTransportSecurity` に `NSAllowsLocalNetworking` = `YES` が必要です。リリース用の設定には入れないでください。
 
 ### 5-7 ★★★ 接続を使い回す
 

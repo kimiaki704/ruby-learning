@@ -258,7 +258,7 @@ Ruby の文法や Rails の基本操作など、過去の経験と重なる章�
 | Rails と一緒に使う gem | 近い版か、同じ約束で動く自作の代わり | Puma 8.2.0、turbo-rails、Solid Queue・Solid Cache・Solid Cable、Brakeman、bundler-audit |
 | 第 10 部のサーバー | 仮想マシンの Ubuntu 26.04 と、自分で組み立てたコンテナのイメージ | Lima、Docker Desktop、Docker Hub のイメージ、Kamal、GitHub Actions |
 | 外のサービス | 同じ約束で答える、練習用のサーバー | Google、Apple、S3、メール、Let’s Encrypt の本物 |
-| iOS と Flutter | Linux でも動く部分の Swift | 実機、シミュレータ、Keychain、Dart のコード |
+| iOS と Flutter | Linux の上の Swift 6.1。`NWConnection` は、同じ約束で動く自作の代わり | 実機、シミュレータ、Keychain、Mac の `NWConnection`、演習 1-4 の内訳の表示、Dart のコード |
 
 時間やメモリーの数字は、2 コアの Linux で測りました。手元の Mac では変わるので、大小の関係を見てください。
 
