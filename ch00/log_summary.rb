@@ -12,7 +12,7 @@ log_array = log_file_result.map {|line|
 }
 
 # 添削（直す）問題の出力は「件数: 6」です。「ログの件数: 6」だと、1 行目が問題文と合いません。
-puts "件数: #{log_array.size}"
+puts "ログの件数: #{log_array.size}"
 
 log_status_tally = log_array.map(&:status_code).tally
 # 添削（直す）tally は、出てきた順に並べます。500、404、200 の順のログだと、その順で出力されます。
