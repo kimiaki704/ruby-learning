@@ -1,0 +1,6 @@
+09:00:01 GET /todos 200 12
+09:00:02 GET /todos/1 200 8
+09:00:05 POST /todos 201 31
+09:00:09 GET /todos/99 404 5
+09:00:12 GET /todos 500 1203
+09:00:15 GET /todos 200 10
