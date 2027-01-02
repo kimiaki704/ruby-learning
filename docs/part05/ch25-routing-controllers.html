@@ -427,6 +427,10 @@ cookies.permanent[<span class="hljs-symbol">:theme</span>] = <span class="hljs-s
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;とても長い題名です&quot;.truncate(6)</code> → <code>&quot;とても...&quot;</code>：決まった長さに収める。入りきらないときは、終わりが <code>...</code> になる</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#25-3-の解答">25-3 の解答を見る</a></p>
 <h3 id="25-4--探す"><span class="hands">25-4 ★★</span>探す</h3>
 <p>一覧に、<code>?q=牛乳&amp;state=open</code> のような絞り込みを足してください。</p>
@@ -459,6 +463,11 @@ cookies.permanent[<span class="hljs-symbol">:theme</span>] = <span class="hljs-s
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>params.expect</code> は使えますか。使わないほうがよいとしたら、なぜですか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;  &quot;.present?</code> → <code>false</code>：中身があるか。<code>nil</code>、空、空白だけなら偽</li>
+<li><code>Task.sanitize_sql_like(&quot;100%&quot;)</code> → <code>&quot;100\\%&quot;</code>：<code>LIKE</code> で特別な意味を持つ <code>%</code> と <code>_</code> を、ただの文字にする</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#25-4-の解答">25-4 の解答を見る</a></p>
 <h3 id="25-5--見つからないときの画面"><span class="hands">25-5 ★★</span>見つからないときの画面</h3>
 <p>どのコントローラでも、見つからないときに同じ画面を返します。JSON で頼まれたら、JSON で返します。</p>
@@ -478,6 +487,11 @@ cookies.permanent[<span class="hljs-symbol">:theme</span>] = <span class="hljs-s
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>rescue_from</code> を使います。演習 17-4 で自作したものと同じ考え方です。<code>StandardError</code> を受け止めてはいけないのは、なぜでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>rescue_from ActiveRecord::RecordNotFound, with: :not_found</code>：その例外が起きたら、<code>not_found</code> メソッドに任せる</li>
+<li><code>respond_to</code> の中の <code>format.any { … }</code>：ほかに書いていない、どの形で頼まれたときも</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#25-5-の解答">25-5 の解答を見る</a></p>
 <h3 id="25-6--まとめて終わらせる"><span class="hands">25-6 ★★★</span>まとめて終わらせる</h3>
 <p>チェックを付けたタスクを、1 回の操作で終わらせます。</p>
@@ -508,5 +522,10 @@ cookies.permanent[<span class="hljs-symbol">:theme</span>] = <span class="hljs-s
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>/tasks/complete_all</code> のようなアクションを足さずに、どんなリソースにしますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>params.expect(task_ids: [])</code>：<code>task_ids</code> を、値の配列として受け取る。届かないときや、形が違うときは 400 になる</li>
+<li><code>[&quot;&quot;, &quot;1&quot;, nil].compact_blank</code> → <code>[&quot;1&quot;]</code>：<code>nil</code>、空、空白だけのものを除く</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#25-6-の解答">25-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch25-routing-controllers.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch26-models-migrations.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">26</span><b>第 26 章 モデルとマイグレーション</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#最初のモデル">最初のモデル</a></li><li class="h2"><a href="#resources7-つのアクション">resources：7 つのアクション</a></li><li class="h3"><a href="#8-つ目が欲しくなったら">8 つ目が欲しくなったら</a></li><li class="h2"><a href="#コントローラ">コントローラ</a></li><li class="h3"><a href="#フィルタ">フィルタ</a></li><li class="h3"><a href="#見つからないとき">見つからないとき</a></li><li class="h3"><a href="#描くか移るか">描くか、移るか</a></li><li class="h2"><a href="#値を受け取る">値を受け取る</a></li><li class="h2"><a href="#クッキーとセッション">クッキーとセッション</a></li><li class="h2"><a href="#返す形を分ける">返す形を分ける</a></li><li class="h2"><a href="#テストで確かめる">テストで確かめる</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#25-1--道順を読む">25-1 ★ 道順を読む</a></li><li class="h3"><a href="#25-2--名詞を探す">25-2 ★ 名詞を探す</a></li><li class="h3"><a href="#25-3--コピーを作る">25-3 ★★ コピーを作る</a></li><li class="h3"><a href="#25-4--探す">25-4 ★★ 探す</a></li><li class="h3"><a href="#25-5--見つからないときの画面">25-5 ★★ 見つからないときの画面</a></li><li class="h3"><a href="#25-6--まとめて終わらせる">25-6 ★★★ まとめて終わらせる</a></li></ul></nav></div></body></html>

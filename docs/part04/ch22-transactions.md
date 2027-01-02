@@ -297,6 +297,10 @@ psql tx_lab -c "SELECT member_id, count(*) FROM seats WHERE member_id IS NOT NUL
 
 `pgbench` で 20 種類のキーを 200 回送り、行がちょうど 20 になることを確かめます。
 
+**使い方のまとめ**
+
+- `UNION ALL`：2 つの `SELECT` の結果を、縦につなげる
+
 ### 22-5 ★★ デッドロックを起こして、直す
 
 次の SQL は、2 つの商品の在庫を減らします。10 人で同時に実行すると、何割が失敗しますか。失敗が 0 になるように直してください。
@@ -326,6 +330,10 @@ pgbench -n -c 10 -t 50 -f ch22/stock_deadlock.sql tx_lab
 - 作業員が途中で落ちたら、その仕事はほかの人が拾える
 
 `FOR UPDATE SKIP LOCKED` を調べてください。Rails 標準の Solid Queue も、同じ仕組みで動いています（第 45 章）。
+
+**使い方のまとめ**
+
+- `clock_timestamp()`：いまの時刻。`now()` は、トランザクションを始めた時刻のまま変わらない
 
 ---
 

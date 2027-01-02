@@ -352,6 +352,14 @@ end
 
 週の区切りは、日本の時刻の月曜日です。データベースの時刻は UTC なので、直してから区切ります。
 
+**使い方のまとめ**
+
+- `Date.new(2026, 12, 31).beginning_of_week` → `Mon, 28 Dec 2026`：その週の月曜日
+- `Date.new(2026, 12, 31).beginning_of_day`：その日の 0 時。アプリの時間帯で考える
+- `Date.new(2026, 12, 31) - 2.weeks` → `Thu, 17 Dec 2026`：2 週間前
+- `tasks.group(Arel.sql("date_trunc('week', …)::date")).count`：SQL の式でまとめて数える。`Arel.sql` は「自分で書いた安全な SQL」という印なので、届いた値を混ぜない
+- `completed_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Tokyo'`：UTC で入っている時刻を、日本の時刻に直す
+
 ### 46-5 ★★ 1 人だけが計算する
 
 `race_condition_ttl` は、古い答えがあるときにしか効きません。はじめの 1 回でも計算が重ならないよう、`SingleFlight` を書いてください。
@@ -416,6 +424,30 @@ class SingleFlightTest < Minitest::Test
   def now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 end
 ```
+
+**使い方のまとめ**
+
+```ruby
+lock = Mutex.new
+ready = ConditionVariable.new
+finished = false
+
+waiter = Thread.new do
+  lock.synchronize do
+    # 鍵を放して眠る。起こされたら、鍵を取り直す
+    ready.wait(lock) until finished
+    puts "終わったと分かった"
+  end
+end
+
+lock.synchronize do
+  finished = true
+  ready.broadcast   # 眠っている全員を起こす
+end
+waiter.join
+```
+
+`until` で囲むのは、起こされても、まだ条件がそろっていないことがあるからです。
 
 ### 46-6 ★★★ 小さな CDN
 
@@ -505,6 +537,11 @@ end
 ```
 
 合格したら、テストの中で「置かない」と決めた条件を 1 つずつ外し、何が漏れるかを想像してください。
+
+**使い方のまとめ**
+
+- `Rack::Headers["Cache-Control" => "public"]["cache-control"]`：大文字と小文字の違いを気にせずに引ける Hash。ここでは `"public"`
+- `env["HTTP_IF_NONE_MATCH"]`：届いたヘッダーは、`HTTP_` を付けた大文字の名前で入っている
 
 ---
 

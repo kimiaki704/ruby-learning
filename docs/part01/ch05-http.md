@@ -383,6 +383,28 @@ curl -i -X POST -H 'Content-Type: application/json' \
   -d '{"title":"牛乳を買う"}' http://127.0.0.1:8080/todos
 ```
 
+**使い方のまとめ**
+
+- `JSON.parse('{"title":"牛乳"}')` → `{"title" => "牛乳"}`：JSON を読む。読めなければ `JSON::ParserError` になる。`require "json"` が要る
+- `[1, 2].is_a?(Hash)` → `false`：その種類のものか
+- `{ id: 1, done: false }.merge!({ done: true })` → `{id: 1, done: true}`：項目を上書きする。新しく作らず、元の Hash を書きかえる
+- `Integer("abc", 10, exception: false)` → `nil`：数でなければ、例外にせずに `nil` を返す
+- `(-1).negative?` → `true`：0 より小さいか
+- `warn error.full_message`：例外の説明と起きた場所を、標準エラー出力に書く
+
+`/todos/1` のようなパスからは、正規表現で番号を取り出せます。
+
+```ruby
+case ["GET", "/todos/12"]
+in ["GET", "/todos"]
+  puts "一覧"
+in [_, %r{\A/todos/(\d+)\z}]   # _ は、何でもよいという印
+  puts "#{$1} 番"              # $1 は、( ) に入った文字
+else
+  puts "そのほか"
+end
+```
+
 ### 5-5 ★★ HTTP クライアントを作る
 
 `TCPSocket` だけを使い、`HttpClient.new.get(url)` がステータス・ヘッダー・本文を返す `ch05/http_client.rb` を書いてください。本文の長さの伝え方は、3 種類とも対応します。chunked は、次のサーバーで試せます。
@@ -411,6 +433,16 @@ loop do
   socket.close
 end
 ```
+
+**使い方のまとめ**
+
+- `uri = URI.parse("http://example.com:8080/a?b=1")`：URL を分ける。`uri.scheme` は `"http"`、`uri.hostname` は `"example.com"`、`uri.port` は `8080`、`uri.request_uri` は `"/a?b=1"`。`require "uri"` が要る
+- `"1a".to_i(16)` → `26`：16 進数として読む
+- `socket.read(5)`：5 バイト届くまで待って読む。先に切断されたら、そこまでの分か `nil` が返る
+- `socket.read`：相手が切断するまで、全部読む
+- `"".b`：文字ではなく、バイトの並びとして扱う空の文字列。`<<` で後ろに足していく
+- `"\xE3\x81\x82".b.force_encoding("UTF-8")` → `"あ"`：中身はそのままで、UTF-8 の文字として扱う
+- `line = socket.gets or raise Error, "説明"`：`nil` なら、例外を投げる
 
 ### 5-6 ★★ URLSession で繋ぐ
 
@@ -448,6 +480,15 @@ swift ch05/todo_client.swift ""            # 断られた理由が出る
 ```
 
 ATS は[アプリにだけかかる](https://developer.apple.com/forums/thread/734016)ので、ターミナルで動かすときの設定は要りません。同じコードをアプリに入れて HTTP で繋ぐときは、`Info.plist` の `NSAppTransportSecurity` に `NSAllowsLocalNetworking` = `YES` が必要です。リリース用の設定には入れないでください。
+
+**使い方のまとめ**
+
+- `URLRequest(url: url)` の `httpMethod`、`httpBody`：メソッドと本文を決める。ヘッダーは `setValue("application/json", forHTTPHeaderField: "Content-Type")`
+- `try await URLSession.shared.data(for: request)`：`Data` と `URLResponse` の組が返る
+- `(response as? HTTPURLResponse)?.statusCode`：ステータスの番号。404 や 422 でも例外にはならないので、自分で確かめる
+- `try JSONEncoder().encode(["title": title])`、`try JSONDecoder().decode([Todo].self, from: data)`：JSON にする、JSON から戻す。`Todo` には `Codable` を付けておく
+- `URL(string: "http://localhost:8080")!.appending(path: "todos")`：URL の後ろにパスを足す
+- `LocalizedError` を付けた型の `errorDescription`：`error.localizedDescription` で出る文になる
 
 ### 5-7 ★★★ 接続を使い回す
 

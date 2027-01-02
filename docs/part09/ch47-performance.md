@@ -307,6 +307,10 @@ end
 
 合格したら、自分のアプリに 1、2、4、8、16、32 人で負荷をかけ、頭打ちになる所を見つけます。
 
+**使い方のまとめ**
+
+- `EOFError`：返事の途中で、接続が切れたときの例外
+
 ### 47-4 ★★ 遅い報告を直す
 
 動きは正しいのに、遅い `WeeklyReport` です。1,000 件のタスクで、SQL を 1,003 回流します。
@@ -449,6 +453,21 @@ end
 
 Rails は、コントローラが終わるたびに `process_action.action_controller` という知らせを出しています。
 
+**使い方のまとめ**
+
+```ruby
+name = "process_action.action_controller"
+ActiveSupport::Notifications.subscribe(name) do |event|
+  event.duration                  # かかった時間（ミリ秒）
+  event.payload[:path]            # :method や :status などもある
+  event.payload[:db_runtime]      # SQL にかかった時間
+  event.payload[:view_runtime]    # 画面の組み立てにかかった時間
+  event.payload[:queries_count]   # SQL の数
+  event.gc_time                   # メモリーの掃除にかかった時間
+  event.allocations               # 作ったオブジェクトの数
+end
+```
+
 ### 47-6 ★★★ 小さなプロファイラ
 
 1 ミリ秒ごとに「いま、どこを動かしているか」を書き留めるだけで、プロファイラは作れます。
@@ -509,6 +528,12 @@ end
 ```
 
 `trap` と、別のプロセスから送るシグナルを使います。中のスレッドで測ると、なぜうまくいかないのでしょうか。
+
+**使い方のまとめ**
+
+- `caller_locations(0)`：いまいる場所から、呼んだ側へ向かって並んだ配列。それぞれの `label` がメソッドの名前
+- `old = trap("PROF") { … }`：合図が来たときにすることを決める。前の決まりが返るので、終わったら `trap("PROF", old || "DEFAULT")` で戻せる
+- `fork { … }`：同じ中身の、別のプロセスを作る。`Process.kill("PROF", pid)` で合図を送れる
 
 ---
 

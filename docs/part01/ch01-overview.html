@@ -255,6 +255,28 @@ curl <span class="hljs-attr">-s</span> <span class="hljs-attr">-o</span> /dev/nu
 <pre><code class="language-bash">swift ch01/metrics.swift
 </code></pre>
 <p><code>urlSession(_:task:didFinishCollecting:)</code> を実装し、本文の表の ① から ⑤ にかかった時間を表示してください。<code>isReusedConnection</code> と <code>networkProtocolName</code> も表示します。2 回目で省略された段階はどれですか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>1 回の通信が終わると、<code>urlSession(_:task:didFinishCollecting:)</code> が呼ばれます。渡された <code>metrics</code> の <code>transactionMetrics</code> に、リクエストとレスポンスの 1 往復ごとの記録が入っています。① は、次のように書けます。</p>
+<pre><code class="language-swift"><span class="hljs-keyword">func</span> <span class="hljs-title function_">urlSession</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">session</span>: <span class="hljs-type">URLSession</span>, <span class="hljs-params">task</span>: <span class="hljs-type">URLSessionTask</span>,
+                <span class="hljs-params">didFinishCollecting</span> <span class="hljs-params">metrics</span>: <span class="hljs-type">URLSessionTaskMetrics</span>) {
+    <span class="hljs-keyword">for</span> metric <span class="hljs-keyword">in</span> metrics.<span class="hljs-property">transactionMetrics</span> {
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> start <span class="hljs-operator">=</span> metric.<span class="hljs-property">domainLookupStartDate</span>,
+           <span class="hljs-keyword">let</span> end <span class="hljs-operator">=</span> metric.<span class="hljs-property">domainLookupEndDate</span> {
+            <span class="hljs-keyword">let</span> seconds <span class="hljs-operator">=</span> end.<span class="hljs-title function_ invoke__">timeIntervalSince</span>(start)
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;名前解決:&quot;</span>, seconds <span class="hljs-operator">*</span> <span class="hljs-number">1000</span>, <span class="hljs-string">&quot;ミリ秒&quot;</span>)
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;名前解決: 省略&quot;</span>)
+        }
+    }
+}
+</code></pre>
+<ul>
+<li>時刻は、どれも <code>Date?</code>。通らなかった段階は <code>nil</code> になる</li>
+<li><code>end.timeIntervalSince(start)</code>：2 つの時刻の差。単位は秒</li>
+<li><code>metric.connectEndDate</code>：接続がすべて整った時刻。TLS の時間も入っているので、② の終わりには <code>secureConnectionStartDate</code> を使う</li>
+<li><code>metric.isReusedConnection</code>：前の接続を使い回したら <code>true</code></li>
+<li><code>metric.networkProtocolName</code>：<code>h2</code> や <code>http/1.1</code> のような名前。型は <code>String?</code></li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#1-4-の解答">1-4 の解答を見る</a></p>
 <h3 id="1-5--報告から調べる場所を決める"><span class="hands">1-5 ★★</span>報告から、調べる場所を決める</h3>
 <p>次の報告を受けました。それぞれ、どの段階から、何を調べ始めますか。理由も書いてください。</p>

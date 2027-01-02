@@ -339,6 +339,12 @@ require_relative <span class="hljs-string">&quot;upgrade&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Gem::Version.new(&quot;1.0.0.rc1&quot;).prerelease?</code> → <code>true</code>：まだ試験中の版か</li>
+<li><code>Gem::Requirement.new(&quot;~&gt; 1.2.0&quot;).satisfied_by?(Gem::Version.new(&quot;1.2.5&quot;))</code> → <code>true</code>：版が、その範囲に入っているか</li>
+<li><code>(Date.new(2027, 1, 15) - Date.new(2027, 1, 1)).to_i</code> → <code>14</code>：日付どうしの引き算は、日数になる。<code>require &quot;date&quot;</code> が要る</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#42-4-の解答">42-4 の解答を見る</a></p>
 <h3 id="42-5--走らせて仕分ける"><span class="hands">42-5 ★★</span>走らせて、仕分ける</h3>
 <p>自分のアプリで、<code>bin/bundler-audit</code>、<code>bin/importmap audit</code>、<code>bin/brakeman</code> を走らせ、出たものを「本物」「間違い」「いまは受け入れる」に分けてください。1 件も出なかったら、わざと <code>Project.order(params[:sort])</code> と書き、見つけてくれるかを確かめてから、元に戻します。</p>
@@ -398,5 +404,30 @@ require_relative <span class="hljs-string">&quot;scan&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>Prism::Visitor</code> を継ぎ、<code>visit_call_node</code> を書くと、メソッドの呼び出しに出会うたびに呼ばれます。合格したら、自分のアプリの <code>app</code> を全部調べてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;prism&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CallLister</span> &lt; <span class="hljs-title class_ inherited__">Prism::Visitor</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit_call_node</span>(<span class="hljs-params">node</span>)
+    first = node.arguments&amp;.arguments&amp;.first
+    puts <span class="hljs-string">&quot;<span class="hljs-subst">#{node.location.start_line}</span> 行目 <span class="hljs-subst">#{node.name}</span> <span class="hljs-subst">#{first.<span class="hljs-keyword">class</span>}</span>&quot;</span>
+    <span class="hljs-variable language_">super</span>   <span class="hljs-comment"># 引数の中や、つながった前の呼び出しも見る</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+result = <span class="hljs-title class_">Prism</span>.parse(<span class="hljs-string">&#x27;Task.where(&quot;id = <span class="hljs-subst">#{id}</span>&quot;)&#x27;</span>)
+result.failure?   <span class="hljs-comment"># 読めないコードなら true。理由は result.errors</span>
+result.value.accept(<span class="hljs-title class_">CallLister</span>.new)
+</code></pre>
+<pre><code class="language-text">1 行目 where Prism::InterpolatedStringNode
+1 行目 id NilClass
+</code></pre>
+<ul>
+<li><code>node.receiver</code>：<code>.</code> の前にあるもの。なければ <code>nil</code>。<code>Task</code> のような定数なら <code>Prism::ConstantReadNode</code></li>
+<li><code>node.slice</code>：その部分の、元のコード</li>
+<li><code>first.parts</code>：<code>&quot;…#{…}…&quot;</code> の中身を分けたもの。<code>#{ }</code> の部分は <code>Prism::EmbeddedStatementsNode</code> で、<code>part.statements.body</code> に中の式が並ぶ</li>
+<li><code>visit_interpolated_x_string_node</code>：<code>`ls #{dir}`</code> のような書き方に出会うと呼ばれる</li>
+<li><code>result.comments</code>：コメントの一覧。<code>comment.slice</code> は文、<code>comment.location.start_line</code> は行の番号</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#42-6-の解答">42-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part08/ch42-dependencies.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part08/capstone.html" data-part="8"><span>次は</span><span class="ring" data-part="8" data-kind="capstone">演</span><b>第 8 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#入れるときの守り">入れるときの守り</a></li><li class="h2"><a href="#勧告を読む">勧告を読む</a></li><li class="h2"><a href="#道具に見張らせる">道具に見張らせる</a></li><li class="h3"><a href="#結果を仕分ける">結果を仕分ける</a></li><li class="h2"><a href="#更新を続ける">更新を続ける</a></li><li class="h2"><a href="#道具では見つからないもの">道具では見つからないもの</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#42-1--版の書き方">42-1 ★ 版の書き方</a></li><li class="h3"><a href="#42-2--勧告を読む">42-2 ★ 勧告を読む</a></li><li class="h3"><a href="#42-3--小さな-bundler-audit">42-3 ★★ 小さな bundler-audit</a></li><li class="h3"><a href="#42-4--いつ上げるか">42-4 ★★ いつ上げるか</a></li><li class="h3"><a href="#42-5--走らせて仕分ける">42-5 ★★ 走らせて、仕分ける</a></li><li class="h3"><a href="#42-6--小さな静的解析">42-6 ★★★ 小さな静的解析</a></li></ul></nav></div></body></html>

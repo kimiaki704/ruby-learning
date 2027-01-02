@@ -431,6 +431,12 @@ class DockerfileLintTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+- `["a \\", "b", "c"].slice_when { |line, _| !line.end_with?("\\") }.to_a` → `[["a \\", "b"], ["c"]]`：隣どうしを比べ、真になった所で切る
+- `["A", "b", "A", "c"].slice_before("A").to_a` → `[["A", "b"], ["A", "c"]]`：合うものの手前で切る
+- `[1, 2, 3].rfind { |n| n < 3 }` → `2`：後ろから探した、はじめの 1 つ
+
 ### 49-5 ★★ 消したはずの秘密を探す
 
 `docker save` で書き出したイメージから、全部の層を調べる `LayerSearch` を書いてください。イメージは、`tar` の中に `tar` が入ったものです。Ruby に付いている `Gem::Package::TarReader` で読めます。
@@ -498,6 +504,31 @@ end
 
 合格したら、自分のイメージを `master.key` と `.env` で調べます。
 
+**使い方のまとめ**
+
+```ruby
+require "rubygems/package"
+require "stringio"
+
+box = StringIO.new("".b)
+Gem::Package::TarWriter.new(box) do |tar|
+  tar.add_file_simple("a/b.txt", 0o644, 2) { |file| file.write("ok") }
+end
+box.rewind
+
+Gem::Package::TarReader.new(box).each do |entry|
+  puts entry.full_name   # 名前
+  puts entry.file?       # フォルダーではなく、ファイルか
+  puts entry.read        # 中身
+  entry.rewind           # もう一度、先頭から読めるようにする
+end
+```
+
+- イメージの中の `manifest.json`：`[{"Layers": ["層のファイル名", …]}]` の形。下の層から順に並ぶ
+- `head == "\x1F\x8B".b`：先頭の 2 バイトがこれなら、gzip で縮めてある。`Zlib::GzipReader.new(io)` で、戻しながら読める
+- `Gem::Package::TarInvalidError`：tar ではなかったときの例外
+- `{ a: 1, b: 2 }.fetch_values(:b, :a)` → `[2, 1]`：決めた順に、値をまとめて取り出す
+
 ### 49-6 ★★★ 小さなコンテナ
 
 `docker run` の中身を、Ruby で作ります。第 48 章の、練習用のサーバーの中で動かします。
@@ -560,6 +591,16 @@ class TinyContainerTest < Minitest::Test
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `unshare --mount --uts --ipc --net --pid --fork --kill-child コマンド`：マウント、名前、通信、プロセスの番号を、外と分けて動かす
+- `/sys/fs/cgroup/` の中にフォルダーを作ると、組ができる。`memory.max` に上限のバイト数を、`cgroup.procs` に番号を書くと、その組に入る。終わったら `Dir.rmdir` で消す
+- `fork { exec(…) }`：別のプロセスを作り、その中身をコマンドに置きかえる。`exec` から先は戻ってこない
+- `Dir.chroot(root)` と `Dir.chdir("/")`：見えるいちばん上を `root` に変え、そこへ移る
+- `mount -t proc proc …/proc`：中のプロセスの一覧が見えるように、`/proc` を付け直す
+- `exec(command, unsetenv_others: true)`：外の環境変数を渡さない
+- `status.exitstatus || (128 + status.termsig)`：合図で止められたときも、終了コードにする
 
 ---
 

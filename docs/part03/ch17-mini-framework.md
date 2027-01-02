@@ -540,6 +540,10 @@ class FilteredControllerTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+- `[1, 2, 3].reverse_each.to_a` → `[3, 2, 1]`：後ろから順に回す
+
 ### 17-4 ★★ rescue\_from
 
 例外の種類ごとに、受け止めるメソッドを決められるようにしてください。
@@ -690,6 +694,12 @@ end
 ```
 
 古いクラスを消さずに `load` すると、テストの `LINES` はどうなりますか。`before_action` で同じことが起きると、何が困るでしょうか。
+
+**使い方のまとめ**
+
+- `File.mtime(path)`：そのファイルを、最後に書きかえた時刻
+- `File.basename("app/todos_controller.rb", ".rb")` → `"todos_controller"`：フォルダーと、終わりの `.rb` を除いた名前
+- `"todos_controller".split("_").map(&:capitalize).join` → `"TodosController"`：ファイルの名前から、クラスの名前を作る
 
 ---
 

@@ -375,6 +375,26 @@ puts <span class="hljs-string">&quot;送信側は、届いたかどうかを知�
 <li>複数のスレッドが同時に <code>INCR</code> しても数え漏れない。<code>Mutex</code> の <code>synchronize</code> を調べて使う</li>
 </ul>
 <p><code>nc</code> で一通り試せたら、<code>INCR</code> のロックを外して実験します。値を読む処理と書き戻す処理の間に <code>sleep 0.001</code> を入れ、次の 3-4 にある同時加算のテストを動かしてください。結果が 1000 にならない理由を説明できますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>lock = Mutex.new</code> を 1 つ用意し、<code>lock.synchronize { … }</code> で囲む：<code>{ }</code> の中に入れるのは、一度に 1 つのスレッドだけになる。<code>{ }</code> の値は、そのまま返ってくる</li>
+<li><code>socket.gets(chomp: true)</code>：1 行読み、最後の改行を取る。相手が切断したら <code>nil</code></li>
+<li><code>&quot;SET greeting hello world&quot;.split(&quot; &quot;, 3)</code> → <code>[&quot;SET&quot;, &quot;greeting&quot;, &quot;hello world&quot;]</code>：3 つまでに分ける</li>
+<li><code>{ &quot;a&quot; =&gt; &quot;1&quot; }.key?(&quot;a&quot;)</code> → <code>true</code>：そのキーがあるか</li>
+<li><code>{ &quot;a&quot; =&gt; &quot;1&quot; }.fetch(&quot;b&quot;, &quot;0&quot;)</code> → <code>&quot;0&quot;</code>：取り出す。なければ、代わりの値を返す</li>
+<li><code>{ &quot;a&quot; =&gt; &quot;1&quot; }.delete(&quot;a&quot;)</code> → <code>&quot;1&quot;</code>：消して、その値を返す。なければ <code>nil</code></li>
+<li><code>if __FILE__ == $PROGRAM_NAME</code> … <code>end</code>：このファイルを直接動かしたときだけ実行する。テストから読み込んだときは動かない</li>
+</ul>
+<p>命令ごとに分けるときは、配列の形で比べる <code>case</code> と <code>in</code> が使えます。<code>String</code> は「文字列なら何でも」という意味です。</p>
+<pre><code class="language-ruby"><span class="hljs-comment"># 足りない分の変数は、nil になる</span>
+command, key, value = <span class="hljs-string">&quot;GET greeting&quot;</span>.split(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-number">3</span>)
+
+<span class="hljs-keyword">case</span> [command, key, value]
+<span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;SET&quot;</span>, <span class="hljs-title class_">String</span>, <span class="hljs-title class_">String</span>] <span class="hljs-keyword">then</span> puts <span class="hljs-string">&quot;SET のとき&quot;</span>
+<span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-title class_">String</span>, <span class="hljs-literal">nil</span>] <span class="hljs-keyword">then</span> puts <span class="hljs-string">&quot;GET のとき&quot;</span>
+<span class="hljs-keyword">else</span> puts <span class="hljs-string">&quot;そのほか&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
 <p class="to-answer"><a href="../part01/answers.html#3-3-の解答">3-3 の解答を見る</a></p>
 <h3 id="3-4--クライアントを作る"><span class="hands">3-4 ★★</span>クライアントを作る</h3>
 <p>3-3 のサーバーを使う <code>KvsClient</code> を <code>ch03/kvs_client.rb</code> に書いてください。接続と読み書きに制限時間を付け、失敗したら <code>KvsClient::Error</code> を投げます。次のテストが、3-3 と 3-4 の合格判定です。</p>
@@ -445,6 +465,15 @@ require_relative <span class="hljs-string">&quot;kvs_client&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>最後のテストは、なぜ必要なのでしょうか。<code>&quot;1\nDEL b&quot;</code> をそのまま送ると何が起きるか、考えてから試してください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>class Error &lt; StandardError; end</code>：<code>KvsClient</code> の中に書くと、<code>KvsClient::Error</code> という例外ができる。投げるときは <code>raise Error, &quot;説明&quot;</code></li>
+<li><code>rescue SystemCallError, SocketError =&gt; error</code>：並べたどれかの例外を受け取る。<code>Errno::…</code> は、どれも <code>SystemCallError</code> の仲間。<code>error.message</code> で説明を読める</li>
+<li><code>def request(*parts)</code>：引数をいくつでも受け取り、配列にまとめる</li>
+<li><code>&quot;VALUE 3&quot;.delete_prefix(&quot;VALUE &quot;)</code> → <code>&quot;3&quot;</code>：先頭の決まった文字を取り除く</li>
+<li><code>&quot;ERROR unknown command&quot;.start_with?(&quot;ERROR&quot;)</code> → <code>true</code>：その文字で始まるか</li>
+<li><code>&quot;1\nDEL b&quot;.match?(/[\r\n]/)</code> → <code>true</code>：正規表現に合う所があるか。<code>/[\r\n]/</code> は改行、<code>/\s/</code> は空白と改行</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#3-4-の解答">3-4 の解答を見る</a></p>
 <h3 id="3-5--nwconnection-で繋ぐ"><span class="hands">3-5 ★★★</span>NWConnection で繋ぐ</h3>
 <p>iOS アプリでも使う Network.framework の <code>NWConnection</code> で、ミニ Redis に繋いでください。アプリは作らず、<code>ch03/tap.swift</code> に書いて、ターミナルで動かします。</p>
@@ -471,5 +500,37 @@ counter.<span class="hljs-title function_ invoke__">start</span>()
 <p>ミニ Redis を <code>ruby ch03/kvs_server.rb</code> で起動し、別のターミナルで <code>swift ch03/tap.swift</code> を動かして、Enter を何度か押します。終えるときは Ctrl+D です。次のように 3 回分を続けて送り、3 行とも <code>返事:</code> で始まれば成功です。届き方は毎回変わるので、何度か試してください。</p>
 <pre><code class="language-bash"><span class="hljs-built_in">printf</span> <span class="hljs-string">&#x27;\n\n\n&#x27;</span> | swift ch03/tap.swift
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<p><code>NWConnection</code> は、作る、始める、送る、受け取る、の順に使います。</p>
+<pre><code class="language-swift"><span class="hljs-keyword">let</span> queue <span class="hljs-operator">=</span> <span class="hljs-type">DispatchQueue</span>(label: <span class="hljs-string">&quot;example&quot;</span>)
+
+<span class="hljs-comment">// 相手を決める。まだつながらない</span>
+<span class="hljs-keyword">let</span> connection <span class="hljs-operator">=</span> <span class="hljs-type">NWConnection</span>(host: <span class="hljs-string">&quot;127.0.0.1&quot;</span>, port: <span class="hljs-number">4483</span>,
+                              using: .tcp)
+
+<span class="hljs-comment">// つなぎ始める。結果は、渡した queue の上で届く</span>
+connection.<span class="hljs-title function_ invoke__">start</span>(queue: queue)
+
+<span class="hljs-comment">// 送る。{ } は、送る処理が済むと呼ばれる</span>
+<span class="hljs-keyword">let</span> message <span class="hljs-operator">=</span> <span class="hljs-type">Data</span>(<span class="hljs-string">&quot;GET a<span class="hljs-subst">\n</span>&quot;</span>.utf8)
+connection.<span class="hljs-title function_ invoke__">send</span>(content: message,
+                completion: .contentProcessed { error <span class="hljs-keyword">in</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> error { <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;送れませんでした:&quot;</span>, error) }
+})
+
+<span class="hljs-comment">// 受け取る。1 バイト以上届くと、{ } が 1 回だけ呼ばれる</span>
+connection.<span class="hljs-title function_ invoke__">receive</span>(minimumIncompleteLength: <span class="hljs-number">1</span>, maximumLength: <span class="hljs-number">4096</span>) {
+    data, <span class="hljs-keyword">_</span>, isComplete, error <span class="hljs-keyword">in</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> data { <span class="hljs-built_in">print</span>(data.count, <span class="hljs-string">&quot;バイト届いた&quot;</span>) }
+    <span class="hljs-keyword">if</span> isComplete { <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;相手が切断した&quot;</span>) }
+}
+</code></pre>
+<ul>
+<li><code>receive</code> は、1 回呼ぶと 1 回分しか受け取らない。続けて受け取るには、<code>{ }</code> の中でもう一度呼ぶ</li>
+<li><code>buffer.append(data)</code>：<code>Data</code> の後ろに足す</li>
+<li><code>buffer.firstIndex(of: UInt8(ascii: &quot;\n&quot;))</code>：はじめの改行の位置。なければ <code>nil</code></li>
+<li><code>String(decoding: buffer[..&lt;end], as: UTF8.self)</code>：<code>end</code> の手前までを文字列にする</li>
+<li><code>buffer.removeSubrange(...end)</code>：先頭から <code>end</code> までを取り除く</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#3-5-の解答">3-5 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part01/ch03-tcp-udp.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/ch04-dns.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="chapter">4</span><b>第 4 章 DNS</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ポート番号どのプログラムに届けるか">ポート番号：どのプログラムに届けるか</a></li><li class="h2"><a href="#3-ウェイハンドシェイク">3 ウェイハンドシェイク</a></li><li class="h2"><a href="#tcp-が保証すること">TCP が保証すること</a></li><li class="h2"><a href="#バイトストリーム区切りはない">バイトストリーム：区切りはない</a></li><li class="h2"><a href="#ソケットプログラムから-tcp-を使う窓口">ソケット：プログラムから TCP を使う窓口</a></li><li class="h3"><a href="#やってみようecho-サーバー">やってみよう：echo サーバー</a></li><li class="h2"><a href="#同時に何人と話せるか">同時に何人と話せるか</a></li><li class="h2"><a href="#切断とエラーの読み方">切断とエラーの読み方</a></li><li class="h3"><a href="#やってみよう3-種類の失敗を起こす">やってみよう：3 種類の失敗を起こす</a></li><li class="h3"><a href="#ポートが使用中のとき">ポートが使用中のとき</a></li><li class="h3"><a href="#タイムアウトは必ず決める">タイムアウトは必ず決める</a></li><li class="h2"><a href="#udp確かめずに送る">UDP：確かめずに送る</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#3-1--接続を観察する">3-1 ★ 接続を観察する</a></li><li class="h3"><a href="#3-2--443-番の謎を説明する">3-2 ★ 443 番の謎を説明する</a></li><li class="h3"><a href="#3-3--ミニ-redis-を作る">3-3 ★★ ミニ Redis を作る</a></li><li class="h3"><a href="#3-4--クライアントを作る">3-4 ★★ クライアントを作る</a></li><li class="h3"><a href="#3-5--nwconnection-で繋ぐ">3-5 ★★★ NWConnection で繋ぐ</a></li></ul></nav></div></body></html>

@@ -656,6 +656,15 @@ $ curl http://localhost:3000/api/v1/projects -H &quot;Authorization: Bearer …&
 <p><code>NOT_BREACHED</code> は、何も返さない偽物です。<code>test_helper.rb</code> に次のように置き、テストが外へ通信しないようにします。</p>
 <pre><code class="language-ruby"><span class="hljs-title class_">BreachedPassword</span>.source = <span class="hljs-variable constant_">NOT_BREACHED</span> = -&gt;(_prefix) { <span class="hljs-string">&quot;&quot;</span> }
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>https://api.pwnedpasswords.com/range/先頭の5文字</code> を GET すると、<code>残りの文字:回数</code> の行が並んで返る。ヘッダー <code>Add-Padding: true</code> を付けると、回数が 0 の、かさ増しの行が混ざる</li>
+<li><code>Digest::SHA1.hexdigest(&quot;abc&quot;).upcase</code> → <code>&quot;A9993E364706816ABA3E25717850C26C9CD0D89D&quot;</code>：大文字にそろえる</li>
+<li><code>&quot;ABCDEFG&quot;[0, 5]</code> → <code>&quot;ABCDE&quot;</code>、<code>&quot;ABCDEFG&quot;[5..]</code> → <code>&quot;FG&quot;</code>：はじめの 5 文字と、その残り</li>
+<li><code>http.get(&quot;/range/ABCDE&quot;, &quot;Add-Padding&quot; =&gt; &quot;true&quot;)</code>：ヘッダーを付けて GET する</li>
+<li><code>response.value</code>：200 番台でなければ、<code>Net::ProtocolError</code> の仲間の例外を投げる</li>
+<li><code>class_attribute :source, default: -&gt;(prefix) { … }</code>：クラスに付ける、あとから差し替えられる値</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#37-5-の解答">37-5 の解答を見る</a></p>
 <h3 id="37-6--パスキーを確かめる"><span class="hands">37-6 ★★★</span>パスキーを確かめる</h3>
 <p>署名を確かめる <code>Passkey</code> を書いてください。使うのは Ruby に付いてくる <code>openssl</code> だけです。テストの中の <code>FakeAuthenticator</code> が、iPhone の代わりをします。</p>
@@ -733,5 +742,15 @@ require_relative <span class="hljs-string">&quot;passkey&quot;</span>
 <li><code>signature</code>：<code>auth_data</code> と、<code>client_data</code> の SHA-256 をつないだものへの署名</li>
 </ul>
 <p>合格したら、解答のページにある画面とつないで、本物の Touch ID や iPhone で試してください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;あいう&quot;.byteslice(0, 3)</code> → <code>&quot;あ&quot;</code>：文字ではなく、バイトで数えて切り出す</li>
+<li><code>&quot;\x05&quot;.getbyte(0)</code> → <code>5</code>：その位置の 1 バイトを、整数で読む</li>
+<li><code>5.allbits?(0b100)</code> → <code>true</code>：決めた位のビットが、全部 1 か</li>
+<li><code>key = OpenSSL::PKey.read(public_key)</code>：届いた公開鍵を読む。読めなければ <code>OpenSSL::PKey::PKeyError</code> になる</li>
+<li><code>key.verify(&quot;SHA256&quot;, signature, data)</code>：署名が合っていれば <code>true</code></li>
+<li><code>key.group.curve_name</code>：だ円曲線の鍵の種類。ES256 なら <code>&quot;prime256v1&quot;</code></li>
+<li><code>OpenSSL.secure_compare(a, b)</code>：かかる時間から中身を推測されないように比べる</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#37-6-の解答">37-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part07/ch37-authentication.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part07/ch38-oauth-oidc.html" data-part="7"><span>次は</span><span class="ring" data-part="7" data-kind="chapter">38</span><b>第 38 章 OAuth と OpenID Connect</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#パスワードを預かる">パスワードを預かる</a></li><li class="h3"><a href="#決まりは長さだけ">決まりは、長さだけ</a></li><li class="h2"><a href="#画面のログイン">画面のログイン</a></li><li class="h2"><a href="#落ちたテストを直す">落ちたテストを直す</a></li><li class="h2"><a href="#アプリのログイン">アプリのログイン</a></li><li class="h3"><a href="#どこに置くか">どこに置くか</a></li><li class="h3"><a href="#jwt-ではいけないのか">JWT ではいけないのか</a></li><li class="h2"><a href="#パスキー">パスキー</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#37-1--預かり方を選ぶ">37-1 ★ 預かり方を選ぶ</a></li><li class="h3"><a href="#37-2--何が起きるか">37-2 ★ 何が起きるか</a></li><li class="h3"><a href="#37-3--ログイン中の端末">37-3 ★★ ログイン中の端末</a></li><li class="h3"><a href="#37-4--パスワードの再設定">37-4 ★★ パスワードの再設定</a></li><li class="h3"><a href="#37-5--漏れたパスワードを断る">37-5 ★★ 漏れたパスワードを断る</a></li><li class="h3"><a href="#37-6--パスキーを確かめる">37-6 ★★★ パスキーを確かめる</a></li></ul></nav></div></body></html>

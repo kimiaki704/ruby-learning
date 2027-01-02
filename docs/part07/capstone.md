@@ -41,6 +41,12 @@
 4. 画面をつなぐ
 5. 下の「手で確かめる」を、全部試す
 
+## 使い方のまとめ
+
+- `remove_index :idempotency_keys, :key, unique: true`：索引を外す。足すときと同じことを書いておくと、元に戻せる
+- `reversible { |direction| direction.up { execute "DELETE FROM idempotency_keys" } }`：`change` の中で、進めるときだけ SQL を動かす
+- `add_index :idempotency_keys, %i[user_id key], unique: true`：2 つの列の組で、重なりを断る
+
 ## 受け入れテスト
 
 ```ruby

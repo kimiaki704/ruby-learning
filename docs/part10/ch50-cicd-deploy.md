@@ -464,6 +464,10 @@ class FeatureTest < ActiveSupport::TestCase
 end
 ```
 
+**使い方のまとめ**
+
+- `Zlib.crc32("new_board:1") % 100`：名前と番号から決まる、0 から 99 の数。同じものからは、いつも同じ数になる
+
 ### 50-5 ★★ 戻す練習
 
 バックアップを取り、別のデータベースに戻し、全部の表の行を数えて比べる `RestoreRehearsal` を、`lib/` に書いてください。
@@ -522,6 +526,21 @@ end
 ```
 
 3 つ目のテストが山場です。数えてから書き出すまでに増えた行で、数が合わなくなります。`pg_export_snapshot()` と、`pg_dump` の `--snapshot` を調べてください。
+
+**使い方のまとめ**
+
+書き出しているあいだの変化を見えなくするには、次の順で進めます。
+
+1. `BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY` で始める。この接続からは、ずっと同じ瞬間の姿が見える
+2. `SELECT pg_export_snapshot()` で、その瞬間に付いた名前をもらう
+3. トランザクションを開けたまま、`pg_dump --snapshot=名前` で書き出す。行も、同じ接続で数える
+
+- `result.getvalue(0, 0)`：1 行目の 1 つ目の値。`result.column_values(0)` は、1 つ目の列の値を全部
+- `db.quote_ident("tasks")`：表の名前を、SQL に安全に入れられる形にする。名前は `$1` では渡せない
+- `SELECT tablename FROM pg_tables WHERE schemaname = 'public'`：表の一覧
+- `pg_dump --format=custom --file=ファイル 名前`、`createdb 名前`、`pg_restore --dbname=名前 ファイル`、`dropdb --if-exists 名前`：書き出す、作る、戻す、消す
+- `system("createdb", name, exception: true)`：コマンドを動かす。失敗したら例外にする
+- `FileUtils.rm_f(file)`：消す。初めからなくても、例外にしない
 
 ### 50-6 ★★★ 小さな Kamal
 
@@ -624,6 +643,14 @@ end
 ```
 
 `tiny_proxy.rb` と `tiny_deploy.rb` の 2 つに分けると、書きやすくなります。
+
+**使い方のまとめ**
+
+- `client.readline`：1 行読む。切断されていたら `EOFError` になる
+- `IO.copy_stream(from, to, 100)`：100 バイトを、そのまま写す。数を省くと、終わりまで写す
+- `response.is_a?(Net::HTTPOK)`：200 か
+- `ready.wait(lock, 3)`：演習 46-5 の `ConditionVariable` で、3 秒まで待つ
+- `Process.wait(pid, Process::WNOHANG)`：終わっていれば番号を、まだなら `nil` をすぐに返す
 
 ---
 

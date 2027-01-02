@@ -299,6 +299,10 @@ psql tx_lab <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;SE
 <h3 id="22-4--二重に請求しない"><span class="hands">22-4 ★★</span>二重に請求しない</h3>
 <p><code>payments</code> という表を作り、同じ <code>idempotency_key</code> で何度送られても、1 件だけ作り、いつも同じ <code>id</code> を返す SQL を書いてください。初めて作ったかどうかも返します。</p>
 <p><code>pgbench</code> で 20 種類のキーを 200 回送り、行がちょうど 20 になることを確かめます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>UNION ALL</code>：2 つの <code>SELECT</code> の結果を、縦につなげる</li>
+</ul>
 <p class="to-answer"><a href="../part04/answers.html#22-4-の解答">22-4 の解答を見る</a></p>
 <h3 id="22-5--デッドロックを起こして直す"><span class="hands">22-5 ★★</span>デッドロックを起こして、直す</h3>
 <p>次の SQL は、2 つの商品の在庫を減らします。10 人で同時に実行すると、何割が失敗しますか。失敗が 0 になるように直してください。</p>
@@ -323,5 +327,9 @@ pgbench <span class="hljs-attr">-n</span> <span class="hljs-attr">-c</span> 10 <
 <li>作業員が途中で落ちたら、その仕事はほかの人が拾える</li>
 </ul>
 <p><code>FOR UPDATE SKIP LOCKED</code> を調べてください。Rails 標準の Solid Queue も、同じ仕組みで動いています（第 45 章）。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>clock_timestamp()</code>：いまの時刻。<code>now()</code> は、トランザクションを始めた時刻のまま変わらない</li>
+</ul>
 <p class="to-answer"><a href="../part04/answers.html#22-6-の解答">22-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch22-transactions.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch23-from-ruby.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">23</span><b>第 23 章 Ruby から使う</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#全部かなしか">全部か、なしか</a></li><li class="h2"><a href="#同時に買うと売りすぎる">同時に買うと、売りすぎる</a></li><li class="h2"><a href="#3-つの直し方">3 つの直し方</a></li><li class="h3"><a href="#1-1-つの-sql-で確かめて減らす">1. 1 つの SQL で、確かめて減らす</a></li><li class="h3"><a href="#2-先に行を押さえる">2. 先に行を押さえる</a></li><li class="h3"><a href="#3-変わっていたらやり直す">3. 変わっていたら、やり直す</a></li><li class="h2"><a href="#分離レベル">分離レベル</a></li><li class="h3"><a href="#やってみよう2-つのターミナル">やってみよう：2 つのターミナル</a></li><li class="h3"><a href="#行のロックでは防げない例">行のロックでは防げない例</a></li><li class="h2"><a href="#二重の登録を防ぐ">二重の登録を防ぐ</a></li><li class="h2"><a href="#デッドロック">デッドロック</a></li><li class="h2"><a href="#トランザクションは短く">トランザクションは短く</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#22-1--見える値を予想する">22-1 ★ 見える値を予想する</a></li><li class="h3"><a href="#22-2--方法を選ぶ">22-2 ★ 方法を選ぶ</a></li><li class="h3"><a href="#22-3--座席の予約">22-3 ★★ 座席の予約</a></li><li class="h3"><a href="#22-4--二重に請求しない">22-4 ★★ 二重に請求しない</a></li><li class="h3"><a href="#22-5--デッドロックを起こして直す">22-5 ★★ デッドロックを起こして、直す</a></li><li class="h3"><a href="#22-6--仕事の順番待ち">22-6 ★★★ 仕事の順番待ち</a></li></ul></nav></div></body></html>

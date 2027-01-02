@@ -178,6 +178,26 @@ TXT   TTL=3600   v=spf1 -all
 NS    TTL=86400  ns1.example.com
 ```
 
+**使い方のまとめ**
+
+```ruby
+require "resolv"
+
+Resolv::DNS.open do |dns|
+  dns.timeouts = 3          # 返事を待つ秒数
+  type = Resolv::DNS::Resource::IN::MX
+  dns.getresources("example.com", type).each do |record|
+    puts "#{record.ttl} #{record.preference} #{record.exchange}"
+  end
+end
+```
+
+- 2 つ目の引数は、記録の種類。`IN::A`、`IN::AAAA`、`IN::MX`、`IN::TXT`、`IN::NS` がある。返るのは配列で、1 件もなければ空になる
+- `record.ttl` は、どの種類にもある。中身は、`A` と `AAAA` が `address`、`MX` が `preference` と `exchange`、`TXT` が `strings`（文字列の配列）、`NS` が `name`
+- `[].empty?` → `true`：空か
+- `show = ->(record) { record.ttl }`：処理を、値として持っておく書き方。`show.call(record)` で動かす。種類ごとに見せ方を変えるときに使える
+- `format("%-5s TTL=%-6d %s", "A", 300, "203.0.113.10")` → `"A     TTL=300    203.0.113.10"`：幅をそろえる。`%s` は文字列、`%d` は整数で、`-5` は「左に寄せて 5 文字分」
+
 ### 4-5 ★★★ DNS クライアントを自作する
 
 `Resolv` を使わず、`UDPSocket` だけで A レコードを引く `ch04/mini_dig.rb` を書いてください。形式は [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) の 4 章にあります。`example.com` の A レコードを聞くパケットは、次の 29 バイトです（ID が 0x1234 の場合）。
@@ -189,6 +209,29 @@ NS    TTL=86400  ns1.example.com
 ```
 
 ヒント：組み立てには `Array#pack`、読み取りには `String#unpack` を使います。2 バイトの整数は `n`、4 バイトは `N` です。応答の中の名前は、先頭 2 ビットが `11` の 2 バイトに省略されていることがあります。
+
+**使い方のまとめ**
+
+返事のパケットは、次の順に並んでいます。数字はバイト数です。
+
+| 部分 | 中身 |
+| --- | --- |
+| ヘッダー（12） | ID（2）、フラグ（2）、質問の数（2）、答えの数（2）、使わない数が 2 つ（2 ずつ） |
+| 質問 | 名前、種類（2）、クラス（2）。聞いたものが、そのまま返る |
+| 答え（数だけ続く） | 名前、種類（2）、クラス（2）、TTL（4）、中身の長さ（2）、中身。A レコードの中身は 4 バイト |
+
+フラグの下の 4 ビットが 0 でなければ、失敗です。
+
+- `[1, 2].pack("n2")` → `"\x00\x01\x00\x02"`：2 バイトの整数を 2 つ並べる
+- `[3, "com"].pack("Ca*")` → `"\x03com"`：1 バイトの整数と、文字列を並べる
+- `"\x00\x01\x00\x01\x00\x00\x01\x2C\x00\x04".unpack("nnNn")` → `[1, 1, 300, 4]`：2、2、4、2 バイトずつ、整数として読む
+- `"com".bytesize` → `3`：文字数ではなく、バイト数
+- `"\x03com".getbyte(0)` → `3`：その位置の 1 バイトを、整数で読む。位置は 0 から数える
+- `"\x03com"[1, 3]` → `"com"`：位置 1 から、3 つ分を切り出す
+- `[1, 2, 3].filter_map { |n| n * 2 if n > 1 }` → `[4, 6]`：変えた結果から、`nil` を除いて集める
+- `SecureRandom.random_number(0x10000)`：0 から 65535 までの乱数。`require "securerandom"` が要る
+- `UDPSocket.new` に `connect("1.1.1.1", 53)` で相手を決め、`send(packet, 0)` で送り、`recv(4096)` で 1 つ受け取る
+- `socket.wait_readable(3)`：3 秒まで、届くのを待つ。届かなければ `nil`
 
 ---
 

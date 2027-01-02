@@ -353,6 +353,14 @@ puts <span class="hljs-string">&quot;<span class="hljs-subst">#{mutants.size}</s
 <p class="to-answer"><a href="../part09/answers.html#44-3-の解答例">44-3 の解答を見る</a></p>
 <h3 id="44-4--rspec-で書く"><span class="hands">44-4 ★★</span>RSpec で書く</h3>
 <p>演習 39-4 の <code>invitations_test.rb</code> を、RSpec に書き直してください。<code>context</code> で場合を分け、同じ形の確かめが 2 回出てきたら <code>shared_examples</code> にまとめます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>RSpec.configure { |config| config.include SignIn, type: :request }</code>：自分で作ったモジュールを、リクエストの spec で使えるようにする</li>
+<li><code>config.include FactoryBot::Syntax::Methods</code>：<code>create(:user)</code> と短く書けるようにする</li>
+<li><code>config.include ActiveSupport::Testing::TimeHelpers</code>：<code>travel</code> を使えるようにする</li>
+<li><code>expect(project.members).to contain_exactly(guest)</code>：順番を気にせず、中身がちょうど同じか</li>
+<li><code>shared_examples &quot;作れない&quot; do |role:, status:|</code> … <code>end</code> と、<code>it_behaves_like &quot;作れない&quot;, role: &quot;viewer&quot;, status: 403</code>：同じ確かめを、値を変えて使い回す</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#44-4-の解答例">44-4 の解答を見る</a></p>
 <h3 id="44-5--ブラウザのテストを-2-本"><span class="hands">44-5 ★★</span>ブラウザのテストを 2 本</h3>
 <p>次の 2 つを、システムテストで書いてください。</p>
@@ -361,6 +369,12 @@ puts <span class="hljs-string">&quot;<span class="hljs-subst">#{mutants.size}</s
 <li>山田さんがタスクを終わらせると、同じ画面を開いている佐藤さんのほうも、読み直さずに変わる（<code>using_session</code>）</li>
 </ol>
 <p>どちらも、10 回続けて流して、1 度も落ちないことを確かめてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>dismiss_confirm { click_on &quot;消す&quot; }</code>、<code>accept_confirm { … }</code>：確かめる窓で「キャンセル」を押す、「OK」を押す</li>
+<li><code>using_session(&quot;佐藤さん&quot;) { … }</code>：別の人のブラウザとして動かす</li>
+<li><code>assert_current_path</code>、<code>assert_no_link</code>：いまのパスと、リンクがないことを確かめる。画面が変わるまで、少し待ってくれる</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#44-5-の解答">44-5 の解答を見る</a></p>
 <h3 id="44-6--小さな-rspec"><span class="hands">44-6 ★★★</span>小さな RSpec</h3>
 <p><code>describe</code>、<code>let</code>、<code>before</code>、<code>it</code>、<code>expect</code> が動く <code>MiniSpec</code> を書いてください。魔法に見えるものは、第 10 章のクラスと、第 9 章のブロックでできています。</p>
@@ -441,5 +455,11 @@ require_relative <span class="hljs-string">&quot;mini_spec&quot;</span>
   <span class="hljs-keyword">def</span> <span class="hljs-title function_">run_spec</span>(<span class="hljs-params">...</span>) = <span class="hljs-title class_">MiniSpec</span>.describe(...).run
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Class.new(parent) { … }</code>：名前のないクラスを、その場で作る。<code>parent</code> を受けつぐ</li>
+<li><code>class_exec(&amp;block)</code>：ブロックを、そのクラスの中に書いたものとして動かす</li>
+<li><code>object.instance_exec(&amp;block)</code>：ブロックを、そのオブジェクトの中で動かす。<code>@</code> の付いた変数やメソッドが使える</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#44-6-の解答">44-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part09/ch44-rails-testing.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part09/ch45-async-jobs.html" data-part="9"><span>次は</span><span class="ring" data-part="9" data-kind="chapter">45</span><b>第 45 章 非同期処理</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#種類と置き場所">種類と置き場所</a></li><li class="h3"><a href="#動かし方">動かし方</a></li><li class="h3"><a href="#落ちたときに見る順番">落ちたときに見る順番</a></li><li class="h2"><a href="#データの用意">データの用意</a></li><li class="h3"><a href="#fixtures-の仕組み">fixtures の仕組み</a></li><li class="h3"><a href="#取り消しがじゃまになるとき">取り消しが、じゃまになるとき</a></li><li class="h2"><a href="#rspec-を読む">RSpec を読む</a></li><li class="h2"><a href="#ブラウザを動かす">ブラウザを動かす</a></li><li class="h3"><a href="#待ち方">待ち方</a></li><li class="h3"><a href="#増やしすぎない">増やしすぎない</a></li><li class="h2"><a href="#速く保つ">速く保つ</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#44-1--どこに書くか">44-1 ★ どこに書くか</a></li><li class="h3"><a href="#44-2--落ちた表示を読む">44-2 ★ 落ちた表示を読む</a></li><li class="h3"><a href="#44-3--アプリをわざと壊す">44-3 ★★ アプリを、わざと壊す</a></li><li class="h3"><a href="#44-4--rspec-で書く">44-4 ★★ RSpec で書く</a></li><li class="h3"><a href="#44-5--ブラウザのテストを-2-本">44-5 ★★ ブラウザのテストを 2 本</a></li><li class="h3"><a href="#44-6--小さな-rspec">44-6 ★★★ 小さな RSpec</a></li></ul></nav></div></body></html>

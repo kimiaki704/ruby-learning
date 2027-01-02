@@ -425,6 +425,13 @@ Completed 422 Unprocessable Content in 48ms (Views: 5.9ms | ActiveRecord: 0.0ms 
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>この URL を、誰でも見られるまま公開してよいでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Rails.version</code>：Rails の版</li>
+<li><code>ActiveRecord::Base.connection.select_value(&quot;SHOW server_version&quot;)</code>：SQL を実行し、1 行目の 1 つ目の値だけを返す</li>
+<li><code>ActiveRecord::ActiveRecordError</code>：データベースまわりの例外を、まとめて受け取るときの名前</li>
+<li><code>render json: { ok: false }, status: :service_unavailable</code>：503 を返す</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#24-3-の解答">24-3 の解答を見る</a></p>
 <h3 id="24-4--ミドルウェアを持ち込む"><span class="hands">24-4 ★★</span>ミドルウェアを持ち込む</h3>
 <p>決めた時間より長くかかったリクエストを、ログに残すミドルウェアを書き、Rails に組み込んでください。第 15 章の知識だけで書けます。</p>
@@ -447,6 +454,10 @@ Completed 422 Unprocessable Content in 48ms (Views: 5.9ms | ActiveRecord: 0.0ms 
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>config/application.rb</code> に <code>config.middleware.use …</code> と書きます。<code>?token=abc</code> を残さないのは、なぜですか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>config.autoload_lib(ignore: %w[assets tasks middleware])</code>：<code>lib/</code> の中を自動で読む設定。ミドルウェアは、自動で読む仕組みが動く前に要る。だから、そのフォルダーは <code>ignore</code> に足し、<code>require_relative</code> で読む</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#24-4-の解答">24-4 の解答を見る</a></p>
 <h3 id="24-5--名前をそろえる"><span class="hands">24-5 ★★</span>名前をそろえる</h3>
 <p>次のファイルは、読み込みに失敗します。それぞれ、どう直しますか。</p>
@@ -482,5 +493,15 @@ Completed 422 Unprocessable Content in 48ms (Views: 5.9ms | ActiveRecord: 0.0ms 
 こんにちは、yamadaさん
 </code></pre>
 <p>使うのは <code>require &quot;action_controller/railtie&quot;</code> と <code>Rails::Application</code> です。動かしながら、何を書かないと動かないのかを 1 つずつ確かめてください。Rails が、大きな 1 つの魔法ではなく、組み合わせた部品だと分かります。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>足りないと言われたら、次の中から探してください。</p>
+<ul>
+<li><code>config.load_defaults 8.1</code>：その版の、ふつうの設定をまとめて使う</li>
+<li><code>config.eager_load = false</code>：起動のときに、全部のクラスを読んでおくかどうか</li>
+<li><code>config.secret_key_base = SecureRandom.hex(64)</code>：Cookie の署名などに使う、秘密の値。練習なので、起動のたびに作ってよい</li>
+<li><code>config.logger = ActiveSupport::Logger.new($stdout)</code>：ログの行き先</li>
+<li><code>routes.append do … end</code>：<code>config/routes.rb</code> の代わりに、ここへルートを書く</li>
+<li><code>アプリのクラス.initialize!</code>：設定を読み終えて、使える状態にする</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#24-6-の解答">24-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch24-rails-overview.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch25-routing-controllers.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">25</span><b>第 25 章 ルーティングとコントローラ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#アプリを作る">アプリを作る</a></li><li class="h3"><a href="#版を固定する">版を固定する</a></li><li class="h3"><a href="#動かす">動かす</a></li><li class="h2"><a href="#どこに何があるか">どこに何があるか</a></li><li class="h2"><a href="#最初のページ">最初のページ</a></li><li class="h2"><a href="#リクエストの旅">リクエストの旅</a></li><li class="h2"><a href="#3-つの環境">3 つの環境</a></li><li class="h2"><a href="#名前が読み込みを決める">名前が、読み込みを決める</a></li><li class="h2"><a href="#rails-45-から変わったこと">Rails 4・5 から変わったこと</a></li><li class="h2"><a href="#毎日使うコマンド">毎日使うコマンド</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#24-1--どこに書くか">24-1 ★ どこに書くか</a></li><li class="h3"><a href="#24-2--ログを読む">24-2 ★ ログを読む</a></li><li class="h3"><a href="#24-3--動いているかを答える">24-3 ★★ 動いているかを答える</a></li><li class="h3"><a href="#24-4--ミドルウェアを持ち込む">24-4 ★★ ミドルウェアを持ち込む</a></li><li class="h3"><a href="#24-5--名前をそろえる">24-5 ★★ 名前をそろえる</a></li><li class="h3"><a href="#24-6--1-ファイルの-rails">24-6 ★★★ 1 ファイルの Rails</a></li></ul></nav></div></body></html>

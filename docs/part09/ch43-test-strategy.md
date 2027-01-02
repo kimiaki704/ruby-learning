@@ -433,6 +433,12 @@ exit failures.empty?
 
 手元で 30 回流したところ、落ちたのは 3 つでした。残りの 2 つは、流した時刻と、まわりの様子によって落ちます。どんなときでしょうか。
 
+**使い方のまとめ**
+
+- `SecureRandom.alphanumeric(10)`：英字と数字だけの、でたらめな 10 文字。`require "securerandom"` が要る
+- `thread.join(5)`：5 秒まで、終わるのを待つ。終わらなければ `nil` が返る
+- `TCPServer.new("127.0.0.1", 0)`：空いている番号を、OS に選んでもらう。選ばれた番号は `server.addr[1]`
+
 ### 43-6 ★★★ テストをテストする
 
 43-3 では、壊れた実装を人が用意しました。これを、自動で作ります。コードを 1 か所だけ変えたもの（変異体）を作り、テストが気づくかを見る、ミューテーションテストです。
@@ -476,6 +482,33 @@ end
 ```
 
 合格したら、変異体ごとにテストを流し、**気づかれなかったもの**を報告する `ch43/survivors.rb` も書いてください。43-3 のテストに向けて走らせます。
+
+**使い方のまとめ**
+
+```ruby
+require "prism"
+
+class Finder < Prism::Visitor
+  def visit_call_node(node)
+    place = node.message_loc   # 「>」のような、名前の部分
+    p [node.name, place.slice, place.start_offset, place.length]
+    super
+  end
+end
+
+Prism.parse("a > 1").value.accept(Finder.new)
+```
+
+```text
+[:>, ">", 2, 1]
+[:a, "a", 0, 1]
+```
+
+- `visit_and_node`、`visit_or_node`：`&&` と `||`。記号の場所は `node.operator_loc`
+- `visit_true_node`、`visit_false_node`、`visit_integer_node`：`true`、`false`、整数。整数の値は `node.value`
+- `start_offset` と `length`：文字ではなく、バイトで数える。日本語があるときは、`code.b` にしてから切りはりする
+- `FileUtils.cp_r("ch43/.", dir)`：フォルダーの中身を、全部写す。`require "fileutils"` が要る
+- `spawn("ruby", file, out: File::NULL, err: File::NULL)`：別のプロセスで動かし、出力を捨てる。終わり方は `Process.wait2(pid).last.success?`
 
 ---
 

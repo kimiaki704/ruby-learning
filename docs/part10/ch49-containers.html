@@ -444,6 +444,12 @@ require_relative <span class="hljs-string">&quot;dockerfile_lint&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[&quot;a \\&quot;, &quot;b&quot;, &quot;c&quot;].slice_when { |line, _| !line.end_with?(&quot;\\&quot;) }.to_a</code> → <code>[[&quot;a \\&quot;, &quot;b&quot;], [&quot;c&quot;]]</code>：隣どうしを比べ、真になった所で切る</li>
+<li><code>[&quot;A&quot;, &quot;b&quot;, &quot;A&quot;, &quot;c&quot;].slice_before(&quot;A&quot;).to_a</code> → <code>[[&quot;A&quot;, &quot;b&quot;], [&quot;A&quot;, &quot;c&quot;]]</code>：合うものの手前で切る</li>
+<li><code>[1, 2, 3].rfind { |n| n &lt; 3 }</code> → <code>2</code>：後ろから探した、はじめの 1 つ</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#49-4-の解答">49-4 の解答を見る</a></p>
 <h3 id="49-5--消したはずの秘密を探す"><span class="hands">49-5 ★★</span>消したはずの秘密を探す</h3>
 <p><code>docker save</code> で書き出したイメージから、全部の層を調べる <code>LayerSearch</code> を書いてください。イメージは、<code>tar</code> の中に <code>tar</code> が入ったものです。Ruby に付いている <code>Gem::Package::TarReader</code> で読めます。</p>
@@ -507,6 +513,29 @@ require_relative <span class="hljs-string">&quot;layer_search&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、自分のイメージを <code>master.key</code> と <code>.env</code> で調べます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;rubygems/package&quot;</span>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;stringio&quot;</span>
+
+box = <span class="hljs-title class_">StringIO</span>.new(<span class="hljs-string">&quot;&quot;</span>.b)
+<span class="hljs-title class_">Gem::Package::TarWriter</span>.new(box) <span class="hljs-keyword">do</span> |<span class="hljs-params">tar</span>|
+  tar.add_file_simple(<span class="hljs-string">&quot;a/b.txt&quot;</span>, <span class="hljs-number">0o644</span>, <span class="hljs-number">2</span>) { |<span class="hljs-params">file</span>| file.write(<span class="hljs-string">&quot;ok&quot;</span>) }
+<span class="hljs-keyword">end</span>
+box.rewind
+
+<span class="hljs-title class_">Gem::Package::TarReader</span>.new(box).each <span class="hljs-keyword">do</span> |<span class="hljs-params">entry</span>|
+  puts entry.full_name   <span class="hljs-comment"># 名前</span>
+  puts entry.file?       <span class="hljs-comment"># フォルダーではなく、ファイルか</span>
+  puts entry.read        <span class="hljs-comment"># 中身</span>
+  entry.rewind           <span class="hljs-comment"># もう一度、先頭から読めるようにする</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li>イメージの中の <code>manifest.json</code>：<code>[{&quot;Layers&quot;: [&quot;層のファイル名&quot;, …]}]</code> の形。下の層から順に並ぶ</li>
+<li><code>head == &quot;\x1F\x8B&quot;.b</code>：先頭の 2 バイトがこれなら、gzip で縮めてある。<code>Zlib::GzipReader.new(io)</code> で、戻しながら読める</li>
+<li><code>Gem::Package::TarInvalidError</code>：tar ではなかったときの例外</li>
+<li><code>{ a: 1, b: 2 }.fetch_values(:b, :a)</code> → <code>[2, 1]</code>：決めた順に、値をまとめて取り出す</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#49-5-の解答">49-5 の解答を見る</a></p>
 <h3 id="49-6--小さなコンテナ"><span class="hands">49-6 ★★★</span>小さなコンテナ</h3>
 <p><code>docker run</code> の中身を、Ruby で作ります。第 48 章の、練習用のサーバーの中で動かします。</p>
@@ -564,5 +593,15 @@ require_relative <span class="hljs-string">&quot;tiny_container&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>unshare --mount --uts --ipc --net --pid --fork --kill-child コマンド</code>：マウント、名前、通信、プロセスの番号を、外と分けて動かす</li>
+<li><code>/sys/fs/cgroup/</code> の中にフォルダーを作ると、組ができる。<code>memory.max</code> に上限のバイト数を、<code>cgroup.procs</code> に番号を書くと、その組に入る。終わったら <code>Dir.rmdir</code> で消す</li>
+<li><code>fork { exec(…) }</code>：別のプロセスを作り、その中身をコマンドに置きかえる。<code>exec</code> から先は戻ってこない</li>
+<li><code>Dir.chroot(root)</code> と <code>Dir.chdir(&quot;/&quot;)</code>：見えるいちばん上を <code>root</code> に変え、そこへ移る</li>
+<li><code>mount -t proc proc …/proc</code>：中のプロセスの一覧が見えるように、<code>/proc</code> を付け直す</li>
+<li><code>exec(command, unsetenv_others: true)</code>：外の環境変数を渡さない</li>
+<li><code>status.exitstatus || (128 + status.termsig)</code>：合図で止められたときも、終了コードにする</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#49-6-の解答">49-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part10/ch49-containers.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part10/ch50-cicd-deploy.html" data-part="10"><span>次は</span><span class="ring" data-part="10" data-kind="chapter">50</span><b>第 50 章 CI/CD とデプロイ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#コンテナは区切られたプロセス">コンテナは、区切られたプロセス</a></li><li class="h2"><a href="#使いはじめる">使いはじめる</a></li><li class="h2"><a href="#イメージは層の積み重ね">イメージは、層の積み重ね</a></li><li class="h3"><a href="#入口と止まり方">入口と、止まり方</a></li><li class="h2"><a href="#秘密は消しても残る">秘密は、消しても残る</a></li><li class="h2"><a href="#composeまとめて立ち上げる">Compose：まとめて立ち上げる</a></li><li class="h2"><a href="#本番で決めること">本番で決めること</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#49-1--どこから作り直すか">49-1 ★ どこから作り直すか</a></li><li class="h3"><a href="#49-2--直す所を見つける">49-2 ★ 直す所を見つける</a></li><li class="h3"><a href="#49-3--全部のせる">49-3 ★★ 全部のせる</a></li><li class="h3"><a href="#49-4--dockerfile-の点検係">49-4 ★★ Dockerfile の点検係</a></li><li class="h3"><a href="#49-5--消したはずの秘密を探す">49-5 ★★ 消したはずの秘密を探す</a></li><li class="h3"><a href="#49-6--小さなコンテナ">49-6 ★★★ 小さなコンテナ</a></li></ul></nav></div></body></html>

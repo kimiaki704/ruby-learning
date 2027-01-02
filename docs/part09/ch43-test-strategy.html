@@ -462,6 +462,12 @@ puts <span class="hljs-string">&quot;<span class="hljs-subst">#{times}</span> �
 exit failures.empty?
 </code></pre>
 <p>手元で 30 回流したところ、落ちたのは 3 つでした。残りの 2 つは、流した時刻と、まわりの様子によって落ちます。どんなときでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>SecureRandom.alphanumeric(10)</code>：英字と数字だけの、でたらめな 10 文字。<code>require &quot;securerandom&quot;</code> が要る</li>
+<li><code>thread.join(5)</code>：5 秒まで、終わるのを待つ。終わらなければ <code>nil</code> が返る</li>
+<li><code>TCPServer.new(&quot;127.0.0.1&quot;, 0)</code>：空いている番号を、OS に選んでもらう。選ばれた番号は <code>server.addr[1]</code></li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#43-5-の解答">43-5 の解答を見る</a></p>
 <h3 id="43-6--テストをテストする"><span class="hands">43-6 ★★★</span>テストをテストする</h3>
 <p>43-3 では、壊れた実装を人が用意しました。これを、自動で作ります。コードを 1 か所だけ変えたもの（変異体）を作り、テストが気づくかを見る、ミューテーションテストです。</p>
@@ -502,5 +508,28 @@ require_relative <span class="hljs-string">&quot;mutator&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、変異体ごとにテストを流し、<strong>気づかれなかったもの</strong>を報告する <code>ch43/survivors.rb</code> も書いてください。43-3 のテストに向けて走らせます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;prism&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Finder</span> &lt; <span class="hljs-title class_ inherited__">Prism::Visitor</span>
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit_call_node</span>(<span class="hljs-params">node</span>)
+    place = node.message_loc   <span class="hljs-comment"># 「&gt;」のような、名前の部分</span>
+    p [node.name, place.slice, place.start_offset, place.length]
+    <span class="hljs-variable language_">super</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-title class_">Prism</span>.parse(<span class="hljs-string">&quot;a &gt; 1&quot;</span>).value.accept(<span class="hljs-title class_">Finder</span>.new)
+</code></pre>
+<pre><code class="language-text">[:&gt;, &quot;&gt;&quot;, 2, 1]
+[:a, &quot;a&quot;, 0, 1]
+</code></pre>
+<ul>
+<li><code>visit_and_node</code>、<code>visit_or_node</code>：<code>&amp;&amp;</code> と <code>||</code>。記号の場所は <code>node.operator_loc</code></li>
+<li><code>visit_true_node</code>、<code>visit_false_node</code>、<code>visit_integer_node</code>：<code>true</code>、<code>false</code>、整数。整数の値は <code>node.value</code></li>
+<li><code>start_offset</code> と <code>length</code>：文字ではなく、バイトで数える。日本語があるときは、<code>code.b</code> にしてから切りはりする</li>
+<li><code>FileUtils.cp_r(&quot;ch43/.&quot;, dir)</code>：フォルダーの中身を、全部写す。<code>require &quot;fileutils&quot;</code> が要る</li>
+<li><code>spawn(&quot;ruby&quot;, file, out: File::NULL, err: File::NULL)</code>：別のプロセスで動かし、出力を捨てる。終わり方は <code>Process.wait2(pid).last.success?</code></li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#43-6-の解答">43-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part09/ch43-test-strategy.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part09/ch44-rails-testing.html" data-part="9"><span>次は</span><span class="ring" data-part="9" data-kind="chapter">44</span><b>第 44 章 Rails のテスト</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#よいテストとは">よいテストとは</a></li><li class="h2"><a href="#3-つの大きさ">3 つの大きさ</a></li><li class="h2"><a href="#どこから書くか">どこから書くか</a></li><li class="h2"><a href="#どの値で確かめるか">どの値で確かめるか</a></li><li class="h3"><a href="#境界">境界</a></li><li class="h3"><a href="#組み合わせ">組み合わせ</a></li><li class="h3"><a href="#カバレッジは下限を見るもの">カバレッジは、下限を見るもの</a></li><li class="h2"><a href="#テストのデータ">テストのデータ</a></li><li class="h2"><a href="#代役">代役</a></li><li class="h3"><a href="#通信はいちばん薄い所で切る">通信は、いちばん薄い所で切る</a></li><li class="h3"><a href="#代役はうそをつく">代役は、うそをつく</a></li><li class="h2"><a href="#落ちたり通ったりするテスト">落ちたり、通ったりするテスト</a></li><li class="h2"><a href="#いつ書くか">いつ書くか</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#43-1--大きさを選ぶ">43-1 ★ 大きさを選ぶ</a></li><li class="h3"><a href="#43-2--値を選ぶ">43-2 ★ 値を選ぶ</a></li><li class="h3"><a href="#43-3--壊れた送料を見つける">43-3 ★★ 壊れた送料を見つける</a></li><li class="h3"><a href="#43-4--郵便番号から住所を引く">43-4 ★★ 郵便番号から住所を引く</a></li><li class="h3"><a href="#43-5--ときどき落ちるテスト">43-5 ★★ ときどき落ちるテスト</a></li><li class="h3"><a href="#43-6--テストをテストする">43-6 ★★★ テストをテストする</a></li></ul></nav></div></body></html>

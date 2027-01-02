@@ -538,6 +538,38 @@ require_relative <span class="hljs-string">&quot;image_probe&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>JPEG は、「<code>FF</code>、種類、長さ（2 バイト。自分の 2 バイトを含む）、中身」の区切りが並んでいます。大きさは、種類が <code>C0</code>〜<code>CF</code>（<code>C4</code>、<code>C8</code>、<code>CC</code> を除く）の区切りに、「精度 1 バイト、縦 2 バイト、横 2 バイト」の順で入っています。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>大きさが書いてある場所は、次のとおりです。位置は、0 から数えます。</p>
+<div class="table"><table><thead>
+<tr>
+<th>種類</th>
+<th>先頭の印</th>
+<th>大きさ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNG</td>
+<td><code>\x89PNG\r\n\x1A\n</code>、長さ（4）、<code>IHDR</code></td>
+<td>位置 16 から、幅（4）、高さ（4）。大きい位から並ぶ</td>
+</tr>
+<tr>
+<td>GIF</td>
+<td><code>GIF87a</code> か <code>GIF89a</code></td>
+<td>位置 6 から、幅（2）、高さ（2）。<strong>小さい位から</strong>並ぶ</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td><code>\xFF\xD8</code></td>
+<td>区切りをたどった先</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><code>&quot;\x00\x01\x00\x02&quot;.unpack(&quot;@2 n&quot;)</code> → <code>[2]</code>：<code>@2</code> は「位置 2 から」。<code>n</code> と <code>N</code> は、大きい位から並ぶ 2 バイトと 4 バイト</li>
+<li><code>&quot;\x01\x00&quot;.unpack1(&quot;v&quot;)</code> → <code>1</code>：<code>v</code> と <code>V</code> は、小さい位から並ぶ 2 バイトと 4 バイト</li>
+<li><code>&quot;\xFF\xD8&quot;.b.match?(/\A\xFF\xD8/n)</code> → <code>true</code>：<code>/…/n</code> は、文字ではなくバイトで比べる</li>
+<li><code>&quot;あいう&quot;.byteslice(0, 3)</code> → <code>&quot;あ&quot;</code>：バイトで数えて切り出す</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#補-4-の解答">補-4 の解答を見る</a></p>
 <h3 id="補-5--画質を変えずに場所だけ消す"><span class="hands">補-5 ★★★</span>画質を変えずに、場所だけ消す</h3>
 <p>作り直すと、少しずつ画質が落ちます。JPEG の画像の部分には触れず、撮った場所だけを取り除く <code>JpegCleaner</code> を書いてください。</p>
@@ -609,5 +641,51 @@ require_relative <span class="hljs-string">&quot;jpeg_cleaner&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、自分の iPhone で撮った写真（JPEG）を通し、Mac の「プレビュー」の「インスペクタ」で、前と後を比べます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>残すか捨てるかは、区切りの種類で決めます。</p>
+<div class="table"><table><thead>
+<tr>
+<th>種類</th>
+<th>中身</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E1</code></td>
+<td>Exif と、編集の記録。場所や機種が入る</td>
+<td>向きだけを残す</td>
+</tr>
+<tr>
+<td><code>E0</code>、<code>E2</code>、<code>EE</code></td>
+<td><code>JFIF</code>、色の決まり（<code>ICC_PROFILE</code>）、<code>Adobe</code></td>
+<td>中身がこの 3 つなら残す</td>
+</tr>
+<tr>
+<td>ほかの <code>E0</code>〜<code>EF</code>、<code>FE</code></td>
+<td>アプリが足したものと、ひとこと</td>
+<td>捨てる</td>
+</tr>
+<tr>
+<td><code>DA</code></td>
+<td>このあとに、画像の本体が続く</td>
+<td>残す。本体も、そのまま写す</td>
+</tr>
+<tr>
+<td><code>D9</code></td>
+<td>終わりの印</td>
+<td>ここまでで終わる</td>
+</tr>
+</tbody>
+</table></div><p>Exif の中は、次の順に並んでいます。</p>
+<ul>
+<li><code>Exif\0\0</code>（6 バイト）のあとに、並べ方の印（<code>MM</code> は大きい位から、<code>II</code> は小さい位から）、数の 42（2 バイト）、表の位置（4 バイト。<code>MM</code> や <code>II</code> の先頭から数える）</li>
+<li>表は、項目の数（2 バイト）と、12 バイトの項目の並び。1 つの項目は、番号（2）、型（2）、個数（4）、値（4）。向きの番号は <code>0x112</code></li>
+</ul>
+<p>使う道具です。</p>
+<ul>
+<li><code>bytes.index(/\xFF[^\x00\xD0-\xD7]/n, 100)</code>：位置 100 から後ろで、はじめに合う位置</li>
+<li><code>&quot;abcdef&quot;.scan(/.{2}/mn)</code> → <code>[&quot;ab&quot;, &quot;cd&quot;, &quot;ef&quot;]</code>：決まった長さずつに分ける。<code>m</code> は改行も 1 文字とみなす印、<code>n</code> はバイトで数える印</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#補-5-の解答">補-5 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part10/extra-photos.html"/>補講を読み終えた</label><a class="next" href="../part10/ch52-graduation.html" data-part="10"><span>次は</span><span class="ring" data-part="10" data-kind="chapter">52</span><b>第 52 章 卒業制作</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#3-つの受け取り方">3 つの受け取り方</a></li><li class="h2"><a href="#置き場">置き場</a></li><li class="h2"><a href="#許可証を渡す">許可証を渡す</a></li><li class="h2"><a href="#rails-で作る">Rails で作る</a></li><li class="h2"><a href="#届いたものを信じない">届いたものを、信じない</a></li><li class="h2"><a href="#見せる">見せる</a></li><li class="h2"><a href="#片付ける">片付ける</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#アプリから送る">アプリから送る</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#補-1--受け取り方を選ぶ">補-1 ★ 受け取り方を選ぶ</a></li><li class="h3"><a href="#補-2--足りない守りを数える">補-2 ★ 足りない守りを数える</a></li><li class="h3"><a href="#補-3--許可証を作る">補-3 ★★ 許可証を作る</a></li><li class="h3"><a href="#補-4--先頭だけで見分ける">補-4 ★★ 先頭だけで見分ける</a></li><li class="h3"><a href="#補-5--画質を変えずに場所だけ消す">補-5 ★★★ 画質を変えずに、場所だけ消す</a></li></ul></nav></div></body></html>

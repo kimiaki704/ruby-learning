@@ -550,6 +550,20 @@ end
 2. 1,000 行をまとめて 1 つの `INSERT` にする
 3. `COPY` を使う（`PG::Connection#copy_data`）
 
+**使い方のまとめ**
+
+- `[1, 2, 3, 4, 5].each_slice(2).to_a` → `[[1, 2], [3, 4], [5]]`：決まった数ずつに分ける
+- `[["りんご", 150], ["牛乳", 220]].flatten` → `["りんご", 150, "牛乳", 220]`：入れ子の配列を、平らにする
+
+`COPY` は、`copy_data` のブロックの中で、1 行ずつ送ります。
+
+```ruby
+encoder = PG::TextEncoder::CopyRow.new
+db.copy_data("COPY products (name, price, stock) FROM STDIN", encoder) do
+  db.put_copy_data(["りんご", "150", "10"])   # 値は、文字列にして渡す
+end
+```
+
 ### 23-6 ★★★ 小さな ActiveRecord
 
 クラスを 1 行書くだけで、表の列がメソッドになる `MiniRecord` を作ります。第 2 部のメタプログラミングと、第 4 部の SQL が、ここで合わさります。
@@ -610,6 +624,12 @@ end
 ```
 
 これが書けたら、Rails のモデルを「魔法」と感じることは、もうないはずです。
+
+**使い方のまとめ**
+
+- `case value when Range then …`：範囲かどうかで分ける。`nil`、`Array`、`Range` のように、種類を並べられる
+- `(1..)` の `begin` と `end`：始まりと終わり。書いていなければ `nil`
+- `(1...3).exclude_end?` → `true`：`...` で書いた、終わりを含まない範囲か
 
 ---
 

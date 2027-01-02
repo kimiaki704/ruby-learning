@@ -464,6 +464,10 @@ class RouterPlusTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+- `"id".to_sym` → `:id`：文字列をシンボルにする
+
 ### 16-4 ★★ 入れ子のパラメータを読み解く
 
 `Rack::Utils.parse_nested_query` を使わずに、同じ働きを作ります。
@@ -507,6 +511,11 @@ end
 
 最後の「深すぎる入れ子」は、なぜ断る必要があるのでしょうか。
 
+**使い方のまとめ**
+
+- `URI.decode_www_form("a=1&b=%E3%81%82")` → `[["a", "1"], ["b", "あ"]]`：`%` で書かれた文字を戻し、名前と値の組にする。`require "uri"` が要る
+- `["a", "b"].each_with_object({}) { |key, hash| hash[key] = 1 }` → `{"a" => 1, "b" => 1}`：入れ物を渡しながら回し、最後にその入れ物を返す
+
 ### 16-5 ★★ 画面の部品
 
 リンクとページ送りを作るヘルパーを書いてください。
@@ -540,6 +549,11 @@ class HelpersTest < Minitest::Test
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `URI("https://example.com/a").scheme` → `"https"`：URL の種類。`/a` のように種類がなければ `nil`。読めない URL なら `URI::InvalidURIError` になる。`require "uri"` が要る
+- `[2, 3].unshift(1)` → `[1, 2, 3]`：先頭に足す
 
 ### 16-6 ★★★ ERB を自作する
 
@@ -576,6 +590,36 @@ end
 ```
 
 標準ライブラリの `StringScanner` が役に立ちます。
+
+**使い方のまとめ**
+
+```ruby
+require "strscan"
+
+scanner = StringScanner.new("<p><%= a %></p>")
+p scanner.scan(/[^<]+/)           # いまの位置から合わなければ nil
+p scanner.scan(/<p>/)             # 合えば、その分だけ先へ進む
+p scanner.scan(/<%(=?)(.*?)%>/)
+p scanner[1], scanner[2]          # 最後に合った ( ) の中身
+p scanner.eos?                    # 終わりまで読んだか
+
+place = Object.new.instance_eval { binding }   # コードを動かす場所
+place.local_variable_set(:a, 1)
+p place.eval("a + 1")
+```
+
+```text
+nil
+"<p>"
+"<%= a %>"
+"="
+" a "
+false
+2
+```
+
+- `"a\"b\n".dump` → `"\"a\\\"b\\n\""`：文字列を、Ruby のコードにそのまま書ける形にする
+- `ERB::Escape.html_escape("<1>")` → `"&lt;1&gt;"`：HTML の印を、ただの文字に変える。`require "erb/escape"` が要る
 
 ---
 

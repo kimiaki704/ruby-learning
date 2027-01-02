@@ -379,6 +379,23 @@ node <span class="hljs-attr">--test</span> ch33/timing.test.mjs
 })
 </code></pre>
 <p>書き込みをやり直してはいけないのは、なぜですか。どうすれば、やり直せるようになりますか（第 22 章）。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-javascript"><span class="hljs-keyword">const</span> controller = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>()
+
+<span class="hljs-comment">// 中止の合図を、受け取れるようにしておく</span>
+<span class="hljs-keyword">const</span> running = <span class="hljs-title function_">fetch</span>(url, { <span class="hljs-attr">signal</span>: controller.<span class="hljs-property">signal</span> })
+
+<span class="hljs-comment">// 合図を出す。running は、失敗で終わる</span>
+controller.<span class="hljs-title function_">abort</span>()
+
+<span class="hljs-comment">// 合図が出ていれば、例外を投げる</span>
+controller.<span class="hljs-property">signal</span>.<span class="hljs-title function_">throwIfAborted</span>()
+</code></pre>
+<ul>
+<li><code>class ApiError extends Error</code>：例外の種類を作る。<code>constructor</code> の中で、はじめに <code>super(説明)</code> を呼ぶ</li>
+<li><code>await new Promise((resolve) =&gt; setTimeout(resolve, 200))</code>：200 ミリ秒待つ</li>
+<li><code>{ a: 1, b: 2, ...others }</code>：<code>others</code> の中身を、ここに広げる。引数の側に書くと、残りを全部まとめて受け取る</li>
+</ul>
 <p class="to-answer"><a href="../part06/answers.html#33-433-5-の解答">33-4 の解答を見る</a></p>
 <h3 id="33-5--最後の-1-回だけ"><span class="hands">33-5 ★★</span>最後の 1 回だけ</h3>
 <p>33-4 のテストの最後にある <code>latestOnly</code> を書いてください。前の処理には、<code>AbortSignal</code> で中止を知らせます。<code>fetch</code> に <code>signal</code> を渡すと、通信そのものも止まります。</p>
@@ -450,5 +467,18 @@ node <span class="hljs-attr">--test</span> ch33/timing.test.mjs
 <span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
 </code></pre>
 <p><code>ruby final/server.rb --root ch33</code> で、第 1 部の総合演習のサーバーを動かします。<code>http://127.0.0.1:8080/mini_stimulus_test.html</code> を開き、「合格」が 6 つ並べば完成です。要素が増えたり減ったりしたことは、<code>MutationObserver</code> で知れます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-javascript"><span class="hljs-keyword">const</span> observer = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MutationObserver</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;変わった&quot;</span>))
+observer.<span class="hljs-title function_">observe</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>, {
+  <span class="hljs-attr">childList</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">subtree</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">attributes</span>: <span class="hljs-literal">true</span>
+})
+</code></pre>
+<ul>
+<li><code>childList</code> は子の増減、<code>attributes</code> は属性の変化、<code>subtree</code> は「中にあるものも全部」。<code>document.documentElement</code> は <code>&lt;html&gt;</code></li>
+<li><code>&quot;click-&gt;counter#add&quot;.match(/^(\w+)-&gt;([\w-]+)#(\w+)$/)</code>：正規表現で分ける。<code>[1]</code> から順に、<code>( )</code> に入った文字が取れる。合わなければ <code>null</code></li>
+<li><code>element.dataset.controller</code>：<code>data-controller</code> の値</li>
+<li><code>element.parentElement?.closest(&quot;[data-action]&quot;)</code>：外側へ向かって探した、いちばん近いもの。<code>?.</code> は、<code>null</code> ならそこで止まる</li>
+<li><code>new (classes.get(name))(element)</code>：変数や <code>Map</code> に入れたクラスから作る</li>
+</ul>
 <p class="to-answer"><a href="../part06/answers.html#33-6-の解答">33-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part06/ch33-javascript.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part06/ch34-hotwire.html" data-part="6"><span>次は</span><span class="ring" data-part="6" data-kind="chapter">34</span><b>第 34 章 Hotwire</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#読み込む">読み込む</a></li><li class="h2"><a href="#swift-との違い">Swift との違い</a></li><li class="h3"><a href="#this">this</a></li><li class="h2"><a href="#探す変える">探す、変える</a></li><li class="h3"><a href="#サーバーから値を渡す">サーバーから値を渡す</a></li><li class="h2"><a href="#出来事を受ける">出来事を受ける</a></li><li class="h2"><a href="#通信する">通信する</a></li><li class="h3"><a href="#順番が入れ替わる">順番が入れ替わる</a></li><li class="h3"><a href="#ほかのサイトの-api-を呼ぶcors">ほかのサイトの API を呼ぶ：CORS</a></li><li class="h2"><a href="#1-本の線の上で動く">1 本の線の上で動く</a></li><li class="h2"><a href="#ブラウザに残す">ブラウザに残す</a></li><li class="h2"><a href="#関数だけをテストする">関数だけをテストする</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#33-1--結果を予想する">33-1 ★ 結果を予想する</a></li><li class="h3"><a href="#33-2--誤りを直す">33-2 ★ 誤りを直す</a></li><li class="h3"><a href="#33-3--呼びすぎを防ぐ">33-3 ★★ 呼びすぎを防ぐ</a></li><li class="h3"><a href="#33-4--失敗に強い通信">33-4 ★★ 失敗に強い通信</a></li><li class="h3"><a href="#33-5--最後の-1-回だけ">33-5 ★★ 最後の 1 回だけ</a></li><li class="h3"><a href="#33-6--小さな-stimulus">33-6 ★★★ 小さな Stimulus</a></li></ul></nav></div></body></html>

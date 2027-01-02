@@ -388,6 +388,11 @@ end
 
 `"public-old"` は、`"public"` で始まる名前です。`start_with?` だけでは足りないことがあります。
 
+**使い方のまとめ**
+
+- `File.realpath("2026/../menu.txt", root)`：`root` から見たパスを、`..` もリンクもたどり終えた形にする。なければ `SystemCallError` の仲間、`\0` が入っていれば `ArgumentError` になる
+- `File.file?(path)`：ふつうのファイルか。フォルダーなら `false`
+
 ### 40-4 ★★ 並び順を選ばせる
 
 タスクの一覧に、「新しい順」「題名順」「変えた順」を足してください。
@@ -435,6 +440,12 @@ NASTY = {
 ```
 
 正直に言うと、ここまで一緒に作ってきたアプリでも、4 つの入力で 500 になりました。見つけて、直してください。
+
+**使い方のまとめ**
+
+- `"A".ord` → `65`：文字の番号
+- `params.to_unsafe_h`：許していない項目も含めて、届いたものを全部 Hash で取り出す。調べるときだけに使う
+- `"牛乳\u0000".include?("\0")` → `true`：見えない文字 NUL が入っているか。PostgreSQL は、NUL の入った文字を受け付けない
 
 ### 40-6 ★★★ 安全なお使い
 
@@ -500,6 +511,29 @@ end
 ```
 
 `http://2130706433/` は、`127.0.0.1` を 1 つの数で書いたものです。文字の形で弾こうとすると、こういう書き方がいくつも抜けます。`Net::HTTP` の `ipaddr=` を使うと、名前はそのままに、つなぐ番地を自分で決められます。
+
+**使い方のまとめ**
+
+```ruby
+# 3 つ目の nil は、プロキシを使わないという意味
+http = Net::HTTP.new("example.com", 443, nil)
+http.use_ssl = true
+http.ipaddr = "203.0.113.10"   # つなぐ番地。名前は example.com のまま
+http.open_timeout = http.read_timeout = 3
+
+http.start do
+  http.request_get("/", "User-Agent" => "MyApp") do |response|
+    # 届いた分ずつ、渡ってくる
+    response.read_body { |chunk| puts chunk.bytesize }
+  end
+end
+```
+
+- `Addrinfo.getaddrinfo("example.com", nil, nil, :STREAM).map(&:ip_address)`：名前から、番地を全部調べる
+- `response.is_a?(Net::HTTPSuccess)`、`response.is_a?(Net::HTTPRedirection)`：200 番台か、300 番台か
+- `response.content_type`、`response.type_params["charset"]`：`Content-Type` の、種類と文字コード
+- `URI.join("https://example.com/a/b", "../c").to_s` → `"https://example.com/c"`：転送先の書き方をそろえて、完全な URL にする
+- `"a\xFF".encode("UTF-8", "ASCII", invalid: :replace, undef: :replace)`：読めない文字を、例外にせずに置きかえる
 
 ---
 

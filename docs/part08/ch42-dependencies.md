@@ -279,6 +279,12 @@ class UpgradeTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+- `Gem::Version.new("1.0.0.rc1").prerelease?` → `true`：まだ試験中の版か
+- `Gem::Requirement.new("~> 1.2.0").satisfied_by?(Gem::Version.new("1.2.5"))` → `true`：版が、その範囲に入っているか
+- `(Date.new(2027, 1, 15) - Date.new(2027, 1, 1)).to_i` → `14`：日付どうしの引き算は、日数になる。`require "date"` が要る
+
 ### 42-5 ★★ 走らせて、仕分ける
 
 自分のアプリで、`bin/bundler-audit`、`bin/importmap audit`、`bin/brakeman` を走らせ、出たものを「本物」「間違い」「いまは受け入れる」に分けてください。1 件も出なかったら、わざと `Project.order(params[:sort])` と書き、見つけてくれるかを確かめてから、元に戻します。
@@ -342,6 +348,35 @@ end
 ```
 
 `Prism::Visitor` を継ぎ、`visit_call_node` を書くと、メソッドの呼び出しに出会うたびに呼ばれます。合格したら、自分のアプリの `app` を全部調べてください。
+
+**使い方のまとめ**
+
+```ruby
+require "prism"
+
+class CallLister < Prism::Visitor
+  def visit_call_node(node)
+    first = node.arguments&.arguments&.first
+    puts "#{node.location.start_line} 行目 #{node.name} #{first.class}"
+    super   # 引数の中や、つながった前の呼び出しも見る
+  end
+end
+
+result = Prism.parse('Task.where("id = #{id}")')
+result.failure?   # 読めないコードなら true。理由は result.errors
+result.value.accept(CallLister.new)
+```
+
+```text
+1 行目 where Prism::InterpolatedStringNode
+1 行目 id NilClass
+```
+
+- `node.receiver`：`.` の前にあるもの。なければ `nil`。`Task` のような定数なら `Prism::ConstantReadNode`
+- `node.slice`：その部分の、元のコード
+- `first.parts`：`"…#{…}…"` の中身を分けたもの。`#{ }` の部分は `Prism::EmbeddedStatementsNode` で、`part.statements.body` に中の式が並ぶ
+- `visit_interpolated_x_string_node`：`` `ls #{dir}` `` のような書き方に出会うと呼ばれる
+- `result.comments`：コメントの一覧。`comment.slice` は文、`comment.location.start_line` は行の番号
 
 ---
 

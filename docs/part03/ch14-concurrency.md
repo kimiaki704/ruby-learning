@@ -399,6 +399,10 @@ end
 
 「互いに送り合っても止まらない」に苦戦するはずです。A をロックして B を待つ人と、B をロックして A を待つ人が、にらみ合って動けなくなる状態をデッドロックと呼びます。
 
+**使い方のまとめ**
+
+- `[1, 2, 3].drop(1)` → `[2, 3]`：はじめの 1 つを除いた残り
+
 ### 14-4 ★★ 同時に動かす map
 
 順番を保ったまま、決まった人数で処理する `parallel_map` を書いてください。
@@ -441,6 +445,11 @@ class ParallelMapTest < Minitest::Test
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `["a", "b"].each_index.to_a` → `[0, 1]`：番号だけを取り出す
+- `Thread.current.report_on_exception = false`：このスレッドで起きた例外を、画面に出さない。`value` で受け取れば、例外そのものは伝わる
 
 ### 14-5 ★★ 接続プール
 
@@ -491,6 +500,11 @@ end
 
 ヒント：`Queue#pop(timeout: 秒)` は、時間切れになると `nil` を返します。
 
+**使い方のまとめ**
+
+- `queue.pop(true)`：空なら、待たずに `ThreadError` になる
+- `raise`：`rescue` の中で、これだけを書くと、受け取った例外をもう一度投げる
+
 ### 14-6 ★★★ ワーカーを作り直すサーバー
 
 Puma のマスターを、小さく作ります。次の動きをする `ch14/prefork.rb` を書いてください。
@@ -501,6 +515,12 @@ Puma のマスターを、小さく作ります。次の動きをする `ch14/pr
 - 親に `TERM` を送ると、子が仕事を終えるのを待ってから、全員が終わる
 
 `Process.wait(-1, Process::WNOHANG)` は、終わった子がいればその ID を、いなければ `nil` をすぐに返します。
+
+**使い方のまとめ**
+
+- `server.wait_readable(0.2)`：0.2 秒まで、接続が来るのを待つ。来なければ `nil`
+- `server.accept_nonblock(exception: false)`：待たずに受け取る。ほかの子が先に受け取っていたら、`:wait_readable` が返る
+- `Process.kill("TERM", pid)`、`Process.wait(pid)`：合図を送る、終わるのを待つ
 
 ---
 

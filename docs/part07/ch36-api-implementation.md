@@ -753,6 +753,14 @@ try await checkFeed()
 
 `TaskItem.sample(_:)` は、確かめるための値を作る関数です。自分で書いてください。
 
+**使い方のまとめ**
+
+- `@Observable`：値が変わると、使っている画面が描き直される型にする。`import Observation` が要る
+- `@ObservationIgnored`：画面に関係のない項目に付ける
+- `let work = Task { … }` と `try await work.value`：処理を始めておき、あとから結果を待つ。同じ `work` を、2 か所で待ってもよい。中の失敗も、待っている所に伝わる
+- `defer { … }`：メソッドを抜けるときに、必ず動く
+- `Set(tasks.map(\.id)).contains(3)`：もう持っている番号かを調べる
+
 ### 36-5 ★★ 壊す変更を止める
 
 演習 35-5 の `Compat` を `lib/compat.rb` に置き、2 つの説明書を比べる `script/api_diff.rb` を書いてください。壊す変更があれば表示し、終了コードを 1 にします。
@@ -830,6 +838,15 @@ seq 10 | xargs -P 10 -I{} curl -s -o /dev/null -w "%{http_code} " \
   -H "Content-Type: application/json" -H "Idempotency-Key: same-1" \
   -d '{"title":"同時に 10 回"}'
 ```
+
+**使い方のまとめ**
+
+- `request.raw_post`：届いた本文を、そのままの文字列で読む
+- `response.status`、`response.body`：`render` したあとなら、返すものが入っている
+- `response.set_header("名前", "値")`：返事にヘッダーを付ける
+- `performed?`：もう `render` などで、返事を決めたか
+- `insert({ key: key }, unique_by: :key)`：同じ `key` の行があれば、何もしない。エラーにもならない
+- `lock.find_by!(key: key)`：行をロックして読む。ほかの人がロックしていれば、終わるまで待つ
 
 ---
 

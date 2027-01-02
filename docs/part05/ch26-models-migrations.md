@@ -420,6 +420,12 @@ class DueOnTest < ActiveSupport::TestCase
 end
 ```
 
+**使い方のまとめ**
+
+- `validates :due_on, comparison: { greater_than_or_equal_to: -> { … } }`：ほかの値と比べる検証。`{ }` は、検証のたびに計算し直される
+- `allow_nil: true`：値がなければ、検証しない
+- `if: :due_on_changed?`：その項目を変えたときだけ、検証する
+
 ### 26-4 ★★ 検証をすり抜ける
 
 次のうち、`Task` の検証が動くものはどれですか。コンソールで確かめてください。
@@ -440,6 +446,14 @@ task.title = ""; task.save(validate: false)
 `tasks` に、並び順の `position` を足します。いまの行は `id` の順に埋め、最後は `NULL` を許さない列にします。1,000 万行あっても、書き込みを止めない手順を考え、マイグレーションを 3 つに分けて書いてください。
 
 どの版で、どのコードを配るかも書いてください。いきなり `NOT NULL` にすると、何が失敗しますか。
+
+**使い方のまとめ**
+
+- `exec_update("UPDATE …")`：マイグレーションの中で SQL を実行し、変わった行の数を返す
+- `add_check_constraint :tasks, "position IS NOT NULL", name: "…", validate: false`：いまある行を調べずに、制約だけを足す。一瞬で終わる
+- `validate_check_constraint :tasks, name: "…"`：書き込みを止めずに、いまある行を調べる
+- `change_column_null :tasks, :position, false`：`NOT NULL` にする。調べ終わった制約があれば、表を読み直さない
+- `before_create { … }`：新しい行を保存する直前に動かす
 
 ### 26-6 ★★★ 状態の移り変わり
 
@@ -488,6 +502,10 @@ end
 ```
 
 最後のテストは、`self.use_transactional_tests = false` で、本当に別々の接続から同時に動かします。これを付けないと、何が起きますか。
+
+**使い方のまとめ**
+
+- `task.with_lock { … }`：その行を読み直してロックし、トランザクションの中で動かす。ほかの人は、終わるまで待つ
 
 ---
 

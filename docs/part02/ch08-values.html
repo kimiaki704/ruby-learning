@@ -510,6 +510,10 @@ alice[<span class="hljs-number">0</span>] &lt;&lt; <span class="hljs-string">&qu
 p alice                 <span class="hljs-comment"># 期待: [[&quot;会議&quot;], [], []]</span>
 p new_schedule(<span class="hljs-literal">nil</span>)     <span class="hljs-comment"># 期待: [[], [], [], [], []]</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>{ limit: 20, days: nil }.compact</code> → <code>{limit: 20}</code>：値が <code>nil</code> の項目を除いた、新しい Hash</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#8-2-の解答">8-2 の解答を見る</a></p>
 <h3 id="8-3--エラーから原因をたどる"><span class="hands">8-3 ★</span>エラーから原因をたどる</h3>
 <p>本文の <code>broken.rb</code> について答えてください。</p>
@@ -563,6 +567,10 @@ require_relative <span class="hljs-string">&quot;log_line&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>最後のテストにある <code>&quot;x\n#{LINE}&quot;</code> は、何を確かめているのでしょうか。この関数は、この部の総合演習まで使い続けます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Float(&quot;12.3&quot;)</code> → <code>12.3</code>：小数として読む。数でなければ <code>ArgumentError</code> になる</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#8-4-の解答">8-4 の解答を見る</a></p>
 <h3 id="8-5--時間の表記を読み書きする"><span class="hands">8-5 ★★</span>時間の表記を読み書きする</h3>
 <p><code>&quot;1h30m&quot;</code> のような表記と秒数を、相互に変換してください。単位は <code>d</code>（日）、<code>h</code>（時間）、<code>m</code>（分）、<code>s</code>（秒）の 4 つです。</p>
@@ -597,6 +605,10 @@ require_relative <span class="hljs-string">&quot;duration&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>数の途中にある <code>_</code> は、桁を読みやすくする区切りで、値には影響しません。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>5400.divmod(3600)</code> → <code>[1, 1800]</code>：割り算の商と余りを、一度に求める</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#8-5-の解答">8-5 の解答を見る</a></p>
 <h3 id="8-6--電卓を作る"><span class="hands">8-6 ★★★</span>電卓を作る</h3>
 <p>文字列の式を計算する <code>Calculator.new(text).run</code> を書いてください。<code>eval</code> は使いません。文字列を Ruby のコードとして実行するので、利用者の入力を渡すと何でもできてしまうからです。</p>
@@ -641,5 +653,11 @@ require_relative <span class="hljs-string">&quot;duration&quot;</span>
 </tr>
 </tbody>
 </table></div><p>ヒント：「足し算と引き算」「掛け算と割り算」「数とかっこ」をそれぞれメソッドにして、上から順に呼び出します。<code>0.1 + 0.2</code> の誤差は、分数を扱う <code>Rational</code> で防げます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Rational(&quot;0.1&quot;) + Rational(&quot;0.2&quot;)</code> → <code>(3/10)</code>：分数のまま計算する</li>
+<li><code>Rational(4, 2).denominator</code> → <code>1</code>：分母。1 なら、ちょうど整数になる</li>
+<li><code>Rational(3, 10).to_f</code> → <code>0.3</code>：小数に直す</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#8-6-の解答">8-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part02/ch08-values.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part02/ch09-methods-blocks.html" data-part="2"><span>次は</span><span class="ring" data-part="2" data-kind="chapter">9</span><b>第 9 章 メソッドとブロック</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#変数はオブジェクトの名札">変数はオブジェクトの名札</a></li><li class="h3"><a href="#やってみよう名札を増やして付け替える">やってみよう：名札を増やして、付け替える</a></li><li class="h3"><a href="#サーバーで起きる事故">サーバーで起きる事故</a></li><li class="h3"><a href="#防ぐ道具は-3-つ">防ぐ道具は 3 つ</a></li><li class="h3"><a href="#変数が見える範囲">変数が見える範囲</a></li><li class="h2"><a href="#nil-とのつきあい方">nil とのつきあい方</a></li><li class="h3"><a href="#-は-false-も置き換える">|| は false も置き換える</a></li><li class="h3"><a href="#入口で止め奥へ持ち込まない">入口で止め、奥へ持ち込まない</a></li><li class="h2"><a href="#文字列">文字列</a></li><li class="h3"><a href="#入力の検査には-a-と-z-を使う">入力の検査には \A と \z を使う</a></li><li class="h3"><a href="#先頭にある-frozen_string_literal-の行">先頭にある frozen_string_literal の行</a></li><li class="h2"><a href="#シンボル">シンボル</a></li><li class="h2"><a href="#数値">数値</a></li><li class="h3"><a href="#お金は整数で持つ">お金は整数で持つ</a></li><li class="h2"><a href="#条件分岐">条件分岐</a></li><li class="h3"><a href="#case-はswift-の-switch-にあたる">case は、Swift の switch にあたる</a></li><li class="h2"><a href="#繰り返し">繰り返し</a></li><li class="h2"><a href="#等しさの比べ方">等しさの比べ方</a></li><li class="h2"><a href="#エラーメッセージの読み方">エラーメッセージの読み方</a></li><li class="h3"><a href="#よく見るエラー">よく見るエラー</a></li><li class="h3"><a href="#途中の値を見る">途中の値を見る</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#8-1--結果を予想する">8-1 ★ 結果を予想する</a></li><li class="h3"><a href="#8-2--混ざるデータを直す">8-2 ★ 混ざるデータを直す</a></li><li class="h3"><a href="#8-3--エラーから原因をたどる">8-3 ★ エラーから原因をたどる</a></li><li class="h3"><a href="#8-4--ログの-1-行を読み解く">8-4 ★★ ログの 1 行を読み解く</a></li><li class="h3"><a href="#8-5--時間の表記を読み書きする">8-5 ★★ 時間の表記を読み書きする</a></li><li class="h3"><a href="#8-6--電卓を作る">8-6 ★★★ 電卓を作る</a></li></ul></nav></div></body></html>

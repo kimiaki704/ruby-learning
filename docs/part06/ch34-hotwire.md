@@ -405,6 +405,23 @@ end
 
 `turbo:submit-end` というイベントの `event.detail.success` が役に立ちます。
 
+**使い方のまとめ**
+
+本文の `_form.html.erb` に付けた印は、JavaScript の側では次のように受け取ります。
+
+```javascript
+export default class extends Controller {
+  // data-draft-target="field" の要素を、this.fieldTarget で使う
+  static targets = ["field"]
+
+  // data-draft-key-value の値を、this.keyValue で使う
+  static values = { key: String }
+}
+```
+
+- `localStorage.setItem("名前", "文字")`、`getItem("名前")`、`removeItem("名前")`：残す、読む、消す。なければ、`getItem` は `null` を返す
+- `try { … } catch { … }`：使えない設定では、`localStorage` に触れただけで例外になる。だから、読むときも書くときも囲む
+
 ### 34-5 ★★ その場でお知らせを出す
 
 コメントを送ると、ページを移らないので「コメントしました」が出ません。Turbo Stream で、お知らせの場所を書き換えてください。
@@ -457,6 +474,24 @@ end
 1. キーボードでも並べ替えられるようにする
 2. 保存に失敗したら、元の並びに戻す
 3. 2 人が同時に動かしても、番号が重ならない
+
+**使い方のまとめ**
+
+サーバーの側で使う道具です。
+
+- `12.clamp(0, 5)` → `5`：範囲からはみ出した数を、端の数にする
+- `["a", "b"].insert(1, "c")` → `["a", "c", "b"]`：決めた位置に入れる
+- `project.with_lock { … }`：その行をロックして、ほかの人を待たせる
+- `broadcast_refresh_to project`：画面を見ている人に、読み直す合図を送る。`update_all` で変えたときは、自動では送られない
+
+画面の側で使う道具です。
+
+- `draggable="true"`：つかめるようにする HTML の属性。`dragstart`、`dragover`、`drop`、`dragend` のイベントが起きる
+- `event.dataTransfer.effectAllowed = "move"`：「写す」ではなく「動かす」という印
+- `event.preventDefault()`：`dragover` で呼んだ場所にだけ、落とせるようになる
+- `element.getBoundingClientRect()`：画面の中での位置と大きさ。`top` と `height` などがある。`event.clientY` は、マウスの縦の位置
+- `other.before(moving)`、`other.after(moving)`：`moving` を、`other` の前や後ろへ移す
+- `static targets = ["item"]` と書くと、`this.itemTargets`：印の付いた要素が、並んだ順に全部入っている
 
 ---
 

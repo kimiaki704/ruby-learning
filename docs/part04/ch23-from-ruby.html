@@ -483,6 +483,17 @@ require_relative <span class="hljs-string">&quot;migrator&quot;</span>
 <li>1,000 行をまとめて 1 つの <code>INSERT</code> にする</li>
 <li><code>COPY</code> を使う（<code>PG::Connection#copy_data</code>）</li>
 </ol>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[1, 2, 3, 4, 5].each_slice(2).to_a</code> → <code>[[1, 2], [3, 4], [5]]</code>：決まった数ずつに分ける</li>
+<li><code>[[&quot;りんご&quot;, 150], [&quot;牛乳&quot;, 220]].flatten</code> → <code>[&quot;りんご&quot;, 150, &quot;牛乳&quot;, 220]</code>：入れ子の配列を、平らにする</li>
+</ul>
+<p><code>COPY</code> は、<code>copy_data</code> のブロックの中で、1 行ずつ送ります。</p>
+<pre><code class="language-ruby">encoder = <span class="hljs-variable constant_">PG</span>::<span class="hljs-title class_">TextEncoder</span>::<span class="hljs-title class_">CopyRow</span>.new
+db.copy_data(<span class="hljs-string">&quot;COPY products (name, price, stock) FROM STDIN&quot;</span>, encoder) <span class="hljs-keyword">do</span>
+  db.put_copy_data([<span class="hljs-string">&quot;りんご&quot;</span>, <span class="hljs-string">&quot;150&quot;</span>, <span class="hljs-string">&quot;10&quot;</span>])   <span class="hljs-comment"># 値は、文字列にして渡す</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
 <p class="to-answer"><a href="../part04/answers.html#23-5-の解答">23-5 の解答を見る</a></p>
 <h3 id="23-6--小さな-activerecord"><span class="hands">23-6 ★★★</span>小さな ActiveRecord</h3>
 <p>クラスを 1 行書くだけで、表の列がメソッドになる <code>MiniRecord</code> を作ります。第 2 部のメタプログラミングと、第 4 部の SQL が、ここで合わさります。</p>
@@ -540,5 +551,11 @@ require_relative <span class="hljs-string">&quot;mini_record&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>これが書けたら、Rails のモデルを「魔法」と感じることは、もうないはずです。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>case value when Range then …</code>：範囲かどうかで分ける。<code>nil</code>、<code>Array</code>、<code>Range</code> のように、種類を並べられる</li>
+<li><code>(1..)</code> の <code>begin</code> と <code>end</code>：始まりと終わり。書いていなければ <code>nil</code></li>
+<li><code>(1...3).exclude_end?</code> → <code>true</code>：<code>...</code> で書いた、終わりを含まない範囲か</li>
+</ul>
 <p class="to-answer"><a href="../part04/answers.html#23-6-の解答">23-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch23-from-ruby.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/capstone.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="capstone">演</span><b>第 4 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#つなぐ">つなぐ</a></li><li class="h2"><a href="#値は必ず分けて渡す">値は、必ず分けて渡す</a></li><li class="h2"><a href="#トランザクション">トランザクション</a></li><li class="h2"><a href="#接続プール">接続プール</a></li><li class="h2"><a href="#n1-問題">N+1 問題</a></li><li class="h2"><a href="#データベースを使うテスト">データベースを使うテスト</a></li><li class="h2"><a href="#表の変更を管理する">表の変更を管理する</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#23-1--安全なものを選ぶ">23-1 ★ 安全なものを選ぶ</a></li><li class="h3"><a href="#23-2--接続を数える">23-2 ★ 接続を数える</a></li><li class="h3"><a href="#23-3--条件の組み合わせで探す">23-3 ★★ 条件の組み合わせで探す</a></li><li class="h3"><a href="#23-4--マイグレーション">23-4 ★★ マイグレーション</a></li><li class="h3"><a href="#23-5--まとめて入れる">23-5 ★★ まとめて入れる</a></li><li class="h3"><a href="#23-6--小さな-activerecord">23-6 ★★★ 小さな ActiveRecord</a></li></ul></nav></div></body></html>

@@ -333,6 +333,13 @@ LINE 2:   (1, '[2026-12-26 15:00+09, 2026-12-26 14:00+09)', '高橋');
 
 アプリで「重なる予約がないか」を先に調べる方法では、なぜ防げないのでしょうか。
 
+**使い方のまとめ**
+
+- `tstzrange`：始まりと終わりを、1 つの値で持つ型。`'[10:00, 11:00)'` の `[` は「その時刻を含む」、`)` は「含まない」
+- `UNIQUE (列, 期間 WITHOUT OVERLAPS)`：列が同じで、期間が重なる行を断る制約
+- `CREATE EXTENSION IF NOT EXISTS btree_gist;`：ふつうの列と期間を、1 つの制約に並べるときに要る
+- `isempty(期間)`：長さのない期間なら真
+
 ### 20-5 ★★ レビューとタグを足す
 
 `ch20/schema.sql` の表に、次の機能を足す `ch20/reviews.sql` を書いてください。
@@ -361,6 +368,15 @@ INSERT INTO sheet VALUES
 - 最後に、もとの合計と、移したあとの合計を比べる
 
 `string_to_table` と `split_part` が役に立ちます。
+
+**使い方のまとめ**
+
+- `string_to_table('a,b', ',')`：区切りで分けて、1 つずつ別の行にする
+- `split_part('りんご:150:2', ':', 1)`：区切りで分けた 1 番目。ここでは `りんご`
+- `to_date('2026/4/1', 'YYYY/MM/DD')`：文字を日付にする
+- `trim(名前)`：前後の空白を除く
+- `CREATE TEMP TABLE lines ON COMMIT DROP AS SELECT …`：結果を、仮の表に置く。トランザクションが終わると消える
+- `SELECT DISTINCT ON (email) … ORDER BY email, ordered_on`：`email` ごとに、並べた先頭の 1 行だけを残す
 
 ---
 

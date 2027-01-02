@@ -343,6 +343,12 @@
   <span class="hljs-keyword">def</span> <span class="hljs-title function_">import</span>(<span class="hljs-params">text</span>) = <span class="hljs-title class_">TaskCsvImport</span>.new(projects(<span class="hljs-symbol">:home</span>), text).call
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>CSV.parse(text, headers: true, skip_blanks: true)</code>：1 行目を列の名前として読み、空の行を飛ばす</li>
+<li><code>User.where(name: names).index_by(&amp;:name)</code>：<code>{ &quot;山田&quot; =&gt; user, … }</code> の形にする。1 回の問い合わせで、あとから名前で引ける</li>
+<li><code>&quot;CSV::MalformedCSVError&quot;.demodulize</code> → <code>&quot;MalformedCSVError&quot;</code>：<code>::</code> で区切った、最後の名前</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#29-3-の解答">29-3 の解答を見る</a></p>
 <h3 id="29-4--ラベルを文字列で"><span class="hands">29-4 ★★</span>ラベルを文字列で</h3>
 <p><code>task.label_names = &quot;買い物, 急ぎ&quot;</code> と書くと、ラベルが付くようにします。なければ作ります。ほかのモデルでも使えるように、concern にしてください。</p>
@@ -369,6 +375,10 @@
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>2 つ目のテストが、つまずきやすいところです。<code>label_names=</code> の中ですぐに <code>Label</code> を作ると、何が困りますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Label.find_or_create_by!(name: &quot;急ぎ&quot;)</code>：あれば見つけ、なければ作る</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#29-4-の解答">29-4 の解答を見る</a></p>
 <h3 id="29-5--くり返しの決まり"><span class="hands">29-5 ★★</span>くり返しの決まり</h3>
 <p>毎日・毎週・毎月の、次の日を求める値のクラスを作ります。</p>
@@ -412,5 +422,10 @@
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>コールバックで書いた場合と比べて、どちらが読みやすいかも考えてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>task.slice(:title, :notes)</code>：選んだ項目だけを Hash で取り出す。キーは文字列</li>
+<li><code>{ &quot;title&quot; =&gt; &quot;掃除&quot; }.symbolize_keys</code> → <code>{title: &quot;掃除&quot;}</code>：キーをシンボルにする。<code>**</code> でキーワード引数として渡せるようになる</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#29-6-の解答">29-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch29-design.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch30-debugging.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">30</span><b>第 30 章 デバッグ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#まずモデルへ">まず、モデルへ</a></li><li class="h2"><a href="#置き場所の選び方">置き場所の選び方</a></li><li class="h2"><a href="#concern共通の性質">concern：共通の性質</a></li><li class="h2"><a href="#値に名前を付ける">値に名前を付ける</a></li><li class="h2"><a href="#フォームオブジェクト画面に合わせた入れ物">フォームオブジェクト：画面に合わせた入れ物</a></li><li class="h2"><a href="#サービス1-つの作業に1-つのクラス">サービス：1 つの作業に、1 つのクラス</a></li><li class="h3"><a href="#コールバックの代わりに">コールバックの代わりに</a></li><li class="h2"><a href="#分けすぎない">分けすぎない</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#29-1--置き場所を選ぶ">29-1 ★ 置き場所を選ぶ</a></li><li class="h3"><a href="#29-2--太ったコントローラ">29-2 ★★ 太ったコントローラ</a></li><li class="h3"><a href="#29-3--csv-の取り込み">29-3 ★★ CSV の取り込み</a></li><li class="h3"><a href="#29-4--ラベルを文字列で">29-4 ★★ ラベルを文字列で</a></li><li class="h3"><a href="#29-5--くり返しの決まり">29-5 ★★ くり返しの決まり</a></li><li class="h3"><a href="#29-6--終わったら次を作る">29-6 ★★★ 終わったら、次を作る</a></li></ul></nav></div></body></html>

@@ -294,9 +294,23 @@ end
 
 ロードバランサーがリクエストごとに `X-Request-Id` を作り、backend と利用者の両方に伝えるようにしてください。ロードバランサーの表示にも、番号・リクエスト行・振り分け先・ステータスを出します。問い合わせを受けたとき、この番号がどう役立つかも書いてください。
 
+**使い方のまとめ**
+
+- `SecureRandom.uuid`：重ならない番号を作る。`require "securerandom"` が要る
+- `["a: 1", "b: 2"].reject { |line| line.start_with?("a") }` → `["b: 2"]`：条件に合うものを除いた、新しい配列
+- `"a-b-c".sub("-", "+")` → `"a+b-c"`：はじめの 1 か所だけを置きかえる
+- `"HTTP/1.1 200 OK"[/\d{3}/]` → `"200"`：正規表現に合う部分を取り出す
+- `class SmartBalancer < LoadBalancer` と `super`：もとのクラスを受けつぎ、変えたいメソッドだけを書き直す。`super` とだけ書くと、同じ引数でもとのメソッドを呼ぶ
+
 ### 7-4 ★★ 落ちた台を外す
 
 2 秒ごとに各 backend の `/healthz` を呼び、答えない台を振り分けの対象から外してください。復帰したら対象に戻します。1 台も残っていなければ 503 を返します。
+
+**使い方のまとめ**
+
+- `Thread.new { loop { …; sleep 2 } }`：2 秒ごとに繰り返す仕事を、別のスレッドで動かす
+- `[1, 2, 3].select { |n| n > 1 }` → `[2, 3]`：条件に合うものだけの、新しい配列
+- `TCPSocket.new(*["127.0.0.1", 9001], connect_timeout: 1)`：`*` を付けると、配列の中身がばらばらの引数になる
 
 ### 7-5 ★★ 安全に送り直すクライアントを作る
 
@@ -381,6 +395,31 @@ class RetryClientTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+```ruby
+require "net/http"
+
+uri = URI("http://127.0.0.1:8080/")
+request = Net::HTTP::Get.new(uri)   # request.method は "GET"
+
+# max_retries を 0 にすると、勝手に送り直さない
+options = { open_timeout: 2, read_timeout: 5, max_retries: 0 }
+response = Net::HTTP.start(uri.host, uri.port, **options) do |http|
+  http.request(request)
+end
+
+response.code             # "200"。数ではなく文字列
+response["Retry-After"]   # ヘッダー。なければ nil
+```
+
+- `Timeout::Error`：時間切れの例外。つなぐときの `Net::OpenTimeout` も、読むときの `Net::ReadTimeout` も、この仲間
+- `rescue *ERRORS`：配列 `ERRORS` に並べた例外のどれかなら、受け取る
+- `raise`：`rescue` の中で、これだけを書くと、受け取った例外をもう一度投げる
+- `rand * 4`：0 以上 4 未満の、でたらめな数
+- `[8.0, 0.5 * 2**3].min` → `4.0`：小さいほう
+- `->(seconds) { sleep(seconds) }`：処理を、値として持っておく書き方。`sleeper.call(3)` で動かす
+
 ### 7-6 ★★★ WebSocket サーバーを自作する
 
 受け取った文字列に `echo: ` を付けて返す `ch07/websocket_server.rb` を書いてください。仕様は [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) の 4 章と 5 章です。
@@ -407,6 +446,27 @@ task.cancel(with: .normalClosure, reason: nil)
 ```
 
 `echo: こんにちは` と、`echo: ` の後ろに「長」が 100 個並んだ行が出れば成功です。2 つ目は 300 バイトあり、長さの書き方が 1 つ目と変わります。
+
+**使い方のまとめ**
+
+フレームは、次の順に並んでいます。
+
+| 位置 | 中身 |
+| --- | --- |
+| 1 バイト目 | `0x80` に、種類を足した数。種類は、文字が 1、終了が 8、ping が 9、pong が 10 |
+| 2 バイト目 | いちばん上のビットは、マスクがあれば 1。下の 7 ビットは長さ |
+| 続き | 長さが 126 なら、次の 2 バイトが本当の長さ。127 なら、次の 8 バイトが本当の長さ |
+| マスク | 4 バイト。クライアントから届くものにだけ付く。サーバーから送るときは付けない |
+| 本文 | `i` 番目のバイトは、マスクの `i % 4` 番目と `^` で計算すると元に戻る |
+
+- `[Digest::SHA1.digest("abc")].pack("m0")` → `"qZk+NkcGgWq6PiVxeFDCbJzQ2J0="`：SHA-1 を計算して、Base64 にする。`require "digest"` が要る
+- `"\x81\x85".unpack("C2")` → `[129, 133]`：1 バイトずつ、整数として読む
+- `"\x01\x2C".unpack1("n")` → `300`：2 バイトの整数を 1 つ読む。8 バイトなら `"Q>"`
+- `[129, 5].pack("C2")` → `"\x81\x05"`：整数を、1 バイトずつ並べる
+- `"abc".bytes` → `[97, 98, 99]`：バイトの配列にする。`pack("C*")` で文字列に戻る
+- `97 ^ 1` → `96`：排他的論理和。同じ数ともう一度計算すると、元に戻る
+- `[10, 20].each_with_index.map { |n, i| n + i }` → `[10, 21]`：番号を付けて、1 つずつ変える
+- `"echo: ".b + payload`：文字コードの違う文字列はつなげないことがあるので、バイトの並びにそろえる
 
 ---
 

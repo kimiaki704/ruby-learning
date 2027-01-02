@@ -417,6 +417,33 @@ end
 
 できたら `test/support/` に置き、`test_helper.rb` で読み込んで、アプリの全部のページにかけてください。
 
+**使い方のまとめ**
+
+```ruby
+require "nokogiri"
+
+doc = Nokogiri::HTML5('<label id="a">顔 <img src="cat.jpg"></label>')
+p doc.css("img").size      # CSS の書き方で、全部を探す
+p doc.at_css("#a").text    # はじめの 1 つ。なければ nil
+
+image = doc.at_css("img")
+p image["src"]             # 属性の値。なければ nil
+p image.name               # タグの名前
+p image.to_html            # その部分の HTML
+p image.ancestors("label").size   # 外側にあるもの
+```
+
+```text
+1
+"顔 "
+"cat.jpg"
+"img"
+"<img src=\"cat.jpg\">"
+1
+```
+
+- `doc.root`：いちばん外側の `html`
+
 ---
 
 [前へ：第6部 フロントエンド](README.md) ｜ [目次](../README.md) ｜ [次へ：第32章 CSS](ch32-css.md)

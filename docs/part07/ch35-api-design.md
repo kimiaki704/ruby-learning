@@ -358,6 +358,11 @@ class CompatTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+- `"string?".end_with?("?")` → `true`：その文字で終わるか
+- `[:id, :title].intersection([:title, :notes])` → `[:title]`：両方に入っているもの
+
 ### 35-6 ★★★ 会議室の予約
 
 次のアプリの API を設計し、1 枚の説明書にまとめてください。

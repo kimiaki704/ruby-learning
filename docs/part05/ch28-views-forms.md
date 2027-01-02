@@ -435,6 +435,12 @@ end
 
 `aria-describedby` と `aria-invalid` が、どんな人の役に立つのかも調べてください（第 31 章）。
 
+**使い方のまとめ**
+
+- `object.errors.full_messages_for(:title)`：その項目のエラーだけを、文の配列で返す
+- `field_id(:title, :error)`：`task_title_error` のような、重ならない id を作る
+- `@template.tag.div(class: "field") { … }`、`@template.safe_join([…])`：`FormBuilder` の中でも、ビューと同じヘルパーを使える
+
 ### 28-5 ★★ 残りの画面を作る
 
 次の画面を作り、テストに合格させてください。
@@ -550,6 +556,13 @@ end
 ```
 
 日付の計算は、ビューに書かずに、`MonthCalendar` というクラスに分けてください。問い合わせは 1 回で済ませます。
+
+**使い方のまとめ**
+
+- `Date.new(2026, 12, 26).beginning_of_month` → `Tue, 01 Dec 2026`：月のはじめの日。終わりは `end_of_month`、前後の月は `prev_month` と `next_month`
+- `Date.new(2026, 12, 1).beginning_of_week(:sunday)` → `Sun, 29 Nov 2026`：日曜から始まる週の、はじめの日。終わりは `end_of_week(:sunday)`
+- `Date.strptime("2026-12", "%Y-%m")` → `Tue, 01 Dec 2026`：決まった形の文字を、日付にする。読めなければ `Date::Error` になる
+- `(1..6).each_slice(3).to_a` → `[[1, 2, 3], [4, 5, 6]]`：決まった数ずつに分ける。日付の範囲でも使える
 
 ---
 

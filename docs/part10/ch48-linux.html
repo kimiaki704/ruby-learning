@@ -389,6 +389,11 @@ require_relative <span class="hljs-string">&quot;settings&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>{ a: 1, b: 2 }.each_key.to_a</code> → <code>[:a, :b]</code>：キーだけを順に回す</li>
+<li><code>Object.new.instance_eval { … }</code>：ブロックを、そのオブジェクトの中で動かす。<code>define</code> の中で <code>string :port</code> と書けるようになる</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#48-3-の解答">48-3 の解答を見る</a></p>
 <h3 id="48-4--きれいに止まるサーバー"><span class="hands">48-4 ★★</span>きれいに止まるサーバー</h3>
 <p>本文の <code>hello_server.rb</code> を、きれいに止まるように書き直します。<code>/slow</code> は、1 秒にします。待つ時間は、環境変数 <code>GRACE</code> で受け取ります。</p>
@@ -476,6 +481,21 @@ require_relative <span class="hljs-string">&quot;settings&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>accept</code> で客を待ったままだと、合図が来ても進めません。<code>IO.select</code> と、<code>trap</code> の中から書き込める <code>IO.pipe</code> を調べてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby">reader, writer = <span class="hljs-variable constant_">IO</span>.pipe
+
+<span class="hljs-comment"># 合図の中では、書くだけにする</span>
+trap(<span class="hljs-string">&quot;TERM&quot;</span>) { writer.write_nonblock(<span class="hljs-string">&quot;.&quot;</span>) }
+
+<span class="hljs-comment"># どちらかが読めるようになるまで眠る</span>
+ready, = <span class="hljs-variable constant_">IO</span>.select([server, reader])
+ready.<span class="hljs-keyword">include</span>?(reader)   <span class="hljs-comment"># true なら、止まれの合図が来た</span>
+</code></pre>
+<ul>
+<li><code>IO.pipe</code>：片方に書いたものを、もう片方から読める、つながった 2 つの口</li>
+<li><code>thread.join(3)</code>：3 秒まで、終わるのを待つ</li>
+<li><code>exit 1</code>：終了コードを決めて終わる</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#48-4-の解答">48-4 の解答を見る</a></p>
 <h3 id="48-5--練習用のサーバーで動かし続ける"><span class="hands">48-5 ★★</span>練習用のサーバーで、動かし続ける</h3>
 <p><code>hello_server.rb</code> を、練習用のサーバーで動かし続けてください。次の点検が、全部 ○ になれば合格です。中で <code>sudo ruby server_check.rb</code> と打ちます。</p>
@@ -589,5 +609,12 @@ require_relative <span class="hljs-string">&quot;supervisor&quot;</span>
 <pre><code class="language-text">web: bin/rails server
 job: bin/jobs
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Process.spawn(command, out: writer, err: writer, pgroup: true)</code>：コマンドを動かし、出力を <code>writer</code> に流す。<code>pgroup: true</code> で、孫のプロセスも入る 1 つの組になる</li>
+<li><code>Process.kill(:TERM, -pid)</code>：番号に <code>-</code> を付けると、組の全員に合図を送る</li>
+<li><code>Process.wait2(pid, Process::WNOHANG)</code>：終わっていれば、番号と終わり方の組を返す。まだなら <code>nil</code></li>
+<li><code>status.exitstatus</code>、<code>status.termsig</code>：終了コード、または合図で止められたときの番号。片方は <code>nil</code> になる</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#48-6-の解答">48-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part10/ch48-linux.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part10/ch49-containers.html" data-part="10"><span>次は</span><span class="ring" data-part="10" data-kind="chapter">49</span><b>第 49 章 コンテナ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#練習用のサーバーを用意する">練習用のサーバーを用意する</a></li><li class="h2"><a href="#プロセスの一生">プロセスの一生</a></li><li class="h3"><a href="#シグナル外からの合図">シグナル：外からの合図</a></li><li class="h3"><a href="#実験答えている途中で止める">実験：答えている途中で、止める</a></li><li class="h3"><a href="#ruby-で受け取る">Ruby で受け取る</a></li><li class="h2"><a href="#権限誰が何をしてよいか">権限：誰が、何をしてよいか</a></li><li class="h2"><a href="#設定は環境変数で渡す">設定は、環境変数で渡す</a></li><li class="h2"><a href="#動かし続けるsystemd">動かし続ける：systemd</a></li><li class="h2"><a href="#ログ書くのはアプリ集めるのは外">ログ：書くのはアプリ、集めるのは外</a></li><li class="h2"><a href="#ssh鍵で入る">SSH：鍵で入る</a></li><li class="h3"><a href="#閉じた窓口をのぞく">閉じた窓口をのぞく</a></li><li class="h2"><a href="#困ったときの最初の-5-つ">困ったときの、最初の 5 つ</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#48-1--権限を読む">48-1 ★ 権限を読む</a></li><li class="h3"><a href="#48-2--終わり方を読む">48-2 ★ 終わり方を読む</a></li><li class="h3"><a href="#48-3--設定を起動のときに確かめる">48-3 ★★ 設定を、起動のときに確かめる</a></li><li class="h3"><a href="#48-4--きれいに止まるサーバー">48-4 ★★ きれいに止まるサーバー</a></li><li class="h3"><a href="#48-5--練習用のサーバーで動かし続ける">48-5 ★★ 練習用のサーバーで、動かし続ける</a></li><li class="h3"><a href="#48-6--小さな見張り番">48-6 ★★★ 小さな見張り番</a></li></ul></nav></div></body></html>

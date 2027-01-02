@@ -372,6 +372,11 @@ Completed 500 Internal Server Error in 43ms (ActiveRecord: 16.2ms (2 queries, 0 
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;200 OK in 90ms&quot;.match(/(\d+) OK in (\d+)ms/).captures</code> → <code>[&quot;200&quot;, &quot;90&quot;]</code>：<code>( )</code> に入った文字の配列</li>
+<li><code>[[200, 20], [500, 30]].transpose</code> → <code>[[200, 500], [20, 30]]</code>：行と列を入れかえる</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#30-5-の解答">30-5 の解答を見る</a></p>
 <h3 id="30-6--朝だけ合わない"><span class="hands">30-6 ★★★</span>朝だけ合わない</h3>
 <p>次の画面について、「朝に見ると 0 件なのに、昼に見ると直っている」という報告が来ました。手元では、何度試しても再現しません。</p>
@@ -389,5 +394,9 @@ Completed 500 Internal Server Error in 43ms (ActiveRecord: 16.2ms (2 queries, 0 
 <li>原因を、第 20 章で学んだことを使って説明してください</li>
 <li>直してください。索引が使える形にすること</li>
 </ol>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Time.zone.local(2026, 12, 26, 8, 0).all_day</code>：その日の 0 時から、終わりまでの範囲。<code>Time.zone</code> の時刻で考える</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#30-6-の解答">30-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch30-debugging.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/capstone.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="capstone">演</span><b>第 5 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#手順">手順</a></li><li class="h2"><a href="#エラーを読む">エラーを読む</a></li><li class="h3"><a href="#よくあるエラー">よくあるエラー</a></li><li class="h2"><a href="#値を見る">値を見る</a></li><li class="h3"><a href="#コンソール">コンソール</a></li><li class="h3"><a href="#止める">止める</a></li><li class="h2"><a href="#ログを読む">ログを読む</a></li><li class="h2"><a href="#隠さない">隠さない</a></li><li class="h2"><a href="#分からないとき">分からないとき</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#30-1--見当を付ける">30-1 ★ 見当を付ける</a></li><li class="h3"><a href="#30-2--直す">30-2 ★ 直す</a></li><li class="h3"><a href="#30-3--デバッガーで追う">30-3 ★★ デバッガーで追う</a></li><li class="h3"><a href="#30-4--5-つの不具合">30-4 ★★ 5 つの不具合</a></li><li class="h3"><a href="#30-5--ログをまとめる">30-5 ★★ ログをまとめる</a></li><li class="h3"><a href="#30-6--朝だけ合わない">30-6 ★★★ 朝だけ合わない</a></li></ul></nav></div></body></html>

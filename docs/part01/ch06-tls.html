@@ -329,12 +329,46 @@ curl <span class="hljs-attr">--cacert</span> ch06/certs/ca.pem https://localhost
 <li>証明書の検証は切らない。ホスト名も検証する</li>
 </ul>
 <p>ヒント：<code>OpenSSL::SSL::SSLContext#set_params</code> で安全な既定値が入ります。接続後の <code>peer_cert.not_after</code> が期限です。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby">tcp = <span class="hljs-title class_">TCPSocket</span>.new(<span class="hljs-string">&quot;example.com&quot;</span>, <span class="hljs-number">443</span>, <span class="hljs-symbol">connect_timeout:</span> <span class="hljs-number">5</span>)
+
+<span class="hljs-comment"># 証明書とホスト名を確かめる設定にする</span>
+context = <span class="hljs-title class_">Open</span>SSL::<span class="hljs-variable constant_">SSL</span>::<span class="hljs-title class_">SSLContext</span>.new
+context.set_params
+
+<span class="hljs-comment"># TCP の接続を、TLS で包む</span>
+tls = <span class="hljs-title class_">OpenSSL::SSL::SSLSocket</span>.new(tcp, context)
+tls.hostname = <span class="hljs-string">&quot;example.com&quot;</span>   <span class="hljs-comment"># 相手に伝え、証明書の名前とも比べる</span>
+tls.connect                    <span class="hljs-comment"># だめなら OpenSSL::SSL::SSLError</span>
+
+tls.peer_cert.not_after        <span class="hljs-comment"># 証明書の期限（Time）</span>
+</code></pre>
+<ul>
+<li><code>(Time.utc(2027, 1, 3) - Time.utc(2027, 1, 1)) / (24 * 60 * 60)</code> → <code>2.0</code>：時刻どうしの引き算は、秒になる</li>
+<li><code>2.9.floor</code> → <code>2</code>：小数点から下を切り捨てる</li>
+<li><code>Time.utc(2027, 2, 25).strftime(&quot;%Y-%m-%d&quot;)</code> → <code>&quot;2027-02-25&quot;</code>：決まった形の文字列にする。手元の時刻で出すなら、先に <code>getlocal</code> で直す</li>
+<li><code>[true, false].all?</code> → <code>false</code>：全部が真か</li>
+<li><code>exit(false)</code>：終了コード 1 で終わる。<code>exit(true)</code> なら 0。<code>abort &quot;説明&quot;</code> は、説明を出して 1 で終わる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#6-4-の解答">6-4 の解答を見る</a></p>
 <h3 id="6-5--todo-api-を-https-にする"><span class="hands">6-5 ★★</span>TODO API を HTTPS にする</h3>
 <p>5-4 で作った TODO API を、<code>https://localhost:8443/todos</code> で動くようにしてください。作ったあとで、HTTP の処理をどれだけ変更したかを確かめます。層に分かれていることの利点を、自分の言葉で書いてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>class HttpsTodoServer &lt; TodoServer</code>：<code>TodoServer</code> のメソッドを、全部受けつぐクラスを作る</li>
+<li><code>super(port)</code>：受けつぎ元の、同じ名前のメソッドを呼ぶ。Swift の <code>super.init(port)</code> にあたる</li>
+<li><code>tls.sync_close = true</code>：<code>tls.close</code> と書くだけで、中の TCP の接続も閉じる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#6-5-の解答">6-5 の解答を見る</a></p>
 <h3 id="6-6--クライアントの証明書も確かめる"><span class="hands">6-6 ★★★</span>クライアントの証明書も確かめる</h3>
 <p>サーバー同士の連携では、サーバーが接続元の証明書を求めることがあります（相互 TLS）。<code>make_certs.rb</code> にクライアント証明書の発行を加え、証明書のない接続を断る <code>ch06/mtls_server.rb</code> を書いてください。証明書の名前（CN）を使って「○○ として認識しました」と返します。</p>
 <p>ヒント：<code>SSLContext</code> の <code>ca_file</code> と <code>verify_mode</code> を設定します。確認には <code>curl</code> の <code>--cert</code> と <code>--key</code> を使います。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>context.ca_file = &quot;…/ca.pem&quot;</code>：相手の証明書を確かめるときに、信じる認証局</li>
+<li><code>context.verify_mode = OpenSSL::SSL::VERIFY_PEER | OpenSSL::SSL::VERIFY_FAIL_IF_NO_PEER_CERT</code>：証明書を求めて確かめる。出さない相手は断る</li>
+<li><code>tls.peer_cert.subject.to_a</code>：証明書の名前。<code>[[&quot;CN&quot;, &quot;batch-server-01&quot;, 12]]</code> のような配列で返る</li>
+<li><code>[[&quot;CN&quot;, &quot;a&quot;], [&quot;O&quot;, &quot;b&quot;]].find { |key, _value| key == &quot;O&quot; }</code> → <code>[&quot;O&quot;, &quot;b&quot;]</code>：条件に合う、はじめの 1 つ</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#6-6-の解答">6-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part01/ch06-tls.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/ch07-production-path.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="chapter">7</span><b>第 7 章 本番の経路</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#tls-が守る-3-つのこと">TLS が守る 3 つのこと</a></li><li class="h2"><a href="#鍵の使い方は-2-種類">鍵の使い方は 2 種類</a></li><li class="h3"><a href="#やってみよう盗聴されても困らない鍵の作り方">やってみよう：盗聴されても困らない鍵の作り方</a></li><li class="h3"><a href="#やってみよう署名で改ざんを見破る">やってみよう：署名で改ざんを見破る</a></li><li class="h2"><a href="#証明書公開鍵に名前と保証人を付けたもの">証明書：公開鍵に、名前と保証人を付けたもの</a></li><li class="h3"><a href="#有効期間は短くなっていく">有効期間は短くなっていく</a></li><li class="h2"><a href="#tls-13-のハンドシェイク">TLS 1.3 のハンドシェイク</a></li><li class="h2"><a href="#やってみよう証明書を観察する">やってみよう：証明書を観察する</a></li><li class="h2"><a href="#やってみよう手元で-https-サーバーを動かす">やってみよう：手元で HTTPS サーバーを動かす</a></li><li class="h2"><a href="#よくあるエラー">よくあるエラー</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#6-1--証明書を調べる">6-1 ★ 証明書を調べる</a></li><li class="h3"><a href="#6-2--鍵マークの意味を説明する">6-2 ★ 鍵マークの意味を説明する</a></li><li class="h3"><a href="#6-3--エラーを見分ける">6-3 ★ エラーを見分ける</a></li><li class="h3"><a href="#6-4--期限を調べる道具を作る">6-4 ★★ 期限を調べる道具を作る</a></li><li class="h3"><a href="#6-5--todo-api-を-https-にする">6-5 ★★ TODO API を HTTPS にする</a></li><li class="h3"><a href="#6-6--クライアントの証明書も確かめる">6-6 ★★★ クライアントの証明書も確かめる</a></li></ul></nav></div></body></html>

@@ -45,6 +45,69 @@ ruby final/server.rb --port 8080 --root final/public
 - **シグナル。** `trap` の中でできることは限られます。`IO.pipe` に 1 文字書くだけにして、本体は `IO.select` で「新しい接続」と「終了の合図」の両方を待ちます。
 - **テスト 11 が `Errno::ECONNRESET` で失敗するとき。** 届いたデータを読み残したまま `close` しています。OS はこれを異常な切断として相手に伝えるので、応答を読み切ってもらえません。
 
+## 使い方のまとめ
+
+オプションは、`optparse` で読みます。
+
+```ruby
+require "optparse"
+
+options = { port: 8080 }
+OptionParser.new do |parser|
+  parser.on("--port PORT", Integer) { |port| options[:port] = port }
+end.parse!   # コマンドに続けて書いた文字を読む
+```
+
+決まった数のスレッドで分担するには、`Thread::Queue` を使います。
+
+```ruby
+queue = Thread::Queue.new
+workers = Array.new(2) do
+  Thread.new do
+    # 届くまで待つ。閉じられて、空になったら nil
+    while (job = queue.pop)
+      puts "#{job}を処理"
+    end
+  end
+end
+
+queue << "1 件目" << "2 件目"
+queue.close            # もう増えないと伝える
+workers.each(&:join)   # 残りが終わるのを待つ
+```
+
+接続と、終了の合図の両方を待つには、`IO.pipe` と `IO.select` を使います。
+
+```ruby
+# writer に書いたものを、reader から読める
+reader, writer = IO.pipe
+
+# 合図の中では、書くだけにする
+trap("INT") { writer.write_nonblock(".") }
+
+# どちらかが読めるようになるまで待つ
+ready, = IO.select([server, reader])
+ready.include?(reader)   # true なら、終了の合図が来た
+```
+
+ファイルと URL を扱う道具です。
+
+- `File.join("public", "/docs/")` → `"public/docs/"`：`/` が重ならないようにつなぐ
+- `File.realpath(path)`：`..` とリンクをたどった、本当の場所。なければ `Errno::ENOENT` になる
+- `File.directory?(path)`、`File.file?(path)`、`File.readable?(path)`：フォルダーか、ふつうのファイルか、読めるか
+- `File.binread(path)`：文字に直さず、バイトの並びのまま全部読む。画像にも使える
+- `File.extname("logo.PNG").downcase` → `".png"`：拡張子を、小文字にそろえる
+- `URI.decode_uri_component("/%E3%81%82")` → `"/あ"`：`%` で書かれた文字を戻す。形がおかしければ `ArgumentError` になる。`require "uri"` が要る
+
+そのほかの道具です。
+
+- `/\A([A-Z]+) (\S+)\z/.match("GET /a").captures` → `["GET", "/a"]`：正規表現の `( )` に入った文字の配列。合わなければ、`match` が `nil` を返す
+- `{ "A" => 1 }.merge({ "B" => 2 })` → `{"A" => 1, "B" => 2}`：2 つを合わせた、新しい Hash
+- `Digest::SHA256.hexdigest("abc")[0, 16]` → `"ba7816bf8f01cfea"`：中身から決まる文字列。`ETag` に使える。`require "digest"` が要る
+- `Time.now.httpdate`、`Time.now.iso8601`：`Date` ヘッダーの形と、記録に向いた形。`require "time"` が要る
+- `Process.clock_gettime(Process::CLOCK_MONOTONIC)`：かかった時間を測るための時計。始めと終わりで読み、引き算すると秒になる
+- `1.2345.round(1)` → `1.2`：小数点から下 1 桁までにする
+
 ## 余力があれば
 
 - 大きなファイルを、全部メモリに読み込まずに返す

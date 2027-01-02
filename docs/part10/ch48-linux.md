@@ -376,6 +376,11 @@ class SettingsTest < Minitest::Test
 end
 ```
 
+**使い方のまとめ**
+
+- `{ a: 1, b: 2 }.each_key.to_a` → `[:a, :b]`：キーだけを順に回す
+- `Object.new.instance_eval { … }`：ブロックを、そのオブジェクトの中で動かす。`define` の中で `string :port` と書けるようになる
+
 ### 48-4 ★★ きれいに止まるサーバー
 
 本文の `hello_server.rb` を、きれいに止まるように書き直します。`/slow` は、1 秒にします。待つ時間は、環境変数 `GRACE` で受け取ります。
@@ -466,6 +471,23 @@ end
 ```
 
 `accept` で客を待ったままだと、合図が来ても進めません。`IO.select` と、`trap` の中から書き込める `IO.pipe` を調べてください。
+
+**使い方のまとめ**
+
+```ruby
+reader, writer = IO.pipe
+
+# 合図の中では、書くだけにする
+trap("TERM") { writer.write_nonblock(".") }
+
+# どちらかが読めるようになるまで眠る
+ready, = IO.select([server, reader])
+ready.include?(reader)   # true なら、止まれの合図が来た
+```
+
+- `IO.pipe`：片方に書いたものを、もう片方から読める、つながった 2 つの口
+- `thread.join(3)`：3 秒まで、終わるのを待つ
+- `exit 1`：終了コードを決めて終わる
 
 ### 48-5 ★★ 練習用のサーバーで、動かし続ける
 
@@ -589,6 +611,13 @@ end
 web: bin/rails server
 job: bin/jobs
 ```
+
+**使い方のまとめ**
+
+- `Process.spawn(command, out: writer, err: writer, pgroup: true)`：コマンドを動かし、出力を `writer` に流す。`pgroup: true` で、孫のプロセスも入る 1 つの組になる
+- `Process.kill(:TERM, -pid)`：番号に `-` を付けると、組の全員に合図を送る
+- `Process.wait2(pid, Process::WNOHANG)`：終わっていれば、番号と終わり方の組を返す。まだなら `nil`
+- `status.exitstatus`、`status.termsig`：終了コード、または合図で止められたときの番号。片方は `nil` になる
 
 ---
 

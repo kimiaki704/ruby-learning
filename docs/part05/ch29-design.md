@@ -375,6 +375,12 @@ class TaskCsvImportTest < ActiveSupport::TestCase
 end
 ```
 
+**使い方のまとめ**
+
+- `CSV.parse(text, headers: true, skip_blanks: true)`：1 行目を列の名前として読み、空の行を飛ばす
+- `User.where(name: names).index_by(&:name)`：`{ "山田" => user, … }` の形にする。1 回の問い合わせで、あとから名前で引ける
+- `"CSV::MalformedCSVError".demodulize` → `"MalformedCSVError"`：`::` で区切った、最後の名前
+
 ### 29-4 ★★ ラベルを文字列で
 
 `task.label_names = "買い物, 急ぎ"` と書くと、ラベルが付くようにします。なければ作ります。ほかのモデルでも使えるように、concern にしてください。
@@ -404,6 +410,10 @@ end
 ```
 
 2 つ目のテストが、つまずきやすいところです。`label_names=` の中ですぐに `Label` を作ると、何が困りますか。
+
+**使い方のまとめ**
+
+- `Label.find_or_create_by!(name: "急ぎ")`：あれば見つけ、なければ作る
 
 ### 29-5 ★★ くり返しの決まり
 
@@ -455,6 +465,11 @@ end
 ```
 
 コールバックで書いた場合と比べて、どちらが読みやすいかも考えてください。
+
+**使い方のまとめ**
+
+- `task.slice(:title, :notes)`：選んだ項目だけを Hash で取り出す。キーは文字列
+- `{ "title" => "掃除" }.symbolize_keys` → `{title: "掃除"}`：キーをシンボルにする。`**` でキーワード引数として渡せるようになる
 
 ---
 

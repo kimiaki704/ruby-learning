@@ -462,6 +462,12 @@ failed.discard   <span class="hljs-comment"># 要らないなら、捨てる</sp
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>generates_token_for</code> を使うと、用途を決めた署名付きの印が作れます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>generates_token_for :daily_mail</code>：モデルに書くと、次の 2 つが使えるようになる</li>
+<li><code>user.generate_token_for(:daily_mail)</code>：その用途だけに使える、署名付きの印を作る</li>
+<li><code>User.find_by_token_for(:daily_mail, token)</code>：印から人を探す。書きかえられていたり、用途が違ったりすれば <code>nil</code></li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#45-3-の解答">45-3 の解答を見る</a></p>
 <h3 id="45-4--取り込みをあとに回す"><span class="hands">45-4 ★★</span>取り込みを、あとに回す</h3>
 <p>第 5 部で作った CSV の取り込みを、ジョブに任せてください。受け取ったらすぐに画面を返し、終わったら、その画面が変わります。</p>
@@ -518,6 +524,12 @@ failed.discard   <span class="hljs-comment"># 要らないなら、捨てる</sp
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>t.binary :csv</code>：バイトの並びを、そのまま入れる列</li>
+<li><code>file.size</code>、<code>file.read</code>：送られてきたファイルの大きさと中身。大きさは、中身を読む前に調べられる</li>
+<li><code>1.megabyte</code>：1,048,576</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#45-4-の解答">45-4 の解答を見る</a></p>
 <h3 id="45-5--片付ける"><span class="hands">45-5 ★★</span>片付ける</h3>
 <p>使い終わった行は、たまり続けます。毎日 4 時に片付ける <code>CleanUpJob</code> を書いてください。</p>
@@ -637,5 +649,14 @@ failed.discard   <span class="hljs-comment"># 要らないなら、捨てる</sp
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、列を見張り続ける <code>bin/worker</code> を書き、<code>kill</code> で止めてみてください。いまの仕事を終えてから、止まるでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>class TableQueueAdapter &lt; ActiveJob::QueueAdapters::AbstractAdapter</code>：<code>enqueue(job)</code> と <code>enqueue_at(job, timestamp)</code> の 2 つを書けば、列として使える。<code>timestamp</code> は、1970 年からの秒数</li>
+<li><code>job.serialize</code>：頼みの中身を、JSON にできる Hash にする</li>
+<li><code>ActiveJob::Base.execute(payload)</code>：その Hash から仕事を作り直して、動かす</li>
+<li><code>Time.zone.at(0)</code>：1970 年からの秒数を、時刻にする</li>
+<li><code>transaction(requires_new: true) { … }</code>：外のトランザクションの中で、ここだけを取り消せるようにする</li>
+<li><code>where(run_at: ..Time.current)</code>：「いままで」。始まりを書かない範囲</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#45-6-の解答">45-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part09/ch45-async-jobs.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part09/ch46-caching.html" data-part="9"><span>次は</span><span class="ring" data-part="9" data-kind="chapter">46</span><b>第 46 章 キャッシュ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#どんな仕事をあとに回すか">どんな仕事を、あとに回すか</a></li><li class="h2"><a href="#列は1-枚の表で作れる">列は、1 枚の表で作れる</a></li><li class="h2"><a href="#rails-で使う">Rails で使う</a></li><li class="h3"><a href="#毎朝のメール">毎朝のメール</a></li><li class="h2"><a href="#失敗したら">失敗したら</a></li><li class="h2"><a href="#2-回動いても困らないように">2 回動いても、困らないように</a></li><li class="h2"><a href="#決まった時刻に動かす">決まった時刻に動かす</a></li><li class="h2"><a href="#メールを届ける">メールを届ける</a></li><li class="h2"><a href="#本番で動かす">本番で動かす</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#45-1--その場かあとか">45-1 ★ その場か、あとか</a></li><li class="h3"><a href="#45-2--失敗を仕分ける">45-2 ★ 失敗を仕分ける</a></li><li class="h3"><a href="#45-3--メールを止める">45-3 ★★ メールを止める</a></li><li class="h3"><a href="#45-4--取り込みをあとに回す">45-4 ★★ 取り込みを、あとに回す</a></li><li class="h3"><a href="#45-5--片付ける">45-5 ★★ 片付ける</a></li><li class="h3"><a href="#45-6--自分の列をactive-job-につなぐ">45-6 ★★★ 自分の列を、Active Job につなぐ</a></li></ul></nav></div></body></html>

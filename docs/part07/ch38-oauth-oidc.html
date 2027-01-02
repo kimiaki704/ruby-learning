@@ -597,6 +597,14 @@ require_relative <span class="hljs-string">&quot;id_token&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>test_相手の言う署名の方法を信じない</code> が、昔いくつものライブラリにあった有名な穴です。なぜ通ってしまうのかも、説明してください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;-_&quot;.tr(&quot;-_&quot;, &quot;+/&quot;)</code> → <code>&quot;+/&quot;</code>：文字を 1 つずつ置きかえる。JWT の Base64 は、<code>+</code> と <code>/</code> の代わりに <code>-</code> と <code>_</code> を使う</li>
+<li><code>&quot;YQ&quot;.ljust(4, &quot;=&quot;)</code> → <code>&quot;YQ==&quot;</code>：足りない分を、右に足す。JWT では、終わりの <code>=</code> が省いてある</li>
+<li><code>&quot;YQ==&quot;.unpack1(&quot;m0&quot;)</code> → <code>&quot;a&quot;</code>：Base64 を戻す。形がおかしければ <code>ArgumentError</code> になる</li>
+<li><code>&quot;a.b.c&quot;.rpartition(&quot;.&quot;)</code> → <code>[&quot;a.b&quot;, &quot;.&quot;, &quot;c&quot;]</code>：最後の区切りで、前、区切り、後ろに分ける</li>
+<li><code>key.verify(&quot;SHA256&quot;, signature, data)</code>：署名が合っていれば <code>true</code></li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#38-4-の解答">38-4 の解答を見る</a></p>
 <h3 id="38-5--つなぐ外す"><span class="hands">38-5 ★★</span>つなぐ、外す</h3>
 <p>パスワードで登録した人が、あとから Google をつなげるようにしてください。<code>callback</code> に来たとき、もうログインしていれば、つなぐという意味になります。</p>
@@ -646,6 +654,10 @@ require_relative <span class="hljs-string">&quot;id_token&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>create_or_find_by!(provider: &quot;google&quot;, uid: &quot;1&quot;) { |new| new.user = user }</code>：まず作ってみて、もうあれば、それを返す。<code>{ }</code> は、作るときだけ動く。重なりを断る索引があるときに使う</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#38-5-の解答">38-5 の解答を見る</a></p>
 <h3 id="38-6--sign-in-with-apple"><span class="hands">38-6 ★★★</span>Sign in with Apple</h3>
 <p>iOS アプリから ID トークンを受け取り、ログインさせる API を作ってください。アプリの側は、次の順番で動きます。</p>

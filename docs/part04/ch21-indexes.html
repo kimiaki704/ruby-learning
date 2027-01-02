@@ -419,5 +419,11 @@ require_relative <span class="hljs-string">&quot;sorted_index&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>配列の途中に差し込むと、後ろが全部ずれます。B-tree は、これをどう避けているのでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[10, 20, 30].bsearch_index { |n| n &gt;= 15 }</code> → <code>1</code>：並んだ配列から、条件に合うはじめの番号を、二分探索で見つける。なければ <code>nil</code></li>
+<li><code>[1, 2, 5, 2].take_while { |n| n &lt; 3 }</code> → <code>[1, 2]</code>：条件に合っているあいだだけ取り出す</li>
+<li><code>(1 &lt;=&gt; 2).nonzero?</code> → <code>-1</code>：0 なら <code>nil</code>、ほかの数ならその数を返す</li>
+</ul>
 <p class="to-answer"><a href="../part04/answers.html#21-6-の解答">21-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch21-indexes.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch22-transactions.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">22</span><b>第 22 章 トランザクション</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#準備100-万件のデータ">準備：100 万件のデータ</a></li><li class="h2"><a href="#索引がないとき">索引がないとき</a></li><li class="h2"><a href="#索引を作る">索引を作る</a></li><li class="h3"><a href="#計画の読み方">計画の読み方</a></li><li class="h2"><a href="#複合インデックス列の順番">複合インデックス：列の順番</a></li><li class="h2"><a href="#索引が使われないとき">索引が使われないとき</a></li><li class="h3"><a href="#列を加工している">列を加工している</a></li><li class="h3"><a href="#当てはまる行が多すぎる">当てはまる行が多すぎる</a></li><li class="h3"><a href="#そのほか">そのほか</a></li><li class="h2"><a href="#ページ送りの罠">ページ送りの罠</a></li><li class="h2"><a href="#索引の代償">索引の代償</a></li><li class="h2"><a href="#遅い-sql-を探す手順">遅い SQL を探す手順</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#21-1--どの索引が役に立つか">21-1 ★ どの索引が役に立つか</a></li><li class="h3"><a href="#21-2--計画を読む">21-2 ★ 計画を読む</a></li><li class="h3"><a href="#21-3--4-つの遅い-sql">21-3 ★★ 4 つの遅い SQL</a></li><li class="h3"><a href="#21-4--同じ時刻の行">21-4 ★★ 同じ時刻の行</a></li><li class="h3"><a href="#21-5--代償を測る">21-5 ★★ 代償を測る</a></li><li class="h3"><a href="#21-6--並んだ索引を自作する">21-6 ★★★ 並んだ索引を自作する</a></li></ul></nav></div></body></html>

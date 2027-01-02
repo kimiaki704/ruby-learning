@@ -722,6 +722,15 @@ end
 BreachedPassword.source = NOT_BREACHED = ->(_prefix) { "" }
 ```
 
+**使い方のまとめ**
+
+- `https://api.pwnedpasswords.com/range/先頭の5文字` を GET すると、`残りの文字:回数` の行が並んで返る。ヘッダー `Add-Padding: true` を付けると、回数が 0 の、かさ増しの行が混ざる
+- `Digest::SHA1.hexdigest("abc").upcase` → `"A9993E364706816ABA3E25717850C26C9CD0D89D"`：大文字にそろえる
+- `"ABCDEFG"[0, 5]` → `"ABCDE"`、`"ABCDEFG"[5..]` → `"FG"`：はじめの 5 文字と、その残り
+- `http.get("/range/ABCDE", "Add-Padding" => "true")`：ヘッダーを付けて GET する
+- `response.value`：200 番台でなければ、`Net::ProtocolError` の仲間の例外を投げる
+- `class_attribute :source, default: ->(prefix) { … }`：クラスに付ける、あとから差し替えられる値
+
 ### 37-6 ★★★ パスキーを確かめる
 
 署名を確かめる `Passkey` を書いてください。使うのは Ruby に付いてくる `openssl` だけです。テストの中の `FakeAuthenticator` が、iPhone の代わりをします。
@@ -802,6 +811,16 @@ end
 - `signature`：`auth_data` と、`client_data` の SHA-256 をつないだものへの署名
 
 合格したら、解答のページにある画面とつないで、本物の Touch ID や iPhone で試してください。
+
+**使い方のまとめ**
+
+- `"あいう".byteslice(0, 3)` → `"あ"`：文字ではなく、バイトで数えて切り出す
+- `"\x05".getbyte(0)` → `5`：その位置の 1 バイトを、整数で読む
+- `5.allbits?(0b100)` → `true`：決めた位のビットが、全部 1 か
+- `key = OpenSSL::PKey.read(public_key)`：届いた公開鍵を読む。読めなければ `OpenSSL::PKey::PKeyError` になる
+- `key.verify("SHA256", signature, data)`：署名が合っていれば `true`
+- `key.group.curve_name`：だ円曲線の鍵の種類。ES256 なら `"prime256v1"`
+- `OpenSSL.secure_compare(a, b)`：かかる時間から中身を推測されないように比べる
 
 ---
 

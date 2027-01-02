@@ -267,6 +267,14 @@ end
 
 最後のテストには、`ActiveJob::Base` の `serialize` と `deserialize` を使います。
 
+**使い方のまとめ**
+
+- `Rails.event.subscribe(object)`：出来事があるたびに、`object.emit(event)` が呼ばれる。`event` は、`:name`、`:payload`、`:context`、`:timestamp`（ナノ秒）などを持つ Hash
+- `Rails.event.set_context(request_id: "…")`：ここから先の出来事の `:context` に、全部入る。いまの中身は `Rails.event.context`
+- `config.after_initialize { … }`：起動が終わったあとに動かす
+- `def serialize = super.merge("request_id" => …)` と `def deserialize(data)`：列に入れる Hash に、項目を足す、取り出す。`deserialize` の中でも `super` を呼ぶ
+- `around_perform { |job, block| …; block.call }`：仕事の前後に、処理をはさむ
+
 ### 51-4 ★★ エラーの受け箱
 
 ```ruby
@@ -338,6 +346,14 @@ class ErrorInboxTest < ActionDispatch::IntegrationTest
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `Rails.error.subscribe(object)`：エラーが届くたびに、`object.report(error, handled:, severity:, context:, source:)` が呼ばれる。`config.after_initialize` の中に書く
+- `error.backtrace`：起きた場所から、呼んだ側へ向かって並んだ文字列の配列
+- `Rails.backtrace_cleaner.clean(error.backtrace)`：gem の中の行を除き、自分のコードだけを残す
+- `ActiveSupport::ParameterFilter.new([:token]).filter({ "token" => "abc", "id" => 5 })` → `{"token" => "[FILTERED]", "id" => 5}`：秘密の値を隠す。アプリの決まりは `Rails.application.config.filter_parameters`
+- `Digest::SHA256.hexdigest("KeyError|app/a.rb")`：まとめるための目印を作る
 
 ### 51-5 ★★ メトリクスの窓口
 

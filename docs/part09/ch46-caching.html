@@ -394,6 +394,14 @@ cache(task) { render(task) }                       <span class="hljs-comment"># 
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>週の区切りは、日本の時刻の月曜日です。データベースの時刻は UTC なので、直してから区切ります。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Date.new(2026, 12, 31).beginning_of_week</code> → <code>Mon, 28 Dec 2026</code>：その週の月曜日</li>
+<li><code>Date.new(2026, 12, 31).beginning_of_day</code>：その日の 0 時。アプリの時間帯で考える</li>
+<li><code>Date.new(2026, 12, 31) - 2.weeks</code> → <code>Thu, 17 Dec 2026</code>：2 週間前</li>
+<li><code>tasks.group(Arel.sql(&quot;date_trunc('week', …)::date&quot;)).count</code>：SQL の式でまとめて数える。<code>Arel.sql</code> は「自分で書いた安全な SQL」という印なので、届いた値を混ぜない</li>
+<li><code>completed_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Tokyo'</code>：UTC で入っている時刻を、日本の時刻に直す</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#46-4-の解答">46-4 の解答を見る</a></p>
 <h3 id="46-5--1-人だけが計算する"><span class="hands">46-5 ★★</span>1 人だけが計算する</h3>
 <p><code>race_condition_ttl</code> は、古い答えがあるときにしか効きません。はじめの 1 回でも計算が重ならないよう、<code>SingleFlight</code> を書いてください。</p>
@@ -456,6 +464,26 @@ require_relative <span class="hljs-string">&quot;single_flight&quot;</span>
   <span class="hljs-keyword">def</span> <span class="hljs-title function_">now</span> = <span class="hljs-title class_">Process</span>.clock_gettime(<span class="hljs-title class_">Process</span>::<span class="hljs-variable constant_">CLOCK_MONOTONIC</span>)
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby">lock = <span class="hljs-title class_">Mutex</span>.new
+ready = <span class="hljs-title class_">ConditionVariable</span>.new
+finished = <span class="hljs-literal">false</span>
+
+waiter = <span class="hljs-title class_">Thread</span>.new <span class="hljs-keyword">do</span>
+  lock.synchronize <span class="hljs-keyword">do</span>
+    <span class="hljs-comment"># 鍵を放して眠る。起こされたら、鍵を取り直す</span>
+    ready.wait(lock) <span class="hljs-keyword">until</span> finished
+    puts <span class="hljs-string">&quot;終わったと分かった&quot;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+lock.synchronize <span class="hljs-keyword">do</span>
+  finished = <span class="hljs-literal">true</span>
+  ready.broadcast   <span class="hljs-comment"># 眠っている全員を起こす</span>
+<span class="hljs-keyword">end</span>
+waiter.join
+</code></pre>
+<p><code>until</code> で囲むのは、起こされても、まだ条件がそろっていないことがあるからです。</p>
 <p class="to-answer"><a href="../part09/answers.html#46-5-の解答">46-5 の解答を見る</a></p>
 <h3 id="46-6--小さな-cdn"><span class="hands">46-6 ★★★</span>小さな CDN</h3>
 <p>「みんなで使うキャッシュ」を、Rack のミドルウェアで作ってください。期限、<code>ETag</code> での確かめ直し、<code>Vary</code> を扱います。</p>
@@ -541,5 +569,10 @@ require_relative <span class="hljs-string">&quot;http_cache&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、テストの中で「置かない」と決めた条件を 1 つずつ外し、何が漏れるかを想像してください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Rack::Headers[&quot;Cache-Control&quot; =&gt; &quot;public&quot;][&quot;cache-control&quot;]</code>：大文字と小文字の違いを気にせずに引ける Hash。ここでは <code>&quot;public&quot;</code></li>
+<li><code>env[&quot;HTTP_IF_NONE_MATCH&quot;]</code>：届いたヘッダーは、<code>HTTP_</code> を付けた大文字の名前で入っている</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#46-6-の解答">46-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part09/ch46-caching.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part09/ch47-performance.html" data-part="9"><span>次は</span><span class="ring" data-part="9" data-kind="chapter">47</span><b>第 47 章 性能計測</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#まず仕事を減らす">まず、仕事を減らす</a></li><li class="h2"><a href="#3-つの置き場所">3 つの置き場所</a></li><li class="h3"><a href="#ブラウザと-cdncache-control">ブラウザと CDN：Cache-Control</a></li><li class="h3"><a href="#確かめるだけにするetag">確かめるだけにする：ETag</a></li><li class="h3"><a href="#アプリの中railscache">アプリの中：Rails.cache</a></li><li class="h2"><a href="#キーに何を入れるか">キーに、何を入れるか</a></li><li class="h3"><a href="#消さずに名前を変える">消さずに、名前を変える</a></li><li class="h2"><a href="#事故を防ぐ">事故を防ぐ</a></li><li class="h3"><a href="#一斉に切れる">一斉に切れる</a></li><li class="h3"><a href="#空のまま始まる">空のまま始まる</a></li><li class="h3"><a href="#見えにくいバグ">見えにくいバグ</a></li><li class="h2"><a href="#道具の選び方">道具の選び方</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#46-1--どう置くか">46-1 ★ どう置くか</a></li><li class="h3"><a href="#46-2--キーの間違い探し">46-2 ★ キーの間違い探し</a></li><li class="h3"><a href="#46-3--一覧に-etag-を付ける">46-3 ★★ 一覧に ETag を付ける</a></li><li class="h3"><a href="#46-4--統計を置いておく">46-4 ★★ 統計を置いておく</a></li><li class="h3"><a href="#46-5--1-人だけが計算する">46-5 ★★ 1 人だけが計算する</a></li><li class="h3"><a href="#46-6--小さな-cdn">46-6 ★★★ 小さな CDN</a></li></ul></nav></div></body></html>

@@ -526,6 +526,10 @@ require_relative <span class="hljs-string">&quot;access_log&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>「何度でも読める」のテストは、おそらく最初は失敗します。ファイルや <code>StringIO</code> が、読み終えた位置を覚えているからです。先頭へ戻すメソッドを探してください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[].respond_to?(:rewind)</code> → <code>false</code>：そのメソッドを持っているか</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#10-4-の解答">10-4 の解答を見る</a></p>
 <h3 id="10-5--出力の形式を差し替える"><span class="hands">10-5 ★★</span>出力の形式を差し替える</h3>
 <p>集計結果を、文章・JSON・LTSV（<code>名前:値</code> をタブでつないだ形）の 3 通りで出せるようにしてください。それぞれを <code>render(rows)</code> に答えるクラスにします。形式の名前からクラスを選ぶ <code>Reports.build</code> も作ります。</p>
@@ -561,6 +565,11 @@ require_relative <span class="hljs-string">&quot;reports&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>Object.const_get(name).new</code> と書けば、名前からクラスを直接作れます。利用者が形式を指定できるとき、この書き方はなぜ危険でしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>{ csv: 1, json: 2 }.keys</code> → <code>[:csv, :json]</code>：キーだけの配列</li>
+<li><code>JSON.pretty_generate(rows)</code>：人が読みやすいように、改行と字下げを付けた JSON にする</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#10-5-の解答">10-5 の解答を見る</a></p>
 <h3 id="10-6--キャッシュに上限を付ける"><span class="hands">10-6 ★★★</span>キャッシュに上限を付ける</h3>
 <p>演習 9-4 の <code>TtlCache</code> は、キーが増え続けるとメモリを使い切ります。<code>ch10/ttl_cache.rb</code> に、次の条件を満たす版を書いてください。</p>
@@ -570,5 +579,10 @@ require_relative <span class="hljs-string">&quot;reports&quot;</span>
 <li>1 つのキーの計算が遅くても、ほかのキーの読み書きを止めない</li>
 </ul>
 <p>ヒント：Hash は、入れた順に並びます。一度消して入れ直すと、最後に移ります。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>{ a: 1, b: 2 }.shift</code> → <code>[:a, 1]</code>：先頭の組を取り出し、元の Hash から消す</li>
+</ul>
+<p><code>Mutex</code> の使い方は、演習 3-3 にまとめてあります。</p>
 <p class="to-answer"><a href="../part02/answers.html#10-6-の解答">10-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part02/ch10-classes-modules.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part02/ch11-collections.html" data-part="2"><span>次は</span><span class="ring" data-part="2" data-kind="chapter">11</span><b>第 11 章 コレクション</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#クラスを書く">クラスを書く</a></li><li class="h3"><a href="#やってみよう口座のクラス">やってみよう：口座のクラス</a></li><li class="h3"><a href="#書き換えるときの-self">書き換えるときの self.</a></li><li class="h3"><a href="#private-は自分自身からだけ">private は「自分自身からだけ」</a></li><li class="h3"><a href="#ログに出してよいものを選ぶ">ログに出してよいものを選ぶ</a></li><li class="h2"><a href="#値を表すクラスdata">値を表すクラス：Data</a></li><li class="h2"><a href="#メソッドはどこから来るか">メソッドはどこから来るか</a></li><li class="h3"><a href="#モジュールの入れ方">モジュールの入れ方</a></li><li class="h3"><a href="#やってみようeach-を-1-つ書いて数十個手に入れる">やってみよう：each を 1 つ書いて、数十個手に入れる</a></li><li class="h3"><a href="#継承より部品として持つ">継承より、部品として持つ</a></li><li class="h3"><a href="#既存のクラスを開き直す">既存のクラスを開き直す</a></li><li class="h2"><a href="#ダックタイピングと-protocol-の違い">ダックタイピングと protocol の違い</a></li><li class="h2"><a href="#外から渡すテストしやすい形">外から渡す：テストしやすい形</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#10-1--呼ばれる順番">10-1 ★ 呼ばれる順番</a></li><li class="h3"><a href="#10-2--private-はどこまで呼べるか">10-2 ★ private はどこまで呼べるか</a></li><li class="h3"><a href="#10-3--アプリのバージョンを比べる">10-3 ★★ アプリのバージョンを比べる</a></li><li class="h3"><a href="#10-4--ログを-enumerable-にする">10-4 ★★ ログを Enumerable にする</a></li><li class="h3"><a href="#10-5--出力の形式を差し替える">10-5 ★★ 出力の形式を差し替える</a></li><li class="h3"><a href="#10-6--キャッシュに上限を付ける">10-6 ★★★ キャッシュに上限を付ける</a></li></ul></nav></div></body></html>

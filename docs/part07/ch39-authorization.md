@@ -540,6 +540,13 @@ class MembershipsTest < ActionDispatch::IntegrationTest
 end
 ```
 
+**使い方のまとめ**
+
+- `before_destroy :check_last_owner, unless: :destroyed_by_association`：消す直前に確かめる。`unless` は、親のプロジェクトごと消すときには確かめない、という意味
+- `throw :abort`：消すのをやめる。`destroy` は `false` を返す
+- `role_was`：変える前の値
+- `project.memberships.owner.none?`：1 件もないか
+
 ### 39-4 ★★ 招待する
 
 URL を送ると参加できる、招待を作ってください。owner が役割を選んで作り、3 日で切れ、1 回だけ使えます。
@@ -610,6 +617,11 @@ end
 
 なぜ、メールアドレスを入れてもらい、「登録済みの人だけ足す」という作りにしないのでしょうか。
 
+**使い方のまとめ**
+
+- `resources :invitations, only: %i[show update], param: :token`：パスの中の値を、`:id` ではなく `:token` という名前で受け取る
+- `where(expires_at: Time.current..)`：「いま以降」。終わりを書かない範囲
+
 ### 39-5 ★★ 古いアプリを止める
 
 環境変数 `MINIMUM_APP_VERSION` より古いアプリに、426 を返してください。
@@ -642,6 +654,11 @@ class Api::V1::SupportedAppTest < ApiTestCase
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `Gem::Version.new("1.10.0") > Gem::Version.new("1.9.0")` → `true`：版として比べる。文字のままだと、逆になる
+- `Gem::Version.correct?("abc")` → `false`：版として読める形か
 
 ### 39-6 ★★★ 通知を最後まで
 
@@ -709,6 +726,24 @@ class CommentNotificationTest < ActiveSupport::TestCase
   def receivers = @push.sent.map(&:first).sort
 end
 ```
+
+**使い方のまとめ**
+
+```ruby
+class PushJob < ApplicationJob
+  # 間をあけて、5 回まで試す
+  retry_on Push::TemporaryError, wait: :polynomially_longer, attempts: 5
+
+  # 渡した行が消えていたら、あきらめる
+  discard_on ActiveJob::DeserializationError
+
+  def perform(session, message)
+    # ここに、1 台に送る処理を書く
+  end
+end
+```
+
+`PushJob.perform_later(session, message)` と書くと、あとで動きます。くわしくは第 45 章で学びます。
 
 ---
 

@@ -684,6 +684,14 @@ config.debug_exception_response_format = <span class="hljs-symbol">:api</span>
 <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-title function_ invoke__">checkFeed</span>()
 </code></pre>
 <p><code>TaskItem.sample(_:)</code> は、確かめるための値を作る関数です。自分で書いてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>@Observable</code>：値が変わると、使っている画面が描き直される型にする。<code>import Observation</code> が要る</li>
+<li><code>@ObservationIgnored</code>：画面に関係のない項目に付ける</li>
+<li><code>let work = Task { … }</code> と <code>try await work.value</code>：処理を始めておき、あとから結果を待つ。同じ <code>work</code> を、2 か所で待ってもよい。中の失敗も、待っている所に伝わる</li>
+<li><code>defer { … }</code>：メソッドを抜けるときに、必ず動く</li>
+<li><code>Set(tasks.map(\.id)).contains(3)</code>：もう持っている番号かを調べる</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#36-4-の解答">36-4 の解答を見る</a></p>
 <h3 id="36-5--壊す変更を止める"><span class="hands">36-5 ★★</span>壊す変更を止める</h3>
 <p>演習 35-5 の <code>Compat</code> を <code>lib/compat.rb</code> に置き、2 つの説明書を比べる <code>script/api_diff.rb</code> を書いてください。壊す変更があれば表示し、終了コードを 1 にします。</p>
@@ -752,5 +760,14 @@ $ ruby script/api_diff.rb tmp/old.yaml docs/openapi.yaml
   <span class="hljs-attr">-H</span> <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> <span class="hljs-attr">-H</span> <span class="hljs-string">&quot;Idempotency-Key: same-1&quot;</span> \
   <span class="hljs-attr">-d</span> <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;同時に 10 回&quot;}&#x27;</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>request.raw_post</code>：届いた本文を、そのままの文字列で読む</li>
+<li><code>response.status</code>、<code>response.body</code>：<code>render</code> したあとなら、返すものが入っている</li>
+<li><code>response.set_header(&quot;名前&quot;, &quot;値&quot;)</code>：返事にヘッダーを付ける</li>
+<li><code>performed?</code>：もう <code>render</code> などで、返事を決めたか</li>
+<li><code>insert({ key: key }, unique_by: :key)</code>：同じ <code>key</code> の行があれば、何もしない。エラーにもならない</li>
+<li><code>lock.find_by!(key: key)</code>：行をロックして読む。ほかの人がロックしていれば、終わるまで待つ</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#36-6-の解答">36-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part07/ch36-api-implementation.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part07/ch37-authentication.html" data-part="7"><span>次は</span><span class="ring" data-part="7" data-kind="chapter">37</span><b>第 37 章 認証</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#画面とは別の入口">画面とは別の入口</a></li><li class="h2"><a href="#返すものを選ぶ">返すものを選ぶ</a></li><li class="h2"><a href="#続きを渡す">続きを渡す</a></li><li class="h2"><a href="#画面では起きなかった入力">画面では起きなかった入力</a></li><li class="h2"><a href="#失敗をそろえる">失敗をそろえる</a></li><li class="h3"><a href="#コントローラに届かない失敗">コントローラに届かない失敗</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#説明書を書く">説明書を書く</a></li><li class="h2"><a href="#アプリから呼ぶ">アプリから呼ぶ</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#36-1--困るところを見つける">36-1 ★ 困るところを見つける</a></li><li class="h3"><a href="#36-2--curl-で一周する">36-2 ★ curl で一周する</a></li><li class="h3"><a href="#36-3--コメントの-api">36-3 ★★ コメントの API</a></li><li class="h3"><a href="#36-4--無限スクロール">36-4 ★★ 無限スクロール</a></li><li class="h3"><a href="#36-5--壊す変更を止める">36-5 ★★ 壊す変更を止める</a></li><li class="h3"><a href="#36-6--2-回送られても1-回">36-6 ★★★ 2 回送られても、1 回</a></li></ul></nav></div></body></html>

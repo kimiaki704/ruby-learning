@@ -473,6 +473,10 @@ require_relative <span class="hljs-string">&quot;router_plus&quot;</span>
   end
 end
 </span></code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;id&quot;.to_sym</code> → <code>:id</code>：文字列をシンボルにする</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#16-3-の解答">16-3 の解答を見る</a></p>
 <h3 id="16-4--入れ子のパラメータを読み解く"><span class="hands">16-4 ★★</span>入れ子のパラメータを読み解く</h3>
 <p><code>Rack::Utils.parse_nested_query</code> を使わずに、同じ働きを作ります。</p>
@@ -512,6 +516,11 @@ require_relative <span class="hljs-string">&quot;nested_params&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>最後の「深すぎる入れ子」は、なぜ断る必要があるのでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>URI.decode_www_form(&quot;a=1&amp;b=%E3%81%82&quot;)</code> → <code>[[&quot;a&quot;, &quot;1&quot;], [&quot;b&quot;, &quot;あ&quot;]]</code>：<code>%</code> で書かれた文字を戻し、名前と値の組にする。<code>require &quot;uri&quot;</code> が要る</li>
+<li><code>[&quot;a&quot;, &quot;b&quot;].each_with_object({}) { |key, hash| hash[key] = 1 }</code> → <code>{&quot;a&quot; =&gt; 1, &quot;b&quot; =&gt; 1}</code>：入れ物を渡しながら回し、最後にその入れ物を返す</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#16-4-の解答">16-4 の解答を見る</a></p>
 <h3 id="16-5--画面の部品"><span class="hands">16-5 ★★</span>画面の部品</h3>
 <p>リンクとページ送りを作るヘルパーを書いてください。</p>
@@ -543,6 +552,11 @@ require_relative <span class="hljs-string">&quot;helpers&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>URI(&quot;https://example.com/a&quot;).scheme</code> → <code>&quot;https&quot;</code>：URL の種類。<code>/a</code> のように種類がなければ <code>nil</code>。読めない URL なら <code>URI::InvalidURIError</code> になる。<code>require &quot;uri&quot;</code> が要る</li>
+<li><code>[2, 3].unshift(1)</code> → <code>[1, 2, 3]</code>：先頭に足す</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#16-5-の解答">16-5 の解答を見る</a></p>
 <h3 id="16-6--erb-を自作する"><span class="hands">16-6 ★★★</span>ERB を自作する</h3>
 <p>テンプレートを読み、文字列を組み立てる Ruby のコードに変える <code>TinyErb</code> を作ります。</p>
@@ -575,5 +589,31 @@ require_relative <span class="hljs-string">&quot;tiny_erb&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>標準ライブラリの <code>StringScanner</code> が役に立ちます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;strscan&quot;</span>
+
+scanner = <span class="hljs-title class_">StringScanner</span>.new(<span class="hljs-string">&quot;&lt;p&gt;&lt;%= a %&gt;&lt;/p&gt;&quot;</span>)
+p scanner.scan(<span class="hljs-regexp">/[^&lt;]+/</span>)           <span class="hljs-comment"># いまの位置から合わなければ nil</span>
+p scanner.scan(<span class="hljs-regexp">/&lt;p&gt;/</span>)             <span class="hljs-comment"># 合えば、その分だけ先へ進む</span>
+p scanner.scan(<span class="hljs-regexp">/&lt;%(=?)(.*?)%&gt;/</span>)
+p scanner[<span class="hljs-number">1</span>], scanner[<span class="hljs-number">2</span>]          <span class="hljs-comment"># 最後に合った ( ) の中身</span>
+p scanner.eos?                    <span class="hljs-comment"># 終わりまで読んだか</span>
+
+place = <span class="hljs-title class_">Object</span>.new.instance_eval { binding }   <span class="hljs-comment"># コードを動かす場所</span>
+place.local_variable_set(<span class="hljs-symbol">:a</span>, <span class="hljs-number">1</span>)
+p place.eval(<span class="hljs-string">&quot;a + 1&quot;</span>)
+</code></pre>
+<pre><code class="language-text">nil
+&quot;&lt;p&gt;&quot;
+&quot;&lt;%= a %&gt;&quot;
+&quot;=&quot;
+&quot; a &quot;
+false
+2
+</code></pre>
+<ul>
+<li><code>&quot;a\&quot;b\n&quot;.dump</code> → <code>&quot;\&quot;a\\\&quot;b\\n\&quot;&quot;</code>：文字列を、Ruby のコードにそのまま書ける形にする</li>
+<li><code>ERB::Escape.html_escape(&quot;&lt;1&gt;&quot;)</code> → <code>&quot;&amp;lt;1&amp;gt;&quot;</code>：HTML の印を、ただの文字に変える。<code>require &quot;erb/escape&quot;</code> が要る</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#16-6-の解答">16-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part03/ch16-routing-views.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part03/ch17-mini-framework.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="chapter">17</span><b>第 17 章 ミニフレームワーク</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ルーター">ルーター</a></li><li class="h3"><a href="#気をつけること">気をつけること</a></li><li class="h2"><a href="#パラメータ">パラメータ</a></li><li class="h3"><a href="#型の罠">型の罠</a></li><li class="h2"><a href="#html-を組み立てるerb">HTML を組み立てる：ERB</a></li><li class="h2"><a href="#エスケープ文字と命令を混ぜない">エスケープ：文字と命令を混ぜない</a></li><li class="h3"><a href="#忘れても安全にする">忘れても安全にする</a></li><li class="h3"><a href="#場所によって守り方が変わる">場所によって、守り方が変わる</a></li><li class="h2"><a href="#フォームを受け取る">フォームを受け取る</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#16-1--どのルートに来るか">16-1 ★ どのルートに来るか</a></li><li class="h3"><a href="#16-2--安全な埋め込みを選ぶ">16-2 ★ 安全な埋め込みを選ぶ</a></li><li class="h3"><a href="#16-3--ルーターを育てる">16-3 ★★ ルーターを育てる</a></li><li class="h3"><a href="#16-4--入れ子のパラメータを読み解く">16-4 ★★ 入れ子のパラメータを読み解く</a></li><li class="h3"><a href="#16-5--画面の部品">16-5 ★★ 画面の部品</a></li><li class="h3"><a href="#16-6--erb-を自作する">16-6 ★★★ ERB を自作する</a></li></ul></nav></div></body></html>

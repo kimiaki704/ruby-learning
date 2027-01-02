@@ -463,6 +463,12 @@ end
 
 `generates_token_for` を使うと、用途を決めた署名付きの印が作れます。
 
+**使い方のまとめ**
+
+- `generates_token_for :daily_mail`：モデルに書くと、次の 2 つが使えるようになる
+- `user.generate_token_for(:daily_mail)`：その用途だけに使える、署名付きの印を作る
+- `User.find_by_token_for(:daily_mail, token)`：印から人を探す。書きかえられていたり、用途が違ったりすれば `nil`
+
 ### 45-4 ★★ 取り込みを、あとに回す
 
 第 5 部で作った CSV の取り込みを、ジョブに任せてください。受け取ったらすぐに画面を返し、終わったら、その画面が変わります。
@@ -521,6 +527,12 @@ class ImportsTest < ActionDispatch::IntegrationTest
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `t.binary :csv`：バイトの並びを、そのまま入れる列
+- `file.size`、`file.read`：送られてきたファイルの大きさと中身。大きさは、中身を読む前に調べられる
+- `1.megabyte`：1,048,576
 
 ### 45-5 ★★ 片付ける
 
@@ -648,6 +660,15 @@ end
 ```
 
 合格したら、列を見張り続ける `bin/worker` を書き、`kill` で止めてみてください。いまの仕事を終えてから、止まるでしょうか。
+
+**使い方のまとめ**
+
+- `class TableQueueAdapter < ActiveJob::QueueAdapters::AbstractAdapter`：`enqueue(job)` と `enqueue_at(job, timestamp)` の 2 つを書けば、列として使える。`timestamp` は、1970 年からの秒数
+- `job.serialize`：頼みの中身を、JSON にできる Hash にする
+- `ActiveJob::Base.execute(payload)`：その Hash から仕事を作り直して、動かす
+- `Time.zone.at(0)`：1970 年からの秒数を、時刻にする
+- `transaction(requires_new: true) { … }`：外のトランザクションの中で、ここだけを取り消せるようにする
+- `where(run_at: ..Time.current)`：「いままで」。始まりを書かない範囲
 
 ---
 

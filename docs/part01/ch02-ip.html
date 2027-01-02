@@ -215,9 +215,27 @@ require_relative <span class="hljs-string">&quot;cidr&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p>テストは、<code>ruby ch02/cidr_test.rb</code> で動かします。最後の行が <code>0 failures, 0 errors</code> になれば合格です。合わないものがあると、期待した値が <code>Expected:</code> に、実際の値が <code>Actual:</code> に出ます。これから出てくる <code>_test.rb</code> も、同じように動かします。</p>
 <p>ヒント：まず <code>&quot;192.168.10.0&quot;</code> を 32 ビットの整数に変えるメソッドを作ります。左シフト <code>&lt;&lt;</code> とビット演算 <code>&amp;</code>、<code>|</code> は Swift と同じ記号です。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>def self.parse(text)</code>：<code>Cidr.parse(&quot;…&quot;)</code> のように、クラスから直接呼ぶメソッドを作る。Swift の <code>static func</code> にあたる</li>
+<li><code>&quot;10.0.0.0/8&quot;.split(&quot;/&quot;)</code> → <code>[&quot;10.0.0.0&quot;, &quot;8&quot;]</code>：区切りの文字で分ける</li>
+<li><code>Integer(&quot;10&quot;, 10)</code> → <code>10</code>：10 進数として読む。数でなければ <code>ArgumentError</code> になる</li>
+<li><code>[10, 0, 0, 1].all? { |n| n.between?(0, 255) }</code> → <code>true</code>：全部が条件に合うか</li>
+<li><code>(10 &lt;&lt; 8) | 5</code> → <code>2565</code>：8 ビット左にずらし、空いた所に次の数を入れる</li>
+<li><code>(2565 &gt;&gt; 8) &amp; 0xff</code> → <code>10</code>：8 ビット右にずらし、下の 8 ビットだけを取り出す</li>
+<li><code>[1, 2, 3].reduce(0) { |sum, n| sum * 10 + n }</code> → <code>123</code>：前の結果を次へ渡しながら計算する</li>
+<li><code>[10, 0, 0, 1].join(&quot;.&quot;)</code> → <code>&quot;10.0.0.1&quot;</code>：つないで 1 つの文字列にする</li>
+<li><code>2**6</code> → <code>64</code>：2 の 6 乗</li>
+<li><code>raise ArgumentError, &quot;説明&quot;</code>：例外を投げる。Swift の <code>throw</code> にあたる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#2-4-の解答">2-4 の解答を見る</a></p>
 <h3 id="2-5--許可リストを作る"><span class="hands">2-5 ★★</span>許可リストを作る</h3>
 <p>2-4 の <code>Cidr</code> を使い、<code>203.0.113.0/24</code> と <code>198.51.100.7/32</code> だけを許可する <code>allowed?(address)</code> を <code>ch02/allowlist.rb</code> に書いてください。書けたら、この仕組みをログインの代わりに使ってはいけない理由を考えてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[&quot;a&quot;, &quot;b&quot;].any? { |s| s == &quot;b&quot; }</code> → <code>true</code>：1 つでも条件に合うか</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#2-5-の解答">2-5 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part01/ch02-ip.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/ch03-tcp-udp.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="chapter">3</span><b>第 3 章 TCP と UDP</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ip-アドレスは-32-ビットの数">IP アドレスは 32 ビットの数</a></li><li class="h2"><a href="#cidr範囲をまとめて書く">CIDR：範囲をまとめて書く</a></li><li class="h3"><a href="#やってみようruby-で確かめる">やってみよう：Ruby で確かめる</a></li><li class="h2"><a href="#プライベートアドレスと-nat">プライベートアドレスと NAT</a></li><li class="h2"><a href="#ルーティング隣へまた隣へ">ルーティング：隣へ、また隣へ</a></li><li class="h3"><a href="#やってみよう自分のネットワークを調べる">やってみよう：自分のネットワークを調べる</a></li><li class="h2"><a href="#127001-と-0000">127.0.0.1 と 0.0.0.0</a></li><li class="h3"><a href="#やってみよう待ち受け先を変えて試す">やってみよう：待ち受け先を変えて試す</a></li><li class="h2"><a href="#ipv6">IPv6</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#2-1--cidr-を手で計算する">2-1 ★ CIDR を手で計算する</a></li><li class="h3"><a href="#2-2--自分のネットワーク図を描く">2-2 ★ 自分のネットワーク図を描く</a></li><li class="h3"><a href="#2-3--実機から自分のサーバーに繋ぐ">2-3 ★ 実機から自分のサーバーに繋ぐ</a></li><li class="h3"><a href="#2-4--cidr-計算機を作る">2-4 ★★ CIDR 計算機を作る</a></li><li class="h3"><a href="#2-5--許可リストを作る">2-5 ★★ 許可リストを作る</a></li></ul></nav></div></body></html>

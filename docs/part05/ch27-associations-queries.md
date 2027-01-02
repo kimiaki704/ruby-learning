@@ -445,6 +445,10 @@ end
 
 `joins(:labels).where(labels: { name: ["買い物", "急ぎ"] })` では、なぜだめなのでしょうか。
 
+**使い方のまとめ**
+
+- `.group(:task_id).having("count(*) = ?", 2)`：まとめたあとの数で絞り込む。SQL の `HAVING` にあたる
+
 ### 27-5 ★★ 忙しさを調べる
 
 メンバーごとに、終わっていないタスクの数と、締め切りを過ぎた数を、1 回の問い合わせで出してください。
@@ -463,6 +467,10 @@ class WorkloadTest < ActiveSupport::TestCase
   end
 end
 ```
+
+**使い方のまとめ**
+
+- `sanitize_sql(["due_on < ?", Date.current])`：`?` に値を安全に入れた、SQL の文字列を作る。`select` のように、値を別に渡せない所で使う
 
 ### 27-6 ★★★ 親子のタスク
 
@@ -497,6 +505,23 @@ end
 ```
 
 SQL の `WITH RECURSIVE` を調べてください。Active Record では `with_recursive` と書きます。輪ができてしまうと、何が起きますか。
+
+**使い方のまとめ**
+
+`WITH RECURSIVE` は、前の段の結果から、次の段を作ります。
+
+```sql
+WITH RECURSIVE numbers AS (
+  SELECT 1 AS n                            -- はじめの段
+  UNION ALL
+  SELECT n + 1 FROM numbers WHERE n < 5    -- 前の段から、次の段を作る
+)
+SELECT n FROM numbers;                     -- 1、2、3、4、5
+```
+
+- `Task.with_recursive(tree: [はじめの段, 前の段から作る段])`：同じことを、`Task.where(…)` のような問い合わせを 2 つ並べて書く。結果は、`tree` という名前の表として使える
+- `parent_id_changed?`：その項目を変えたか
+- `persisted?`：もう保存してある行か
 
 ---
 

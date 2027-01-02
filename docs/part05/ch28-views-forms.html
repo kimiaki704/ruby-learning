@@ -426,6 +426,12 @@ test <span class="hljs-string">&quot;利用者が書いた HTML は、文字と�
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>aria-describedby</code> と <code>aria-invalid</code> が、どんな人の役に立つのかも調べてください（第 31 章）。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>object.errors.full_messages_for(:title)</code>：その項目のエラーだけを、文の配列で返す</li>
+<li><code>field_id(:title, :error)</code>：<code>task_title_error</code> のような、重ならない id を作る</li>
+<li><code>@template.tag.div(class: &quot;field&quot;) { … }</code>、<code>@template.safe_join([…])</code>：<code>FormBuilder</code> の中でも、ビューと同じヘルパーを使える</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#28-4-の解答">28-4 の解答を見る</a></p>
 <h3 id="28-5--残りの画面を作る"><span class="hands">28-5 ★★</span>残りの画面を作る</h3>
 <p>次の画面を作り、テストに合格させてください。</p>
@@ -533,5 +539,12 @@ test <span class="hljs-string">&quot;利用者が書いた HTML は、文字と�
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>日付の計算は、ビューに書かずに、<code>MonthCalendar</code> というクラスに分けてください。問い合わせは 1 回で済ませます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Date.new(2026, 12, 26).beginning_of_month</code> → <code>Tue, 01 Dec 2026</code>：月のはじめの日。終わりは <code>end_of_month</code>、前後の月は <code>prev_month</code> と <code>next_month</code></li>
+<li><code>Date.new(2026, 12, 1).beginning_of_week(:sunday)</code> → <code>Sun, 29 Nov 2026</code>：日曜から始まる週の、はじめの日。終わりは <code>end_of_week(:sunday)</code></li>
+<li><code>Date.strptime(&quot;2026-12&quot;, &quot;%Y-%m&quot;)</code> → <code>Tue, 01 Dec 2026</code>：決まった形の文字を、日付にする。読めなければ <code>Date::Error</code> になる</li>
+<li><code>(1..6).each_slice(3).to_a</code> → <code>[[1, 2, 3], [4, 5, 6]]</code>：決まった数ずつに分ける。日付の範囲でも使える</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#28-6-の解答">28-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch28-views-forms.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch29-design.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">29</span><b>第 29 章 設計</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#レイアウト">レイアウト</a></li><li class="h2"><a href="#ビューとパーシャル">ビューとパーシャル</a></li><li class="h3"><a href="#よく使うメソッド">よく使うメソッド</a></li><li class="h3"><a href="#エスケープ">エスケープ</a></li><li class="h2"><a href="#link_to-と-button_to">link_to と button_to</a></li><li class="h2"><a href="#フォーム">フォーム</a></li><li class="h3"><a href="#エラーの出し直し">エラーの出し直し</a></li><li class="h3"><a href="#チェックボックスの罠">チェックボックスの罠</a></li><li class="h2"><a href="#ビューにロジックが増えたら">ビューにロジックが増えたら</a></li><li class="h2"><a href="#言葉を-1-か所に集める">言葉を 1 か所に集める</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#28-1--安全な行を選ぶ">28-1 ★ 安全な行を選ぶ</a></li><li class="h3"><a href="#28-2--どこに置くか">28-2 ★ どこに置くか</a></li><li class="h3"><a href="#28-3--日付を言葉にする">28-3 ★★ 日付を言葉にする</a></li><li class="h3"><a href="#28-4--入力欄をひとまとめに">28-4 ★★ 入力欄をひとまとめに</a></li><li class="h3"><a href="#28-5--残りの画面を作る">28-5 ★★ 残りの画面を作る</a></li><li class="h3"><a href="#28-6--カレンダー">28-6 ★★★ カレンダー</a></li></ul></nav></div></body></html>

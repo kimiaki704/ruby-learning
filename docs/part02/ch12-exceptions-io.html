@@ -466,6 +466,10 @@ require_relative <span class="hljs-string">&quot;log_reader&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>\uFFFD</code> は、読めなかった場所を示す文字です。<code>scrub</code> は、何も指定しなければこの文字に置き換えます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[&quot;a&quot;, &quot;b&quot;].each.with_index(1).to_a</code> → <code>[[&quot;a&quot;, 1], [&quot;b&quot;, 2]]</code>：1 から始まる番号を付けて回す</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#12-3-の解答">12-3 の解答を見る</a></p>
 <h3 id="12-4--excel-の-csv-を-json-にする"><span class="hands">12-4 ★★</span>Excel の CSV を JSON にする</h3>
 <p>取引先から届く CSV を読む <code>CsvToJson.convert(bytes)</code> を書いてください。CP932、UTF-8、BOM 付きの UTF-8 のどれが届いても読めるようにします。</p>
@@ -502,6 +506,12 @@ require_relative <span class="hljs-string">&quot;csv_to_json&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>.b</code> は、ネットワークやファイルから届いた直後のように、文字コードの名札がない状態にした複製を返します。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>File.binread(&quot;sales.csv&quot;)</code>：文字コードを決めずに、バイトの並びのまま読む</li>
+<li><code>CSV::MalformedCSVError</code>：CSV として読めないときの例外</li>
+<li><code>EncodingError</code>：文字コードを変えられないときの例外の、いちばん大きなまとまり</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#12-4-の解答">12-4 の解答を見る</a></p>
 <h3 id="12-5--日ごとに数える"><span class="hands">12-5 ★★</span>日ごとに数える</h3>
 <p>ISO 8601 の時刻の並びを、日付ごとに数える <code>count_by_day</code> を書いてください。0 件の日も結果に含めます。グラフにしたとき、抜けた日に気づけるようにするためです。</p>
@@ -547,5 +557,12 @@ require_relative <span class="hljs-string">&quot;daily&quot;</span>
 <li>書きかけのファイルを残さない</li>
 </ul>
 <p><code>File#flock</code> でほかのプロセスを待たせ、別の名前で書き終えてから <code>File.rename</code> で入れ替えます。同じ考え方が、第 22 章のトランザクションに出てきます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>File.open(&quot;count.lock&quot;, File::RDWR | File::CREAT, 0o600)</code>：読み書きのために開く。なければ作り、あっても中身は消さない</li>
+<li><code>file.flock(File::LOCK_EX)</code>：ほかのプロセスが鍵を放すまで待ってから、鍵をかける。ファイルを閉じると外れる</li>
+<li><code>file.fsync</code>：書いたものが、ディスクに届くまで待つ</li>
+<li><code>File.rename(&quot;new.tmp&quot;, &quot;data.txt&quot;)</code>：名前を付けかえる。同じ名前があれば、置きかわる</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#12-6-の解答">12-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part02/ch12-exceptions-io.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part02/ch13-gems-quality.html" data-part="2"><span>次は</span><span class="ring" data-part="2" data-kind="chapter">13</span><b>第 13 章 gem と品質ツール</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#例外">例外</a></li><li class="h3"><a href="#やってみよう通る道を追う">やってみよう：通る道を追う</a></li><li class="h3"><a href="#ライブラリごとに親の例外を-1-つ作る">ライブラリごとに、親の例外を 1 つ作る</a></li><li class="h3"><a href="#握りつぶさない">握りつぶさない</a></li><li class="h3"><a href="#例外にするかnil-にするか">例外にするか、nil にするか</a></li><li class="h2"><a href="#ファイル">ファイル</a></li><li class="h2"><a href="#コマンドを作る">コマンドを作る</a></li><li class="h2"><a href="#jsonyamlcsv">JSON・YAML・CSV</a></li><li class="h3"><a href="#json時刻は自分で文字列にする">JSON：時刻は自分で文字列にする</a></li><li class="h3"><a href="#yaml書いた値が別の種類になる">YAML：書いた値が、別の種類になる</a></li><li class="h3"><a href="#外から来たデータに使ってはいけないもの">外から来たデータに使ってはいけないもの</a></li><li class="h3"><a href="#csvgem-として扱う">CSV：gem として扱う</a></li><li class="h2"><a href="#時刻とタイムゾーン">時刻とタイムゾーン</a></li><li class="h2"><a href="#文字コード">文字コード</a></li><li class="h3"><a href="#文字数は-3-通りある">「文字数」は 3 通りある</a></li><li class="h3"><a href="#文字化けを直す">文字化けを直す</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#12-1--通る道を予想する">12-1 ★ 通る道を予想する</a></li><li class="h3"><a href="#12-2--文字数を数える">12-2 ★ 文字数を数える</a></li><li class="h3"><a href="#12-3--壊れたログに強い読み手">12-3 ★★ 壊れたログに強い読み手</a></li><li class="h3"><a href="#12-4--excel-の-csv-を-json-にする">12-4 ★★ Excel の CSV を JSON にする</a></li><li class="h3"><a href="#12-5--日ごとに数える">12-5 ★★ 日ごとに数える</a></li><li class="h3"><a href="#12-6--途中で落ちても壊れない保存">12-6 ★★★ 途中で落ちても壊れない保存</a></li></ul></nav></div></body></html>

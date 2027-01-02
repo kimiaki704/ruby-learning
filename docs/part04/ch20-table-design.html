@@ -436,6 +436,13 @@ LINE 2:   (1, '[2026-12-26 15:00+09, 2026-12-26 14:00+09)', '高橋');
 (3 rows)
 </code></pre>
 <p>アプリで「重なる予約がないか」を先に調べる方法では、なぜ防げないのでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>tstzrange</code>：始まりと終わりを、1 つの値で持つ型。<code>'[10:00, 11:00)'</code> の <code>[</code> は「その時刻を含む」、<code>)</code> は「含まない」</li>
+<li><code>UNIQUE (列, 期間 WITHOUT OVERLAPS)</code>：列が同じで、期間が重なる行を断る制約</li>
+<li><code>CREATE EXTENSION IF NOT EXISTS btree_gist;</code>：ふつうの列と期間を、1 つの制約に並べるときに要る</li>
+<li><code>isempty(期間)</code>：長さのない期間なら真</li>
+</ul>
 <p class="to-answer"><a href="../part04/answers.html#20-4-の解答">20-4 の解答を見る</a></p>
 <h3 id="20-5--レビューとタグを足す"><span class="hands">20-5 ★★</span>レビューとタグを足す</h3>
 <p><code>ch20/schema.sql</code> の表に、次の機能を足す <code>ch20/reviews.sql</code> を書いてください。</p>
@@ -462,5 +469,14 @@ LINE 2:   (1, '[2026-12-26 15:00+09, 2026-12-26 14:00+09)', '高橋');
 <li>最後に、もとの合計と、移したあとの合計を比べる</li>
 </ul>
 <p><code>string_to_table</code> と <code>split_part</code> が役に立ちます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>string_to_table('a,b', ',')</code>：区切りで分けて、1 つずつ別の行にする</li>
+<li><code>split_part('りんご:150:2', ':', 1)</code>：区切りで分けた 1 番目。ここでは <code>りんご</code></li>
+<li><code>to_date('2026/4/1', 'YYYY/MM/DD')</code>：文字を日付にする</li>
+<li><code>trim(名前)</code>：前後の空白を除く</li>
+<li><code>CREATE TEMP TABLE lines ON COMMIT DROP AS SELECT …</code>：結果を、仮の表に置く。トランザクションが終わると消える</li>
+<li><code>SELECT DISTINCT ON (email) … ORDER BY email, ordered_on</code>：<code>email</code> ごとに、並べた先頭の 1 行だけを残す</li>
+</ul>
 <p class="to-answer"><a href="../part04/answers.html#20-6-の解答">20-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part04/ch20-table-design.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part04/ch21-indexes.html" data-part="4"><span>次は</span><span class="ring" data-part="4" data-kind="chapter">21</span><b>第 21 章 インデックスと実行計画</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#1-枚の表の困りごと">1 枚の表の困りごと</a></li><li class="h2"><a href="#分ける3-つの問い">分ける：3 つの問い</a></li><li class="h3"><a href="#重複に見えて重複でないもの">重複に見えて、重複でないもの</a></li><li class="h2"><a href="#設計を-sql-にする">設計を SQL にする</a></li><li class="h2"><a href="#主キー">主キー</a></li><li class="h2"><a href="#外部キー">外部キー</a></li><li class="h2"><a href="#制約最後の砦">制約：最後の砦</a></li><li class="h2"><a href="#型を選ぶ">型を選ぶ</a></li><li class="h3"><a href="#やってみよう小数の誤差">やってみよう：小数の誤差</a></li><li class="h3"><a href="#やってみよう時差のある時刻">やってみよう：時差のある時刻</a></li><li class="h2"><a href="#関係の形">関係の形</a></li><li class="h2"><a href="#変わるもの消えるもの">変わるもの、消えるもの</a></li><li class="h2"><a href="#名前の決まり">名前の決まり</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#20-1--型を選ぶ">20-1 ★ 型を選ぶ</a></li><li class="h3"><a href="#20-2--制約で防ぐ">20-2 ★ 制約で防ぐ</a></li><li class="h3"><a href="#20-3--図書館の貸し出し">20-3 ★★ 図書館の貸し出し</a></li><li class="h3"><a href="#20-4--会議室の予約">20-4 ★★ 会議室の予約</a></li><li class="h3"><a href="#20-5--レビューとタグを足す">20-5 ★★ レビューとタグを足す</a></li><li class="h3"><a href="#20-6--データを引っ越す">20-6 ★★★ データを引っ越す</a></li></ul></nav></div></body></html>

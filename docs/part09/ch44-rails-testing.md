@@ -339,6 +339,14 @@ puts "#{mutants.size} 個のうち、#{mutants.size - survivors.size} 個を見�
 
 演習 39-4 の `invitations_test.rb` を、RSpec に書き直してください。`context` で場合を分け、同じ形の確かめが 2 回出てきたら `shared_examples` にまとめます。
 
+**使い方のまとめ**
+
+- `RSpec.configure { |config| config.include SignIn, type: :request }`：自分で作ったモジュールを、リクエストの spec で使えるようにする
+- `config.include FactoryBot::Syntax::Methods`：`create(:user)` と短く書けるようにする
+- `config.include ActiveSupport::Testing::TimeHelpers`：`travel` を使えるようにする
+- `expect(project.members).to contain_exactly(guest)`：順番を気にせず、中身がちょうど同じか
+- `shared_examples "作れない" do |role:, status:|` … `end` と、`it_behaves_like "作れない", role: "viewer", status: 403`：同じ確かめを、値を変えて使い回す
+
 ### 44-5 ★★ ブラウザのテストを 2 本
 
 次の 2 つを、システムテストで書いてください。
@@ -347,6 +355,12 @@ puts "#{mutants.size} 個のうち、#{mutants.size - survivors.size} 個を見�
 2. 山田さんがタスクを終わらせると、同じ画面を開いている佐藤さんのほうも、読み直さずに変わる（`using_session`）
 
 どちらも、10 回続けて流して、1 度も落ちないことを確かめてください。
+
+**使い方のまとめ**
+
+- `dismiss_confirm { click_on "消す" }`、`accept_confirm { … }`：確かめる窓で「キャンセル」を押す、「OK」を押す
+- `using_session("佐藤さん") { … }`：別の人のブラウザとして動かす
+- `assert_current_path`、`assert_no_link`：いまのパスと、リンクがないことを確かめる。画面が変わるまで、少し待ってくれる
 
 ### 44-6 ★★★ 小さな RSpec
 
@@ -430,6 +444,12 @@ class MiniSpecTest < Minitest::Test
   def run_spec(...) = MiniSpec.describe(...).run
 end
 ```
+
+**使い方のまとめ**
+
+- `Class.new(parent) { … }`：名前のないクラスを、その場で作る。`parent` を受けつぐ
+- `class_exec(&block)`：ブロックを、そのクラスの中に書いたものとして動かす
+- `object.instance_exec(&block)`：ブロックを、そのオブジェクトの中で動かす。`@` の付いた変数やメソッドが使える
 
 ---
 

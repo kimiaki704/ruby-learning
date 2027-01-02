@@ -505,6 +505,10 @@ end
 
 `where` を 2 回つなげる、`where` の前に `limit` を書く、といった使い方でも、SQL と同じ順番で処理してください。
 
+**使い方のまとめ**
+
+- `{ id: 1, name: "山田", age: 30 }.slice(:id, :name)` → `{id: 1, name: "山田"}`：選んだ項目だけの、新しい Hash
+
 ---
 
 [前へ：第4部 データベース](README.md) ｜ [目次](../README.md) ｜ [次へ：第19章 結合と集計](ch19-joins-aggregation.md)

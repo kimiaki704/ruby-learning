@@ -522,6 +522,10 @@ require_relative <span class="hljs-string">&quot;filtered_controller&quot;</span
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[1, 2, 3].reverse_each.to_a</code> → <code>[3, 2, 1]</code>：後ろから順に回す</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#17-3-の解答">17-3 の解答を見る</a></p>
 <h3 id="17-4--rescue_from"><span class="hands">17-4 ★★</span>rescue_from</h3>
 <p>例外の種類ごとに、受け止めるメソッドを決められるようにしてください。</p>
@@ -661,5 +665,11 @@ require_relative <span class="hljs-string">&quot;reloader&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>古いクラスを消さずに <code>load</code> すると、テストの <code>LINES</code> はどうなりますか。<code>before_action</code> で同じことが起きると、何が困るでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>File.mtime(path)</code>：そのファイルを、最後に書きかえた時刻</li>
+<li><code>File.basename(&quot;app/todos_controller.rb&quot;, &quot;.rb&quot;)</code> → <code>&quot;todos_controller&quot;</code>：フォルダーと、終わりの <code>.rb</code> を除いた名前</li>
+<li><code>&quot;todos_controller&quot;.split(&quot;_&quot;).map(&amp;:capitalize).join</code> → <code>&quot;TodosController&quot;</code>：ファイルの名前から、クラスの名前を作る</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#17-6-の解答">17-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part03/ch17-mini-framework.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part03/capstone.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="capstone">演</span><b>第 3 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#全体の形">全体の形</a></li><li class="h2"><a href="#コントローラ">コントローラ</a></li><li class="h3"><a href="#魔法の種明かし">魔法の種明かし</a></li><li class="h2"><a href="#セッション続きの会話にする">セッション：続きの会話にする</a></li><li class="h3"><a href="#やってみよう署名を付ける">やってみよう：署名を付ける</a></li><li class="h3"><a href="#お知らせflash">お知らせ（flash）</a></li><li class="h2"><a href="#エラーを受け止める">エラーを受け止める</a></li><li class="h3"><a href="#動かす">動かす</a></li><li class="h2"><a href="#rails-のソースコードを読む">Rails のソースコードを読む</a></li><li class="h3"><a href="#探し方の-4-手">探し方の 4 手</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#17-1--cookie-を調べる">17-1 ★ Cookie を調べる</a></li><li class="h3"><a href="#17-2--道順を説明する">17-2 ★ 道順を説明する</a></li><li class="h3"><a href="#17-3--フィルタに条件を付ける">17-3 ★★ フィルタに条件を付ける</a></li><li class="h3"><a href="#17-4--rescue_from">17-4 ★★ rescue_from</a></li><li class="h3"><a href="#17-5--よそのサイトからの送信を断る">17-5 ★★ よそのサイトからの送信を断る</a></li><li class="h3"><a href="#17-6--自動で読み直す">17-6 ★★★ 自動で読み直す</a></li></ul></nav></div></body></html>

@@ -38,6 +38,13 @@
 4. 受け入れテストを 1 件ずつ通す
 5. `db/seeds.rb` に、画面を眺めるためのデータを書く。何度実行しても増えないようにする
 
+## 使い方のまとめ
+
+- `format.csv { send_data text, filename: "tasks.csv" }`：`/projects/1.csv` のように頼まれたとき、ファイルとして返す
+- `class_methods do … end`：`extend ActiveSupport::Concern` したモジュールの中で、取り込んだクラスにクラスメソッドを足す
+- `CSV.generate { |csv| csv << ["牛乳", "済"] }` → `"牛乳,済\n"`：CSV の文字列を作る
+- `file.size > 1.megabyte`：送られてきたファイルの大きさを、読む前に調べる
+
 ## 受け入れテスト
 
 `test/integration/acceptance_test.rb` に置き、`bin/rails test` で動かします。

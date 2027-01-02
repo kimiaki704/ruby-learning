@@ -514,6 +514,10 @@ require_relative <span class="hljs-string">&quot;workflow_lint&quot;</span>
   <span class="hljs-keyword">def</span> <span class="hljs-title function_">chosen</span>(<span class="hljs-params">name</span>) = (<span class="hljs-number">1</span>..<span class="hljs-number">1_000</span>).select { |<span class="hljs-params">id</span>| <span class="hljs-title class_">Feature</span>.on?(name, <span class="hljs-title class_">User</span>.new(<span class="hljs-symbol">id:</span> id)) }
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Zlib.crc32(&quot;new_board:1&quot;) % 100</code>：名前と番号から決まる、0 から 99 の数。同じものからは、いつも同じ数になる</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#50-4-の解答">50-4 の解答を見る</a></p>
 <h3 id="50-5--戻す練習"><span class="hands">50-5 ★★</span>戻す練習</h3>
 <p>バックアップを取り、別のデータベースに戻し、全部の表の行を数えて比べる <code>RestoreRehearsal</code> を、<code>lib/</code> に書いてください。</p>
@@ -569,6 +573,21 @@ require_relative <span class="hljs-string">&quot;workflow_lint&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>3 つ目のテストが山場です。数えてから書き出すまでに増えた行で、数が合わなくなります。<code>pg_export_snapshot()</code> と、<code>pg_dump</code> の <code>--snapshot</code> を調べてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>書き出しているあいだの変化を見えなくするには、次の順で進めます。</p>
+<ol>
+<li><code>BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY</code> で始める。この接続からは、ずっと同じ瞬間の姿が見える</li>
+<li><code>SELECT pg_export_snapshot()</code> で、その瞬間に付いた名前をもらう</li>
+<li>トランザクションを開けたまま、<code>pg_dump --snapshot=名前</code> で書き出す。行も、同じ接続で数える</li>
+</ol>
+<ul>
+<li><code>result.getvalue(0, 0)</code>：1 行目の 1 つ目の値。<code>result.column_values(0)</code> は、1 つ目の列の値を全部</li>
+<li><code>db.quote_ident(&quot;tasks&quot;)</code>：表の名前を、SQL に安全に入れられる形にする。名前は <code>$1</code> では渡せない</li>
+<li><code>SELECT tablename FROM pg_tables WHERE schemaname = 'public'</code>：表の一覧</li>
+<li><code>pg_dump --format=custom --file=ファイル 名前</code>、<code>createdb 名前</code>、<code>pg_restore --dbname=名前 ファイル</code>、<code>dropdb --if-exists 名前</code>：書き出す、作る、戻す、消す</li>
+<li><code>system(&quot;createdb&quot;, name, exception: true)</code>：コマンドを動かす。失敗したら例外にする</li>
+<li><code>FileUtils.rm_f(file)</code>：消す。初めからなくても、例外にしない</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#50-5-の解答">50-5 の解答を見る</a></p>
 <h3 id="50-6--小さな-kamal"><span class="hands">50-6 ★★★</span>小さな Kamal</h3>
 <p>「起こして、確かめて、切り替え、待ってから止める」を、Ruby のプロセスで作ります。</p>
@@ -665,5 +684,13 @@ require_relative <span class="hljs-string">&quot;tiny_deploy&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>tiny_proxy.rb</code> と <code>tiny_deploy.rb</code> の 2 つに分けると、書きやすくなります。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>client.readline</code>：1 行読む。切断されていたら <code>EOFError</code> になる</li>
+<li><code>IO.copy_stream(from, to, 100)</code>：100 バイトを、そのまま写す。数を省くと、終わりまで写す</li>
+<li><code>response.is_a?(Net::HTTPOK)</code>：200 か</li>
+<li><code>ready.wait(lock, 3)</code>：演習 46-5 の <code>ConditionVariable</code> で、3 秒まで待つ</li>
+<li><code>Process.wait(pid, Process::WNOHANG)</code>：終わっていれば番号を、まだなら <code>nil</code> をすぐに返す</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#50-6-の解答">50-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part10/ch50-cicd-deploy.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part10/ch51-monitoring.html" data-part="10"><span>次は</span><span class="ring" data-part="10" data-kind="chapter">51</span><b>第 51 章 監視と障害対応</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ci変更のたびに全部流す">CI：変更のたびに、全部流す</a></li><li class="h2"><a href="#止めずに切り替える">止めずに切り替える</a></li><li class="h3"><a href="#しばらく2-つの版が同時に動く">しばらく、2 つの版が同時に動く</a></li><li class="h2"><a href="#kamal-で自分のサーバーに出す">Kamal で、自分のサーバーに出す</a></li><li class="h2"><a href="#戻す">戻す</a></li><li class="h3"><a href="#出すことと使えるようにすることを分ける">出すことと、使えるようにすることを分ける</a></li><li class="h2"><a href="#どこで動かすか">どこで動かすか</a></li><li class="h2"><a href="#公開する前に">公開する前に</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#50-1--並べ替える">50-1 ★ 並べ替える</a></li><li class="h3"><a href="#50-2--2-つの版">50-2 ★ 2 つの版</a></li><li class="h3"><a href="#50-3--ワークフローの点検係">50-3 ★★ ワークフローの点検係</a></li><li class="h3"><a href="#50-4--機能フラグ">50-4 ★★ 機能フラグ</a></li><li class="h3"><a href="#50-5--戻す練習">50-5 ★★ 戻す練習</a></li><li class="h3"><a href="#50-6--小さな-kamal">50-6 ★★★ 小さな Kamal</a></li></ul></nav></div></body></html>

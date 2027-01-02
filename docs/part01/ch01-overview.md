@@ -199,6 +199,31 @@ swift ch01/metrics.swift
 
 `urlSession(_:task:didFinishCollecting:)` を実装し、本文の表の ① から ⑤ にかかった時間を表示してください。`isReusedConnection` と `networkProtocolName` も表示します。2 回目で省略された段階はどれですか。
 
+**使い方のまとめ**
+
+1 回の通信が終わると、`urlSession(_:task:didFinishCollecting:)` が呼ばれます。渡された `metrics` の `transactionMetrics` に、リクエストとレスポンスの 1 往復ごとの記録が入っています。① は、次のように書けます。
+
+```swift
+func urlSession(_ session: URLSession, task: URLSessionTask,
+                didFinishCollecting metrics: URLSessionTaskMetrics) {
+    for metric in metrics.transactionMetrics {
+        if let start = metric.domainLookupStartDate,
+           let end = metric.domainLookupEndDate {
+            let seconds = end.timeIntervalSince(start)
+            print("名前解決:", seconds * 1000, "ミリ秒")
+        } else {
+            print("名前解決: 省略")
+        }
+    }
+}
+```
+
+- 時刻は、どれも `Date?`。通らなかった段階は `nil` になる
+- `end.timeIntervalSince(start)`：2 つの時刻の差。単位は秒
+- `metric.connectEndDate`：接続がすべて整った時刻。TLS の時間も入っているので、② の終わりには `secureConnectionStartDate` を使う
+- `metric.isReusedConnection`：前の接続を使い回したら `true`
+- `metric.networkProtocolName`：`h2` や `http/1.1` のような名前。型は `String?`
+
 ### 1-5 ★★ 報告から、調べる場所を決める
 
 次の報告を受けました。それぞれ、どの段階から、何を調べ始めますか。理由も書いてください。

@@ -413,6 +413,10 @@ require_relative <span class="hljs-string">&quot;bank&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>「互いに送り合っても止まらない」に苦戦するはずです。A をロックして B を待つ人と、B をロックして A を待つ人が、にらみ合って動けなくなる状態をデッドロックと呼びます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[1, 2, 3].drop(1)</code> → <code>[2, 3]</code>：はじめの 1 つを除いた残り</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#14-3-の解答">14-3 の解答を見る</a></p>
 <h3 id="14-4--同時に動かす-map"><span class="hands">14-4 ★★</span>同時に動かす map</h3>
 <p>順番を保ったまま、決まった人数で処理する <code>parallel_map</code> を書いてください。</p>
@@ -453,6 +457,11 @@ require_relative <span class="hljs-string">&quot;parallel_map&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[&quot;a&quot;, &quot;b&quot;].each_index.to_a</code> → <code>[0, 1]</code>：番号だけを取り出す</li>
+<li><code>Thread.current.report_on_exception = false</code>：このスレッドで起きた例外を、画面に出さない。<code>value</code> で受け取れば、例外そのものは伝わる</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#14-4-の解答">14-4 の解答を見る</a></p>
 <h3 id="14-5--接続プール"><span class="hands">14-5 ★★</span>接続プール</h3>
 <p>データベースへの接続は、作るのに時間がかかり、数にも上限があります。作った接続を使い回す <code>ConnectionPool</code> を書いてください。第 23 章で、本物の接続に使います。</p>
@@ -498,6 +507,11 @@ require_relative <span class="hljs-string">&quot;connection_pool&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>ヒント：<code>Queue#pop(timeout: 秒)</code> は、時間切れになると <code>nil</code> を返します。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>queue.pop(true)</code>：空なら、待たずに <code>ThreadError</code> になる</li>
+<li><code>raise</code>：<code>rescue</code> の中で、これだけを書くと、受け取った例外をもう一度投げる</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#14-5-の解答">14-5 の解答を見る</a></p>
 <h3 id="14-6--ワーカーを作り直すサーバー"><span class="hands">14-6 ★★★</span>ワーカーを作り直すサーバー</h3>
 <p>Puma のマスターを、小さく作ります。次の動きをする <code>ch14/prefork.rb</code> を書いてください。</p>
@@ -508,5 +522,11 @@ require_relative <span class="hljs-string">&quot;connection_pool&quot;</span>
 <li>親に <code>TERM</code> を送ると、子が仕事を終えるのを待ってから、全員が終わる</li>
 </ul>
 <p><code>Process.wait(-1, Process::WNOHANG)</code> は、終わった子がいればその ID を、いなければ <code>nil</code> をすぐに返します。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>server.wait_readable(0.2)</code>：0.2 秒まで、接続が来るのを待つ。来なければ <code>nil</code></li>
+<li><code>server.accept_nonblock(exception: false)</code>：待たずに受け取る。ほかの子が先に受け取っていたら、<code>:wait_readable</code> が返る</li>
+<li><code>Process.kill(&quot;TERM&quot;, pid)</code>、<code>Process.wait(pid)</code>：合図を送る、終わるのを待つ</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#14-6-の解答">14-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part03/ch14-concurrency.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part03/ch15-rack.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="chapter">15</span><b>第 15 章 Rack</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜ同時に動かすのか">なぜ同時に動かすのか</a></li><li class="h2"><a href="#プロセスとスレッド">プロセスとスレッド</a></li><li class="h3"><a href="#やってみよう共有の違いを見る">やってみよう：共有の違いを見る</a></li><li class="h2"><a href="#gvl計算できるのは-1-人ずつ">GVL：計算できるのは 1 人ずつ</a></li><li class="h3"><a href="#やってみよう待ちと計算を比べる">やってみよう：待ちと計算を比べる</a></li><li class="h2"><a href="#同時に動くと壊れるコード">同時に動くと壊れるコード</a></li><li class="h3"><a href="#守り方の順番">守り方の順番</a></li><li class="h2"><a href="#スレッドプール人数の上限を決める">スレッドプール：人数の上限を決める</a></li><li class="h2"><a href="#puma-の仕組み">Puma の仕組み</a></li><li class="h3"><a href="#やってみよう組み合わせを変えて測る">やってみよう：組み合わせを変えて測る</a></li><li class="h3"><a href="#数を決める">数を決める</a></li><li class="h2"><a href="#名前だけ知っておくもの">名前だけ知っておくもの</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#14-1--速くなるかを予想する">14-1 ★ 速くなるかを予想する</a></li><li class="h3"><a href="#14-2--人数を見積もる">14-2 ★ 人数を見積もる</a></li><li class="h3"><a href="#14-3--口座の間で送金する">14-3 ★★ 口座の間で送金する</a></li><li class="h3"><a href="#14-4--同時に動かす-map">14-4 ★★ 同時に動かす map</a></li><li class="h3"><a href="#14-5--接続プール">14-5 ★★ 接続プール</a></li><li class="h3"><a href="#14-6--ワーカーを作り直すサーバー">14-6 ★★★ ワーカーを作り直すサーバー</a></li></ul></nav></div></body></html>

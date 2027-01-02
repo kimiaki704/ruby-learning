@@ -581,6 +581,25 @@ curl <span class="hljs-attr">-i</span> <span class="hljs-attr">-X</span> POST ht
 <pre><code class="language-bash">curl <span class="hljs-attr">-i</span> <span class="hljs-attr">-X</span> POST <span class="hljs-attr">-H</span> <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
   <span class="hljs-attr">-d</span> <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;牛乳を買う&quot;}&#x27;</span> http://127.0.0.1:8080/todos
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>JSON.parse('{&quot;title&quot;:&quot;牛乳&quot;}')</code> → <code>{&quot;title&quot; =&gt; &quot;牛乳&quot;}</code>：JSON を読む。読めなければ <code>JSON::ParserError</code> になる。<code>require &quot;json&quot;</code> が要る</li>
+<li><code>[1, 2].is_a?(Hash)</code> → <code>false</code>：その種類のものか</li>
+<li><code>{ id: 1, done: false }.merge!({ done: true })</code> → <code>{id: 1, done: true}</code>：項目を上書きする。新しく作らず、元の Hash を書きかえる</li>
+<li><code>Integer(&quot;abc&quot;, 10, exception: false)</code> → <code>nil</code>：数でなければ、例外にせずに <code>nil</code> を返す</li>
+<li><code>(-1).negative?</code> → <code>true</code>：0 より小さいか</li>
+<li><code>warn error.full_message</code>：例外の説明と起きた場所を、標準エラー出力に書く</li>
+</ul>
+<p><code>/todos/1</code> のようなパスからは、正規表現で番号を取り出せます。</p>
+<pre><code class="language-ruby"><span class="hljs-keyword">case</span> [<span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-string">&quot;/todos/12&quot;</span>]
+<span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-string">&quot;/todos&quot;</span>]
+  puts <span class="hljs-string">&quot;一覧&quot;</span>
+<span class="hljs-keyword">in</span> [_, <span class="hljs-regexp">%r{\A/todos/(\d+)\z}</span>]   <span class="hljs-comment"># _ は、何でもよいという印</span>
+  puts <span class="hljs-string">&quot;<span class="hljs-subst">#{<span class="hljs-variable">$1</span>}</span> 番&quot;</span>              <span class="hljs-comment"># $1 は、( ) に入った文字</span>
+<span class="hljs-keyword">else</span>
+  puts <span class="hljs-string">&quot;そのほか&quot;</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
 <p class="to-answer"><a href="../part01/answers.html#5-4-の解答">5-4 の解答を見る</a></p>
 <h3 id="5-5--http-クライアントを作る"><span class="hands">5-5 ★★</span>HTTP クライアントを作る</h3>
 <p><code>TCPSocket</code> だけを使い、<code>HttpClient.new.get(url)</code> がステータス・ヘッダー・本文を返す <code>ch05/http_client.rb</code> を書いてください。本文の長さの伝え方は、3 種類とも対応します。chunked は、次のサーバーで試せます。</p>
@@ -607,6 +626,16 @@ loop <span class="hljs-keyword">do</span>
   socket.close
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>uri = URI.parse(&quot;http://example.com:8080/a?b=1&quot;)</code>：URL を分ける。<code>uri.scheme</code> は <code>&quot;http&quot;</code>、<code>uri.hostname</code> は <code>&quot;example.com&quot;</code>、<code>uri.port</code> は <code>8080</code>、<code>uri.request_uri</code> は <code>&quot;/a?b=1&quot;</code>。<code>require &quot;uri&quot;</code> が要る</li>
+<li><code>&quot;1a&quot;.to_i(16)</code> → <code>26</code>：16 進数として読む</li>
+<li><code>socket.read(5)</code>：5 バイト届くまで待って読む。先に切断されたら、そこまでの分か <code>nil</code> が返る</li>
+<li><code>socket.read</code>：相手が切断するまで、全部読む</li>
+<li><code>&quot;&quot;.b</code>：文字ではなく、バイトの並びとして扱う空の文字列。<code>&lt;&lt;</code> で後ろに足していく</li>
+<li><code>&quot;\xE3\x81\x82&quot;.b.force_encoding(&quot;UTF-8&quot;)</code> → <code>&quot;あ&quot;</code>：中身はそのままで、UTF-8 の文字として扱う</li>
+<li><code>line = socket.gets or raise Error, &quot;説明&quot;</code>：<code>nil</code> なら、例外を投げる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#5-5-の解答">5-5 の解答を見る</a></p>
 <h3 id="5-6--urlsession-で繋ぐ"><span class="hands">5-6 ★★</span>URLSession で繋ぐ</h3>
 <p>5-4 のサーバーに、アプリと同じ <code>URLSession</code> で繋いでください。アプリは作らず、<code>ch05/todo_client.swift</code> に書いて、ターミナルで動かします。</p>
@@ -637,6 +666,15 @@ swift ch05/todo_client.swift 牛乳を買う    <span class="hljs-comment"># 足
 swift ch05/todo_client.swift <span class="hljs-string">&quot;&quot;</span>            <span class="hljs-comment"># 断られた理由が出る</span>
 </code></pre>
 <p>ATS は<a href="https://developer.apple.com/forums/thread/734016">アプリにだけかかる</a>ので、ターミナルで動かすときの設定は要りません。同じコードをアプリに入れて HTTP で繋ぐときは、<code>Info.plist</code> の <code>NSAppTransportSecurity</code> に <code>NSAllowsLocalNetworking</code> = <code>YES</code> が必要です。リリース用の設定には入れないでください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>URLRequest(url: url)</code> の <code>httpMethod</code>、<code>httpBody</code>：メソッドと本文を決める。ヘッダーは <code>setValue(&quot;application/json&quot;, forHTTPHeaderField: &quot;Content-Type&quot;)</code></li>
+<li><code>try await URLSession.shared.data(for: request)</code>：<code>Data</code> と <code>URLResponse</code> の組が返る</li>
+<li><code>(response as? HTTPURLResponse)?.statusCode</code>：ステータスの番号。404 や 422 でも例外にはならないので、自分で確かめる</li>
+<li><code>try JSONEncoder().encode([&quot;title&quot;: title])</code>、<code>try JSONDecoder().decode([Todo].self, from: data)</code>：JSON にする、JSON から戻す。<code>Todo</code> には <code>Codable</code> を付けておく</li>
+<li><code>URL(string: &quot;http://localhost:8080&quot;)!.appending(path: &quot;todos&quot;)</code>：URL の後ろにパスを足す</li>
+<li><code>LocalizedError</code> を付けた型の <code>errorDescription</code>：<code>error.localizedDescription</code> で出る文になる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#5-6-の解答">5-6 の解答を見る</a></p>
 <h3 id="5-7--接続を使い回す"><span class="hands">5-7 ★★★</span>接続を使い回す</h3>
 <p><code>http_server.rb</code> を、1 本の接続で続けてリクエストを受け付けるように改造してください。リクエストに <code>Connection: close</code> があるか、5 秒間次が来なければ切断します。<code>curl -v http://127.0.0.1:8080/ http://127.0.0.1:8080/time</code> の出力に <code>Re-using existing</code> を含む行が出れば成功です。</p>

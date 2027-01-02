@@ -411,5 +411,28 @@ require_relative <span class="hljs-string">&quot;accessibility_check&quot;</span
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>できたら <code>test/support/</code> に置き、<code>test_helper.rb</code> で読み込んで、アプリの全部のページにかけてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;nokogiri&quot;</span>
+
+doc = <span class="hljs-title class_">Nokogiri</span>::<span class="hljs-variable constant_">HTML5</span>(<span class="hljs-string">&#x27;&lt;label id=&quot;a&quot;&gt;顔 &lt;img src=&quot;cat.jpg&quot;&gt;&lt;/label&gt;&#x27;</span>)
+p doc.css(<span class="hljs-string">&quot;img&quot;</span>).size      <span class="hljs-comment"># CSS の書き方で、全部を探す</span>
+p doc.at_css(<span class="hljs-string">&quot;#a&quot;</span>).text    <span class="hljs-comment"># はじめの 1 つ。なければ nil</span>
+
+image = doc.at_css(<span class="hljs-string">&quot;img&quot;</span>)
+p image[<span class="hljs-string">&quot;src&quot;</span>]             <span class="hljs-comment"># 属性の値。なければ nil</span>
+p image.name               <span class="hljs-comment"># タグの名前</span>
+p image.to_html            <span class="hljs-comment"># その部分の HTML</span>
+p image.ancestors(<span class="hljs-string">&quot;label&quot;</span>).size   <span class="hljs-comment"># 外側にあるもの</span>
+</code></pre>
+<pre><code class="language-text">1
+&quot;顔 &quot;
+&quot;cat.jpg&quot;
+&quot;img&quot;
+&quot;&lt;img src=\&quot;cat.jpg\&quot;&gt;&quot;
+1
+</code></pre>
+<ul>
+<li><code>doc.root</code>：いちばん外側の <code>html</code></li>
+</ul>
 <p class="to-answer"><a href="../part06/answers.html#31-6-の解答">31-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part06/ch31-html.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part06/ch32-css.html" data-part="6"><span>次は</span><span class="ring" data-part="6" data-kind="chapter">32</span><b>第 32 章 CSS</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#同じ見た目違う意味">同じ見た目、違う意味</a></li><li class="h3"><a href="#よく使う要素">よく使う要素</a></li><li class="h2"><a href="#ページの骨組み">ページの骨組み</a></li><li class="h2"><a href="#フォーム">フォーム</a></li><li class="h3"><a href="#エラーを欄につなぐ">エラーを、欄につなぐ</a></li><li class="h2"><a href="#名前のないボタンを作らない">名前のないボタンを作らない</a></li><li class="h3"><a href="#aria-は最後の手段">aria は、最後の手段</a></li><li class="h2"><a href="#確かめる">確かめる</a></li><li class="h3"><a href="#自分で操作する">自分で操作する</a></li><li class="h3"><a href="#機械に任せる">機械に任せる</a></li><li class="h2"><a href="#検索と共有のために">検索と共有のために</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#31-1--要素を選ぶ">31-1 ★ 要素を選ぶ</a></li><li class="h3"><a href="#31-2--問題を見つける">31-2 ★ 問題を見つける</a></li><li class="h3"><a href="#31-3--書き直す">31-3 ★★ 書き直す</a></li><li class="h3"><a href="#31-4--表を読ませる">31-4 ★★ 表を読ませる</a></li><li class="h3"><a href="#31-5--使ってみる">31-5 ★★ 使ってみる</a></li><li class="h3"><a href="#31-6--検査する道具">31-6 ★★★ 検査する道具</a></li></ul></nav></div></body></html>

@@ -449,6 +449,10 @@ task.with_lock { task.update!(<span class="hljs-symbol">status:</span> <span cla
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>joins(:labels).where(labels: { name: [&quot;買い物&quot;, &quot;急ぎ&quot;] })</code> では、なぜだめなのでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>.group(:task_id).having(&quot;count(*) = ?&quot;, 2)</code>：まとめたあとの数で絞り込む。SQL の <code>HAVING</code> にあたる</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#27-4-の解答">27-4 の解答を見る</a></p>
 <h3 id="27-5--忙しさを調べる"><span class="hands">27-5 ★★</span>忙しさを調べる</h3>
 <p>メンバーごとに、終わっていないタスクの数と、締め切りを過ぎた数を、1 回の問い合わせで出してください。</p>
@@ -465,6 +469,10 @@ task.with_lock { task.update!(<span class="hljs-symbol">status:</span> <span cla
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>sanitize_sql([&quot;due_on &lt; ?&quot;, Date.current])</code>：<code>?</code> に値を安全に入れた、SQL の文字列を作る。<code>select</code> のように、値を別に渡せない所で使う</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#27-5-の解答">27-5 の解答を見る</a></p>
 <h3 id="27-6--親子のタスク"><span class="hands">27-6 ★★★</span>親子のタスク</h3>
 <p>タスクの下に、タスクをぶら下げられるようにします。何段あっても、1 回の問い合わせで全部を取り出します。</p>
@@ -495,5 +503,19 @@ task.with_lock { task.update!(<span class="hljs-symbol">status:</span> <span cla
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>SQL の <code>WITH RECURSIVE</code> を調べてください。Active Record では <code>with_recursive</code> と書きます。輪ができてしまうと、何が起きますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p><code>WITH RECURSIVE</code> は、前の段の結果から、次の段を作ります。</p>
+<pre><code class="language-sql"><span class="hljs-keyword">WITH</span> <span class="hljs-keyword">RECURSIVE</span> numbers <span class="hljs-keyword">AS</span> (
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AS</span> n                            <span class="hljs-comment">-- はじめの段</span>
+  <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+  <span class="hljs-keyword">SELECT</span> n <span class="hljs-operator">+</span> <span class="hljs-number">1</span> <span class="hljs-keyword">FROM</span> numbers <span class="hljs-keyword">WHERE</span> n <span class="hljs-operator">&lt;</span> <span class="hljs-number">5</span>    <span class="hljs-comment">-- 前の段から、次の段を作る</span>
+)
+<span class="hljs-keyword">SELECT</span> n <span class="hljs-keyword">FROM</span> numbers;                     <span class="hljs-comment">-- 1、2、3、4、5</span>
+</code></pre>
+<ul>
+<li><code>Task.with_recursive(tree: [はじめの段, 前の段から作る段])</code>：同じことを、<code>Task.where(…)</code> のような問い合わせを 2 つ並べて書く。結果は、<code>tree</code> という名前の表として使える</li>
+<li><code>parent_id_changed?</code>：その項目を変えたか</li>
+<li><code>persisted?</code>：もう保存してある行か</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#27-6-の解答">27-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch27-associations-queries.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch28-views-forms.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">28</span><b>第 28 章 ビューとフォーム</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#表を足す">表を足す</a></li><li class="h2"><a href="#関係を書く">関係を書く</a></li><li class="h2"><a href="#問い合わせはぎりぎりまで待つ">問い合わせは、ぎりぎりまで待つ</a></li><li class="h3"><a href="#似ているメソッド">似ているメソッド</a></li><li class="h2"><a href="#名前の付いた条件scope">名前の付いた条件：scope</a></li><li class="h2"><a href="#n1-問題">N+1 問題</a></li><li class="h3"><a href="#見逃さない仕組み">見逃さない仕組み</a></li><li class="h2"><a href="#数えるのはデータベースの仕事">数えるのは、データベースの仕事</a></li><li class="h2"><a href="#まとめて書く">まとめて書く</a></li><li class="h2"><a href="#トランザクションとロック">トランザクションとロック</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#27-1--何回問い合わせるか">27-1 ★ 何回問い合わせるか</a></li><li class="h3"><a href="#27-2--関係を書く">27-2 ★ 関係を書く</a></li><li class="h3"><a href="#27-3--絞り込み">27-3 ★★ 絞り込み</a></li><li class="h3"><a href="#27-4--全部のラベルを持つ">27-4 ★★ 全部のラベルを持つ</a></li><li class="h3"><a href="#27-5--忙しさを調べる">27-5 ★★ 忙しさを調べる</a></li><li class="h3"><a href="#27-6--親子のタスク">27-6 ★★★ 親子のタスク</a></li></ul></nav></div></body></html>

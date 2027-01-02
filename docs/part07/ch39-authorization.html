@@ -479,6 +479,13 @@ before_action <span class="hljs-symbol">:authorize_manage</span>, <span class="h
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>before_destroy :check_last_owner, unless: :destroyed_by_association</code>：消す直前に確かめる。<code>unless</code> は、親のプロジェクトごと消すときには確かめない、という意味</li>
+<li><code>throw :abort</code>：消すのをやめる。<code>destroy</code> は <code>false</code> を返す</li>
+<li><code>role_was</code>：変える前の値</li>
+<li><code>project.memberships.owner.none?</code>：1 件もないか</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#39-3-の解答">39-3 の解答を見る</a></p>
 <h3 id="39-4--招待する"><span class="hands">39-4 ★★</span>招待する</h3>
 <p>URL を送ると参加できる、招待を作ってください。owner が役割を選んで作り、3 日で切れ、1 回だけ使えます。</p>
@@ -545,6 +552,11 @@ before_action <span class="hljs-symbol">:authorize_manage</span>, <span class="h
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>なぜ、メールアドレスを入れてもらい、「登録済みの人だけ足す」という作りにしないのでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>resources :invitations, only: %i[show update], param: :token</code>：パスの中の値を、<code>:id</code> ではなく <code>:token</code> という名前で受け取る</li>
+<li><code>where(expires_at: Time.current..)</code>：「いま以降」。終わりを書かない範囲</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#39-4-の解答">39-4 の解答を見る</a></p>
 <h3 id="39-5--古いアプリを止める"><span class="hands">39-5 ★★</span>古いアプリを止める</h3>
 <p>環境変数 <code>MINIMUM_APP_VERSION</code> より古いアプリに、426 を返してください。</p>
@@ -575,6 +587,11 @@ before_action <span class="hljs-symbol">:authorize_manage</span>, <span class="h
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Gem::Version.new(&quot;1.10.0&quot;) &gt; Gem::Version.new(&quot;1.9.0&quot;)</code> → <code>true</code>：版として比べる。文字のままだと、逆になる</li>
+<li><code>Gem::Version.correct?(&quot;abc&quot;)</code> → <code>false</code>：版として読める形か</li>
+</ul>
 <p class="to-answer"><a href="../part07/answers.html#39-5-の解答">39-5 の解答を見る</a></p>
 <h3 id="39-6--通知を最後まで"><span class="hands">39-6 ★★★</span>通知を最後まで</h3>
 <p>いまの作りでは、5 台のうち 3 台目で失敗すると、やり直したときに 1 台目と 2 台目にもう一度届きます。直してください。通知を切る設定（<code>memberships</code> の <code>muted</code>）も足します。</p>
@@ -639,5 +656,19 @@ before_action <span class="hljs-symbol">:authorize_manage</span>, <span class="h
   <span class="hljs-keyword">def</span> <span class="hljs-title function_">receivers</span> = <span class="hljs-variable">@push</span>.sent.map(&amp;<span class="hljs-symbol">:first</span>).sort
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">class</span> <span class="hljs-title class_">PushJob</span> &lt; <span class="hljs-title class_ inherited__">ApplicationJob</span>
+  <span class="hljs-comment"># 間をあけて、5 回まで試す</span>
+  retry_on <span class="hljs-title class_">Push</span>::<span class="hljs-title class_">TemporaryError</span>, <span class="hljs-symbol">wait:</span> <span class="hljs-symbol">:polynomially_longer</span>, <span class="hljs-symbol">attempts:</span> <span class="hljs-number">5</span>
+
+  <span class="hljs-comment"># 渡した行が消えていたら、あきらめる</span>
+  discard_on <span class="hljs-title class_">ActiveJob</span>::<span class="hljs-title class_">DeserializationError</span>
+
+  <span class="hljs-keyword">def</span> <span class="hljs-title function_">perform</span>(<span class="hljs-params">session, message</span>)
+    <span class="hljs-comment"># ここに、1 台に送る処理を書く</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<p><code>PushJob.perform_later(session, message)</code> と書くと、あとで動きます。くわしくは第 45 章で学びます。</p>
 <p class="to-answer"><a href="../part07/answers.html#39-6-の解答">39-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part07/ch39-authorization.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part07/capstone.html" data-part="7"><span>次は</span><span class="ring" data-part="7" data-kind="capstone">演</span><b>第 7 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#番号を変えるだけで見えてしまう">番号を変えるだけで見えてしまう</a></li><li class="h2"><a href="#2-つの関門">2 つの関門</a></li><li class="h3"><a href="#役割で決める">役割で決める</a></li><li class="h2"><a href="#漏れやすい所">漏れやすい所</a></li><li class="h2"><a href="#表をそのままテストにする">表を、そのままテストにする</a></li><li class="h2"><a href="#プッシュ通知">プッシュ通知</a></li><li class="h3"><a href="#宛先を預かる">宛先を預かる</a></li><li class="h3"><a href="#送る">送る</a></li><li class="h2"><a href="#アプリと-web-をつなぐ">アプリと Web をつなぐ</a></li><li class="h2"><a href="#古いアプリと付き合う">古いアプリと付き合う</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#39-1--何番が返るか">39-1 ★ 何番が返るか</a></li><li class="h3"><a href="#39-2--穴を探す">39-2 ★ 穴を探す</a></li><li class="h3"><a href="#39-3--メンバーを管理する">39-3 ★★ メンバーを管理する</a></li><li class="h3"><a href="#39-4--招待する">39-4 ★★ 招待する</a></li><li class="h3"><a href="#39-5--古いアプリを止める">39-5 ★★ 古いアプリを止める</a></li><li class="h3"><a href="#39-6--通知を最後まで">39-6 ★★★ 通知を最後まで</a></li></ul></nav></div></body></html>

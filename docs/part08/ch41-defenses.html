@@ -310,6 +310,12 @@ config.cache_store = <span class="hljs-symbol">:solid_cache_store</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>この入口には、誰でも、何でも送れます。何に気をつけますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>request.content_length</code>：届いた本文のバイト数。読む前に分かる</li>
+<li><code>request.body.read(10_000)</code>：多くても 1 万バイトだけ読む</li>
+<li><code>{ a: 1, b: 2 }.slice(:a)</code> → <code>{a: 1}</code>：使う項目だけを残す</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#41-3-の解答">41-3 の解答を見る</a></p>
 <h3 id="41-4--1-人をねらう攻撃を止める"><span class="hands">41-4 ★★</span>1 人をねらう攻撃を止める</h3>
 <p>同じアカウントで 5 回続けて失敗したら、15 分のあいだ断る <code>LoginThrottle</code> を書き、ログインに組み込んでください。</p>
@@ -352,6 +358,12 @@ config.cache_store = <span class="hljs-symbol">:solid_cache_store</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>攻撃する人がわざと失敗すると、本人もログインできなくなります。どうやって助けますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>store.increment(key, 1, expires_in: 15.minutes)</code>：数を 1 増やす。なければ 1 から始め、15 分たつと消える</li>
+<li><code>store.read(key, raw: true).to_i</code>：<code>increment</code> で数えた値を読む</li>
+<li><code>store.delete(key)</code>：消す。ここの <code>store</code> は、<code>Rails.cache</code> と同じもの</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#41-4-の解答">41-4 の解答を見る</a></p>
 <h3 id="41-5--記録を見せる"><span class="hands">41-5 ★★</span>記録を見せる</h3>
 <p>プロジェクトを管理している人に、そのプロジェクトの記録を見せる画面を作ってください。<code>membership.role_changed</code> は、「佐藤さんの役割を「書ける」から「見るだけ」に変えた」のように、文で見せます。</p>
@@ -384,6 +396,10 @@ config.cache_store = <span class="hljs-symbol">:solid_cache_store</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>I18n.t(&quot;membership.role_changed&quot;, scope: :audit, member: &quot;佐藤&quot;, default: &quot;…&quot;)</code>：<code>ja.yml</code> の <code>audit.membership.role_changed</code> の文を取り出し、<code>%{member}</code> に値を入れる。なければ <code>default</code> を返す</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#41-5-の解答">41-5 の解答を見る</a></p>
 <h3 id="41-6--6-桁の数字"><span class="hands">41-6 ★★★</span>6 桁の数字</h3>
 <p>認証アプリに出る、30 秒ごとに変わる 6 桁の数字を、自分で作って確かめてください。サーバーと端末が同じ合い言葉を持ち、時刻に署名して、そこから 6 桁を取り出しています。計算の手順は <a href="https://www.rfc-editor.org/rfc/rfc4226">RFC 4226</a> の 5.3 と <a href="https://www.rfc-editor.org/rfc/rfc6238">RFC 6238</a> の 4 にあります。</p>
@@ -434,5 +450,21 @@ require_relative <span class="hljs-string">&quot;totp&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、本物の認証アプリに登録し、同じ数字が出ることを見てください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>計算の手順は、次のとおりです。</p>
+<ol>
+<li>合い言葉を Base32 から戻す。<code>A</code>〜<code>Z</code> と <code>2</code>〜<code>7</code> が 0〜31 にあたり、1 文字が 5 ビットになる</li>
+<li>時刻（秒）を 30 で割った商を、8 バイトの整数にする</li>
+<li>2 を 1 の鍵で署名する（HMAC-SHA1）。20 バイトになる</li>
+<li>最後のバイトの下の 4 ビットを位置とみなし、そこから 4 バイトを整数で読む。いちばん上の 1 ビットは捨てる</li>
+<li>100 万で割った余りが、6 桁の数字。足りなければ、左を 0 で埋める</li>
+</ol>
+<ul>
+<li><code>5.to_s(2).rjust(5, &quot;0&quot;)</code> → <code>&quot;00101&quot;</code>：2 進の文字にして、左を 0 で埋める</li>
+<li><code>[&quot;0100000101000010&quot;].pack(&quot;B*&quot;)</code> → <code>&quot;AB&quot;</code>：0 と 1 の文字を、8 ビットずつバイトにする</li>
+<li><code>[1].pack(&quot;Q&gt;&quot;)</code> → <code>&quot;\x00\x00\x00\x00\x00\x00\x00\x01&quot;</code>：8 バイトの整数にする</li>
+<li><code>OpenSSL::HMAC.digest(&quot;SHA1&quot;, key, data)</code>：署名する</li>
+<li><code>&quot;AB&quot;.each_char.to_a</code> → <code>[&quot;A&quot;, &quot;B&quot;]</code>：1 文字ずつ</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#41-6-の解答">41-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part08/ch41-defenses.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part08/ch42-dependencies.html" data-part="8"><span>次は</span><span class="ring" data-part="8" data-kind="chapter">42</span><b>第 42 章 依存パッケージと診断</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#ヘッダーでブラウザに頼む">ヘッダーで、ブラウザに頼む</a></li><li class="h3"><a href="#csp動かしてよいものを宣言する">CSP：動かしてよいものを、宣言する</a></li><li class="h2"><a href="#回数を数える">回数を数える</a></li><li class="h3"><a href="#何ごとに数えるか">何ごとに数えるか</a></li><li class="h2"><a href="#秘密をコードから分ける">秘密を、コードから分ける</a></li><li class="h3"><a href="#漏れたら">漏れたら</a></li><li class="h2"><a href="#記録を残す">記録を残す</a></li><li class="h2"><a href="#失敗したときどちらに倒すか">失敗したとき、どちらに倒すか</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#41-1--ヘッダーを読む">41-1 ★ ヘッダーを読む</a></li><li class="h3"><a href="#41-2--秘密が漏れた">41-2 ★ 秘密が漏れた</a></li><li class="h3"><a href="#41-3--違反の知らせを受け取る">41-3 ★★ 違反の知らせを受け取る</a></li><li class="h3"><a href="#41-4--1-人をねらう攻撃を止める">41-4 ★★ 1 人をねらう攻撃を止める</a></li><li class="h3"><a href="#41-5--記録を見せる">41-5 ★★ 記録を見せる</a></li><li class="h3"><a href="#41-6--6-桁の数字">41-6 ★★★ 6 桁の数字</a></li></ul></nav></div></body></html>

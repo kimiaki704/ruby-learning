@@ -348,6 +348,20 @@ data-action=&quot;input-&gt;autosubmit#later change-&gt;autosubmit#now&quot;
 <li><code>localStorage</code> が使えない設定でも、エラーにならない</li>
 </ul>
 <p><code>turbo:submit-end</code> というイベントの <code>event.detail.success</code> が役に立ちます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>本文の <code>_form.html.erb</code> に付けた印は、JavaScript の側では次のように受け取ります。</p>
+<pre><code class="language-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">extends</span> <span class="hljs-title class_">Controller</span> {
+  <span class="hljs-comment">// data-draft-target=&quot;field&quot; の要素を、this.fieldTarget で使う</span>
+  <span class="hljs-keyword">static</span> targets = [<span class="hljs-string">&quot;field&quot;</span>]
+
+  <span class="hljs-comment">// data-draft-key-value の値を、this.keyValue で使う</span>
+  <span class="hljs-keyword">static</span> values = { <span class="hljs-attr">key</span>: <span class="hljs-title class_">String</span> }
+}
+</code></pre>
+<ul>
+<li><code>localStorage.setItem(&quot;名前&quot;, &quot;文字&quot;)</code>、<code>getItem(&quot;名前&quot;)</code>、<code>removeItem(&quot;名前&quot;)</code>：残す、読む、消す。なければ、<code>getItem</code> は <code>null</code> を返す</li>
+<li><code>try { … } catch { … }</code>：使えない設定では、<code>localStorage</code> に触れただけで例外になる。だから、読むときも書くときも囲む</li>
+</ul>
 <p class="to-answer"><a href="../part06/answers.html#34-4-の解答">34-4 の解答を見る</a></p>
 <h3 id="34-5--その場でお知らせを出す"><span class="hands">34-5 ★★</span>その場でお知らせを出す</h3>
 <p>コメントを送ると、ページを移らないので「コメントしました」が出ません。Turbo Stream で、お知らせの場所を書き換えてください。</p>
@@ -396,5 +410,22 @@ data-action=&quot;input-&gt;autosubmit#later change-&gt;autosubmit#now&quot;
 <li>保存に失敗したら、元の並びに戻す</li>
 <li>2 人が同時に動かしても、番号が重ならない</li>
 </ol>
+<p><strong>使い方のまとめ</strong></p>
+<p>サーバーの側で使う道具です。</p>
+<ul>
+<li><code>12.clamp(0, 5)</code> → <code>5</code>：範囲からはみ出した数を、端の数にする</li>
+<li><code>[&quot;a&quot;, &quot;b&quot;].insert(1, &quot;c&quot;)</code> → <code>[&quot;a&quot;, &quot;c&quot;, &quot;b&quot;]</code>：決めた位置に入れる</li>
+<li><code>project.with_lock { … }</code>：その行をロックして、ほかの人を待たせる</li>
+<li><code>broadcast_refresh_to project</code>：画面を見ている人に、読み直す合図を送る。<code>update_all</code> で変えたときは、自動では送られない</li>
+</ul>
+<p>画面の側で使う道具です。</p>
+<ul>
+<li><code>draggable=&quot;true&quot;</code>：つかめるようにする HTML の属性。<code>dragstart</code>、<code>dragover</code>、<code>drop</code>、<code>dragend</code> のイベントが起きる</li>
+<li><code>event.dataTransfer.effectAllowed = &quot;move&quot;</code>：「写す」ではなく「動かす」という印</li>
+<li><code>event.preventDefault()</code>：<code>dragover</code> で呼んだ場所にだけ、落とせるようになる</li>
+<li><code>element.getBoundingClientRect()</code>：画面の中での位置と大きさ。<code>top</code> と <code>height</code> などがある。<code>event.clientY</code> は、マウスの縦の位置</li>
+<li><code>other.before(moving)</code>、<code>other.after(moving)</code>：<code>moving</code> を、<code>other</code> の前や後ろへ移す</li>
+<li><code>static targets = [&quot;item&quot;]</code> と書くと、<code>this.itemTargets</code>：印の付いた要素が、並んだ順に全部入っている</li>
+</ul>
 <p class="to-answer"><a href="../part06/answers.html#34-6-の解答">34-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part06/ch34-hotwire.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part06/capstone.html" data-part="6"><span>次は</span><span class="ring" data-part="6" data-kind="capstone">演</span><b>第 6 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#読み込む">読み込む</a></li><li class="h2"><a href="#turbo-drive何もしなくても速くなる">Turbo Drive：何もしなくても速くなる</a></li><li class="h2"><a href="#モーフィング変わった所だけ直す">モーフィング：変わった所だけ直す</a></li><li class="h2"><a href="#リアルタイムほかの人の変更を映す">リアルタイム：ほかの人の変更を映す</a></li><li class="h2"><a href="#turbo-frame一部だけを入れ替える">Turbo Frame：一部だけを入れ替える</a></li><li class="h2"><a href="#stimulushtml-に結びつける">Stimulus：HTML に結びつける</a></li><li class="h2"><a href="#turbo-stream何か所かをまとめて変える">Turbo Stream：何か所かを、まとめて変える</a></li><li class="h3"><a href="#書きかけを守る">書きかけを守る</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#アプリの中で使う">アプリの中で使う</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#34-1--道具を選ぶ">34-1 ★ 道具を選ぶ</a></li><li class="h3"><a href="#34-2--原因を当てる">34-2 ★ 原因を当てる</a></li><li class="h3"><a href="#34-3--その場で変える">34-3 ★★ その場で変える</a></li><li class="h3"><a href="#34-4--書きかけを残す">34-4 ★★ 書きかけを残す</a></li><li class="h3"><a href="#34-5--その場でお知らせを出す">34-5 ★★ その場でお知らせを出す</a></li><li class="h3"><a href="#34-6--並べ替え">34-6 ★★★ 並べ替え</a></li></ul></nav></div></body></html>

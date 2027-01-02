@@ -447,6 +447,12 @@ validate <span class="hljs-symbol">:own_rule</span>                             
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>validates :due_on, comparison: { greater_than_or_equal_to: -&gt; { … } }</code>：ほかの値と比べる検証。<code>{ }</code> は、検証のたびに計算し直される</li>
+<li><code>allow_nil: true</code>：値がなければ、検証しない</li>
+<li><code>if: :due_on_changed?</code>：その項目を変えたときだけ、検証する</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#26-3-の解答">26-3 の解答を見る</a></p>
 <h3 id="26-4--検証をすり抜ける"><span class="hands">26-4 ★★</span>検証をすり抜ける</h3>
 <p>次のうち、<code>Task</code> の検証が動くものはどれですか。コンソールで確かめてください。</p>
@@ -462,6 +468,14 @@ task.title = <span class="hljs-string">&quot;&quot;</span>; task.save(<span clas
 <h3 id="26-5--止めずに-not-null"><span class="hands">26-5 ★★</span>止めずに NOT NULL</h3>
 <p><code>tasks</code> に、並び順の <code>position</code> を足します。いまの行は <code>id</code> の順に埋め、最後は <code>NULL</code> を許さない列にします。1,000 万行あっても、書き込みを止めない手順を考え、マイグレーションを 3 つに分けて書いてください。</p>
 <p>どの版で、どのコードを配るかも書いてください。いきなり <code>NOT NULL</code> にすると、何が失敗しますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>exec_update(&quot;UPDATE …&quot;)</code>：マイグレーションの中で SQL を実行し、変わった行の数を返す</li>
+<li><code>add_check_constraint :tasks, &quot;position IS NOT NULL&quot;, name: &quot;…&quot;, validate: false</code>：いまある行を調べずに、制約だけを足す。一瞬で終わる</li>
+<li><code>validate_check_constraint :tasks, name: &quot;…&quot;</code>：書き込みを止めずに、いまある行を調べる</li>
+<li><code>change_column_null :tasks, :position, false</code>：<code>NOT NULL</code> にする。調べ終わった制約があれば、表を読み直さない</li>
+<li><code>before_create { … }</code>：新しい行を保存する直前に動かす</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#26-5-の解答">26-5 の解答を見る</a></p>
 <h3 id="26-6--状態の移り変わり"><span class="hands">26-6 ★★★</span>状態の移り変わり</h3>
 <p>状態を自由に変えられると、「終わったタスクが、急に作業中になる」といったことが起きます。変えてよい順番を決め、いつ変わったかを <code>task_events</code> に残してください。</p>
@@ -506,5 +520,9 @@ task.title = <span class="hljs-string">&quot;&quot;</span>; task.save(<span clas
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>最後のテストは、<code>self.use_transactional_tests = false</code> で、本当に別々の接続から同時に動かします。これを付けないと、何が起きますか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>task.with_lock { … }</code>：その行を読み直してロックし、トランザクションの中で動かす。ほかの人は、終わるまで待つ</li>
+</ul>
 <p class="to-answer"><a href="../part05/answers.html#26-6-の解答">26-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part05/ch26-models-migrations.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part05/ch27-associations-queries.html" data-part="5"><span>次は</span><span class="ring" data-part="5" data-kind="chapter">27</span><b>第 27 章 関連とクエリ</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#マイグレーション">マイグレーション</a></li><li class="h2"><a href="#モデルに決まりを書く">モデルに決まりを書く</a></li><li class="h3"><a href="#検証">検証</a></li><li class="h3"><a href="#整形">整形</a></li><li class="h3"><a href="#列挙型">列挙型</a></li><li class="h3"><a href="#検証と制約">検証と制約</a></li><li class="h2"><a href="#保存の前後コールバック">保存の前後：コールバック</a></li><li class="h2"><a href="#動いているサービスの表を変える">動いているサービスの表を変える</a></li><li class="h3"><a href="#広げてから縮める">広げてから、縮める</a></li><li class="h2"><a href="#テスト">テスト</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#26-1--どこに書くか">26-1 ★ どこに書くか</a></li><li class="h3"><a href="#26-2--コールバックにするか">26-2 ★ コールバックにするか</a></li><li class="h3"><a href="#26-3--締め切りの検証">26-3 ★★ 締め切りの検証</a></li><li class="h3"><a href="#26-4--検証をすり抜ける">26-4 ★★ 検証をすり抜ける</a></li><li class="h3"><a href="#26-5--止めずに-not-null">26-5 ★★ 止めずに NOT NULL</a></li><li class="h3"><a href="#26-6--状態の移り変わり">26-6 ★★★ 状態の移り変わり</a></li></ul></nav></div></body></html>

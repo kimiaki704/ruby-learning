@@ -311,15 +311,51 @@ $ ruby ch06/cert_check.rb example.com expired.badssl.com
 
 ヒント：`OpenSSL::SSL::SSLContext#set_params` で安全な既定値が入ります。接続後の `peer_cert.not_after` が期限です。
 
+**使い方のまとめ**
+
+```ruby
+tcp = TCPSocket.new("example.com", 443, connect_timeout: 5)
+
+# 証明書とホスト名を確かめる設定にする
+context = OpenSSL::SSL::SSLContext.new
+context.set_params
+
+# TCP の接続を、TLS で包む
+tls = OpenSSL::SSL::SSLSocket.new(tcp, context)
+tls.hostname = "example.com"   # 相手に伝え、証明書の名前とも比べる
+tls.connect                    # だめなら OpenSSL::SSL::SSLError
+
+tls.peer_cert.not_after        # 証明書の期限（Time）
+```
+
+- `(Time.utc(2027, 1, 3) - Time.utc(2027, 1, 1)) / (24 * 60 * 60)` → `2.0`：時刻どうしの引き算は、秒になる
+- `2.9.floor` → `2`：小数点から下を切り捨てる
+- `Time.utc(2027, 2, 25).strftime("%Y-%m-%d")` → `"2027-02-25"`：決まった形の文字列にする。手元の時刻で出すなら、先に `getlocal` で直す
+- `[true, false].all?` → `false`：全部が真か
+- `exit(false)`：終了コード 1 で終わる。`exit(true)` なら 0。`abort "説明"` は、説明を出して 1 で終わる
+
 ### 6-5 ★★ TODO API を HTTPS にする
 
 5-4 で作った TODO API を、`https://localhost:8443/todos` で動くようにしてください。作ったあとで、HTTP の処理をどれだけ変更したかを確かめます。層に分かれていることの利点を、自分の言葉で書いてください。
+
+**使い方のまとめ**
+
+- `class HttpsTodoServer < TodoServer`：`TodoServer` のメソッドを、全部受けつぐクラスを作る
+- `super(port)`：受けつぎ元の、同じ名前のメソッドを呼ぶ。Swift の `super.init(port)` にあたる
+- `tls.sync_close = true`：`tls.close` と書くだけで、中の TCP の接続も閉じる
 
 ### 6-6 ★★★ クライアントの証明書も確かめる
 
 サーバー同士の連携では、サーバーが接続元の証明書を求めることがあります（相互 TLS）。`make_certs.rb` にクライアント証明書の発行を加え、証明書のない接続を断る `ch06/mtls_server.rb` を書いてください。証明書の名前（CN）を使って「○○ として認識しました」と返します。
 
 ヒント：`SSLContext` の `ca_file` と `verify_mode` を設定します。確認には `curl` の `--cert` と `--key` を使います。
+
+**使い方のまとめ**
+
+- `context.ca_file = "…/ca.pem"`：相手の証明書を確かめるときに、信じる認証局
+- `context.verify_mode = OpenSSL::SSL::VERIFY_PEER | OpenSSL::SSL::VERIFY_FAIL_IF_NO_PEER_CERT`：証明書を求めて確かめる。出さない相手は断る
+- `tls.peer_cert.subject.to_a`：証明書の名前。`[["CN", "batch-server-01", 12]]` のような配列で返る
+- `[["CN", "a"], ["O", "b"]].find { |key, _value| key == "O" }` → `["O", "b"]`：条件に合う、はじめの 1 つ
 
 ---
 

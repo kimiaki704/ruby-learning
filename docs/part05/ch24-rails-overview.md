@@ -321,6 +321,13 @@ end
 
 この URL を、誰でも見られるまま公開してよいでしょうか。
 
+**使い方のまとめ**
+
+- `Rails.version`：Rails の版
+- `ActiveRecord::Base.connection.select_value("SHOW server_version")`：SQL を実行し、1 行目の 1 つ目の値だけを返す
+- `ActiveRecord::ActiveRecordError`：データベースまわりの例外を、まとめて受け取るときの名前
+- `render json: { ok: false }, status: :service_unavailable`：503 を返す
+
 ### 24-4 ★★ ミドルウェアを持ち込む
 
 決めた時間より長くかかったリクエストを、ログに残すミドルウェアを書き、Rails に組み込んでください。第 15 章の知識だけで書けます。
@@ -347,6 +354,10 @@ end
 
 `config/application.rb` に `config.middleware.use …` と書きます。`?token=abc` を残さないのは、なぜですか。
 
+**使い方のまとめ**
+
+- `config.autoload_lib(ignore: %w[assets tasks middleware])`：`lib/` の中を自動で読む設定。ミドルウェアは、自動で読む仕組みが動く前に要る。だから、そのフォルダーは `ignore` に足し、`require_relative` で読む
+
 ### 24-5 ★★ 名前をそろえる
 
 次のファイルは、読み込みに失敗します。それぞれ、どう直しますか。
@@ -370,6 +381,17 @@ $ curl http://localhost:9292/hello/yamada
 ```
 
 使うのは `require "action_controller/railtie"` と `Rails::Application` です。動かしながら、何を書かないと動かないのかを 1 つずつ確かめてください。Rails が、大きな 1 つの魔法ではなく、組み合わせた部品だと分かります。
+
+**使い方のまとめ**
+
+足りないと言われたら、次の中から探してください。
+
+- `config.load_defaults 8.1`：その版の、ふつうの設定をまとめて使う
+- `config.eager_load = false`：起動のときに、全部のクラスを読んでおくかどうか
+- `config.secret_key_base = SecureRandom.hex(64)`：Cookie の署名などに使う、秘密の値。練習なので、起動のたびに作ってよい
+- `config.logger = ActiveSupport::Logger.new($stdout)`：ログの行き先
+- `routes.append do … end`：`config/routes.rb` の代わりに、ここへルートを書く
+- `アプリのクラス.initialize!`：設定を読み終えて、使える状態にする
 
 ---
 

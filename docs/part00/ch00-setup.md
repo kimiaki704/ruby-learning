@@ -207,6 +207,17 @@ nil.to_a
 
 ヒント：`File.readlines(path, chomp: true)` で行の配列になります。`split(" ")`、`tally`、`max_by` を [Ruby のリファレンス](https://docs.ruby-lang.org/ja/)で調べてみてください。
 
+**使い方のまとめ**
+
+- `"GET /todos 200".split(" ")` → `["GET", "/todos", "200"]`：空白で分ける
+- `Integer("200")` → `200`：文字列を数にする
+- `["200", "404", "200"].tally` → `{"200" => 2, "404" => 1}`：同じものを数える
+- `{ "404" => 1, "200" => 3 }.sort` → `[["200", 3], ["404", 1]]`：キーの小さい順に並べる。`each do |status, count|` のように、組を 2 つの変数で受け取れる
+- `[{ ms: 12 }, { ms: 31 }].max_by { |entry| entry[:ms] }` → `{ms: 31}`：ブロックの値が、いちばん大きいもの
+- `[12, 31].size` → `2`：個数
+- `Entry = Struct.new(:path, :ms)`：項目に名前を付けて持つ、小さなクラスを作る。`entry = Entry.new("/todos", 12)` と作り、`entry.ms` で読む
+- `"#{__dir__}/access.log"`：いま書いているファイルと同じフォルダーにある `access.log`
+
 ---
 
 [目次](../README.md) ｜ [次へ：第1部 ネットワークと HTTP](../part01/README.md)

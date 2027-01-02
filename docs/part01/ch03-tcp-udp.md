@@ -316,6 +316,29 @@ UDP は、劣った TCP ではありません。通話の音声は、遅れて�
 
 `nc` で一通り試せたら、`INCR` のロックを外して実験します。値を読む処理と書き戻す処理の間に `sleep 0.001` を入れ、次の 3-4 にある同時加算のテストを動かしてください。結果が 1000 にならない理由を説明できますか。
 
+**使い方のまとめ**
+
+- `lock = Mutex.new` を 1 つ用意し、`lock.synchronize { … }` で囲む：`{ }` の中に入れるのは、一度に 1 つのスレッドだけになる。`{ }` の値は、そのまま返ってくる
+- `socket.gets(chomp: true)`：1 行読み、最後の改行を取る。相手が切断したら `nil`
+- `"SET greeting hello world".split(" ", 3)` → `["SET", "greeting", "hello world"]`：3 つまでに分ける
+- `{ "a" => "1" }.key?("a")` → `true`：そのキーがあるか
+- `{ "a" => "1" }.fetch("b", "0")` → `"0"`：取り出す。なければ、代わりの値を返す
+- `{ "a" => "1" }.delete("a")` → `"1"`：消して、その値を返す。なければ `nil`
+- `if __FILE__ == $PROGRAM_NAME` … `end`：このファイルを直接動かしたときだけ実行する。テストから読み込んだときは動かない
+
+命令ごとに分けるときは、配列の形で比べる `case` と `in` が使えます。`String` は「文字列なら何でも」という意味です。
+
+```ruby
+# 足りない分の変数は、nil になる
+command, key, value = "GET greeting".split(" ", 3)
+
+case [command, key, value]
+in ["SET", String, String] then puts "SET のとき"
+in ["GET", String, nil] then puts "GET のとき"
+else puts "そのほか"
+end
+```
+
 ### 3-4 ★★ クライアントを作る
 
 3-3 のサーバーを使う `KvsClient` を `ch03/kvs_client.rb` に書いてください。接続と読み書きに制限時間を付け、失敗したら `KvsClient::Error` を投げます。次のテストが、3-3 と 3-4 の合格判定です。
@@ -390,6 +413,15 @@ end
 
 最後のテストは、なぜ必要なのでしょうか。`"1\nDEL b"` をそのまま送ると何が起きるか、考えてから試してください。
 
+**使い方のまとめ**
+
+- `class Error < StandardError; end`：`KvsClient` の中に書くと、`KvsClient::Error` という例外ができる。投げるときは `raise Error, "説明"`
+- `rescue SystemCallError, SocketError => error`：並べたどれかの例外を受け取る。`Errno::…` は、どれも `SystemCallError` の仲間。`error.message` で説明を読める
+- `def request(*parts)`：引数をいくつでも受け取り、配列にまとめる
+- `"VALUE 3".delete_prefix("VALUE ")` → `"3"`：先頭の決まった文字を取り除く
+- `"ERROR unknown command".start_with?("ERROR")` → `true`：その文字で始まるか
+- `"1\nDEL b".match?(/[\r\n]/)` → `true`：正規表現に合う所があるか。`/[\r\n]/` は改行、`/\s/` は空白と改行
+
 ### 3-5 ★★★ NWConnection で繋ぐ
 
 iOS アプリでも使う Network.framework の `NWConnection` で、ミニ Redis に繋いでください。アプリは作らず、`ch03/tap.swift` に書いて、ターミナルで動かします。
@@ -421,6 +453,41 @@ Thread.sleep(forTimeInterval: 1)         // 最後の返事が届くのを待つ
 ```bash
 printf '\n\n\n' | swift ch03/tap.swift
 ```
+
+**使い方のまとめ**
+
+`NWConnection` は、作る、始める、送る、受け取る、の順に使います。
+
+```swift
+let queue = DispatchQueue(label: "example")
+
+// 相手を決める。まだつながらない
+let connection = NWConnection(host: "127.0.0.1", port: 4483,
+                              using: .tcp)
+
+// つなぎ始める。結果は、渡した queue の上で届く
+connection.start(queue: queue)
+
+// 送る。{ } は、送る処理が済むと呼ばれる
+let message = Data("GET a\n".utf8)
+connection.send(content: message,
+                completion: .contentProcessed { error in
+    if let error { print("送れませんでした:", error) }
+})
+
+// 受け取る。1 バイト以上届くと、{ } が 1 回だけ呼ばれる
+connection.receive(minimumIncompleteLength: 1, maximumLength: 4096) {
+    data, _, isComplete, error in
+    if let data { print(data.count, "バイト届いた") }
+    if isComplete { print("相手が切断した") }
+}
+```
+
+- `receive` は、1 回呼ぶと 1 回分しか受け取らない。続けて受け取るには、`{ }` の中でもう一度呼ぶ
+- `buffer.append(data)`：`Data` の後ろに足す
+- `buffer.firstIndex(of: UInt8(ascii: "\n"))`：はじめの改行の位置。なければ `nil`
+- `String(decoding: buffer[..<end], as: UTF8.self)`：`end` の手前までを文字列にする
+- `buffer.removeSubrange(...end)`：先頭から `end` までを取り除く
 
 ---
 

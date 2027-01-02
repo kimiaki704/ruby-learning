@@ -360,6 +360,11 @@ require_relative <span class="hljs-string">&quot;safe_path&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>&quot;public-old&quot;</code> は、<code>&quot;public&quot;</code> で始まる名前です。<code>start_with?</code> だけでは足りないことがあります。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>File.realpath(&quot;2026/../menu.txt&quot;, root)</code>：<code>root</code> から見たパスを、<code>..</code> もリンクもたどり終えた形にする。なければ <code>SystemCallError</code> の仲間、<code>\0</code> が入っていれば <code>ArgumentError</code> になる</li>
+<li><code>File.file?(path)</code>：ふつうのファイルか。フォルダーなら <code>false</code></li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#40-3-の解答">40-3 の解答を見る</a></p>
 <h3 id="40-4--並び順を選ばせる"><span class="hands">40-4 ★★</span>並び順を選ばせる</h3>
 <p>タスクの一覧に、「新しい順」「題名順」「変えた順」を足してください。</p>
@@ -401,6 +406,12 @@ require_relative <span class="hljs-string">&quot;safe_path&quot;</span>
 }.freeze
 </span></code></pre>
 <p>正直に言うと、ここまで一緒に作ってきたアプリでも、4 つの入力で 500 になりました。見つけて、直してください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;A&quot;.ord</code> → <code>65</code>：文字の番号</li>
+<li><code>params.to_unsafe_h</code>：許していない項目も含めて、届いたものを全部 Hash で取り出す。調べるときだけに使う</li>
+<li><code>&quot;牛乳\u0000&quot;.include?(&quot;\0&quot;)</code> → <code>true</code>：見えない文字 NUL が入っているか。PostgreSQL は、NUL の入った文字を受け付けない</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#40-5-の解答">40-5 の解答を見る</a></p>
 <h3 id="40-6--安全なお使い"><span class="hands">40-6 ★★★</span>安全なお使い</h3>
 <p><code>SafeFetch</code> と、題名を取り出す <code>LinkPreview</code> を書いてください。</p>
@@ -462,5 +473,26 @@ require_relative <span class="hljs-string">&quot;safe_path&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>http://2130706433/</code> は、<code>127.0.0.1</code> を 1 つの数で書いたものです。文字の形で弾こうとすると、こういう書き方がいくつも抜けます。<code>Net::HTTP</code> の <code>ipaddr=</code> を使うと、名前はそのままに、つなぐ番地を自分で決められます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-comment"># 3 つ目の nil は、プロキシを使わないという意味</span>
+http = <span class="hljs-title class_">Net::HTTP</span>.new(<span class="hljs-string">&quot;example.com&quot;</span>, <span class="hljs-number">443</span>, <span class="hljs-literal">nil</span>)
+http.use_ssl = <span class="hljs-literal">true</span>
+http.ipaddr = <span class="hljs-string">&quot;203.0.113.10&quot;</span>   <span class="hljs-comment"># つなぐ番地。名前は example.com のまま</span>
+http.open_timeout = http.read_timeout = <span class="hljs-number">3</span>
+
+http.start <span class="hljs-keyword">do</span>
+  http.request_get(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-string">&quot;User-Agent&quot;</span> =&gt; <span class="hljs-string">&quot;MyApp&quot;</span>) <span class="hljs-keyword">do</span> |<span class="hljs-params">response</span>|
+    <span class="hljs-comment"># 届いた分ずつ、渡ってくる</span>
+    response.read_body { |<span class="hljs-params">chunk</span>| puts chunk.bytesize }
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
+<ul>
+<li><code>Addrinfo.getaddrinfo(&quot;example.com&quot;, nil, nil, :STREAM).map(&amp;:ip_address)</code>：名前から、番地を全部調べる</li>
+<li><code>response.is_a?(Net::HTTPSuccess)</code>、<code>response.is_a?(Net::HTTPRedirection)</code>：200 番台か、300 番台か</li>
+<li><code>response.content_type</code>、<code>response.type_params[&quot;charset&quot;]</code>：<code>Content-Type</code> の、種類と文字コード</li>
+<li><code>URI.join(&quot;https://example.com/a/b&quot;, &quot;../c&quot;).to_s</code> → <code>&quot;https://example.com/c&quot;</code>：転送先の書き方をそろえて、完全な URL にする</li>
+<li><code>&quot;a\xFF&quot;.encode(&quot;UTF-8&quot;, &quot;ASCII&quot;, invalid: :replace, undef: :replace)</code>：読めない文字を、例外にせずに置きかえる</li>
+</ul>
 <p class="to-answer"><a href="../part08/answers.html#40-6-の解答">40-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part08/ch40-vulnerabilities.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part08/ch41-defenses.html" data-part="8"><span>次は</span><span class="ring" data-part="8" data-kind="chapter">41</span><b>第 41 章 守りの仕組み</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h3"><a href="#始める前の約束">始める前の約束</a></li><li class="h2"><a href="#文字が命令に化ける">文字が、命令に化ける</a></li><li class="h3"><a href="#sql">SQL</a></li><li class="h3"><a href="#html">HTML</a></li><li class="h3"><a href="#url">URL</a></li><li class="h2"><a href="#よそのサイトから勝手に押される">よそのサイトから、勝手に押される</a></li><li class="h2"><a href="#サーバーにお使いをさせられる">サーバーに、お使いをさせられる</a></li><li class="h2"><a href="#ファイルとコマンド">ファイルとコマンド</a></li><li class="h2"><a href="#早見表">早見表</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#40-1--種類と直し方">40-1 ★ 種類と直し方</a></li><li class="h3"><a href="#40-2--csrf-が起きるか">40-2 ★ CSRF が起きるか</a></li><li class="h3"><a href="#40-3--外へ出さない">40-3 ★★ 外へ出さない</a></li><li class="h3"><a href="#40-4--並び順を選ばせる">40-4 ★★ 並び順を選ばせる</a></li><li class="h3"><a href="#40-5--いやな入力の見本市">40-5 ★★ いやな入力の見本市</a></li><li class="h3"><a href="#40-6--安全なお使い">40-6 ★★★ 安全なお使い</a></li></ul></nav></div></body></html>

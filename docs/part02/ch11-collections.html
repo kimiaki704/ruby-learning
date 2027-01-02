@@ -396,6 +396,10 @@ todos.<span class="hljs-property">filter</span> { <span class="hljs-operator">!<
   <span class="hljs-title class_">Todo</span>.new(<span class="hljs-symbol">id:</span> <span class="hljs-number">4</span>, <span class="hljs-symbol">title:</span> <span class="hljs-string">&quot;議事録を書く&quot;</span>, <span class="hljs-symbol">tags:</span> [<span class="hljs-string">&quot;仕事&quot;</span>], <span class="hljs-symbol">minutes:</span> <span class="hljs-number">45</span>, <span class="hljs-symbol">done:</span> <span class="hljs-literal">false</span>)
 ].freeze
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[3, 1, 3].uniq</code> → <code>[3, 1]</code>：重なりを除く</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#11-1-の解答">11-1 の解答を見る</a></p>
 <h3 id="11-2--罠を見つける"><span class="hands">11-2 ★</span>罠を見つける</h3>
 <p>4 つの処理は、どれも期待どおりに動きません。実行する前に理由を考え、直してください。</p>
@@ -422,6 +426,10 @@ p scores                            <span class="hljs-comment"># 期待: [70, 95
 orders = []
 puts <span class="hljs-string">&quot;最新: <span class="hljs-subst">#{orders.last[<span class="hljs-symbol">:amount</span>]}</span> 円&quot;</span>      <span class="hljs-comment"># 期待: 注文はありません</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[70, 80, 95].reverse</code> → <code>[95, 80, 70]</code>：逆の順に並べた、新しい配列</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#11-2-の解答">11-2 の解答を見る</a></p>
 <h3 id="11-3--パスごとに集計する"><span class="hands">11-3 ★★</span>パスごとに集計する</h3>
 <p>アクセスログをパスごとにまとめる <code>PathStats</code> を書いてください。求めるのは、件数、5xx の件数と割合、平均時間、p95 です。p95 は 95 パーセンタイルのことで、速い順に並べて 95% 目にある値です。平均では隠れてしまう、遅いリクエストの実態が表れます。</p>
@@ -545,5 +553,10 @@ require_relative <span class="hljs-string">&quot;webhook&quot;</span>
 <li>同じ時刻なら、先に渡したログを先に出す</li>
 </ul>
 <p>Enumerator の <code>next</code> は 1 件取り出して進み、<code>peek</code> は進まずに次の 1 件を見ます。終わりに来ると、どちらも <code>StopIteration</code> を投げます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[&quot;a&quot;, &quot;b&quot;].each_entry</code>：1 件ずつ取り出せる Enumerator を返す。ファイルでも、行ごとに取り出せる</li>
+<li><code>[3, 5, 4].select! { |n| n &gt; 3 }</code> → <code>[5, 4]</code>：合うものだけを残す。新しく作らず、元の配列を書きかえる</li>
+</ul>
 <p class="to-answer"><a href="../part02/answers.html#11-6-の解答">11-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part02/ch11-collections.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part02/ch12-exceptions-io.html" data-part="2"><span>次は</span><span class="ring" data-part="2" data-kind="chapter">12</span><b>第 12 章 例外と入出力</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#3-つの入れ物">3 つの入れ物</a></li><li class="h3"><a href="#やってみよう基本の操作">やってみよう：基本の操作</a></li><li class="h3"><a href="#4-つの罠">4 つの罠</a></li><li class="h3"><a href="#先に索引を作る">先に索引を作る</a></li><li class="h2"><a href="#目的から選ぶ-enumerable">目的から選ぶ Enumerable</a></li><li class="h3"><a href="#やってみよう1-段ずつ読む">やってみよう：1 段ずつ読む</a></li><li class="h2"><a href="#必要な分だけ処理するlazy-と-enumerator">必要な分だけ処理する：lazy と Enumerator</a></li><li class="h3"><a href="#やってみようページで区切られた-api-を1-本の流れにする">やってみよう：ページで区切られた API を、1 本の流れにする</a></li><li class="h2"><a href="#パターンマッチ">パターンマッチ</a></li><li class="h3"><a href="#1-行で使う">1 行で使う</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#11-1--swift-から書き換える">11-1 ★ Swift から書き換える</a></li><li class="h3"><a href="#11-2--罠を見つける">11-2 ★ 罠を見つける</a></li><li class="h3"><a href="#11-3--パスごとに集計する">11-3 ★★ パスごとに集計する</a></li><li class="h3"><a href="#11-4--100-万行を少ないメモリで読む">11-4 ★★ 100 万行を少ないメモリで読む</a></li><li class="h3"><a href="#11-5--webhook-を振り分ける">11-5 ★★ Webhook を振り分ける</a></li><li class="h3"><a href="#11-6--複数のサーバーのログを-1-本にする">11-6 ★★★ 複数のサーバーのログを 1 本にする</a></li></ul></nav></div></body></html>

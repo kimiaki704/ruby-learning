@@ -439,6 +439,11 @@ require_relative <span class="hljs-string">&quot;rate_limit&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>@now</code> から時計を渡しているのは、第 10 章と同じ工夫です。スレッドが同時に来ることも忘れないでください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>counts.clear</code>：Hash の中身を、全部消す</li>
+<li><code>107.div(60)</code> → <code>1</code>、<code>107 % 60</code> → <code>47</code>：割り算の商と余り。時刻を期間で割ると、いま何番目の期間か、始まって何秒たったかが分かる</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#15-4-の解答">15-4 の解答を見る</a></p>
 <h3 id="15-5--etag-を自作する"><span class="hands">15-5 ★★</span>ETag を自作する</h3>
 <p><code>Rack::ETag</code> を使わずに、同じ働きをするミドルウェアを書いてください。</p>
@@ -477,6 +482,10 @@ require_relative <span class="hljs-string">&quot;etag&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>304 で減らせるのは、何の時間でしょうか。減らせないものも考えてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Digest::SHA256.hexdigest(&quot;abc&quot;)[0, 8]</code> → <code>&quot;ba7816bf&quot;</code>：中身から決まる文字列を作る。中身が同じなら、いつも同じになる。<code>require &quot;digest&quot;</code> が要る</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#15-5-の解答">15-5 の解答を見る</a></p>
 <h3 id="15-6--use-と-run-と-map-を自作する"><span class="hands">15-6 ★★★</span>use と run と map を自作する</h3>
 <p><code>config.ru</code> を読む側を作ります。<code>map</code> は、パスの先頭で別のアプリに振り分ける命令です。</p>
@@ -524,5 +533,9 @@ require_relative <span class="hljs-string">&quot;mini_builder&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>ヒント：<code>use</code> の時点では、内側のアプリがまだ決まっていません。「内側を受け取ったら包む処理」を lambda で覚えておきます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>[1, 2, 3].inject(10) { |sum, n| sum + n }</code> → <code>16</code>：<code>reduce</code> の別の名前。前の結果を次へ渡しながら計算する</li>
+</ul>
 <p class="to-answer"><a href="../part03/answers.html#15-6-の解答">15-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part03/ch15-rack.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part03/ch16-routing-views.html" data-part="3"><span>次は</span><span class="ring" data-part="3" data-kind="chapter">16</span><b>第 16 章 ルーティングとビュー</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#なぜ約束が必要か">なぜ約束が必要か</a></li><li class="h2"><a href="#3-つの約束">3 つの約束</a></li><li class="h3"><a href="#やってみようpuma-で動かす">やってみよう：Puma で動かす</a></li><li class="h2"><a href="#env-を見る">env を見る</a></li><li class="h2"><a href="#自作のサーバーで-rack-を話す">自作のサーバーで Rack を話す</a></li><li class="h2"><a href="#ミドルウェア">ミドルウェア</a></li><li class="h3"><a href="#順番には意味がある">順番には意味がある</a></li><li class="h2"><a href="#用意されているミドルウェア">用意されているミドルウェア</a></li><li class="h2"><a href="#サーバーなしでテストする">サーバーなしでテストする</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#15-1--env-を予想する">15-1 ★ env を予想する</a></li><li class="h3"><a href="#15-2--順番を入れ替える">15-2 ★ 順番を入れ替える</a></li><li class="h3"><a href="#15-3--メンテナンス中の画面">15-3 ★★ メンテナンス中の画面</a></li><li class="h3"><a href="#15-4--回数を制限する">15-4 ★★ 回数を制限する</a></li><li class="h3"><a href="#15-5--etag-を自作する">15-5 ★★ ETag を自作する</a></li><li class="h3"><a href="#15-6--use-と-run-と-map-を自作する">15-6 ★★★ use と run と map を自作する</a></li></ul></nav></div></body></html>

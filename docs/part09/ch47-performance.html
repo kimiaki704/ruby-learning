@@ -323,6 +323,10 @@ require_relative <span class="hljs-string">&quot;load_tester&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>合格したら、自分のアプリに 1、2、4、8、16、32 人で負荷をかけ、頭打ちになる所を見つけます。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>EOFError</code>：返事の途中で、接続が切れたときの例外</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#47-3-の解答">47-3 の解答を見る</a></p>
 <h3 id="47-4--遅い報告を直す"><span class="hands">47-4 ★★</span>遅い報告を直す</h3>
 <p>動きは正しいのに、遅い <code>WeeklyReport</code> です。1,000 件のタスクで、SQL を 1,003 回流します。</p>
@@ -455,6 +459,18 @@ require_relative <span class="hljs-string">&quot;load_tester&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>Rails は、コントローラが終わるたびに <code>process_action.action_controller</code> という知らせを出しています。</p>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby">name = <span class="hljs-string">&quot;process_action.action_controller&quot;</span>
+<span class="hljs-title class_">ActiveSupport</span>::<span class="hljs-title class_">Notifications</span>.subscribe(name) <span class="hljs-keyword">do</span> |<span class="hljs-params">event</span>|
+  event.duration                  <span class="hljs-comment"># かかった時間（ミリ秒）</span>
+  event.payload[<span class="hljs-symbol">:path</span>]            <span class="hljs-comment"># :method や :status などもある</span>
+  event.payload[<span class="hljs-symbol">:db_runtime</span>]      <span class="hljs-comment"># SQL にかかった時間</span>
+  event.payload[<span class="hljs-symbol">:view_runtime</span>]    <span class="hljs-comment"># 画面の組み立てにかかった時間</span>
+  event.payload[<span class="hljs-symbol">:queries_count</span>]   <span class="hljs-comment"># SQL の数</span>
+  event.gc_time                   <span class="hljs-comment"># メモリーの掃除にかかった時間</span>
+  event.allocations               <span class="hljs-comment"># 作ったオブジェクトの数</span>
+<span class="hljs-keyword">end</span>
+</code></pre>
 <p class="to-answer"><a href="../part09/answers.html#47-5-の解答">47-5 の解答を見る</a></p>
 <h3 id="47-6--小さなプロファイラ"><span class="hands">47-6 ★★★</span>小さなプロファイラ</h3>
 <p>1 ミリ秒ごとに「いま、どこを動かしているか」を書き留めるだけで、プロファイラは作れます。</p>
@@ -512,5 +528,11 @@ require_relative <span class="hljs-string">&quot;tiny_profiler&quot;</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p><code>trap</code> と、別のプロセスから送るシグナルを使います。中のスレッドで測ると、なぜうまくいかないのでしょうか。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>caller_locations(0)</code>：いまいる場所から、呼んだ側へ向かって並んだ配列。それぞれの <code>label</code> がメソッドの名前</li>
+<li><code>old = trap(&quot;PROF&quot;) { … }</code>：合図が来たときにすることを決める。前の決まりが返るので、終わったら <code>trap(&quot;PROF&quot;, old || &quot;DEFAULT&quot;)</code> で戻せる</li>
+<li><code>fork { … }</code>：同じ中身の、別のプロセスを作る。<code>Process.kill(&quot;PROF&quot;, pid)</code> で合図を送れる</li>
+</ul>
 <p class="to-answer"><a href="../part09/answers.html#47-6-の解答">47-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part09/ch47-performance.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part09/capstone.html" data-part="9"><span>次は</span><span class="ring" data-part="9" data-kind="capstone">演</span><b>第 9 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#平均はうそをつく">平均は、うそをつく</a></li><li class="h2"><a href="#負荷をかける">負荷をかける</a></li><li class="h3"><a href="#本番に近づける">本番に近づける</a></li><li class="h2"><a href="#絞り込む">絞り込む</a></li><li class="h3"><a href="#1-つ目何に時間を使っているか">1 つ目：何に時間を使っているか</a></li><li class="h3"><a href="#2-つ目次に遅い所">2 つ目：次に遅い所</a></li><li class="h3"><a href="#メモリーも見る">メモリーも見る</a></li><li class="h2"><a href="#どこで頭打ちになるか">どこで頭打ちになるか</a></li><li class="h3"><a href="#数を見積もる">数を見積もる</a></li><li class="h3"><a href="#データベースが先に苦しくなったら">データベースが先に苦しくなったら</a></li><li class="h2"><a href="#測るときの落とし穴">測るときの落とし穴</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#47-1--数字を読む">47-1 ★ 数字を読む</a></li><li class="h3"><a href="#47-2--見積もる">47-2 ★ 見積もる</a></li><li class="h3"><a href="#47-3--負荷をかける道具">47-3 ★★ 負荷をかける道具</a></li><li class="h3"><a href="#47-4--遅い報告を直す">47-4 ★★ 遅い報告を直す</a></li><li class="h3"><a href="#47-5--遅いリクエストを書き残す">47-5 ★★ 遅いリクエストを書き残す</a></li><li class="h3"><a href="#47-6--小さなプロファイラ">47-6 ★★★ 小さなプロファイラ</a></li></ul></nav></div></body></html>

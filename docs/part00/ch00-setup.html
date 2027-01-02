@@ -247,5 +247,16 @@ puts greeter.greet(<span class="hljs-symbol">times:</span> <span class="hljs-num
 最も遅い: GET /todos 1203ms
 </code></pre>
 <p>ヒント：<code>File.readlines(path, chomp: true)</code> で行の配列になります。<code>split(&quot; &quot;)</code>、<code>tally</code>、<code>max_by</code> を <a href="https://docs.ruby-lang.org/ja/">Ruby のリファレンス</a>で調べてみてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>&quot;GET /todos 200&quot;.split(&quot; &quot;)</code> → <code>[&quot;GET&quot;, &quot;/todos&quot;, &quot;200&quot;]</code>：空白で分ける</li>
+<li><code>Integer(&quot;200&quot;)</code> → <code>200</code>：文字列を数にする</li>
+<li><code>[&quot;200&quot;, &quot;404&quot;, &quot;200&quot;].tally</code> → <code>{&quot;200&quot; =&gt; 2, &quot;404&quot; =&gt; 1}</code>：同じものを数える</li>
+<li><code>{ &quot;404&quot; =&gt; 1, &quot;200&quot; =&gt; 3 }.sort</code> → <code>[[&quot;200&quot;, 3], [&quot;404&quot;, 1]]</code>：キーの小さい順に並べる。<code>each do |status, count|</code> のように、組を 2 つの変数で受け取れる</li>
+<li><code>[{ ms: 12 }, { ms: 31 }].max_by { |entry| entry[:ms] }</code> → <code>{ms: 31}</code>：ブロックの値が、いちばん大きいもの</li>
+<li><code>[12, 31].size</code> → <code>2</code>：個数</li>
+<li><code>Entry = Struct.new(:path, :ms)</code>：項目に名前を付けて持つ、小さなクラスを作る。<code>entry = Entry.new(&quot;/todos&quot;, 12)</code> と作り、<code>entry.ms</code> で読む</li>
+<li><code>&quot;#{__dir__}/access.log&quot;</code>：いま書いているファイルと同じフォルダーにある <code>access.log</code></li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#0-3-の解答">0-3 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part00/ch00-setup.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/index.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="part">1</span><b>第 1 部 ネットワークと HTTP</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h3"><a href="#必要なもの">必要なもの</a></li><li class="h3"><a href="#使うバージョン">使うバージョン</a></li><li class="h2"><a href="#ruby-を入れる">Ruby を入れる</a></li><li class="h3"><a href="#1-mise-を入れる">1. mise を入れる</a></li><li class="h3"><a href="#2-学習用リポジトリを作りruby-を固定する">2. 学習用リポジトリを作り、Ruby を固定する</a></li><li class="h3"><a href="#3-最初のコミットをする">3. 最初のコミットをする</a></li><li class="h3"><a href="#ディレクトリの決まり">ディレクトリの決まり</a></li><li class="h2"><a href="#通信を観察する道具">通信を観察する道具</a></li><li class="h3"><a href="#パケットそのものを見る-tcpdump任意">パケットそのものを見る tcpdump（任意）</a></li><li class="h3"><a href="#うまくいかないとき">うまくいかないとき</a></li><li class="h2"><a href="#ruby-の文法早見表">Ruby の文法早見表</a></li><li class="h3"><a href="#swift-と違ってつまずきやすいところ">Swift と違って、つまずきやすいところ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#0-1--バージョンが切り替わることを確かめる">0-1 ★ バージョンが切り替わることを確かめる</a></li><li class="h3"><a href="#0-2--irb-で真と数値を調べる">0-2 ★ irb で「真」と「数値」を調べる</a></li><li class="h3"><a href="#0-3--アクセスログを集計する">0-3 ★ アクセスログを集計する</a></li></ul></nav></div></body></html>

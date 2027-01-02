@@ -433,6 +433,25 @@ test("latestOnly は、前の結果を捨てる", async () => {
 
 書き込みをやり直してはいけないのは、なぜですか。どうすれば、やり直せるようになりますか（第 22 章）。
 
+**使い方のまとめ**
+
+```javascript
+const controller = new AbortController()
+
+// 中止の合図を、受け取れるようにしておく
+const running = fetch(url, { signal: controller.signal })
+
+// 合図を出す。running は、失敗で終わる
+controller.abort()
+
+// 合図が出ていれば、例外を投げる
+controller.signal.throwIfAborted()
+```
+
+- `class ApiError extends Error`：例外の種類を作る。`constructor` の中で、はじめに `super(説明)` を呼ぶ
+- `await new Promise((resolve) => setTimeout(resolve, 200))`：200 ミリ秒待つ
+- `{ a: 1, b: 2, ...others }`：`others` の中身を、ここに広げる。引数の側に書くと、残りを全部まとめて受け取る
+
 ### 33-5 ★★ 最後の 1 回だけ
 
 33-4 のテストの最後にある `latestOnly` を書いてください。前の処理には、`AbortSignal` で中止を知らせます。`fetch` に `signal` を渡すと、通信そのものも止まります。
@@ -508,6 +527,21 @@ test("latestOnly は、前の結果を捨てる", async () => {
 ```
 
 `ruby final/server.rb --root ch33` で、第 1 部の総合演習のサーバーを動かします。`http://127.0.0.1:8080/mini_stimulus_test.html` を開き、「合格」が 6 つ並べば完成です。要素が増えたり減ったりしたことは、`MutationObserver` で知れます。
+
+**使い方のまとめ**
+
+```javascript
+const observer = new MutationObserver(() => console.log("変わった"))
+observer.observe(document.documentElement, {
+  childList: true, subtree: true, attributes: true
+})
+```
+
+- `childList` は子の増減、`attributes` は属性の変化、`subtree` は「中にあるものも全部」。`document.documentElement` は `<html>`
+- `"click->counter#add".match(/^(\w+)->([\w-]+)#(\w+)$/)`：正規表現で分ける。`[1]` から順に、`( )` に入った文字が取れる。合わなければ `null`
+- `element.dataset.controller`：`data-controller` の値
+- `element.parentElement?.closest("[data-action]")`：外側へ向かって探した、いちばん近いもの。`?.` は、`null` ならそこで止まる
+- `new (classes.get(name))(element)`：変数や `Map` に入れたクラスから作る
 
 ---
 

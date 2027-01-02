@@ -332,9 +332,23 @@ loop <span class="hljs-keyword">do</span>
 <p class="to-answer"><a href="../part01/answers.html#7-2-の解答">7-2 の解答を見る</a></p>
 <h3 id="7-3--リクエストに番号を付ける"><span class="hands">7-3 ★★</span>リクエストに番号を付ける</h3>
 <p>ロードバランサーがリクエストごとに <code>X-Request-Id</code> を作り、backend と利用者の両方に伝えるようにしてください。ロードバランサーの表示にも、番号・リクエスト行・振り分け先・ステータスを出します。問い合わせを受けたとき、この番号がどう役立つかも書いてください。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>SecureRandom.uuid</code>：重ならない番号を作る。<code>require &quot;securerandom&quot;</code> が要る</li>
+<li><code>[&quot;a: 1&quot;, &quot;b: 2&quot;].reject { |line| line.start_with?(&quot;a&quot;) }</code> → <code>[&quot;b: 2&quot;]</code>：条件に合うものを除いた、新しい配列</li>
+<li><code>&quot;a-b-c&quot;.sub(&quot;-&quot;, &quot;+&quot;)</code> → <code>&quot;a+b-c&quot;</code>：はじめの 1 か所だけを置きかえる</li>
+<li><code>&quot;HTTP/1.1 200 OK&quot;[/\d{3}/]</code> → <code>&quot;200&quot;</code>：正規表現に合う部分を取り出す</li>
+<li><code>class SmartBalancer &lt; LoadBalancer</code> と <code>super</code>：もとのクラスを受けつぎ、変えたいメソッドだけを書き直す。<code>super</code> とだけ書くと、同じ引数でもとのメソッドを呼ぶ</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#7-3-と-7-4-の解答">7-3 の解答を見る</a></p>
 <h3 id="7-4--落ちた台を外す"><span class="hands">7-4 ★★</span>落ちた台を外す</h3>
 <p>2 秒ごとに各 backend の <code>/healthz</code> を呼び、答えない台を振り分けの対象から外してください。復帰したら対象に戻します。1 台も残っていなければ 503 を返します。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Thread.new { loop { …; sleep 2 } }</code>：2 秒ごとに繰り返す仕事を、別のスレッドで動かす</li>
+<li><code>[1, 2, 3].select { |n| n &gt; 1 }</code> → <code>[2, 3]</code>：条件に合うものだけの、新しい配列</li>
+<li><code>TCPSocket.new(*[&quot;127.0.0.1&quot;, 9001], connect_timeout: 1)</code>：<code>*</code> を付けると、配列の中身がばらばらの引数になる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#7-3-と-7-4-の解答">7-4 の解答を見る</a></p>
 <h3 id="7-5--安全に送り直すクライアントを作る"><span class="hands">7-5 ★★</span>安全に送り直すクライアントを作る</h3>
 <p>本文の 4 つの決まりを守る <code>RetryClient</code> を <code>ch07/retry_client.rb</code> に書いてください。通信には <code>net/http</code> を使います。待つ処理を外から差し替えられるようにすると、テストが速くなります。次のテストに合格すれば完成です。</p>
@@ -415,6 +429,29 @@ require_relative <span class="hljs-string">&quot;retry_client&quot;</span>
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<pre><code class="language-ruby"><span class="hljs-keyword">require</span> <span class="hljs-string">&quot;net/http&quot;</span>
+
+uri = <span class="hljs-variable constant_">URI</span>(<span class="hljs-string">&quot;http://127.0.0.1:8080/&quot;</span>)
+request = <span class="hljs-title class_">Net::HTTP::Get</span>.new(uri)   <span class="hljs-comment"># request.method は &quot;GET&quot;</span>
+
+<span class="hljs-comment"># max_retries を 0 にすると、勝手に送り直さない</span>
+options = { <span class="hljs-symbol">open_timeout:</span> <span class="hljs-number">2</span>, <span class="hljs-symbol">read_timeout:</span> <span class="hljs-number">5</span>, <span class="hljs-symbol">max_retries:</span> <span class="hljs-number">0</span> }
+response = <span class="hljs-title class_">Net</span>::<span class="hljs-variable constant_">HTTP</span>.start(uri.host, uri.port, **options) <span class="hljs-keyword">do</span> |<span class="hljs-params">http</span>|
+  http.request(request)
+<span class="hljs-keyword">end</span>
+
+response.code             <span class="hljs-comment"># &quot;200&quot;。数ではなく文字列</span>
+response[<span class="hljs-string">&quot;Retry-After&quot;</span>]   <span class="hljs-comment"># ヘッダー。なければ nil</span>
+</code></pre>
+<ul>
+<li><code>Timeout::Error</code>：時間切れの例外。つなぐときの <code>Net::OpenTimeout</code> も、読むときの <code>Net::ReadTimeout</code> も、この仲間</li>
+<li><code>rescue *ERRORS</code>：配列 <code>ERRORS</code> に並べた例外のどれかなら、受け取る</li>
+<li><code>raise</code>：<code>rescue</code> の中で、これだけを書くと、受け取った例外をもう一度投げる</li>
+<li><code>rand * 4</code>：0 以上 4 未満の、でたらめな数</li>
+<li><code>[8.0, 0.5 * 2**3].min</code> → <code>4.0</code>：小さいほう</li>
+<li><code>-&gt;(seconds) { sleep(seconds) }</code>：処理を、値として持っておく書き方。<code>sleeper.call(3)</code> で動かす</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#7-5-の解答">7-5 の解答を見る</a></p>
 <h3 id="7-6--websocket-サーバーを自作する"><span class="hands">7-6 ★★★</span>WebSocket サーバーを自作する</h3>
 <p>受け取った文字列に <code>echo: </code> を付けて返す <code>ch07/websocket_server.rb</code> を書いてください。仕様は <a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455</a> の 4 章と 5 章です。</p>
@@ -438,5 +475,45 @@ task.<span class="hljs-title function_ invoke__">resume</span>()
 task.<span class="hljs-title function_ invoke__">cancel</span>(with: .normalClosure, reason: <span class="hljs-literal">nil</span>)
 </code></pre>
 <p><code>echo: こんにちは</code> と、<code>echo: </code> の後ろに「長」が 100 個並んだ行が出れば成功です。2 つ目は 300 バイトあり、長さの書き方が 1 つ目と変わります。</p>
+<p><strong>使い方のまとめ</strong></p>
+<p>フレームは、次の順に並んでいます。</p>
+<div class="table"><table><thead>
+<tr>
+<th>位置</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 バイト目</td>
+<td><code>0x80</code> に、種類を足した数。種類は、文字が 1、終了が 8、ping が 9、pong が 10</td>
+</tr>
+<tr>
+<td>2 バイト目</td>
+<td>いちばん上のビットは、マスクがあれば 1。下の 7 ビットは長さ</td>
+</tr>
+<tr>
+<td>続き</td>
+<td>長さが 126 なら、次の 2 バイトが本当の長さ。127 なら、次の 8 バイトが本当の長さ</td>
+</tr>
+<tr>
+<td>マスク</td>
+<td>4 バイト。クライアントから届くものにだけ付く。サーバーから送るときは付けない</td>
+</tr>
+<tr>
+<td>本文</td>
+<td><code>i</code> 番目のバイトは、マスクの <code>i % 4</code> 番目と <code>^</code> で計算すると元に戻る</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><code>[Digest::SHA1.digest(&quot;abc&quot;)].pack(&quot;m0&quot;)</code> → <code>&quot;qZk+NkcGgWq6PiVxeFDCbJzQ2J0=&quot;</code>：SHA-1 を計算して、Base64 にする。<code>require &quot;digest&quot;</code> が要る</li>
+<li><code>&quot;\x81\x85&quot;.unpack(&quot;C2&quot;)</code> → <code>[129, 133]</code>：1 バイトずつ、整数として読む</li>
+<li><code>&quot;\x01\x2C&quot;.unpack1(&quot;n&quot;)</code> → <code>300</code>：2 バイトの整数を 1 つ読む。8 バイトなら <code>&quot;Q&gt;&quot;</code></li>
+<li><code>[129, 5].pack(&quot;C2&quot;)</code> → <code>&quot;\x81\x05&quot;</code>：整数を、1 バイトずつ並べる</li>
+<li><code>&quot;abc&quot;.bytes</code> → <code>[97, 98, 99]</code>：バイトの配列にする。<code>pack(&quot;C*&quot;)</code> で文字列に戻る</li>
+<li><code>97 ^ 1</code> → <code>96</code>：排他的論理和。同じ数ともう一度計算すると、元に戻る</li>
+<li><code>[10, 20].each_with_index.map { |n, i| n + i }</code> → <code>[10, 21]</code>：番号を付けて、1 つずつ変える</li>
+<li><code>&quot;echo: &quot;.b + payload</code>：文字コードの違う文字列はつなげないことがあるので、バイトの並びにそろえる</li>
+</ul>
 <p class="to-answer"><a href="../part01/answers.html#7-6-の解答">7-6 の解答を見る</a></p>
 </div><footer class="ending"><label class="finish" hidden=""><input type="checkbox" data-page="part01/ch07-production-path.html"/>この章を終えた（本文と、★・★★ の演習）</label><a class="next" href="../part01/capstone.html" data-part="1"><span>次は</span><span class="ring" data-part="1" data-kind="capstone">演</span><b>第 1 部 総合演習</b></a></footer></main><nav class="toc" aria-label="このページの中身"><b>このページの中身</b><ul><li class="h2"><a href="#この章のゴール">この章のゴール</a></li><li class="h2"><a href="#ios-の視点">iOS の視点</a></li><li class="h2"><a href="#http-の-3-つの版">HTTP の 3 つの版</a></li><li class="h3"><a href="#やってみようどの版で話しているか">やってみよう：どの版で話しているか</a></li><li class="h2"><a href="#本番の経路">本番の経路</a></li><li class="h2"><a href="#中継が付け加えるヘッダー">中継が付け加えるヘッダー</a></li><li class="h2"><a href="#502503504-の読み方">502・503・504 の読み方</a></li><li class="h2"><a href="#タイムアウトは外側ほど長く">タイムアウトは外側ほど長く</a></li><li class="h2"><a href="#安全なリトライ">安全なリトライ</a></li><li class="h2"><a href="#サーバーから知らせる方法">サーバーから知らせる方法</a></li><li class="h3"><a href="#やってみようsse-で少しずつ送る">やってみよう：SSE で少しずつ送る</a></li><li class="h2"><a href="#やってみようロードバランサーを書く">やってみよう：ロードバランサーを書く</a></li><li class="h2"><a href="#まとめ">まとめ</a></li><li class="h2"><a href="#演習課題">演習課題</a></li><li class="h3"><a href="#7-1--手前に何がいるかを推測する">7-1 ★ 手前に何がいるかを推測する</a></li><li class="h3"><a href="#7-2--障害を切り分ける">7-2 ★ 障害を切り分ける</a></li><li class="h3"><a href="#7-3--リクエストに番号を付ける">7-3 ★★ リクエストに番号を付ける</a></li><li class="h3"><a href="#7-4--落ちた台を外す">7-4 ★★ 落ちた台を外す</a></li><li class="h3"><a href="#7-5--安全に送り直すクライアントを作る">7-5 ★★ 安全に送り直すクライアントを作る</a></li><li class="h3"><a href="#7-6--websocket-サーバーを自作する">7-6 ★★★ WebSocket サーバーを自作する</a></li></ul></nav></div></body></html>

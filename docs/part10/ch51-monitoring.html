@@ -320,6 +320,14 @@
 <span class="hljs-keyword">end</span>
 </code></pre>
 <p>最後のテストには、<code>ActiveJob::Base</code> の <code>serialize</code> と <code>deserialize</code> を使います。</p>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Rails.event.subscribe(object)</code>：出来事があるたびに、<code>object.emit(event)</code> が呼ばれる。<code>event</code> は、<code>:name</code>、<code>:payload</code>、<code>:context</code>、<code>:timestamp</code>（ナノ秒）などを持つ Hash</li>
+<li><code>Rails.event.set_context(request_id: &quot;…&quot;)</code>：ここから先の出来事の <code>:context</code> に、全部入る。いまの中身は <code>Rails.event.context</code></li>
+<li><code>config.after_initialize { … }</code>：起動が終わったあとに動かす</li>
+<li><code>def serialize = super.merge(&quot;request_id&quot; =&gt; …)</code> と <code>def deserialize(data)</code>：列に入れる Hash に、項目を足す、取り出す。<code>deserialize</code> の中でも <code>super</code> を呼ぶ</li>
+<li><code>around_perform { |job, block| …; block.call }</code>：仕事の前後に、処理をはさむ</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#51-3-の解答">51-3 の解答を見る</a></p>
 <h3 id="51-4--エラーの受け箱"><span class="hands">51-4 ★★</span>エラーの受け箱</h3>
 <pre><code class="language-ruby"><span class="hljs-comment"># test/integration/error_inbox_test.rb</span>
@@ -390,6 +398,14 @@
   <span class="hljs-keyword">end</span>
 <span class="hljs-keyword">end</span>
 </code></pre>
+<p><strong>使い方のまとめ</strong></p>
+<ul>
+<li><code>Rails.error.subscribe(object)</code>：エラーが届くたびに、<code>object.report(error, handled:, severity:, context:, source:)</code> が呼ばれる。<code>config.after_initialize</code> の中に書く</li>
+<li><code>error.backtrace</code>：起きた場所から、呼んだ側へ向かって並んだ文字列の配列</li>
+<li><code>Rails.backtrace_cleaner.clean(error.backtrace)</code>：gem の中の行を除き、自分のコードだけを残す</li>
+<li><code>ActiveSupport::ParameterFilter.new([:token]).filter({ &quot;token&quot; =&gt; &quot;abc&quot;, &quot;id&quot; =&gt; 5 })</code> → <code>{&quot;token&quot; =&gt; &quot;[FILTERED]&quot;, &quot;id&quot; =&gt; 5}</code>：秘密の値を隠す。アプリの決まりは <code>Rails.application.config.filter_parameters</code></li>
+<li><code>Digest::SHA256.hexdigest(&quot;KeyError|app/a.rb&quot;)</code>：まとめるための目印を作る</li>
+</ul>
 <p class="to-answer"><a href="../part10/answers.html#51-4-の解答">51-4 の解答を見る</a></p>
 <h3 id="51-5--メトリクスの窓口"><span class="hands">51-5 ★★</span>メトリクスの窓口</h3>
 <pre><code class="language-ruby"><span class="hljs-comment"># test/integration/metrics_test.rb</span>
